@@ -1,5 +1,5 @@
 #import "/load.typ": (
-  colonnes-cours, cours-et-presentation, est-presentation, liste-cours, pb, slide, slides-only, solution, tableau,
+  colonnes-cours, cours-et-presentation, est-presentation, liste-cours, slide, slides-only, solution, tableau,
   taille-presentation, theoremes,
 )
 #import theoremes: definition, exercice, methode, probleme, theoreme
@@ -21,7 +21,7 @@ Dans toute la suite, $Π = (I, I^+)$ désigne un problème de décision.
     #probleme[SAT][
       - Instance : une formule propositionnelle $φ$.
       - Question : $φ$ est-elle satisfiable ?
-    ]
+    ] <pb-sat>
     $I$ = ensemble des formules propositionnelles.\
     $I^+$ = ensemble des formules satisfiables.
   ],
@@ -29,7 +29,7 @@ Dans toute la suite, $Π = (I, I^+)$ désigne un problème de décision.
     #probleme[APPARTIENT][
       - Instance : un mot $m$ et un automate $A$.
       - Question : $m ∈ cal(L)(A)$ ?
-    ]
+    ] <pb-appartient>
     $I = {(m, A) ∣ m ∈ Σ^*, thick A "est un automate"}$.\
     $I^+ = {(m, A) ∈ I ∣ m ∈ cal(L)(A)}$.
   ],
@@ -71,8 +71,8 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 
 #slide()
 #underline[Exemples] :
-- #pb("SAT") est décidable : on teste les $2^n$ valuations des $n$ variables de $φ$.
-- #pb("APPARTIENT") est décidable : on lit $m$ dans $A$ en maintenant l'ensemble des états atteints.
+- @pb-sat est décidable : on teste les $2^n$ valuations des $n$ variables de $φ$.
+- @pb-appartient est décidable : on lit $m$ dans $A$ en maintenant l'ensemble des états atteints.
 - Si $I^+$ est fini alors $Π$ est décidable, en testant l'égalité de l'instance avec chaque élément de $I^+$ (stocké en dur).
 
 #slide()
@@ -151,9 +151,9 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 #probleme[ARRET][
   - Instance : le code source $f$ d'un programme et une entrée $x$ pour ce programme.
   - Question : l'exécution de $f$ sur $x$ s'arrête-t-elle en temps fini ?
-]
+] <pb-arret>
 
-#theoreme(coeur: true)[Le problème #pb("ARRET") est indécidable.]
+#theoreme(coeur: true)[Le problème @pb-arret est indécidable.]
 
 #solution[
   Supposons qu'un algorithme `arret` décide le problème. On définit alors le programme suivant, où `p` est le code d'un programme prenant un code en entrée.
@@ -179,10 +179,10 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 
 #slide()
 #exercice[Semi-décidabilité de l'arrêt et de son complémentaire][
-  Le problème #pb("ARRET") et son complémentaire $overline(pb("ARRET"))$ sont-ils semi-décidables ?
+  Le problème @pb-arret et son complémentaire $overline(#[@pb-arret])$ sont-ils semi-décidables ?
 ][
-  - #pb("ARRET") est semi-décidable : à l'aide d'une machine universelle $U$, on simule l'exécution de $f$ sur $x$ et on renvoie `true` dès que la simulation s'arrête (en OCaml : ```ocaml let semi_arret f x = try ignore (f x); true with _ -> true```, une erreur étant aussi un arrêt).
-  - $overline(pb("ARRET"))$ n'est pas semi-décidable : sinon, #pb("ARRET") et $overline(pb("ARRET"))$ seraient tous deux semi-décidables, donc #pb("ARRET") serait décidable d'après @ex-complementaire, ce qui contredit le théorème précédent.
+  - @pb-arret est semi-décidable : à l'aide d'une machine universelle $U$, on simule l'exécution de $f$ sur $x$ et on renvoie `true` dès que la simulation s'arrête (en OCaml : ```ocaml let semi_arret f x = try ignore (f x); true with _ -> true```, une erreur étant aussi un arrêt).
+  - $overline(#[@pb-arret])$ n'est pas semi-décidable : sinon, @pb-arret et $overline(#[@pb-arret])$ seraient tous deux semi-décidables, donc @pb-arret serait décidable d'après @ex-complementaire, ce qui contredit le théorème précédent.
 ]
 
 = Réductions
@@ -219,20 +219,20 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
 #slide()
 
 #exercice[][
-  Montrer que $pb("ACCESSIBLE") ≤_m pb("CHEMIN")$.
+  Montrer que $#[@pb-accessible] ≤_m #[@pb-chemin]$.
   #colonnes-cours(
     align: top,
     [
       #probleme(pause: false)[ACCESSIBLE][
         - Instance : un graphe fini $G = (S, A)$ et $s, t ∈ S$.
         - Question : existe-t-il un chemin de $s$ à $t$ dans $G$ ?
-      ]
+      ] <pb-accessible>
     ],
     [
       #probleme(pause: false)[CHEMIN][
         - Instance : $G = (S, A)$, $s, t ∈ S$ et $k ∈ NN$.
         - Question : existe-t-il un chemin de $s$ à $t$ de longueur au plus $k$ ?
-      ]
+      ] <pb-chemin>
     ],
   )
 ][
@@ -254,9 +254,9 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
   Par définition de $Π_1 ≤_T Π_2$ (qui englobe $Π_1 ≤_m Π_2$), un décideur $A_2$ de $Π_2$ permet de construire un décideur $A_1$ de $Π_1$ (dans le cas many-one, $A_1 = A_2 ∘ f$). Le second énoncé est la contraposée du premier.
 ]
 #methode(
-  title: [Pour montrer que $Π$ est indécidable, il suffit de réduire à $Π$ un problème indécidable connu, par exemple $pb("ARRET") ≤ Π$.],
+  title: [Pour montrer que $Π$ est indécidable, il suffit de réduire à $Π$ un problème indécidable connu, par exemple $#[@pb-arret] ≤ Π$.],
 )[]
-#underline[Attention] : ne pas se tromper de sens. Montrer $Π ≤ pb("ARRET")$ ne prouve rien sur $Π$.
+#underline[Attention] : ne pas se tromper de sens. Montrer $Π ≤ #[@pb-arret]$ ne prouve rien sur $Π$.
 
 #slide()
 #exercice[Réductions et semi-décidabilité][
@@ -264,14 +264,14 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
   + Ce résultat reste-t-il vrai si l'on remplace $≤_m$ par $≤_T$ ?
 ][
   + Soient $f : I_1 ⟶ I_2$ réalisant $Π_1 ≤_m Π_2$ et $A_2$ un semi-décideur de $Π_2$. Sur $i ∈ I_1$, on calcule $f(i)$ (qui termine toujours) puis on exécute $A_2(f(i))$. Si $i ∈ I_1^+$ alors $f(i) ∈ I_2^+$ et $A_2(f(i))$ termine en renvoyant `true`. Sinon $f(i) ∉ I_2^+$ et $A_2(f(i))$ renvoie `false` ou ne termine pas. Le second énoncé est la contraposée.
-  + Non. En effet, `let non_arret f x = not (arret f x)` montre $overline(pb("ARRET")) ≤_T pb("ARRET")$, alors que #pb("ARRET") est semi-décidable et $overline(pb("ARRET"))$ ne l'est pas.
+  + Non. En effet, `let non_arret f x = not (arret f x)` montre $overline(#[@pb-arret]) ≤_T #[@pb-arret]$, alors que @pb-arret est semi-décidable et $overline(#[@pb-arret])$ ne l'est pas.
 ]
 
 #slides-only[== Exemples de problèmes indécidables]
 
 #exercice[Arrêt sur l'entrée vide et équivalence][
-  + Montrer que #pb("ARRET-VIDE") est indécidable ($pb("ARRET") ≤_m pb("ARRET-VIDE")$).
-  + Montrer que #pb("EQUIVALENCE") est indécidable ($pb("ARRET") ≤_T pb("EQUIVALENCE")$).
+  + Montrer que @pb-arret-vide est indécidable ($#[@pb-arret] ≤_m #[@pb-arret-vide]$).
+  + Montrer que @pb-equivalence est indécidable ($#[@pb-arret] ≤_T #[@pb-equivalence]$).
 
   #colonnes-cours(
     align: top,
@@ -279,42 +279,42 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
       #probleme(pause: false)[ARRET-VIDE][
         - Instance : le code de ```ocaml g : unit -> 'a```.
         - Question : `g ()` s'arrête-t-il en temps fini ?
-      ]
+      ] <pb-arret-vide>
     ],
     [
       #probleme(pause: false)[EQUIVALENCE][
         - Instance : les codes de deux programmes $f_1$ et $f_2$.
         - Question : $f_1$ et $f_2$ ont-ils le même comportement sur toute entrée ?
-      ]
+      ] <pb-equivalence>
     ],
   )
 
 ][
-  + Supposons disposer d'une fonction `arret_vide` décidant #pb("ARRET-VIDE"). On définit :
+  + Supposons disposer d'une fonction `arret_vide` décidant @pb-arret-vide. On définit :
     ```ocaml
     let arret f x =
       let g () = f x in
       arret_vide g
     ```
-    La fonction `g` n'est pas exécutée lors de sa définition : on construit son code (via @def-machine-universelle) et on le passe à `arret_vide`. Comme `g ()` s'arrête si et seulement si `f x` s'arrête, on obtient $pb("ARRET") ≤_m pb("ARRET-VIDE")$, donc #pb("ARRET-VIDE") est indécidable.
-  + Supposons disposer d'une fonction `equiv` décidant #pb("EQUIVALENCE"). On définit :
+    La fonction `g` n'est pas exécutée lors de sa définition : on construit son code (via @def-machine-universelle) et on le passe à `arret_vide`. Comme `g ()` s'arrête si et seulement si `f x` s'arrête, on obtient $#[@pb-arret] ≤_m #[@pb-arret-vide]$, donc @pb-arret-vide est indécidable.
+  + Supposons disposer d'une fonction `equiv` décidant @pb-equivalence. On définit :
     ```ocaml
     let arret f x =
       let f1 () = ignore (f x) in
       let f2 () = while true do () done in
       not (equiv f1 f2)
     ```
-    Comme `f2 ()` ne termine jamais, `f1` et `f2` sont équivalentes si et seulement si `f x` ne termine pas. Ainsi `arret` décide #pb("ARRET"), contradiction. Cette réduction est de Turing (et non many-one) à cause de la négation finale.
+    Comme `f2 ()` ne termine jamais, `f1` et `f2` sont équivalentes si et seulement si `f x` ne termine pas. Ainsi `arret` décide @pb-arret, contradiction. Cette réduction est de Turing (et non many-one) à cause de la négation finale.
 ] <ex-equivalence>
 
 #slide()
-#exercice[#pb("EQUIVALENCE") n'est même pas semi-décidable][
-  + Montrer que $overline(pb("ARRET")) ≤_m pb("EQUIVALENCE")$ et $pb("ARRET") ≤_m pb("EQUIVALENCE")$.
-  + En déduire que ni #pb("EQUIVALENCE") ni $overline(pb("EQUIVALENCE"))$ ne sont semi-décidables.
+#exercice[@pb-equivalence n'est même pas semi-décidable][
+  + Montrer que $overline(#[@pb-arret]) ≤_m #[@pb-equivalence]$ et $#[@pb-arret] ≤_m #[@pb-equivalence]$.
+  + En déduire que ni @pb-equivalence ni $overline(#[@pb-equivalence])$ ne sont semi-décidables.
 ][
-  + La fonction $(f, x) ⟼ (f_1, f_2)$ de l'@ex-equivalence[!] (sans la négation finale) est calculable et vérifie : `f x` ne termine pas si et seulement si $(f_1, f_2) ∈ pb("EQUIVALENCE")$. Elle réalise donc $overline(pb("ARRET")) ≤_m pb("EQUIVALENCE")$.\
-    En remplaçant `f2` par ```ocaml let f2 () = ()```, `f1` et `f2` sont équivalentes si et seulement si `f x` termine, d'où $pb("ARRET") ≤_m pb("EQUIVALENCE")$.
-  + Comme $overline(pb("ARRET"))$ n'est pas semi-décidable, la première réduction montre que #pb("EQUIVALENCE") ne l'est pas. Une même fonction réalisant $Π_1 ≤_m Π_2$ réalise aussi $overline(Π_1) ≤_m overline(Π_2)$, donc la seconde réduction donne $overline(pb("ARRET")) ≤_m overline(pb("EQUIVALENCE"))$ et $overline(pb("EQUIVALENCE"))$ n'est pas semi-décidable.
+  + La fonction $(f, x) ⟼ (f_1, f_2)$ de l'@ex-equivalence[!] (sans la négation finale) est calculable et vérifie : `f x` ne termine pas si et seulement si $(f_1, f_2) ∈ #[@pb-equivalence]$. Elle réalise donc $overline(#[@pb-arret]) ≤_m #[@pb-equivalence]$.\
+    En remplaçant `f2` par ```ocaml let f2 () = ()```, `f1` et `f2` sont équivalentes si et seulement si `f x` termine, d'où $#[@pb-arret] ≤_m #[@pb-equivalence]$.
+  + Comme $overline(#[@pb-arret])$ n'est pas semi-décidable, la première réduction montre que @pb-equivalence ne l'est pas. Une même fonction réalisant $Π_1 ≤_m Π_2$ réalise aussi $overline(Π_1) ≤_m overline(Π_2)$, donc la seconde réduction donne $overline(#[@pb-arret]) ≤_m overline(#[@pb-equivalence])$ et $overline(#[@pb-equivalence])$ n'est pas semi-décidable.
 ]
 
 #slide()
@@ -329,7 +329,7 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
     let g y = ignore (f x); autre y in
     decide_p g <> decide_p loop
   ```
-  Si `f x` termine alors `g` a la même sémantique que `autre`, sinon `g` a la même sémantique que `loop`. Ainsi `arret` décide #pb("ARRET"), absurde.
+  Si `f x` termine alors `g` a la même sémantique que `autre`, sinon `g` a la même sémantique que `loop`. Ainsi `arret` décide @pb-arret, absurde.
 ]
 
 #underline[Exemples] :
@@ -341,23 +341,23 @@ Certains problèmes indécidables ne parlent pas de programmes, comme le _probl�
 #probleme[PCP][
   - Instance : couples de mots $(u_1, v_1), …, (u_n, v_n)$ sur un alphabet $Σ$.
   - Question : existe-t-il $i_1, …, i_m$ ($m ≥ 1$) tels que $u_(i_1) … u_(i_m) = v_(i_1) … v_(i_m)$ ?
-]
-#theoreme(hp: true)[Post, 1946][Le problème #pb("PCP") est indécidable (admis).]
+] <pb-pcp>
+#theoreme(hp: true)[Post, 1946][Le problème @pb-pcp est indécidable (admis).]
 
 #slide()
-#exercice[#pb("PCP") et #pb("AMBIGUÏTÉ")][
-  + Montrer que $((a, b a a), (a b, a a), (b b a, b b))$ est une instance positive de #pb("PCP").
-  + Montrer que #pb("AMBIGUÏTÉ") est indécidable.
+#exercice[@pb-pcp et @pb-ambiguite][
+  + Montrer que $((a, b a a), (a b, a a), (b b a, b b))$ est une instance positive de @pb-pcp.
+  + Montrer que @pb-ambiguite est indécidable.
   #probleme(pause: false)[AMBIGUÏTÉ][
     - Instance : une grammaire non contextuelle $G$.
     - Question : existe-t-il un mot ayant deux arbres de dérivation distincts dans $G$ ?
-  ]
+  ] <pb-ambiguite>
   #v(.5em)
 ][
   + La suite d'indices $(3, 2, 3, 1)$ convient :
     $ u_3 u_2 u_3 u_1 = b b a · a b · b b a · a = b b a a b b b a a = b b · a a · b b · b a a = v_3 v_2 v_3 v_1 $
   + Sur $Σ ∪ {a_1, …, a_n}$ (où les $a_i$ sont des lettres fraîches), on pose $S ⟶ U ∣ V$ et, pour chaque $i$, $U ⟶ u_i U a_i ∣ u_i a_i$ et $V ⟶ v_i V a_i ∣ v_i a_i$.
-    Une dérivation issue de $U$ engendre $u_(i_1) … u_(i_m) a_(i_m) … a_(i_1)$ et une dérivation issue de $V$ engendre la forme analogue avec les $v_i$. Le suffixe de lettres fraîches fixe la suite d'indices, donc chaque branche admet au plus un arbre par mot. Deux arbres distincts existent exactement lorsqu'un même mot est dérivé par $U$ et par $V$, c'est-à-dire pour une solution de #pb("PCP"). Ainsi $pb("PCP") ≤_m pb("AMBIGUÏTÉ")$, donc #pb("AMBIGUÏTÉ") est indécidable.
+    Une dérivation issue de $U$ engendre $u_(i_1) … u_(i_m) a_(i_m) … a_(i_1)$ et une dérivation issue de $V$ engendre la forme analogue avec les $v_i$. Le suffixe de lettres fraîches fixe la suite d'indices, donc chaque branche admet au plus un arbre par mot. Deux arbres distincts existent exactement lorsqu'un même mot est dérivé par $U$ et par $V$, c'est-à-dire pour une solution de @pb-pcp. Ainsi $#[@pb-pcp] ≤_m #[@pb-ambiguite]$, donc @pb-ambiguite est indécidable.
 ]
 
 #slide()
