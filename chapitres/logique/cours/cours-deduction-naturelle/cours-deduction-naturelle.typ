@@ -12,10 +12,6 @@
 
 // TODO : Théorème de compacité
 // https://chatgpt.com/share/6aedca09-89bc-83ed-8d0a-6c33ab0c3cb3?ogimg=plain
-Il y a 3 points de vue sur les formules :
-- Syntaxe : construction des formules à partir de symboles, sans leur donner de sens.
-- Sémantique : interprétation des formules avec une valuation.
-- Preuve (ce cours) : arbre de preuve utilisant des règles de déduction.
 
 = Systèmes formels
 
@@ -59,7 +55,7 @@ Il y a 3 points de vue sur les formules :
   let exemples = (
     (
       exemple: [Grammaire : $S ⟶ a S b S | ε$],
-      jugement: [$S ⇒^* u$ : « $S$ engendre le mot $u$ », avec $u ∈ {a, b}^*$],
+      jugement: [$S ⇒^* u$ : « $S$ engendre le mot $u$ »],
       regles: [
         #formules-reparties(
           prooftree(rule([$S ⇒^* ε$])),
