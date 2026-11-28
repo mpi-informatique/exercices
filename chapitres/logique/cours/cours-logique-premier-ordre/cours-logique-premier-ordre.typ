@@ -11,7 +11,7 @@
 
 La logique du premier ordre permet de raisonner sur d'autres objets que les booléens de la logique propositionnelle.
 
-= Syntaxe : signature du premier ordre
+= Syntaxe
 
 #definition[Signature du premier ordre][
   Une _signature du premier ordre_ $Σ$ est la donnée de _symboles de fonctions_ et de _symboles de relations_, chacun muni d'une _arité_ (nombre d'arguments). Un symbole de fonction d'arité $0$ est une _constante_.
@@ -183,7 +183,7 @@ ZFC s'obtient en ajoutant à ZF l'_axiome du choix_ : pour toute famille $(A_i)_
   + #enum(numbering: "a)", [$∀ z (z ∈ A → z ∈ B)$.], [$¬ ∃ z (z ∈ A ∧ z ∈ B)$.])
 ]
 
-#hp[= Sémantique : structures et modèles]
+#hp[= Sémantique]
 
 #definition[Structure et interprétation][
   Une _structure_ $cal(M)$ pour une signature $Σ$ est donnée par :
@@ -250,8 +250,22 @@ ZFC s'obtient en ajoutant à ZF l'_axiome du choix_ : pour toute famille $(A_i)_
   - $A$ est une _conséquence_ de $Γ$, noté $Γ ⊨ A$, si, pour toute structure $cal(M)$ et toute affectation $ρ$ : $(cal(M), ρ) ⊨ Γ ==> (cal(M), ρ) ⊨ A$.\
   - Si $T$ est une théorie, on note $Γ ⊨_T A$ si $T ∪ Γ ⊨ A$. Si $Γ = ∅$, on note $⊨_T A$ et on dit que $A$ est _valide_ dans $T$.
 ]
+$A$ est donc _valide_ dans $T$ si elle est vraie dans tous les modèles de $T$.
 
-#underline[Attention] : $∀ x ∃ y (x + y = 0)$ est vraie dans $ℤ$ avec l'addition usuelle, mais n'est pas valide car fausse dans $ℕ$.
+#slides-only[== Validité – exercice]
+#exercice[Validité dans $PA$][
+  On considère l'#link(<pa>)[arithmétique de Peano $PA$].
+  + Montrer que $⊨_PA ∀ x ∃ y (x + y = x)$.
+  + Montrer que $∀ x ∃ y (x + y = 0)$ n'est pas valide dans $PA$ (ni valide en général).
+][
+  + Soit $cal(M)$ un modèle de $PA$, de domaine $D$, et soit $ρ$ une affectation.
+    Pour tout $a ∈ D$, en choisissant $b = 0^cal(M) ∈ D$ et en utilisant l'axiome $∀ x (x + 0 = x)$ (vrai dans $cal(M)$), on a :
+    $ a +_cal(M) b = a +_cal(M) 0^cal(M) = a. $
+    Ainsi $(cal(M), ρ[x := a, y := 0^cal(M)]) ⊨ x + y = x$, d'où $(cal(M), ρ) ⊨ ∀ x ∃ y (x + y = x)$.
+    Ceci étant vrai pour tout modèle $cal(M)$ de $PA$ et toute affectation $ρ$, on a $⊨_PA ∀ x ∃ y (x + y = x)$.
+  + Le modèle standard $cal(N)$ de $PA$ (de domaine $ℕ$ avec l'addition usuelle) ne satisfait pas $∀ x ∃ y (x + y = 0)$ : pour $x = 1$, il n'existe aucun $y ∈ ℕ$ tel que $1 + y = 0$.
+    Cette formule étant fausse dans un modèle de $PA$, elle n'est pas valide dans $PA$ (et pas non plus valide en général).
+]
 
 = Preuves : déduction naturelle du premier ordre
 
