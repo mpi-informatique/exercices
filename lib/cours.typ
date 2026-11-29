@@ -1,5 +1,5 @@
 #import "options.typ": est-corrige, est-presentation
-#import "blocs.typ": composer-solution, epaisseur-trait, solution
+#import "blocs.typ": composer-solution, solution
 #import "document.typ": auteur-par-defaut, document-pedagogique
 
 /// Applique la mise en page d'un cours A4 et publie `<document-meta>`.
@@ -35,15 +35,4 @@
 /// -> content, none
 #let saut-page-cours() = {
   if not est-presentation() and not est-corrige() { pagebreak() }
-}
-
-/// Trace des lignes de réponse. Dans une source commune, entourer l'appel de `article-only[...]`.
-///
-/// - lignes (int): Nombre de lignes, positif ou nul.
-/// -> content
-#let espace-reponse(lignes) = {
-  assert(type(lignes) == int and lignes >= 0)
-  for _ in range(lignes) {
-    block(width: 100%, above: 1.1em, below: 0pt, line(length: 100%, stroke: epaisseur-trait + luma(65%)))
-  }
 }

@@ -251,6 +251,7 @@ ZFC s'obtient en ajoutant à ZF l'_axiome du choix_ : pour toute famille $(A_i)_
   - Si $T$ est une théorie, on note $Γ ⊨_T A$ si $T ∪ Γ ⊨ A$. Si $Γ = ∅$, on note $⊨_T A$ et on dit que $A$ est _valide_ dans $T$.
 ]
 $A$ est donc _valide_ dans $T$ si elle est vraie dans tous les modèles de $T$.
+#underline[Remarque] : En logique propositionnelle, une formule valide est une tautologie.
 
 #slides-only[== Validité – exercice]
 #exercice[Validité dans $PA$][
@@ -532,7 +533,7 @@ En Rocq, `exists x` applique $∃_i$ et `exact h` utilise l'hypothèse. En Lean,
     Les axiomes sont instanciés par $∀_e$, les égalités sont composées avec les règles de l'égalité et le résultat de la première question est instancié en $1$ et en $x$. On conclut par $∀_i$, car les axiomes de $PA$ sont clos.
 ]
 
-#hp[== Théorèmes de correction et complétude de Gödel]
+== Théorèmes de correction et complétude de Gödel
 
 // Sources : Dowek, Les démonstrations et les algorithmes, §2.2–2.4 ; Lassaigne, §3.
 Les théorèmes de correction et de complétude du calcul propositionnel restent valables en logique du premier ordre :
@@ -546,7 +547,7 @@ Les théorèmes de correction et de complétude du calcul propositionnel restent
     ]
   ],
   [
-    #theoreme[Complétude][
+    #theoreme()[Complétude (HP)][
       Si $Γ ⊨_T A$ alors $Γ ⊢_T A$.
     ]
   ],

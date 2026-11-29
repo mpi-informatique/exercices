@@ -127,13 +127,22 @@ with TemporaryDirectory() as dossier:
 #theoremes.exercice[Titre][#metadata(none) <enonce-cadre> Énoncé.][#metadata(none) <solution-cadre> Solution.] <exercice-test>
 #theoremes.exercice(solution: [#metadata(none) <solution-sans-titre> Solution.])[Autre énoncé.]
 Voir @exercice-test.
+== Théorèmes
+#theoremes.theoreme[Théorème test][Énoncé.][#metadata(none) <preuve-theoreme> Preuve.] <theoreme-test>
+#theoremes.lemme[Lemme test][Énoncé.][#metadata(none) <preuve-lemme> Preuve.]
+#theoremes.corollaire(preuve: [#metadata(none) <preuve-corollaire> Preuve.])[Énoncé.]
+Voir @theoreme-test.
 #context {
   assert(query(<exercice-test>).first().caption.body == [Titre])
+  assert(query(<theoreme-test>).first().caption.body == [Théorème test])
   assert(query(<enonce-cadre>).len() > 0)
   let solutions = query(<solution-cadre>)
   let corrige-imprime = est-corrige() and not est-presentation()
   assert(solutions.len() == if corrige-imprime { 1 } else { 0 })
   assert(query(<solution-sans-titre>).len() == solutions.len())
+  assert(query(<preuve-theoreme>).len() == solutions.len())
+  assert(query(<preuve-lemme>).len() == solutions.len())
+  assert(query(<preuve-corollaire>).len() == solutions.len())
   if corrige-imprime {
     assert(query(<enonce-cadre>).first().location().position().y < solutions.first().location().position().y)
   }

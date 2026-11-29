@@ -8,8 +8,9 @@
 /// Les appels acceptent un contenu et les options communes `title`, `coeur`, `hp` et
 /// `marge` ; le suffixe `-sans-numero` désactive la numérotation.
 /// Le titre de `probleme` est automatiquement mis en forme avec `pb`.
-/// Écrire `#exercice[Titre][Énoncé][Solution]` ou `#exercice(solution: [Solution])[Énoncé]`.
-/// La solution intégrée apparaît uniquement dans le corrigé imprimé.
+/// Écrire `#exercice[Titre][Énoncé][Solution]` ou `#exercice(solution: [Solution])[Énoncé]`
+/// (de même pour `theoreme`, `lemme` et `corollaire`, avec `preuve:` ou `solution:`).
+/// La solution ou preuve intégrée apparaît uniquement dans le corrigé imprimé.
 /// `hp: true` signale un contenu hors programme dans la marge A4 ou dans le titre en présentation.
 /// En présentation, une pause suit chaque cadre si du contenu reste sur la diapositive ; `pause: false` la désactive.
 /// Les références `@etiquette` affichent le type et le titre s'il existe, sinon
@@ -431,6 +432,19 @@
   )
 }
 
+#let avec-solution(cadre, ..args) = {
+  let nommes = args.named()
+  let pos = args.pos()
+  if "preuve" in nommes {
+    assert("solution" not in nommes, message: "Utiliser preuve: ou solution:, pas les deux")
+    nommes.insert("solution", nommes.remove("preuve"))
+  }
+  if pos.len() != 3 { return cadre(..pos, ..nommes) }
+  assert("solution" not in nommes, message: "Écrire la solution ou preuve dans le troisième bloc ou en argument nommé")
+  let (titre, enonce, sol) = pos
+  cadre(titre, enonce, ..nommes, solution: sol)
+}
+
 /// Crée une famille `(compteur, numerote, sans-numero, afficher)` avec titre français.
 /// Les familles exportées et leurs options communes sont décrites en tête du module.
 ///
@@ -445,12 +459,13 @@
     render: rendre-cadre.with(nom),
   )
   let composer-titre = if nom == "problem" { titre-probleme } else { titre-cadre }
-  (
-    compteur,
-    numerote.with(get-full-title: composer-titre),
-    sans-numero.with(get-full-title: composer-titre),
-    afficher,
-  )
+  let numerote = numerote.with(get-full-title: composer-titre)
+  let sans-numero = sans-numero.with(get-full-title: composer-titre)
+  if nom in ("theorem", "lemma", "corollary", "exercise") {
+    numerote = avec-solution.with(numerote)
+    sans-numero = avec-solution.with(sans-numero)
+  }
+  (compteur, numerote, sans-numero, afficher)
 }
 
 #let (compteur-theoreme, theoreme, theoreme-sans-numero, afficher-theoreme) = creer-environnement("theorem")
@@ -468,17 +483,7 @@
 #let (compteur-remarque, remarque, remarque-sans-numero, afficher-remarque) = creer-environnement("remark")
 #let (compteur-note, note, note-sans-numero, afficher-note) = creer-environnement("note")
 #let (compteur-exemple, exemple, exemple-sans-numero, afficher-exemple) = creer-environnement("example")
-#let (compteur-exercice, cadre-exercice, cadre-exercice-sans-numero, afficher-exercice) = creer-environnement("exercise")
-
-#let avec-solution-exercice(cadre, ..args) = {
-  if args.pos().len() != 3 { return cadre(..args) }
-  assert("solution" not in args.named(), message: "Écrire la solution dans le troisième bloc ou avec solution:")
-  let (titre, enonce, solution) = args.pos()
-  cadre(titre, enonce, ..args.named(), solution: solution)
-}
-
-#let exercice = avec-solution-exercice.with(cadre-exercice)
-#let exercice-sans-numero = avec-solution-exercice.with(cadre-exercice-sans-numero)
+#let (compteur-exercice, exercice, exercice-sans-numero, afficher-exercice) = creer-environnement("exercise")
 #let (compteur-probleme, probleme, probleme-sans-numero, afficher-probleme) = creer-environnement("problem")
 #let (compteur-algorithme, algorithme, algorithme-sans-numero, afficher-algorithme) = creer-environnement("algorithm")
 

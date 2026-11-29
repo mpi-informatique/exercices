@@ -722,15 +722,20 @@ Toute preuve intuitionniste est aussi une preuve classique : $Γ scripts(⊢)_i 
 ]
 
 #slides-only[== Cohérence]
-#theoreme[Cohérence][
+#corollaire[Cohérence][
   La déduction naturelle en logique classique est _cohérente_ : $scripts(⊬)_c ⊥$.
-]
-
-#solution[
+][
   La valuation qui associe $0$ à toute variable satisfait le contexte vide et ne satisfait pas $⊥$. Donc $⊭ ⊥$.
   #pause
   Par correction, si $scripts(⊢)_c ⊥$ alors $⊨ ⊥$, ce qui est impossible. Ainsi $scripts(⊬)_c ⊥$.
 ]
+
+#exercice[][
+  Montrer que pour toute formule $A$ : $scripts(⊢)_c A$ ou $scripts(⊢)_c ¬ A$.
+][
+  Solution
+]
+
 
 #slides-only[== Complétude]
 

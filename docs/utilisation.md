@@ -73,7 +73,7 @@ Partir des modèles [cours A4](../templates/cours.typ), [présentation](../templ
 
 Les titres `=` structurent les parties ; `==` ouvre une diapositive. Réserver les sous-sections du polycopié aux regroupements utiles. `article-only` et `slides-only` isolent les contenus propres à un format.
 
-Consulter les commentaires `///` de [lib/presentation.typ](../lib/presentation.typ) pour les sauts, animations, colonnes et options du thème, et [lib/cours.typ](../lib/cours.typ) pour les solutions et espaces de réponse.
+Consulter les commentaires `///` de [lib/presentation.typ](../lib/presentation.typ) pour les sauts, animations, colonnes et options du thème, et [lib/cours.typ](../lib/cours.typ) pour la mise en page du cours.
 
 ## Algorithmes
 

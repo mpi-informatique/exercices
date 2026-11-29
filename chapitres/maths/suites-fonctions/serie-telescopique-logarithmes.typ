@@ -13,7 +13,8 @@
     $ ∑_(n = 1)^N u_n (x) = ∑_(n = 1)^N (1 / (n + x) - 1 / (n + x + 1)) = 1 / (1 + x) - 1 / (N + x + 1). $
     La somme vaut donc $1 / (1 + x)$.]
   #question[En intégrant terme à terme sur $[0, 1]$, calculer $∑_(n = 1)^(+∞) ln((n + 1)^2 / (n(n + 2)))$.][Les termes sont continus et la convergence est uniforme sur le segment, donc on peut intégrer terme à terme. Or
-    $ ∫_0^1 u_n (x) dif x = ln((n + 1)^2 / (n(n + 2))). $
-    La somme des intégrales vaut $∫_0^1 1 / (1 + x) dif x = ln 2$.]
+    $ ∫_0^1 u_n (x) dif x = ∫_0^1 (1 / (n + x) - 1 / (n + x + 1)) dif x = [ln((n + x) / (n + x + 1))]_0^1 = ln((n + 1) / (n + 2)) - ln(n / (n + 1)) = ln((n + 1)^2 / (n(n + 2))). $
+    La somme des intégrales vaut donc
+    $ ∑_(n = 1)^(+∞) ln((n + 1)^2 / (n(n + 2))) = ∫_0^1 1 / (1 + x) dif x = [ln(1 + x)]_0^1 = ln 2. $]
 
 ]

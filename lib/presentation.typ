@@ -1,7 +1,7 @@
 #import "options.typ": est-presentation
 #import "@preview/touying:0.8.0" as touying
 #import touying: article-only, item-by-item, only, pause, slide, slides-only, uncover
-#import "cours.typ": cours, espace-reponse
+#import "cours.typ": cours
 #import "document.typ": auteur-par-defaut, configurer-figures, configurer-formules, titre-lie
 #import "theoremes.typ": configurer-theoremes
 #import "code.typ": configurer-code

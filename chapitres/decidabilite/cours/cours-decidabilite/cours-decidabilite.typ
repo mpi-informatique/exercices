@@ -11,7 +11,8 @@
 #definition(coeur: true)[Problème de décision][
   Un _problème de décision_ est un couple $(I, I^+)$ où $I$ est l'ensemble des _instances_ et $I^+ ⊂ I$ l'ensemble des _instances positives_, pour lesquelles la réponse est « oui ».
 ]
-On définit souvent $I^+$ par une question binaire sur les instances. Toute instance $x$ (entier, graphe, formule, programme…) est _encodée_ par un mot fini $⟨x⟩$ sur un alphabet fini $Σ$ : on peut donc voir un problème de décision comme le langage ${⟨x⟩ ∣ x ∈ I^+} ⊂ Σ^*$.
+On définit souvent $I^+$ par une question binaire sur les instances. \
+Toute instance $x$ (entier, graphe, formule, programme…) peut être _encodée_ par un mot $⟨x⟩$ sur un alphabet fini $Σ$ : on peut donc voir un problème de décision comme le langage ${⟨x⟩ ∣ x ∈ I^+} ⊂ Σ^*$.
 
 Dans toute la suite, $Π = (I, I^+)$ désigne un problème de décision.
 
@@ -38,8 +39,8 @@ Dans toute la suite, $Π = (I, I^+)$ désigne un problème de décision.
 = Algorithme
 
 #definition(coeur: true)[Algorithme][
-  Un _algorithme_ est une suite finie d'instructions qui s'applique à une entrée finie, avec une mémoire disponible illimitée.\
-  Sur une entrée donnée, l'algorithme peut _terminer_ (renvoyer un résultat), s'arrêter sur une erreur ou s'exécuter indéfiniment.
+  Un _algorithme_ $A$ est une suite finie d'instructions qui s'applique à une entrée $i$, avec une mémoire disponible illimitée.\
+  Sur une entrée $i$, $A(i)$ peut _terminer_ (renvoyer un résultat), s'arrêter sur une erreur ou s'exécuter indéfiniment.
 ]
 #v(-.4em)
 #definition[Programme][
@@ -55,7 +56,7 @@ Dans toute la suite, $Π = (I, I^+)$ désigne un problème de décision.
     - $Q$ est un ensemble fini d'états, contenant un état initial $q_0$ et deux états d'arrêt distincts $q_"oui"$ et $q_"non"$
     - $Σ$ (alphabet d'entrée) et $Γ$ (alphabet du ruban) sont finis avec $Σ ⊂ Γ$ et $□ ∈ Γ ∖ Σ$
     - $δ : Q × Γ ⟶ Q × Γ × {-1, +1}$ (déterministe) ou $δ : Q × Γ ⟶ cal(P)(Q × Γ × {-1, +1})$ (non-déterministe)
-    Dans la configuration $(q, i)$ avec $a ∈ Γ$ en case $i$, $M$ applique $(q', b, d) ∈ δ(q, a)$, écrit $b$ en case $i$, se déplace en $i + d$ et passe en $q'$. Le calcul s'arrête dès que $q_"oui"$ (acceptation) ou $q_"non"$ (rejet) est atteint.
+    Dans la configuration $(q, i)$ avec $a ∈ Γ$ en case $i$, $M$ choisit $(q', b, d) ∈ δ(q, a)$, écrit $b$ en case $i$, se déplace en $i + d$ et passe en l'état $q'$. Le calcul s'arrête dès que $q_"oui"$ (acceptation) ou $q_"non"$ (rejet) est atteint.
   ]
 ]
 
@@ -64,7 +65,7 @@ La _thèse de Church-Turing_ affirme que tout modèle de calcul raisonnable (OCa
 = Décidabilité
 
 #definition(coeur: true)[Problème décidable][
-  $Π = (I, I^+)$ est un _problème décidable_ s'il existe un algorithme qui, pour tout $i ∈ I$, termine et renvoie `true` si $i ∈ I^+$ et `false` sinon. En l'absence d'un tel algorithme, il est _indécidable_.
+  $Π = (I, I^+)$ est un _problème décidable_ s'il existe un algorithme qui termine pour tout $i ∈ I$ et renvoie `true` si $i ∈ I^+$, `false` sinon. En l'absence d'un tel algorithme, $Π$ est _indécidable_.
 ]
 
 Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (ou programme) qui termine sur toutes les instances et répond correctement, quelle que soit sa complexité.
@@ -72,16 +73,21 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 #slide()
 #underline[Exemples] :
 - @pb-sat est décidable : on teste les $2^n$ valuations des $n$ variables de $φ$.
-- @pb-appartient est décidable : on lit $m$ dans $A$ en maintenant l'ensemble des états atteints.
+- @pb-appartient est décidable : on lit chaque lettre de $m$ en maintenant l'ensemble des états atteints dans $A$.
 - Si $I^+$ est fini alors $Π$ est décidable, en testant l'égalité de l'instance avec chaque élément de $I^+$ (stocké en dur).
 
 #slide()
 #exercice[Décidabilité non constructive][
-  #probleme(pause: false)[SEPT-DANS-PI][
-    - Instance : un entier $k ∈ NN$.
-    - Question : existe-t-il $k$ chiffres $7$ consécutifs dans le développement décimal de $π$ ?
-  ] <pb-sept-pi>
-  Montrer que @pb-sept-pi est décidable.
+  #colonnes-cours(
+    columns: (auto, 1fr),
+    [Montrer que @pb-sept-pi est décidable.],
+    [
+      #probleme(pause: false)[SEPT-DANS-PI][
+        - Instance : un entier $k ∈ NN$.
+        - Question : existe-t-il $k$ chiffres $7$ consécutifs dans le développement décimal de $π$ ?
+      ] <pb-sept-pi>
+    ],
+  )
 ][
   On distingue deux cas, sans avoir besoin de savoir lequel est réalisé :
   - Si pour tout $k ∈ NN$ il existe $k$ chiffres $7$ consécutifs dans le développement décimal de $π$, alors $I^+ = NN$ et l'algorithme qui renvoie toujours `true` décide @pb-sept-pi.
@@ -97,7 +103,7 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 #underline[Remarque] : tout problème décidable est semi-décidable.
 
 #exercice[Existence de problèmes indécidables][
-  Par un argument de dénombrement, montrer qu'il existe des problèmes qui ne sont pas semi-décidables (et donc pas décidables).
+  Par un argument de dénombrement, montrer qu'il existe des problèmes qui ne sont pas décidables.
 ][
   Un programme est un mot fini sur un alphabet fini $Σ$. Comme $Σ^* = union.big_(n ∈ NN) Σ^n$ est une union dénombrable d'ensembles finis, l'ensemble des programmes est dénombrable. Or l'ensemble des problèmes de décision $(NN, E)$ pour $E ⊂ NN$ est en bijection avec $cal(P)(NN)$, qui n'est pas dénombrable. Comme un même programme ne peut pas semi-décider deux problèmes $(NN, E)$ et $(NN, E')$ avec $E ≠ E'$ (l'ensemble des entrées sur lesquelles il renvoie `true` détermine $E$), il existe des problèmes qui ne sont pas semi-décidables, et a fortiori indécidables.
 ]
@@ -125,12 +131,45 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 ]
 
 #slide()
-#exercice[Semi-décidabilité et certificat][
-  Montrer que $Π = (I, I^+)$ est semi-décidable si et seulement s'il existe un alphabet fini non vide $Σ$ et un algorithme $V$ qui termine toujours sur toute entrée $(i, c) ∈ I × Σ^*$ (_vérifieur_ d'un _certificat_ $c$) tels que :
+#theoreme(hp: true)[Semi-décidabilité et certificat][
+  $Π = (I, I^+)$ est semi-décidable si et seulement s'il existe un alphabet fini $Σ ≠ ∅$ et un algorithme $V$ qui termine sur toute entrée $(i, c) ∈ I × Σ^*$ tels que :
   $ ∀ i ∈ I, thick i ∈ I^+ <==> ∃ c ∈ Σ^*, thick V(i, c) = #`true` $
 ][
   - ($==>$) Si $A$ semi-décide $Π$, on définit $V(i, c)$ en simulant $A(i)$ pendant au plus $|c|$ étapes : $V$ renvoie `true` si $A(i)$ termine en renvoyant `true` dans ce délai, et `false` sinon. Alors $V$ termine toujours et vérifie l'équivalence (pour $i ∈ I^+$ accepté en $n$ étapes, tout mot $c$ de longueur $n$ convient).
   - ($<==$) Réciproquement, on énumère les mots $c ∈ Σ^*$ par longueur croissante (et ordre lexicographique à longueur fixée) et on exécute $V(i, c)$ jusqu'à obtenir `true`. Si $i ∈ I^+$ alors un certificat finit par être trouvé, sinon l'algorithme ne termine jamais.
+] <thm-certificat>
+
+#underline[Remarques] :
+- On dit que $V$ est un _vérifieur_ et $c$ un _certificat_ (preuve) de l'appartenance de $i$ à $I^+$.
+- Un problème est donc semi-décidable s'il est possible de vérifier qu'une instance est positive à l'aide d'un certificat.
+
+#slide()
+#taille-presentation(18pt)[
+  #exercice(pause: false)[Décidabilité de @pb-preuve et @pb-consequence][
+    #colonnes-cours(
+      align: top,
+      empiler-presentation: false,
+      [
+        #probleme(pause: false)[PREUVE][
+          - Instance : ensemble fini $Γ$ de formules, formule $φ$.
+          - Question : $Γ ⊢ φ$ est-il prouvable ?
+        ] <pb-preuve>
+      ],
+      [
+        #probleme(pause: false)[CONSEQUENCE][
+          - Instance : ensemble fini $Γ$ de formules, formule $φ$.
+          - Question : $φ$ est-elle conséquence de $Γ$ ($Γ ⊨ φ$) ?
+        ] <pb-consequence>
+      ],
+    )
+    + Montrer que @pb-preuve est décidable en logique propositionnelle.
+    + Montrer que @pb-preuve est semi-décidable en logique du premier ordre.
+  ][
+    + En logique propositionnelle, par correction et complétude de la déduction naturelle, $Γ ⊢ φ$ est prouvable si et seulement si $Γ ⊨ φ$. On le décide en testant les $2^n$ valuations de ses $n$ variables (ou en testant si $(⋀_(ψ ∈ Γ) ψ) ∧ ¬ φ$ n'est pas dans @pb-sat).
+    + En logique du premier ordre, un arbre de preuve (encodé) est un certificat dont la validité se vérifie algorithmiquement en contrôlant chaque règle d'inférence et chaque hypothèse. Ainsi, @pb-preuve est semi-décidable d'après @thm-certificat.
+  ]
+
+  #underline[Remarque] : par correction et complétude (de Gödel au premier ordre), on a $Γ ⊢ φ <==> Γ ⊨ φ$, donc @pb-preuve et @pb-consequence coïncident : en logique propositionnelle, les deux sont décidables ; au premier ordre, les deux sont semi-décidables.
 ]
 
 = Problème de l'arrêt
@@ -184,6 +223,8 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
   - @pb-arret est semi-décidable : à l'aide d'une machine universelle $U$, on simule l'exécution de $f$ sur $x$ et on renvoie `true` dès que la simulation s'arrête (en OCaml : ```ocaml let semi_arret f x = try ignore (f x); true with _ -> true```, une erreur étant aussi un arrêt).
   - $overline(#[@pb-arret])$ n'est pas semi-décidable : sinon, @pb-arret et $overline(#[@pb-arret])$ seraient tous deux semi-décidables, donc @pb-arret serait décidable d'après @ex-complementaire, ce qui contredit le théorème précédent.
 ]
+
+_Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en entrée, on décide si $f(x)$ s'arrête en au plus $t$ étapes en simulant ces étapes. Il ne peut donc exister de fonction calculable $B(f, x)$ qui majore le temps d'arrêt de toute exécution qui termine. Une telle borne permettrait de décider @pb-arret en simulant $f(x)$ pendant $B(f, x)$ étapes.
 
 = Réductions
 
@@ -300,7 +341,7 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
   + Supposons disposer d'une fonction `equiv` décidant @pb-equivalence. On définit :
     ```ocaml
     let arret f x =
-      let f1 () = ignore (f x) in
+      let f1 () = try ignore (f x) with _ -> () in
       let f2 () = while true do () done in
       not (equiv f1 f2)
     ```
@@ -312,21 +353,32 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
   + Montrer que $overline(#[@pb-arret]) ≤_m #[@pb-equivalence]$ et $#[@pb-arret] ≤_m #[@pb-equivalence]$.
   + En déduire que ni @pb-equivalence ni $overline(#[@pb-equivalence])$ ne sont semi-décidables.
 ][
-  + La fonction $(f, x) ⟼ (f_1, f_2)$ de l'@ex-equivalence[!] (sans la négation finale) est calculable et vérifie : `f x` ne termine pas si et seulement si $(f_1, f_2) ∈ #[@pb-equivalence]$. Elle réalise donc $overline(#[@pb-arret]) ≤_m #[@pb-equivalence]$.\
+  + La fonction $(f, x) ⟼ (f_1, f_2)$ de l'@ex-equivalence[!] (sans la négation finale) est calculable et vérifie : `f x` ne termine pas si et seulement si $(f_1, f_2) ∈ #[@pb-equivalence]$. Elle montre donc $overline(#[@pb-arret]) ≤_m #[@pb-equivalence]$.\
     En remplaçant `f2` par ```ocaml let f2 () = ()```, `f1` et `f2` sont équivalentes si et seulement si `f x` termine, d'où $#[@pb-arret] ≤_m #[@pb-equivalence]$.
   + Comme $overline(#[@pb-arret])$ n'est pas semi-décidable, la première réduction montre que @pb-equivalence ne l'est pas. Une même fonction réalisant $Π_1 ≤_m Π_2$ réalise aussi $overline(Π_1) ≤_m overline(Π_2)$, donc la seconde réduction donne $overline(#[@pb-arret]) ≤_m overline(#[@pb-equivalence])$ et $overline(#[@pb-equivalence])$ n'est pas semi-décidable.
+]
+
+#slide()
+#taille-presentation(18pt)[
+  #exercice(hp: true)[Théorèmes de Church–Turing et d'incomplétude de Gödel][
+    On admet qu'à toute machine de Turing $M$ et toute entrée $x$, on peut associer algorithmiquement une formule close $φ_(M, x)$ du premier ordre exprimant que $M(x)$ termine (en codant l'état initial, les transitions et l'atteinte d'un état d'arrêt), de sorte que $M(x)$ termine si et seulement si $⊢ φ_(M, x)$.
+    + *Théorème de Church–Turing (1936).* En déduire qu'en logique du premier ordre, @pb-preuve et @pb-consequence sont indécidables, et que $overline(#[@pb-preuve])$ n'est pas semi-décidable.
+    + *Premier théorème d'incomplétude de Gödel (1931).* Soit $T$ une théorie cohérente contenant l'arithmétique de Peano et dont les axiomes sont énumérables (un programme peut tous les produire), dans laquelle on admet qu'une construction analogue associe à $(M, x)$ une formule close $ψ_(M, x)$ vérifiant : $M(x)$ termine $<==> thin ⊢_T ψ_(M, x)$. Montrer qu'il existe une formule close $A$ telle que $⊬_T A$ et $⊬_T ¬ A$.
+  ][
+    + La fonction calculable $(M, x) ⟼ (∅, φ_(M, x))$ vérifie : $M(x)$ termine si et seulement si $∅ ⊢ φ_(M, x)$. Elle réalise donc $#[@pb-arret] ≤_m #[@pb-preuve]$, d'où l'indécidabilité de @pb-preuve (et de @pb-consequence, qui lui est équivalent par complétude). Comme @pb-preuve est semi-décidable, $overline(#[@pb-preuve])$ ne l'est pas d'après l'@ex-complementaire[!].
+    + Supposons par l'absurde que pour toute formule close $A$, on ait $⊢_T A$ ou $⊢_T ¬ A$. Comme les axiomes de $T$ sont énumérables, un vérifieur peut contrôler un arbre de preuve dans $T$ accompagné d'un entier $k$ bornant le rang d'énumération des axiomes utilisés : le problème « $⊢_T A$ ? » est donc semi-décidable d'après @thm-certificat. Par cohérence de $T$, on a alors $⊬_T A <==> thin ⊢_T ¬ A$ pour toute formule close $A$, si bien que le problème complémentaire est aussi semi-décidable (on applique le semi-décideur à $¬ A$). D'après l'@ex-complementaire[!], la démontrabilité dans $T$ serait décidable. Or la fonction calculable $(M, x) ⟼ ψ_(M, x)$ réduit @pb-arret à ce problème, qui est donc indécidable : contradiction.
+  ]
 ]
 
 #slide()
 #theoreme(hp: true)[Théorème de Rice][
   On dit qu'une propriété sur les programmes est _sémantique_ si elle ne dépend que de la fonction calculée et _non triviale_ s'il existe un programme qui la vérifie et un autre qui ne la vérifie pas.\
   Toute propriété sémantique non triviale des programmes est indécidable.
-]
-#solution[
+][
   Soit $P$ une telle propriété, supposée décidée par `decide_p`. Notons `loop` un programme qui ne termine jamais (`let rec loop y = loop y`). Comme $P$ est non triviale, il existe un programme `autre` tel que `decide_p autre <> decide_p loop`. On définit alors :
   ```ocaml
   let arret f x =
-    let g y = ignore (f x); autre y in
+    let g y = (try ignore (f x) with _ -> ()); autre y in
     decide_p g <> decide_p loop
   ```
   Si `f x` termine alors `g` a la même sémantique que `autre`, sinon `g` a la même sémantique que `loop`. Ainsi `arret` décide @pb-arret, absurde.
@@ -338,11 +390,13 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
 
 #slide()
 Certains problèmes indécidables ne parlent pas de programmes, comme le _problème de correspondance de Post_ :
+#theoreme(hp: true)[Post, 1946][
+  Le problème @pb-pcp est indécidable (admis).
+]
 #probleme[PCP][
   - Instance : couples de mots $(u_1, v_1), …, (u_n, v_n)$ sur un alphabet $Σ$.
   - Question : existe-t-il $i_1, …, i_m$ ($m ≥ 1$) tels que $u_(i_1) … u_(i_m) = v_(i_1) … v_(i_m)$ ?
 ] <pb-pcp>
-#theoreme(hp: true)[Post, 1946][Le problème @pb-pcp est indécidable (admis).]
 
 #slide()
 #exercice[@pb-pcp et @pb-ambiguite][
