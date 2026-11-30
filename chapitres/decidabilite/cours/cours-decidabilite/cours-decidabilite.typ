@@ -47,9 +47,9 @@ Toute instance $x$ (entier, graphe, formule, programme…) peut être _encodée_
 
 #slide()
 #taille-presentation(17pt)[
-  On peut formaliser la notion d'algorithme par une machine de Turing munie d'un ruban infini de cases (contenant l'entrée complétée par des blancs $□$) et d'une tête de lecture/écriture guidée par un état interne :
+  On peut formaliser la notion d'algorithme par une machine de Turing (MT) munie d'un ruban infini de cases (contenant l'entrée complétée par des blancs $□$) et d'une tête de lecture/écriture guidée par un état interne :
   #v(-.5em)
-  #definition(hp: true)[Machine de Turing][
+  #definition(hp: true)[Machine de Turing (MT)][
     Une _machine de Turing_ est un $8$-uplet $M = (Q, Σ, Γ, □, q_0, q_"oui", q_"non", δ)$ où :
     - $Q$ est un ensemble fini d'états, contenant un état initial $q_0$ et deux états d'arrêt distincts $q_"oui"$ et $q_"non"$
     - $Σ$ (alphabet d'entrée) et $Γ$ (alphabet du ruban) sont finis avec $Σ ⊂ Γ$ et $□ ∈ Γ ∖ Σ$
@@ -59,7 +59,7 @@ Toute instance $x$ (entier, graphe, formule, programme…) peut être _encodée_
   ]
 ]
 
-La _thèse de Church-Turing_ affirme que tout modèle de calcul raisonnable (OCaml, C, machines de Turing, $λ$-calcul…) définit les mêmes fonctions calculables et les mêmes problèmes décidables.
+La _thèse de Church-Turing_ affirme que tout modèle de calcul raisonnable (OCaml, C, MT, grammaire contextuelle, $λ$-calcul…) définit les mêmes fonctions calculables et les mêmes problèmes décidables.
 
 = Décidabilité
 
@@ -69,7 +69,7 @@ La _thèse de Church-Turing_ affirme que tout modèle de calcul raisonnable (OCa
   - $A(x)$ renvoie `true` si et seulement si $x ∈ I^+$.
 ]
 
-#hp[Une machine de Turing décide $Π = (I, I^+)$ (encodé comme un langage) si $M$ s'arrête sur toute entrée et $cal(L)(M) = I^+$.]
+#hp[Une MT décide $Π = (I, I^+)$ (encodé comme un langage) si $M$ s'arrête sur toute entrée et $cal(L)(M) = I^+$.]
 
 #definition(coeur: true)[Problème décidable][
   Un problème de décision est _décidable_ (ou : _récursif_) s'il existe un algorithme qui le décide. \
@@ -180,7 +180,7 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
     + En logique du premier ordre, un arbre de preuve (encodé) est un certificat dont la validité se vérifie algorithmiquement en contrôlant chaque règle d'inférence et chaque hypothèse. Ainsi, @pb-preuve est semi-décidable d'après @thm-certificat.
   ]
 
-  #underline[Remarque] : par correction et complétude (de Gödel au premier ordre), on a $Γ ⊢ φ <==> Γ ⊨ φ$, donc @pb-preuve et @pb-consequence coïncident : en logique propositionnelle, les deux sont décidables ; au premier ordre, les deux sont semi-décidables.
+  #underline[Remarque] : par correction et complétude, on a $Γ ⊢ φ <==> Γ ⊨ φ$, donc @pb-preuve et @pb-consequence coïncident : en logique propositionnelle, les deux sont décidables ; au premier ordre, les deux sont semi-décidables.
 ]
 
 = Problème de l'arrêt
@@ -193,7 +193,7 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 
 #taille-presentation(17pt)[
   Un interpréteur (comme `utop` en OCaml ou `python`) est une machine universelle : il exécute n'importe quel programme fourni sous forme de texte. Puisque $U$ manipule le code source de $f$ comme une donnée, un programme peut recevoir son propre code en entrée, ou simuler une exécution pas à pas.\
-  #underline[Attention] : la fonction OCaml `let applique f x = f x` reçoit une fonction déjà évaluée et n'est pas une machine universelle. Par commodité dans les preuves en OCaml, on s'autorisera toutefois à écrire `f x` au lieu de $U(f, x)$ et à passer directement une fonction au lieu de son code source.
+  #underline[Attention] : la fonction OCaml `let applique f x = f x` reçoit une fonction déjà interprétée et n'est pas une machine universelle. Par commodité dans les preuves en OCaml, on s'autorisera toutefois à écrire `f x` au lieu de $U(f, x)$ et à passer directement une fonction au lieu de son code source.
 ]
 
 == Problème de l'arrêt
@@ -248,9 +248,9 @@ _Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en ent
 #slide()
 #definition(coeur: true)[Réductions many-one et Turing][
   Soient $Π_1 = (I_1, I_1^+)$ et $Π_2 = (I_2, I_2^+)$ deux problèmes de décision.
-  - $Π_1$ se _réduit many-one_ à $Π_2$, noté $Π_1 ≤_m Π_2$, s'il existe une fonction calculable $f : I_1 ⟶ I_2$ telle que :
+  - $Π_1$ se _réduit many-one_ à $Π_2$, noté $Π_1 ≤_m Π_2$, s'il existe une fonction calculable $ρ : I_1 ⟶ I_2$ telle que :
   #v(-.5em)
-  $ ∀ x ∈ I_1, thick x ∈ I_1^+ <==> f(x) ∈ I_2^+ $
+  $ ∀ x ∈ I_1, thick x ∈ I_1^+ <==> ρ(x) ∈ I_2^+ $
   - $Π_1$ se _réduit au sens de Turing_ à $Π_2$, noté $Π_1 ≤_T Π_2$, si, en disposant d'un algorithme $A_2$ qui décide $Π_2$, on peut construire un algorithme $A_1$ qui décide $Π_1$ en effectuant un nombre fini d'appels à $A_2$.
 
   Lorsqu'il n'y a pas d'ambiguïté, on note simplement $Π_1 ≤ Π_2$.
@@ -264,8 +264,8 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
   + Montrer que : $Π_1 ≤_m Π_2 ==> Π_1 ≤_T Π_2$.
 ][
   + La fonction identité $i ⟼ i$ (calculable) montre $Π ≤_m Π$, et un algorithme effectuant un unique appel à un décideur de $Π$ montre $Π ≤_T Π$.
-    Pour la transitivité : si $f : I_1 ⟶ I_2$ réalise $Π_1 ≤_m Π_2$ et $g : I_2 ⟶ I_3$ réalise $Π_2 ≤_m Π_3$, alors $g ∘ f$ est calculable et réalise $Π_1 ≤_m Π_3$. De même pour $≤_T$, en remplaçant dans le décideur de $Π_1$ chaque appel au décideur de $Π_2$ par un algorithme appelant un nombre fini de fois un décideur de $Π_3$, on obtient un décideur de $Π_1$ n'effectuant qu'un nombre fini d'appels au décideur de $Π_3$.
-  + Si $f : I_1 ⟶ I_2$ est calculable et vérifie $∀ x ∈ I_1, thick x ∈ I_1^+ <==> f(x) ∈ I_2^+$, et si $A_2$ décide $Π_2$, alors l'algorithme $A_1 = A_2 ∘ f$ effectue un unique appel à $A_2$ (sans en modifier le résultat) et décide $Π_1$, d'où $Π_1 ≤_T Π_2$.
+    Pour la transitivité : si $ρ_1 : I_1 ⟶ I_2$ réalise $Π_1 ≤_m Π_2$ et $ρ_2 : I_2 ⟶ I_3$ réalise $Π_2 ≤_m Π_3$, alors $ρ_2 ∘ ρ_1$ est calculable et réalise $Π_1 ≤_m Π_3$. De même pour $≤_T$, en remplaçant dans le décideur de $Π_1$ chaque appel au décideur de $Π_2$ par un algorithme appelant un nombre fini de fois un décideur de $Π_3$, on obtient un décideur de $Π_1$ n'effectuant qu'un nombre fini d'appels au décideur de $Π_3$.
+  + Si $ρ : I_1 ⟶ I_2$ est calculable et vérifie $∀ x ∈ I_1, thick x ∈ I_1^+ <==> ρ(x) ∈ I_2^+$, et si $A_2$ décide $Π_2$, alors l'algorithme $A_1 = A_2 ∘ ρ$ effectue un unique appel à $A_2$ (sans en modifier le résultat) et décide $Π_1$, d'où $Π_1 ≤_T Π_2$.
 ]
 
 #slide()
@@ -303,7 +303,7 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
   )
 ]
 #solution[
-  Par définition de $Π_1 ≤_T Π_2$ (qui englobe $Π_1 ≤_m Π_2$), un décideur $A_2$ de $Π_2$ permet de construire un décideur $A_1$ de $Π_1$ (dans le cas many-one, $A_1 = A_2 ∘ f$). Le second énoncé est la contraposée du premier.
+  Par définition de $Π_1 ≤_T Π_2$ (qui englobe $Π_1 ≤_m Π_2$), un décideur $A_2$ de $Π_2$ permet de construire un décideur $A_1$ de $Π_1$ (dans le cas many-one, $A_1 = A_2 ∘ ρ$). Le second énoncé est la contraposée du premier.
 ]
 #methode(
   title: [Pour montrer que $Π$ est indécidable, il suffit de réduire à $Π$ un problème indécidable connu, par exemple $#[@pb-arret] ≤ Π$.],
@@ -315,18 +315,19 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
   + Montrer que si $Π_1 ≤_m Π_2$ et si $Π_2$ est semi-décidable alors $Π_1$ est semi-décidable (en déduire que si $Π_1$ n'est pas semi-décidable alors $Π_2$ ne l'est pas non plus).
   + Ce résultat reste-t-il vrai si l'on remplace $≤_m$ par $≤_T$ ?
 ][
-  + Soient $f : I_1 ⟶ I_2$ réalisant $Π_1 ≤_m Π_2$ et $A_2$ un semi-décideur de $Π_2$. Sur $x ∈ I_1$, on calcule $f(x)$ (qui termine toujours) puis on exécute $A_2(f(x))$. Si $x ∈ I_1^+$ alors $f(x) ∈ I_2^+$ et $A_2(f(x))$ termine en renvoyant `true`. Sinon $f(x) ∉ I_2^+$ et $A_2(f(x))$ renvoie `false` ou ne termine pas. Le second énoncé est la contraposée.
+  + Soient $ρ : I_1 ⟶ I_2$ réalisant $Π_1 ≤_m Π_2$ et $A_2$ un semi-décideur de $Π_2$. Sur $x ∈ I_1$, on calcule $ρ(x)$ (qui termine toujours) puis on exécute $A_2(ρ(x))$. Si $x ∈ I_1^+$ alors $ρ(x) ∈ I_2^+$ et $A_2(ρ(x))$ termine en renvoyant `true`. Sinon $ρ(x) ∉ I_2^+$ et $A_2(ρ(x))$ renvoie `false` ou ne termine pas. Le second énoncé est la contraposée.
   + Non. En effet, `let non_arret f x = not (arret f x)` montre $overline(#[@pb-arret]) ≤_T #[@pb-arret]$, alors que @pb-arret est semi-décidable et $overline(#[@pb-arret])$ ne l'est pas.
 ]
 
 #slides-only[== Exemples de problèmes indécidables]
 
-#exercice[Arrêt sur l'entrée vide et équivalence][
+#exercice[][
   + Montrer que @pb-arret-vide est indécidable ($#[@pb-arret] ≤_m #[@pb-arret-vide]$).
   + Montrer que @pb-equivalence est indécidable ($#[@pb-arret] ≤_T #[@pb-equivalence]$).
 
   #colonnes-cours(
     align: top,
+    columns: (1fr, 1.3fr),
     [
       #probleme(pause: false)[ARRET-VIDE][
         - Instance : le code source de ```ocaml g : unit -> 'a```.
@@ -335,8 +336,8 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
     ],
     [
       #probleme(pause: false)[EQUIVALENCE][
-        - Instance : les codes de deux programmes $f_1$ et $f_2$.
-        - Question : $f_1$ et $f_2$ ont-ils le même comportement sur toute entrée ?
+        - Instance : les codes sources de deux programmes $f_1$ et $f_2$.
+        - Question : $f_1$ et $f_2$ ont-ils le même comportement (terminent sur les mêmes entrées et renvoient les mêmes valeurs) ?
       ] <pb-equivalence>
     ],
   )
@@ -360,7 +361,7 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
 ] <ex-equivalence>
 
 #slide()
-#exercice[@pb-equivalence n'est même pas semi-décidable][
+#exercice[][
   + Montrer que $overline(#[@pb-arret]) ≤_m #[@pb-equivalence]$ et $#[@pb-arret] ≤_m #[@pb-equivalence]$.
   + En déduire que ni @pb-equivalence ni $overline(#[@pb-equivalence])$ ne sont semi-décidables.
 ][
@@ -373,7 +374,7 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
 
 #exercice()[Théorèmes de Church–Turing et d'incomplétude de Gödel][
   #taille-presentation(18pt)[
-    On admet qu'à toute machine de Turing $M$ et toute entrée $x$, on peut associer algorithmiquement une formule close $φ_(M, x)$ du premier ordre exprimant que $M(x)$ termine (en codant l'état initial, les transitions et l'atteinte d'un état d'arrêt), de sorte que $M(x)$ termine si et seulement si $⊢ φ_(M, x)$.
+    On admet qu'à toute MT $M$ et toute entrée $x$, on peut associer algorithmiquement une formule close $φ_(M, x)$ du premier ordre exprimant que $M(x)$ termine (en codant l'état initial, les transitions et l'atteinte d'un état d'arrêt), de sorte que $M(x)$ termine si et seulement si $⊢ φ_(M, x)$.
     + _Théorème de Church–Turing_. Montrer qu'en logique du premier ordre, @pb-preuve et @pb-consequence sont indécidables, et que $overline(#[@pb-preuve])$ n'est pas semi-décidable.
     + _Premier théorème d'incomplétude de Gödel_. Soit $T$ une théorie cohérente contenant l'arithmétique de Peano et dont l'ensemble des axiomes est décidable, dans laquelle on peut construire $φ_(M, x)$. \
       Montrer qu'il existe une formule close $A$ telle que $⊬_T A$ et $⊬_T ¬ A$.

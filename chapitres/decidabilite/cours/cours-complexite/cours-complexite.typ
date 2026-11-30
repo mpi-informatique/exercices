@@ -14,7 +14,7 @@
   Un _encodage_ d'un ensemble d'instances $I$ sur un alphabet fini $Σ$ (souvent $Σ = {0, 1}$) est une application injective qui à chaque $x ∈ I$ associe un mot $⟨x⟩ ∈ Σ^*$.
 ]
 
-#exercice[Huffman et LZW][
+#exercice[][
   Rappeler le principe des algorithmes de Huffman et LZW. S'agit-il d'encodages ?
 ][
   - *Huffman* : attribue à chaque symbole d'un texte un code binaire préfixe d'autant plus court que le symbole est fréquent, à l'aide d'un arbre binaire construit gloutonnement à partir des fréquences.
@@ -40,7 +40,7 @@
   ),
   [*Taille*],
   ..(
-    [Unaire : $Θ(n)$ \ Base $b ≥ 2$ : $Θ(log(n + 1))$ \ ($floor(log_b(n)) + 1$ chiffres)],
+    [Unaire : $Θ(n)$ \ Base $b ≥ 2$ : $Θ(log(n + 1))$ \ ($floor(log_b (n)) + 1$ chiffres)],
     [Listes : $cal(O)((|S| + |A|) log |S|)$ \ Matrice : $Θ(|S|^2)$],
     [$Θ(|S|)$],
     [Taille de son arbre syntaxique],
@@ -52,7 +52,7 @@
 On utilisera des encodages raisonnables : les entiers sont codés en binaire (ou en base $b ≥ 2$), jamais en unaire. \
 Comme $log_b (a) = ln(a) / ln(b)$, les complexités sont alors les mêmes à une constante multiplicative près, et les classes de complexité sont indépendantes du codage choisi.
 
-#underline[Attention] : un algorithme de complexité $cal(O)(n) = cal(O)(2^(|n|))$ sur une entrée $n ∈ ℕ$ a donc une complexité exponentielle.
+#underline[Attention] : un algorithme de complexité $cal(O)(n) = cal(O)(2^(|n|))$ sur une entrée $n ∈ ℕ$ a donc une complexité exponentielle en $|n|$.
 
 = Classe P et EXP
 
@@ -74,15 +74,21 @@ Comme $log_b (a) = ln(a) / ln(b)$, les complexités sont alors les mêmes à une
     ],
   )
 ][
-  On calcule le PGCD de $|a|$ et $|b|$ par l'algorithme d'Euclide, puis on le compare à $d$ (on pose $op("pgcd")(0, 0) = 0$). Le reste diminue au moins de moitié en deux divisions. Pour des entrées de $n$ bits, il suffit donc de $cal(O)(n)$ divisions, chacune de coût polynomial en $n$. Ainsi @pb-pgcd appartient à P.
+  On calcule le PGCD de $|a|$ et $|b|$ par l'algorithme d'Euclide, puis on le compare à $d$ (on pose $op("pgcd")(0, 0) = 0$). On note $r_0 = max(|a|, |b|)$ et $r_1 = min(|a|, |b|)$, puis $r_(i + 1)$ le reste de la division de $r_(i - 1)$ par $r_i$ tant que $r_i > 0$.
+
+  Pour chaque division, $r_(i + 1) < r_(i - 1) / 2$ : si $r_i ≤ r_(i - 1) / 2$, c'est parce que $r_(i + 1) < r_i$. Sinon, le quotient vaut $1$ et $r_(i + 1) = r_(i - 1) - r_i$. Ainsi, les restes sont divisés par plus de $2$ toutes les deux divisions.
+
+  Pour une instance de $n$ bits, $r_0 < 2^n$ : après au plus $2n$ divisions, un reste est nul. Chaque division coûte un temps polynomial en $n$, donc le calcul et la comparaison à $d$ prennent un temps polynomial. Ainsi @pb-pgcd appartient à P.
 ]
 
 #slide()
 #definition(hp: true)[Classe EXP][
-  La classe EXP contient les problèmes de décision qui admettent un algorithme de temps $cal(O)(2^(n^k))$, où $n$ est la taille de l'instance et $k$ une constante indépendante de $n$.
+  La classe EXP contient les problèmes décidables en temps $cal(O)(2^(n^k))$, où $n$ est la taille de l'instance et $k$ une constante indépendante de $n$.
 ]
 
-On a $"P" ⊂ "EXP" ⊂ "Décidables"$.
+On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
+
+#underline[Attention] : Un algorithme en complexité $2^(2^n)$ ne prouve pas l'appartenance à EXP (ce n'est pas une complexité exponentielle).
 
 #slide()
 
@@ -100,13 +106,13 @@ On a $"P" ⊂ "EXP" ⊂ "Décidables"$.
 ][
   Si $n < 2$, on répond « non ». Sinon, on teste si un entier $d$ compris entre $2$ et $floor(sqrt(n))$ divise $n$, ce qui effectue $cal(O)(sqrt(n))$ divisions.
 
-  En écriture binaire, la taille de l'instance est $b = Θ(log_2(n))$ et $sqrt(n) = 2^(log_2(n) / 2)$ est exponentiel en $b$ : cet algorithme place donc @pb-premier dans EXP. En réalité, l'algorithme AKS (2002) montre que @pb-premier appartient à P.
+  En écriture binaire, la taille de l'instance est $b = Θ(log_2(n))$ et $sqrt(n) = 2^((log_2(n)) / 2)$ est exponentiel en $b$ : cet algorithme place donc @pb-premier dans EXP. En réalité, l'algorithme AKS (2002) montre que @pb-premier appartient à P.
 ]
 
 
 #slide()
 #exercice[][
-  On appelle _clique_ d'un graphe un sous-graphe complet, contenant toutes les arêtes possibles.
+  On appelle _clique_ d'un graphe un sous-graphe complet, dont tous les sommets sont adjacents.
   #v(0.25em)
   #liste-cours(
     [Montrer que @pb-k-clique appartient à P.],
@@ -149,14 +155,21 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
 
 #underline[Attention] : NP ne signifie pas #strike[non polynomial] mais _nondeterministic polynomial_, justifié par @thm-np, où un problème $Π = {⟨x⟩ | x ∈ I^+}$ est vu comme le langage de ses instances positives encodées.
 
-#theoreme(hp: true)[NP et machine de Turing non déterministe][
-  $ Π ∈ "NP" <==> ∃ M "machine de Turing non déterministe s'exécutant en temps polynomial," Π = cal(L)(M) $
+#theoreme(hp: true)[NP et machine de Turing non déterministe (MTND)][
+  #if est-presentation() [
+    $
+      Π ∈ "NP" <==> \
+      ∃ M "MTND s'exécutant en temps polynomial", Π = cal(L)(M)
+    $
+  ] else [
+    $ Π ∈ "NP" <==> ∃ M "MTND s'exécutant en temps polynomial," med Π = cal(L)(M) $
+  ]
 ]<thm-np>
 #solution(cours: true)[
   #double-implication[
-    Si $Π ∈ "NP"$ avec un vérificateur $V$ et une borne polynomiale $Q$, une machine de Turing non déterministe peut tester en parallèle tous les certificats $c ∈ {0, 1}^*$ de longueur au plus $Q(|x|)$ puis vérifier si $V(x, c) = sans("true")$. Chaque branche s'exécute en temps polynomial en $|x|$ et il existe une branche acceptante si et seulement si $x ∈ I^+$.
+    Si $Π ∈ "NP"$ avec un vérificateur $V$ et une borne polynomiale $Q$, une MTND peut tester en parallèle tous les certificats $c ∈ {0, 1}^*$ de longueur au plus $Q(|x|)$ puis vérifier si $V(x, c) = sans("true")$. Chaque branche s'exécute en temps polynomial en $|x|$ et il existe une branche acceptante si et seulement si $x ∈ I^+$.
   ][
-    Réciproquement, si une machine de Turing non déterministe $M$ décide $Π$ en temps au plus $Q(|x|)$, on choisit pour certificat $c$ la suite des transitions parcourues le long d'une branche acceptante. Le nombre de transitions possibles à chaque étape étant borné par une constante, la taille de $c$ est $cal(O)(Q(|x|))$, donc polynomiale en $|x|$. Le vérificateur déterministe $V(x, c)$ simule $M$ sur $x$ en suivant les choix dictés par $c$, ce qui s'exécute en temps polynomial en $|x|$.
+    Réciproquement, si une MTND $M$ décide $Π$ en temps au plus $Q(|x|)$, on choisit pour certificat $c$ la suite des transitions parcourues le long d'une branche acceptante. Le nombre de transitions possibles à chaque étape étant borné par une constante, la taille de $c$ est $cal(O)(Q(|x|))$, donc polynomiale en $|x|$. Le vérificateur déterministe $V(x, c)$ simule $M$ sur $x$ en suivant les choix dictés par $c$, ce qui s'exécute en temps polynomial en $|x|$.
   ]
 ]
 
@@ -188,7 +201,7 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
   [*Certificat*],
   ..(
     [Chemin acceptant ($|m| + 1$ états, sans $ε$-transition).],
-    [Arbre de dérivation (en FNC, $2|m| - 1$ règles pour $m ≠ ε$).],
+    [Arbre de dérivation (Chomsky, $2|m| - 1$ règles pour $m ≠ ε$).],
     [Valuation satisfaisant $φ$ (un bit par variable, évaluation linéaire en $|φ|$).],
     [Arbre de preuve (vérification polynomiale en sa taille, mais taille non bornée polynomialement en $|Γ ⊢ φ|$).],
   ).map(reponse => if est-corrige() { reponse } else if not est-presentation() [#completer() \ #completer()]),
@@ -231,7 +244,7 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
     ]
   ],
   [
-    #underline[Remarque] : La question « P = NP ? » (est-il aussi difficile de résoudre que de vérifier ?) est ouverte.
+    #underline[Remarque] : La question « P = NP ? » (résoudre un problème est-il aussi difficile  que le vérifier ?) est ouverte.
   ],
 )
 
@@ -251,9 +264,9 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
 = Réduction polynomiale
 
 #definition(coeur: true)[Réduction polynomiale][
-  $Π_1 = (I_1, I_1^+)$ se réduit polynomialement à $Π_2 = (I_2, I_2^+)$, noté $Π_1 ≤_p Π_2$, s'il existe une fonction $f : I_1 → I_2$ calculable en temps polynomial telle que :
+  $Π_1 = (I_1, I_1^+)$ se réduit polynomialement à $Π_2 = (I_2, I_2^+)$, noté $Π_1 ≤_p Π_2$, s'il existe une fonction $ρ : I_1 → I_2$ calculable en temps polynomial telle que :
   #v(-0.5em)
-  $ ∀ x ∈ I_1, quad x ∈ I_1^+ <==> f(x) ∈ I_2^+ $
+  $ ∀ x ∈ I_1, quad x ∈ I_1^+ <==> ρ(x) ∈ I_2^+ $
 ]
 
 Une réduction polynomiale $Π_1 ≤_p Π_2$ transforme une instance de $Π_1$ en une instance de $Π_2$ en conservant la positivité.
@@ -294,9 +307,9 @@ Une réduction polynomiale $Π_1 ≤_p Π_2$ transforme une instance de $Π_1$ e
     [$Π_2 ∈ "NP" ⟹ Π_1 ∈ "NP"$],
   )
 ][
-  Dans le premier cas, on calcule $f(x)$ et on applique le décideur de $Π_2$. Le temps est polynomial, car la taille de $f(x)$ est polynomiale en celle de $x$.
+  Dans le premier cas, on calcule $ρ(x)$ et on applique le décideur de $Π_2$. Le temps est polynomial, car la taille de $ρ(x)$ est polynomiale en celle de $x$.
 
-  Dans le second cas, on prend pour certificat de $x$ un certificat de $f(x)$. Sa taille est bornée par un polynôme en $|f(x)|$, donc aussi en $|x|$. Le vérificateur calcule $f(x)$ puis applique celui de $Π_2$ au couple $(f(x), c)$. La réduction assure l'équivalence des réponses.
+  Dans le second cas, on prend pour certificat de $x$ un certificat de $ρ(x)$. Sa taille est bornée par un polynôme en $|ρ(x)|$, donc aussi en $|x|$. Le vérificateur calcule $ρ(x)$ puis applique celui de $Π_2$ au couple $(ρ(x), c)$. La réduction assure l'équivalence des réponses.
 ]
 
 #underline[Intuitivement] : $Π_1 <=_p Π_2$ signifie que $Π_2$ est au moins aussi difficile que $Π_1$.
