@@ -248,14 +248,14 @@
               D'après la @centraliseur-accessibilite, les mots non visités forment $Z(L) ∩ Σ^n$.
 
               Le graphe possède $q^n + 1$ sommets et au plus $2 m q^n$ arcs.
-              La transposition et le parcours coûtent donc $O(m q^n)$ en temps et en espace, une fois le graphe construit.
+              La transposition et le parcours coûtent donc $cal(O)(m q^n)$ en temps et en espace, une fois le graphe construit.
               Pour décider si $w ∈ Z(L)$, on prend $n = abs(w)$ et on teste si le sommet $w$ est visité.
 
               Pour construire le graphe, on énumère les $q^n$ mots de taille $n$.
               Après avoir numéroté les lettres de $0$ à $q - 1$, on identifie un mot de taille $n$ à l'entier décrit par ses lettres en base $q$.
-              Pour chaque couple $(w, u)$, les concaténations, découpages et calculs des numéros des sommets coûtent $O(n + d)$.
-              Chaque test d'appartenance à $L$ coûte $O(m d)$ par comparaisons directes.
-              La construction coûte donc $O(m q^n (n + m d))$, qui borne aussi le coût total de cette méthode.
+              Pour chaque couple $(w, u)$, les concaténations, découpages et calculs des numéros des sommets coûtent $cal(O)(n + d)$.
+              Chaque test d'appartenance à $L$ coûte $cal(O)(m d)$ par comparaisons directes.
+              La construction coûte donc $cal(O)(m q^n (n + m d))$, qui borne aussi le coût total de cette méthode.
               Cet algorithme termine, mais sa borne est exponentielle en la taille du mot testé lorsque $q$ est fixé.
             ]
   ]

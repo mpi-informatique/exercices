@@ -90,9 +90,9 @@
     - si $i = j$, en utilisant $abs(T_k) = 1 + abs(T_(k, g)) + abs(T_(k, d))$ :
       $ abs(T_3) ≤ 1 + abs(T_(1, g)) abs(T_(2, g)) + abs(T_(1, d)) abs(T_(2, d)) ≤ abs(T_1) abs(T_2). $
 
-    Chaque appel récursif crée un nœud de $T_3$ ou renvoie un sous-arbre de taille au moins $1$ : le nombre total d'appels est donc au plus $abs(T_3) ≤ abs(T_1) abs(T_2)$ (on peut aussi remarquer qu'un même couple de nœuds de $T_1 × T_2$ est visité au plus une fois). Chaque appel s'effectuant en temps constant, la complexité en temps est $O(abs(T_1) abs(T_2))$.
+    Chaque appel récursif crée un nœud de $T_3$ ou renvoie un sous-arbre de taille au moins $1$ : le nombre total d'appels est donc au plus $abs(T_3) ≤ abs(T_1) abs(T_2)$ (on peut aussi remarquer qu'un même couple de nœuds de $T_1 × T_2$ est visité au plus une fois). Chaque appel s'effectuant en temps constant, la complexité en temps est $cal(O)(abs(T_1) abs(T_2))$.
 
-    _Remarque._ En OCaml, les cas de feuille vraie renvoient directement `t` par partage sans recopier ce sous-arbre : la mémoire allouée est donc majorée par le nombre d'appels, et reste en $O(abs(T_1) abs(T_2))$. À chaque appel récursif, $h(T_1) + h(T_2)$ décroît d'au moins $1$, donc la pile d'appels occupe $O(h(T_1) + h(T_2) + 1)$ cases.
+    _Remarque._ En OCaml, les cas de feuille vraie renvoient directement `t` par partage sans recopier ce sous-arbre : la mémoire allouée est donc majorée par le nombre d'appels, et reste en $cal(O)(abs(T_1) abs(T_2))$. À chaque appel récursif, $h(T_1) + h(T_2)$ décroît d'au moins $1$, donc la pile d'appels occupe $cal(O)(h(T_1) + h(T_2) + 1)$ cases.
   ]
 
   #question[
@@ -103,7 +103,7 @@
     On prouve cette propriété par induction sur $a$. Une feuille $0$ donne $0$. Pour une feuille $1$, les $n - p$ variables restantes sont libres, d'où $2^(n - p)$ valuations.
     Au nœud $x_i$, de fils $T_g$ et $T_d$, les $i - p$ variables sautées ($x_p, …, x_(i - 1)$) sont libres. Pour chaque choix de leurs valeurs, les cas $x_i = 0$ et $x_i = 1$ sont disjoints et les hypothèses d'induction donnent leurs nombres de prolongements. On obtient
     $ 2^(i - p) ("aux"(i + 1, T_g) + "aux"(i + 1, T_d)). $
-    L'appel initial `aux 0 arbre` donne donc le nombre de modèles. Pour un arbre $T$, chaque nœud est traité une fois en temps constant (`1 lsl k` calcule $2^k$ en $O(1)$ dans la limite des entiers machine), donc le temps est $Θ(abs(T))$ et l'espace auxiliaire (pile d'appels) est $Θ(h(T) + 1)$.
+    L'appel initial `aux 0 arbre` donne donc le nombre de modèles. Pour un arbre $T$, chaque nœud est traité une fois en temps constant (`1 lsl k` calcule $2^k$ en $cal(O)(1)$ dans la limite des entiers machine), donc le temps est $Θ(abs(T))$ et l'espace auxiliaire (pile d'appels) est $Θ(h(T) + 1)$.
   ]
 
   #question[

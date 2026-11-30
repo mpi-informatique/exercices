@@ -84,7 +84,7 @@
 
   #question[
           Rappeler les deux parcours de l'algorithme de Kosaraju.
-          En déduire un algorithme calculant $a(G)$ en temps $O(n+m)$, sans construire explicitement les arcs à ajouter.
+          En déduire un algorithme calculant $a(G)$ en temps $cal(O)(n+m)$, sans construire explicitement les arcs à ajouter.
         ][
           On effectue un parcours en profondeur complet de $G$, en mémorisant les sommets dans l'ordre de fin de visite.
           On construit le graphe transposé
@@ -99,9 +99,9 @@
           Les composantes sans entrée sont les sources de $D$ ; celles sans sortie sont ses puits.
           On renvoie le maximum de ces deux nombres.
 
-          Kosaraju coûte $O(n+m)$, et le balayage des arcs suivi des tableaux coûte $O(m+k)$.
-          Le temps total est donc $O(n+m)$.
-          L'espace auxiliaire est $O(n+m)$, hors stockage de $G$ mais en comptant son transposé et les piles de récursion.
+          Kosaraju coûte $cal(O)(n+m)$, et le balayage des arcs suivi des tableaux coûte $cal(O)(m+k)$.
+          Le temps total est donc $cal(O)(n+m)$.
+          L'espace auxiliaire est $cal(O)(n+m)$, hors stockage de $G$ mais en comptant son transposé et les piles de récursion.
           Il suffit de tester la présence d'arcs : les arcs internes aux composantes et les arcs multiples entre deux composantes ne faussent pas le comptage.
           La construction de la question précédente justifie la formule ; il n'est pas nécessaire de l'exécuter pour calculer le minimum.
         ]

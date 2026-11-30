@@ -18,7 +18,7 @@
           Effectuer un parcours en largeur depuis tous les états initiaux, à distance $0$.
           La première distance d'un état final est la taille cherchée ; si aucun n'est atteint, le langage est vide.
           Avec des listes d'adjacence, chaque état et chaque transition sont traités au plus une fois :
-          temps $O(n+p)$ pour $n$ états et $p$ transitions, espace auxiliaire $O(n)$.
+          temps $cal(O)(n+p)$ pour $n$ états et $p$ transitions, espace auxiliaire $cal(O)(n)$.
         ]
 
   #question[Soit $A$ un automate à $n$ états et de langage $LA$.

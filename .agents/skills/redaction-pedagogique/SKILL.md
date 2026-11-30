@@ -57,7 +57,9 @@ Skill socle appliqué par `creation-exercice`, `relecture-contenu`, `conversion-
 | Formules | Espaces autour des opérateurs et après les virgules (indices et légendes inclus). En mode mathématique, utiliser `thick` (jamais `\;` de LaTeX) pour ajouter un espace après une virgule (ex. `$∃ c ∈ Σ^*, thick V(i, c)$`). Ensembles en compréhension avec `mid(\|)`. Parenthéser les indices et espacer l'argument : `δ_(B) (·, σ)`, `RR_n [X]`. |
 | Conditions successives | `#sep` après la virgule (espacement ordinaire dans arguments, tuples, ensembles, indices). |
 | Flèches | `⟶`, `⟼`, `==>` (implication), `<==>` (équivalence ; `↔` réservé au connecteur logique d'une formule dans les cours de logique). Préserver la syntaxe des langages de programmation. |
+| Double implication | `#double-implication[...][...]` (`inverser: true` si on commence par `$⇐$`), plutôt qu'une liste à puces (`- ($==>$)`). |
 | Symboles | Unicode (`Σ`, `ε`, `∀`, `∃`…), `union.big` / `inter.big` (indexés), `∪` / `∩` (binaires). |
 | Automate déterministe complet | ADC, type `adc` en code. |
 | Graphe | `G = (S, A)`. |
+| Complexité | `cal(O)(…)` (jamais `O(…)`), `Θ(…)`, `Ω(…)`. |
 | Déterminant / combinaison | Taille par accolade à droite seulement si utile, `binom(n, k)`. |

@@ -138,7 +138,7 @@
               chaque fermante doit correspondre à la dernière ouverture.
               Cet invariant prouve la correction.
 
-              Chaque lettre effectue un nombre constant d'opérations de pile, donc le temps est $O(n)$ et l'espace auxiliaire $O(n)$ dans le pire cas.
+              Chaque lettre effectue un nombre constant d'opérations de pile, donc le temps est $cal(O)(n)$ et l'espace auxiliaire $cal(O)(n)$ dans le pire cas.
               Un compteur perd les types : `([)]` ne devient jamais négatif et finit à zéro, mais n'est pas bien parenthésé.
             ],
           question[
@@ -157,7 +157,7 @@
               Dans le dernier cas, l'ouverture appariée vient d'être retirée et le facteur entre $j+1$ et $i$ est bien parenthésé.
               Il est le plus long facteur bien parenthésé finissant à $i$ : le prolonger vers la gauche ferait franchir soit une fermante non appariée, soit une ouvrante encore non refermée.
               Tout facteur non vide de Dyck finit par $b$ : le maximum calculé est donc celui demandé.
-              Chaque indice est empilé et dépilé au plus une fois, d'où un temps $O(n)$ et un espace $O(n)$.
+              Chaque indice est empilé et dépilé au plus une fois, d'où un temps $cal(O)(n)$ et un espace $cal(O)(n)$.
               Pour le mot vide, le parcours n'effectue rien et renvoie zéro.
             ],
         )

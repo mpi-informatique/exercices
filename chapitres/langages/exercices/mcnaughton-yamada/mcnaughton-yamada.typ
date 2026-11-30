@@ -66,7 +66,7 @@
 
           Avant l'itération $k$, ```ocaml l.(i).(j)``` dénote $L(i, j, k)$. Les copies de la ligne et de la colonne $k$ permettent d'appliquer la récurrence en utilisant les valeurs précédentes.
 
-          Pour $m$ transitions, le temps est $O(n^3 + m)$ : chaque constructeur partage ses sous-expressions en $O(1)$.
-          La matrice occupe $O(n^2)$ cases, mais les expressions construites peuvent occuper $O(n^3 + m)$ en mémoire. Leur écriture complète peut être de taille exponentielle.
+          Pour $m$ transitions, le temps est $cal(O)(n^3 + m)$ : chaque constructeur partage ses sous-expressions en $cal(O)(1)$.
+          La matrice occupe $cal(O)(n^2)$ cases, mais les expressions construites peuvent occuper $cal(O)(n^3 + m)$ en mémoire. Leur écriture complète peut être de taille exponentielle.
         ]
 ]

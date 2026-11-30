@@ -235,7 +235,7 @@
     )[Écrire une fonction ```ocaml numero : int -> int list -> int array``` qui, à partir d'un entier $n$ et d'une liste $A$ d'entiers entre $0$ et $n-1$, renvoie un tableau $T$ de taille $n$ :
               $T[i]=-1$ si $i$ est absent de $A$, et $T[i]$ est l'indice de l'une de ses occurrences sinon.
               Par exemple, ```ocaml numero 5 [3;2;0]``` peut renvoyer ```ocaml [|2;-1;1;0;-1|]```.][On mémorise la position courante. En cas de répétition, on conserve la dernière occurrence.
-              #code("numero") Le coût est $O(n+abs(A))$.]
+              #code("numero") Le coût est $cal(O)(n+abs(A))$.]
 
     Un état $q$ de $cal(A)=⟨ Q_cal(A),i_cal(A),δ_cal(A),F_cal(A) ⟩$ est accessible s'il existe $w ∈ {a,b}^*$ tel que $δ_cal(A)^*(i_cal(A),w)=q$.
     Si $Q'$ est l'ensemble des états accessibles, la partie accessible de $cal(A)$ est $cal(A)'=⟨ Q',i_cal(A),δ',F_cal(A) ∩ Q' ⟩$, où $δ'$ est la restriction de $δ_cal(A)$ à $Q' × {a,b}$.
@@ -249,7 +249,7 @@
               On marque chaque état avant d'explorer ses successeurs, d'abord par $a$.
               #code("etats_accessibles")
               Chaque état accessible est traité une seule fois, avec deux transitions à examiner.
-              L'initialisation coûte $O(n)$, comme le temps total et l'espace utilisé.
+              L'initialisation coûte $cal(O)(n)$, comme le temps total et l'espace utilisé.
             ]
 
     #question(
@@ -260,7 +260,7 @@
               de l'automate donné. ][
               On renumérote dans l'ordre obtenu précédemment : la liste commence par $0$, qui reste l'état initial.
               Les successeurs d'un état accessible sont accessibles.
-              #code("partie_accessible") La complexité est $O(n)$.
+              #code("partie_accessible") La complexité est $cal(O)(n)$.
             ]
   ]
 
@@ -377,7 +377,7 @@
                   #code("existe_morphisme")
                   Chaque image est imposée par (2) et (3). En l'absence de contradiction, l'accessibilité donne une image à chaque état et (2), (3), (4) sont vérifiées.
                   La question 16 assure (1). Le caractère final de l'état initial est également testé.
-                  La complexité est $O(n)$.
+                  La complexité est $cal(O)(n)$.
                 ]
     ]
   ]
@@ -405,7 +405,7 @@
       )[Écrire ```ocaml produit : automate -> automate -> automate``` renvoyant le produit des deux automates donnés.][
                   On représente $(q,q')$ par $q+n q'$, où $n$ est le nombre d'états du premier automate.
                   L'état initial $(0,0)$ est codé par $0$.
-                  #code("produit") La complexité est $O(n n')$.
+                  #code("produit") La complexité est $cal(O)(n n')$.
                 ]
 
       On suppose dans les deux questions suivantes que $cal(A)$ et $cal(A)'$ sont accessibles et que $cal(L)(cal(A)) = cal(L)(cal(A)')$. On note $cal(B)$ la partie accessible de $cal(A) × cal(A)'$.
@@ -500,15 +500,15 @@
                     On définit de même $ψ'(ψ(p))=[p]$. C'est un morphisme et $ψ' ∘ ψ=η$.
                   ]
 
-      #question(bareme: 1.5, notation: [25 % pour la mémorisation des numéros déjà attribués, 25 % pour un nouveau numéro à chaque valeur nouvelle, 25 % pour le tableau résultat et le premier numéro $0$, 25 % pour la complexité correcte. Avec une table indexée par les valeurs, compter $O(n+M+1)$, où $M$ est leur maximum.])[Écrire ```ocaml renomme : int array -> int array``` qui renomme un tableau d'entiers positifs ou nuls
+      #question(bareme: 1.5, notation: [25 % pour la mémorisation des numéros déjà attribués, 25 % pour un nouveau numéro à chaque valeur nouvelle, 25 % pour le tableau résultat et le premier numéro $0$, 25 % pour la complexité correcte. Avec une table indexée par les valeurs, compter $cal(O)(n+M+1)$, où $M$ est leur maximum.])[Écrire ```ocaml renomme : int array -> int array``` qui renomme un tableau d'entiers positifs ou nuls
                     prenant $ℓ$ valeurs distinctes à l'aide des entiers de $0$ à $ℓ-1$.
                     Le premier élément du résultat doit valoir $0$.
                     Par exemple, ```ocaml renomme [|4;4;5;0;4;5|]``` peut renvoyer ```ocaml [|0;0;1;2;0;1|]```.
                     Préciser la complexité.][
                     Chaque valeur reçoit un numéro lors de sa première apparition : la première reçoit donc $0$.
                     #code("renomme")
-                    Pour une longueur $n>0$ et un maximum $M$, le temps et l'espace sont $O(n+M+1)$.
-                    L'initialisation de ```ocaml code``` interdit de conclure à $O(n)$ pour des valeurs arbitrairement grandes.
+                    Pour une longueur $n>0$ et un maximum $M$, le temps et l'espace sont $cal(O)(n+M+1)$.
+                    L'initialisation de ```ocaml code``` interdit de conclure à $cal(O)(n)$ pour des valeurs arbitrairement grandes.
                     Pour le tableau vide, le coût est constant.
                   ]
 
@@ -519,7 +519,7 @@
                     On les parcourt en profondeur en commençant par $0$, dont la classe reçoit le numéro $0$.
                     #code("relation")
                     Chaque état déclenche une seule exploration de ses $n$ voisins possibles.
-                    Le temps est $O(n^2)$ et l'espace auxiliaire $O(n)$, pile comprise.
+                    Le temps est $cal(O)(n^2)$ et l'espace auxiliaire $cal(O)(n)$, pile comprise.
                   ]
     ]
   ]
@@ -594,21 +594,21 @@
                     Le morphisme vers $cal(M)_(L_6)$ fourni par la question 32 est injectif : cet automate est minimal.
                   ]
 
-      #question(bareme: 3.5, notation: [25 % pour le graphe des prédécesseurs, 25 % pour les paires initiales de caractères finaux différents, 25 % pour le parcours à rebours et son marquage, 25 % pour la matrice résultat. Si le résultat est correct, retirer 25 % pour un coût supérieur à $O(n^2)$ sans recherche d'une amélioration. Accepter une autre méthode correcte avec un crédit adapté à son efficacité.])[
+      #question(bareme: 3.5, notation: [25 % pour le graphe des prédécesseurs, 25 % pour les paires initiales de caractères finaux différents, 25 % pour le parcours à rebours et son marquage, 25 % pour la matrice résultat. Si le résultat est correct, retirer 25 % pour un coût supérieur à $cal(O)(n^2)$ sans recherche d'une amélioration. Accepter une autre méthode correcte avec un crédit adapté à son efficacité.])[
                     Soit $cal(A)=⟨ Q,i,δ,F ⟩$ un automate accessible.
                     On appelle $P=(S,A)$ le graphe orienté de sommets $S=Q × Q$,
                     avec, pour chaque $σ ∈ {a,b}$, un arc de $(p,q)$ vers $(δ(p,σ),δ(q,σ))$.
                     Écrire ```ocaml table_de_predecesseurs : automate -> bool array array```
                     renvoyant une matrice $n × n$ dont la case $(p,q)$ vaut ```ocaml true```
                     si et seulement s'il existe un chemin de $(p,q)$ vers un couple $(p_0,q_0)$ dont exactement un état appartient à $F$.
-                    On essaiera de ne pas dépasser $O(n^2)$.
+                    On essaiera de ne pas dépasser $cal(O)(n^2)$.
                   ][
                     On construit les listes de prédécesseurs des sommets de $P$, puis on parcourt le graphe à rebours depuis les paires de caractères finaux différents.
                     #code("table_de_predecesseurs")
                     Une paire est marquée exactement lorsqu'elle peut atteindre dans $P$ une paire contenant un seul état final.
                     Les étiquettes du chemin forment un mot qui distingue les états. Le mot vide correspond aux paires initialement marquées.
                     On construit $2n^2$ arcs, puis chaque sommet et chaque arc sont visités au plus une fois.
-                    Temps et espace sont donc $O(n^2)$.
+                    Temps et espace sont donc $cal(O)(n^2)$.
                   ]
 
       #question(bareme: 4, notation: [Repères : un cinquième pour les classes d'états indiscernables, un cinquième pour la construction correcte du quotient, un cinquième pour la conservation du langage, un cinquième pour la minimalité, un cinquième pour une implémentation cohérente. Adapter la répartition à toute autre méthode correcte et aux progrès partiels démontrés.])[Décrire le principe, le justifier, puis écrire ```ocaml reduit : automate -> automate```
@@ -628,7 +628,7 @@
                     On parcourt les états dans l'ordre croissant pour numéroter les classes, celle de l'état initial recevant $0$.
                     Un représentant par classe suffit pour calculer les transitions.
                     #code("reduit")
-                    Pour une entrée à $N$ états, dont $n$ accessibles, le temps et l'espace sont $O(N+n^2)$, donc $O(n^2)$ pour un automate accessible à $n$ états.
+                    Pour une entrée à $N$ états, dont $n$ accessibles, le temps et l'espace sont $cal(O)(N+n^2)$, donc $cal(O)(n^2)$ pour un automate accessible à $n$ états.
                   ]
     ]
   ]

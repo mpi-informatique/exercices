@@ -391,8 +391,8 @@ La construction de Thompson est une alternative récursive à @algorithme-berry-
 ]
 #solution[
   1. Utiliser une matrice $M$ de taille $n × n$ avec $M[i, j] = δ(q_i, q_j)$ pour les états numérotés $q_1, …, q_n$.
-  2. Il y a $O(n)$ éliminations, chacune mettant à jour $O(n^2)$ transitions. Chaque mise à jour prend un temps constant et crée un nombre constant de nœuds.
-    Le temps et le nombre total de nœuds créés sont donc $O(n^3)$. La matrice occupe $O(n^2)$ cases, d'où un espace total $O(n^3)$.
+  2. Il y a $cal(O)(n)$ éliminations, chacune mettant à jour $cal(O)(n^2)$ transitions. Chaque mise à jour prend un temps constant et crée un nombre constant de nœuds.
+    Le temps et le nombre total de nœuds créés sont donc $cal(O)(n^3)$. La matrice occupe $cal(O)(n^2)$ cases, d'où un espace total $cal(O)(n^3)$.
   3. Prendre les états $s, t, q_1, …, q_k$, avec $s$ initial et $t$ final, et une transition étiquetée $a$ de chaque état de ${s, q_1, …, q_k}$ vers chaque état de ${q_1, …, q_k, t}$.
     Pour $k = 2$ :
     #dessiner-automate(

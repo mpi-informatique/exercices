@@ -60,8 +60,8 @@
         Définir `accepte : adc -> int list -> bool` telle que `accepte a m` détermine si `m` est reconnu par `a`. Vérifier avec `a1`. Quelle est sa complexité ?
       ][
         #code-extrait(corrige, "accepte")
-        La lecture du mot coûte $O(abs(m))$ et la recherche de l'état final coûte $O(abs(F))$.
-        La complexité totale est $O(abs(m) + abs(F))$.
+        La lecture du mot coûte $cal(O)(abs(m))$ et la recherche de l'état final coûte $cal(O)(abs(F))$.
+        La complexité totale est $cal(O)(abs(m) + abs(F))$.
       ]
 
   #question[

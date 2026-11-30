@@ -145,7 +145,7 @@
           On compare les lettres symétriques jusqu'au milieu du mot.
           L'appel d'indice $i$ vérifie les paires restantes ; $floor(n/2)-i$ décroît tant qu'un appel récursif est effectué.
           Le mot vide est accepté.
-          Au plus $floor(n/2)$ comparaisons donnent un coût $O(n+1)$, linéaire dans le pire cas.
+          Au plus $floor(n/2)$ comparaisons donnent un coût $cal(O)(n+1)$, linéaire dans le pire cas.
           L'appel récursif est terminal, donc l'espace auxiliaire est constant.
         ]
 
@@ -303,7 +303,7 @@
     Le seul langage de programmation autorisé est OCaml.
     Toutes les fonctions des modules ```ocaml Array``` et ```ocaml List```, ainsi que les fonctions de la bibliothèque standard (comme ```ocaml max``` et ```ocaml incr```) et les opérateurs comme ```ocaml /``` ou ```ocaml mod``` peuvent être utilisés.
     Les objets mathématiques notés $A,m,i,n,ℓ$ sont représentés en OCaml par ```ocaml a```, ```ocaml m```, ```ocaml i```, ```ocaml n```, ```ocaml l```.
-    Les complexités demandées sont temporelles dans le pire des cas et sont exprimées sous la forme $O(f(n,m))$, où $f$ est une fonction usuelle simple des tailles des objets en entrée.
+    Les complexités demandées sont temporelles dans le pire des cas et sont exprimées sous la forme $cal(O)(f(n,m))$, où $f$ est une fonction usuelle simple des tailles des objets en entrée.
   ]
 
   #partie("Mots et automates", numero: "I")[
@@ -334,7 +334,7 @@
 
       #question[Quelle est la complexité de cette fonction ?][
                 Chaque transition est parcourue une fois.
-                Le coût est $O(1+abs(T))$ en temps et en espace supplémentaire ; les listes d'états sont partagées.
+                Le coût est $cal(O)(1+abs(T))$ en temps et en espace supplémentaire ; les listes d'états sont partagées.
               ]
     ]
 
@@ -389,7 +389,7 @@
 
       #question[Donner la complexité en fonction de la taille de la liste.][
                   Pour une liste de longueur $m$, les recherches parcourent au plus $(m-1)+…+1=m(m-1)/2$ éléments.
-                  Le coût est $O(m^2)$ et cette borne est atteinte quand les éléments sont distincts, en comptant une comparaison en temps constant.
+                  Le coût est $cal(O)(m^2)$ et cette borne est atteinte quand les éléments sont distincts, en comptant une comparaison en temps constant.
                 ]
 
       On code désormais les ensembles d'états par des entiers.
@@ -399,7 +399,7 @@
       #code("pow")
       Soient $q ∈ ⟦0,n-1⟧$ et $k="numero"(X) ∈ ⟦0,2^n-1⟧$.
 
-      #question(jury: [Le codage binaire permet un test en temps constant.])[Écrire ```ocaml est_dans : int -> int -> bool``` qui teste, à l'aide d'opérations arithmétiques, si $q ∈ X$ en $O(1)$ opérations.][#code("est_dans") Le quotient par $2^q$, modulo $2$, est le bit d'indice $q$.]
+      #question(jury: [Le codage binaire permet un test en temps constant.])[Écrire ```ocaml est_dans : int -> int -> bool``` qui teste, à l'aide d'opérations arithmétiques, si $q ∈ X$ en $cal(O)(1)$ opérations.][#code("est_dans") Le quotient par $2^q$, modulo $2$, est le bit d'indice $q$.]
 
       Soit $ℓ$ une liste d'états pouvant contenir des doublons, représentant $X$.
 
@@ -423,7 +423,7 @@
                     #code("etat_suivant")
                     Chaque transition issue de $X$ ajoute son arrivée à l'accumulateur de sa lettre.
                     Les doublons ne changent pas le résultat.
-                    Coût : $O(1+abs(T))$.
+                    Coût : $cal(O)(1+abs(T))$.
                   ]
 
       Pour obtenir un ensemble d'états $Y=⟦0,N-1⟧$, on renumérote les parties accessibles avec une liste de couples $(k,v)$ : $k$ code une partie, $v$ est son nouveau numéro.
@@ -443,9 +443,9 @@
 
       #question[Quelle est la complexité de ```ocaml determinise``` en fonction du nombre $n$ d'états de $A$ et du nombre $N$ d'états de $A_"det"$ ?][
                     Chaque partie traitée parcourt $T$, la liste des états finaux et effectue trois recherches dans une liste de longueur au plus $N$.
-                    Le coût est $O(n+N(abs(T)+n+N))$.
-                    Sur deux lettres, sans transitions répétées, $abs(T) ≤ 2n^2$, donc $O(N n^2+N^2+n)$.
-                    L'espace supplémentaire est $O(N)$, en dehors de l'automate d'entrée.
+                    Le coût est $cal(O)(n+N(abs(T)+n+N))$.
+                    Sur deux lettres, sans transitions répétées, $abs(T) ≤ 2n^2$, donc $cal(O)(N n^2+N^2+n)$.
+                    L'espace supplémentaire est $cal(O)(N)$, en dehors de l'automate d'entrée.
                     Comme $N ≤ 2^n$, le temps peut être exponentiel en $n$.
                   ]
     ]
@@ -617,30 +617,30 @@
         $ C'=D^* C(a | B D^* C)^*, #sep D'=(D | C a^* B)^*. $
 
         #question[Évaluer les complexités des sommes et produits.
-                        En déduire que le coût $C(n)$ du calcul de l'étoile vérifie $C(n)=2C(n-1)+O(n^2)$.
+                        En déduire que le coût $C(n)$ du calcul de l'étoile vérifie $C(n)=2C(n-1)+cal(O)(n^2)$.
                         En déduire la complexité de cet algorithme.][
                         Posons $m=n-1$.
                         On calcule et conserve $D^*$ et $a^*$. $D^* C$ coûte $Θ(m^2)$, puis $B(D^* C)$ coûte $Θ(m)$. $a^* B$ coûte $Θ(m)$ et $C(a^* B)$ coûte $Θ(m^2)$ ; l'addition à $D$ coûte $Θ(m^2)$.
                         On calcule ensuite $(D | C a^* B)^*$ une seule fois.
                         Le produit donnant $B'$ coûte $Θ(m^2)$ ; celui donnant $C'$ coûte $Θ(m)$.
-                        Les opérations scalaires coûtent $O(1)$ ; découpage et recollement coûtent $O(n^2)$.
+                        Les opérations scalaires coûtent $cal(O)(1)$ ; découpage et recollement coûtent $cal(O)(n^2)$.
                         Les deux appels sur des matrices de taille $n-1$ donnent la récurrence.
                         En la déroulant,
                         $ C(n)/2^n ≤ C(1)/2 + K sum_(j=2)^n j^2/2^j. $
                         La somme est bornée : le rapport des termes successifs est inférieur à une constante strictement inférieure à $1$ à partir d'un certain rang.
-                        Ainsi $C(n)=O(2^n)$, et même $Θ(2^n)$ puisque l'arbre d'appels contient $2^(n-1)$ feuilles.
+                        Ainsi $C(n)=cal(O)(2^n)$, et même $Θ(2^n)$ puisque l'arbre d'appels contient $2^(n-1)$ feuilles.
                       ]
 
         Supposons maintenant que $n ≥ 2$ est une puissance de $2$.
         On découpe $M=mat(A, B; C, D)$ avec $A,D$ de taille $n/2$.
 
         #question[Évaluer les complexités des sommes et produits.
-                        En déduire $C(n)=4C(n/2)+O(n^3)$, puis la complexité de l'algorithme.][
+                        En déduire $C(n)=4C(n/2)+cal(O)(n^3)$, puis la complexité de l'algorithme.][
                         On conserve les quatre étoiles $A^*$, $D^*$, $A'$ et $D'$ pour les réutiliser.
                         Il y a un nombre constant de produits de matrices de taille $n/2$, coûtant chacun $Θ(n^3)$, et de sommes coûtant $Θ(n^2)$.
                         Le découpage et le recollement coûtent $Θ(n^2)$.
-                        Au niveau $k$ de l'arbre de récursion, le coût hors appels est $O(4^k(n/2^k)^3)=O(n^3/2^k)$.
-                        La somme géométrique sur tous les niveaux est $O(n^3)$ ; les $4^(log_2 n)=n^2$ feuilles ne changent pas cette borne.
+                        Au niveau $k$ de l'arbre de récursion, le coût hors appels est $cal(O)(4^k(n/2^k)^3)=cal(O)(n^3/2^k)$.
+                        La somme géométrique sur tous les niveaux est $cal(O)(n^3)$ ; les $4^(log_2 n)=n^2$ feuilles ne changent pas cette borne.
                         Le coût du premier niveau fournit aussi une minoration : $C(n)=Θ(n^3)$.
                       ]
 
@@ -648,11 +648,11 @@
                         Quelle complexité peut-on obtenir pour $M^*$ ?][
                         On peut compléter $M$ par des lignes et colonnes d'expressions vides jusqu'à la puissance de deux $p$ suivante, avec $n ≤ p<2n$.
                         Aucun chemin ne passe par les nouveaux sommets, sauf les chemins vides sur eux-mêmes.
-                        Le bloc supérieur gauche de l'étoile est donc $M^*$, calculé en $O(p^3)=O(n^3)$.
+                        Le bloc supérieur gauche de l'étoile est donc $M^*$, calculé en $cal(O)(p^3)=cal(O)(n^3)$.
 
                         On peut aussi découper directement en tailles $floor(n/2)$ et $ceil(n/2)$, comme dans le code suivant.
-                        Au niveau $k$, il y a au plus $4^k$ appels sur des tailles au plus $ceil(n/2^k)$, d'où le même majorant géométrique $O(n^3/2^k)$ avant le dernier niveau.
-                        Les $O(n^2)$ feuilles donnent encore un coût $O(n^3)$.
+                        Au niveau $k$, il y a au plus $4^k$ appels sur des tailles au plus $ceil(n/2^k)$, d'où le même majorant géométrique $cal(O)(n^3/2^k)$ avant le dernier niveau.
+                        Les $cal(O)(n^2)$ feuilles donnent encore un coût $cal(O)(n^3)$.
                       ]
 
         #question[Écrire ```ocaml etoile : mat -> mat``` qui renvoie l'étoile d'une matrice avec l'algorithme récursif le plus adéquat.][
@@ -684,8 +684,8 @@
                   Quelle est sa complexité ?][
                   #code("langage")
                   Le calcul final sélectionne directement les coefficients d'indices initial-final, ce qui donne le même langage que $X M_A^* Y$.
-                  La construction de $M_A$ coûte $O(n^2+abs(T))$, l'étoile $O(n^3)$ et l'union finale $O(abs(I) abs(F))$.
-                  Le coût total est donc $O(1+n^3+abs(T))$, soit $O(n^3)$ pour $n ≥ 1$ sur un alphabet fixé.
+                  La construction de $M_A$ coûte $cal(O)(n^2+abs(T))$, l'étoile $cal(O)(n^3)$ et l'union finale $cal(O)(abs(I) abs(F))$.
+                  Le coût total est donc $cal(O)(1+n^3+abs(T))$, soit $cal(O)(n^3)$ pour $n ≥ 1$ sur un alphabet fixé.
 
                   Les sous-expressions sont partagées : un constructeur OCaml conserve des références à ses arguments, sans recopier leurs arbres.
                   Cette borne concerne la représentation partagée produite.

@@ -26,7 +26,7 @@
   Une réparation par insertion de $w$ est une décomposition $w=u v$ et un mot $z$ tels que $u z v∈L$.
   Pour les algorithmes, $L$ est représenté par un automate fini non déterministe sans transitions $ε$, $A=(Q,I,F,δ)$.
   On pose $n=abs(w)$, $N=abs(Q)$ et $m=abs(δ)$ ; les états sont numérotés, les transitions stockées par listes d'adjacence.
-  On peut conserver des listes inverses, de taille $O(N+m)$, et représenter les ensembles d'états par des tableaux booléens.
+  On peut conserver des listes inverses, de taille $cal(O)(N+m)$, et représenter les ensembles d'états par des tableaux booléens.
   Le mot est stocké dans un tableau ; $w[i,j]$ désigne son facteur d'indices $i$ inclus à $j$ exclu.
 
   #question[
@@ -50,8 +50,8 @@
           renvoyer (P ∩ C est non vide)
           ```
           Un état de $P_n∩C$ permet exactement de lire un prolongement acceptant.
-          Chaque lecture parcourt au plus $m$ transitions et initialise $N$ cases ; le parcours inverse coûte $O(N+m)$.
-          Temps $O((n+1)(N+m))$, espace auxiliaire $O(N+m)$, dont $O(N)$ pour les marques et la file.
+          Chaque lecture parcourt au plus $m$ transitions et initialise $N$ cases ; le parcours inverse coûte $cal(O)(N+m)$.
+          Temps $cal(O)((n+1)(N+m))$, espace auxiliaire $cal(O)(N+m)$, dont $cal(O)(N)$ pour les marques et la file.
         ]
 
   #question[
@@ -71,7 +71,7 @@
           $ T_n=F, #sep T_i={q | ∃r∈T_(i+1), (q,w_i,r)∈δ}. $
           À la coupure $i$, une insertion existe si un chemin relie un état de $P_i$ à un état de $T_i$.
           Tester ce fait par un parcours depuis $P_i$, pour chaque $i$.
-          Les $n+1$ parcours et les calculs des ensembles prennent $O((n+1)(N+m))$ en temps ; stocker les ensembles de suffixes prend $O((n+1)N)$, et les listes inverses $O(N+m)$.
+          Les $n+1$ parcours et les calculs des ensembles prennent $cal(O)((n+1)(N+m))$ en temps ; stocker les ensembles de suffixes prend $cal(O)((n+1)N)$, et les listes inverses $cal(O)(N+m)$.
         ]
 
   #question[
@@ -80,7 +80,7 @@
           À chaque coupure, utiliser un parcours en largeur multi-source depuis $P_i$ et prendre la plus petite distance atteinte dans $T_i$.
           Conserver la meilleure coupure et relancer son parcours en mémorisant les prédécesseurs et les lettres des transitions ; leur remontée fournit $z$.
           La distance mesure exactement le nombre de lettres insérées.
-          Temps $O((n+1)(N+m))$ et espace $O((n+1)N+m)$, comme précédemment.
+          Temps $cal(O)((n+1)(N+m))$ et espace $cal(O)((n+1)N+m)$, comme précédemment.
         ]
 
   #question[
@@ -88,8 +88,8 @@
           Proposer un algorithme naïf décidant son existence et produisant une suppression de taille minimale. Préciser ses complexités.
         ][
           Énumérer les coupures $0≤i≤j≤n$, simuler $A$ sur $w[0,i]w[j,n]$, et conserver une paire acceptante minimisant $j-i$.
-          Il y a $O((n+1)^2)$ paires et chaque simulation coûte $O((n+1)(N+m))$.
-          D'où $O((n+1)^3(N+m))$ en temps et $O(N)$ en espace auxiliaire hors automate ; on lit les deux facteurs sans les copier et on renvoie leurs indices.
+          Il y a $cal(O)((n+1)^2)$ paires et chaque simulation coûte $cal(O)((n+1)(N+m))$.
+          D'où $cal(O)((n+1)^3(N+m))$ en temps et $cal(O)(N)$ en espace auxiliaire hors automate ; on lit les deux facteurs sans les copier et on renvoie leurs indices.
         ]
 
   #question[
@@ -103,7 +103,7 @@
           $
           Une suppression est soit encore en cours à la fin du préfixe, soit déjà terminée avant sa dernière lettre : cela justifie la dernière égalité. Les deux autres expriment directement les définitions.
           Tester finalement $R_w∩F≠∅$.
-          Un nombre constant de tableaux et de parcours de transitions par lettre donne $O((n+1)(N+m))$ en temps et $O(N)$ en espace auxiliaire hors automate.
+          Un nombre constant de tableaux et de parcours de transitions par lettre donne $cal(O)((n+1)(N+m))$ en temps et $cal(O)(N)$ en espace auxiliaire hors automate.
         ]
 
   #question(jury: [Préciser les valeurs calculées, leur ordre de calcul et leur occupation mémoire.])[
@@ -117,7 +117,7 @@
           Le minimum sur les finaux donne le coût optimal.
           Pour reconstruire une décomposition, conserver pour chaque case et chaque position un prédécesseur réalisant son minimum, puis remonter depuis le meilleur final.
           On retrouve les indices de début et de fin du bloc supprimé.
-          Le temps reste $O((n+1)(N+m))$ ; la reconstruction utilise $O((n+1)N+m)$ en espace, contre $O(N)$ auxiliaire pour le seul coût.
+          Le temps reste $cal(O)((n+1)(N+m))$ ; la reconstruction utilise $cal(O)((n+1)N+m)$ en espace, contre $cal(O)(N)$ auxiliaire pour le seul coût.
         ]
 
   #question[
@@ -131,9 +131,9 @@
           Toute réparation lit la dernière lettre conservée sur une transition $(p,a,r)$, puis insère un chemin de $r$ à $q$ ; réciproquement chaque terme construit une telle réparation.
           Le minimum de $c_w$ sur $F$ est donc le nombre minimal d'insertions, ou $∞$ si aucune réparation n'existe.
           Conserver pour chaque minimum la transition choisie ; remonter les préfixes et insérer les chemins témoins donne $w'$.
-          Le prétraitement coûte $O(N(N+m))$. Pour chaque lettre, examiner chaque transition de cette lettre et chaque état d'arrivée donne $O(N(N+m))$ comme borne simple.
-          Temps total $O((n+1)N(N+m))$, espace $O(N^2+(n+1)N+m)$ avec reconstruction.
-          Les chemins insérés ont longueur au plus $N-1$, donc la sortie est de taille $O((n+1)N)$.
+          Le prétraitement coûte $cal(O)(N(N+m))$. Pour chaque lettre, examiner chaque transition de cette lettre et chaque état d'arrivée donne $cal(O)(N(N+m))$ comme borne simple.
+          Temps total $cal(O)((n+1)N(N+m))$, espace $cal(O)(N^2+(n+1)N+m)$ avec reconstruction.
+          Les chemins insérés ont longueur au plus $N-1$, donc la sortie est de taille $cal(O)((n+1)N)$.
         ]
 
   #question[

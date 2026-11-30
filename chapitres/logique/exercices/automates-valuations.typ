@@ -51,7 +51,7 @@
   ]
 
   #question[
-    Pour $k ≥ 1$, construire une formule $Φ_k$ de taille $O(k)$ sur les $2k$ variables $x_1, …, x_k, y_1, …, y_k$ telle que tout automate de valuations pour $Φ_k$, dans l'ordre $x_1, …, x_k, y_1, …, y_k$, possède au moins $2^k$ états.
+    Pour $k ≥ 1$, construire une formule $Φ_k$ de taille $cal(O)(k)$ sur les $2k$ variables $x_1, …, x_k, y_1, …, y_k$ telle que tout automate de valuations pour $Φ_k$, dans l'ordre $x_1, …, x_k, y_1, …, y_k$, possède au moins $2^k$ états.
     Peut-on toujours construire un automate de valuations de taille polynomiale en la taille de la formule ?
   ][
     On pose
@@ -64,7 +64,7 @@
   ]
 
   #question[
-    On reprend la formule $Φ_k$ avec l'ordre $x_1, y_1, x_2, y_2, …, x_k, y_k$. Donner une expression régulière du langage des modèles, puis construire un automate déterministe (non nécessairement complet) à $O(k)$ états reconnaissant ce langage. Que peut-on en conclure sur le choix de l'ordre des variables ?
+    On reprend la formule $Φ_k$ avec l'ordre $x_1, y_1, x_2, y_2, …, x_k, y_k$. Donner une expression régulière du langage des modèles, puis construire un automate déterministe (non nécessairement complet) à $cal(O)(k)$ états reconnaissant ce langage. Que peut-on en conclure sur le choix de l'ordre des variables ?
   ][
     Dans l'ordre $x_1, y_1, …, x_k, y_k$, une valuation satisfait $Φ_k$ si et seulement si chaque paire consécutive de bits est $00$ ou $11$. Le langage des modèles est donc décrit par l'expression régulière $(00 | 11)^k$ (concaténation de $k$ copies de $00 | 11$).
 

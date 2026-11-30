@@ -256,7 +256,7 @@
               La correction résulte des deux questions précédentes.
               Chaque sommet est inséré au plus une fois, donc le parcours termine, même en présence de cycles.
 
-              L'initialisation des marques coûte $O(abs(S))$. Le parcours examine chaque sommet et chaque arc au plus une fois, pour un coût total $O(abs(S) + abs(A))$, soit $O(N abs(C))$ avec les majorations précédentes.
+              L'initialisation des marques coûte $cal(O)(abs(S))$. Le parcours examine chaque sommet et chaque arc au plus une fois, pour un coût total $cal(O)(abs(S) + abs(A))$, soit $cal(O)(N abs(C))$ avec les majorations précédentes.
               Cette complexité concerne le parcours après construction du graphe. La construction doit aussi tenir compte du coût des comparaisons de mots.
 
               Pour $C_1$, seul $b$ est accessible et la boucle $b → b$ ne conduit pas à $ε$. Ainsi $C_1$ est un code, bien qu'il ne soit pas préfixe.

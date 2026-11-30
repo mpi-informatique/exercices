@@ -52,7 +52,7 @@
   #question[
     Si l'arbre de $φ$ a $r$ nœuds internes, majorer le nombre de variables nouvelles et le nombre de clauses. Cette construction, appelée _transformation de Tseitin_, donne-t-elle une formule équivalente à $φ$ sur l'ensemble des variables élargi ?
   ][
-    On ajoute $r$ variables et au plus $3r + 1$ clauses, toutes de taille au plus $3$. La taille de $C_φ$ et le temps de construction par parcours de l'arbre sont en $O(abs(φ))$.
+    On ajoute $r$ variables et au plus $3r + 1$ clauses, toutes de taille au plus $3$. La taille de $C_φ$ et le temps de construction par parcours de l'arbre sont en $cal(O)(abs(φ))$.
 
     Les formules ne sont pas équivalentes sur l'ensemble des variables élargi : pour $φ = x ∧ y$, la valuation $v(x) = v(y) = 1$, $v(z_(t_0)) = 0$ satisfait $φ$ mais pas $C_φ$. La transformation préserve uniquement la satisfiabilité, en autorisant un choix convenable des variables auxiliaires.
 

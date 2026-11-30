@@ -211,7 +211,7 @@ Il y a un _blocage_ lorsque $δ(q, a) = ∅$. $δ(q, a)$ est aussi noté $q ⋅ 
   Les mémoires indiquées sont auxiliaires, hors stockage de l'automate et du mot.
 
   1. *BFS.* On calcule les états atteignables après chaque préfixe : $ Q_0 = I, quad Q_(i+1) = δ(Q_i, m_(i+1)). $
-    On accepte si $Q_n ∩ F ≠ ∅$. Deux tableaux de booléens de taille $k$ représentent les ensembles courant et suivant, sans doublons. À chaque étape, on réinitialise le tableau suivant et parcourt les transitions sortant des états courants, en gardant celles étiquetées par la lettre lue. Temps : $O((n+1)(k+p))$ ; mémoire : $O(k)$.
+    On accepte si $Q_n ∩ F ≠ ∅$. Deux tableaux de booléens de taille $k$ représentent les ensembles courant et suivant, sans doublons. À chaque étape, on réinitialise le tableau suivant et parcourt les transitions sortant des états courants, en gardant celles étiquetées par la lettre lue. Temps : $cal(O)((n+1)(k+p))$ ; mémoire : $cal(O)(k)$.
   2. *DFS sans mémoïsation.* Une configuration $(q, i)$ signifie que l'on est dans l'état $q$ après avoir lu $i$ lettres. Depuis chaque état initial, on explore récursivement les configurations $(q', i+1)$ pour $q' ∈ δ(q, m_(i+1))$. Si $i = n$, on teste $q ∈ F$. On accepte dès qu'un appel réussit. Des chemins différents peuvent rejoindre la même configuration et refaire les mêmes calculs, le temps est exponentiel en $n$ pour tester $a^n ∈ LA$ :
   #dessiner-automate(
     (("q_0", (0, 0), true, false), ("q_1", (3, 0), false, false), ("f", (6, 0), false, true)),
@@ -223,8 +223,8 @@ Il y a un _blocage_ lorsque $δ(q, a) = ∅$. $δ(q, a)$ est aussi noté $q ⋅ 
       ("q_1", "f", "b", (:)),
     ),
   )
-  Mémoire : $O(n)$ pour la pile d'appels
-  3. *DFS avec mémoïsation.* On mémorise le résultat booléen de chaque configuration $(q, i)$. Chaque configuration est traitée au plus une fois. Temps : $O((n+1)(k+p))$, mémoire : $O((n+1)k)$.
+  Mémoire : $cal(O)(n)$ pour la pile d'appels
+  3. *DFS avec mémoïsation.* On mémorise le résultat booléen de chaque configuration $(q, i)$. Chaque configuration est traitée au plus une fois. Temps : $cal(O)((n+1)(k+p))$, mémoire : $cal(O)((n+1)k)$.
 ]
 
 = Automate complet

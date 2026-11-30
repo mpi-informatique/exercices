@@ -85,6 +85,18 @@
 /// -> content
 #let liste-a-completer(start: 1, ..items) = enum(start: start, ..items.pos().map(item => [#item #completer()]))
 
+/// Affiche une preuve par double implication avec les flèches $⇒$ et $⇐$ en guise de puces.
+///
+/// - inverser (bool): Si `true`, commence par $⇐$ puis $⇒$.
+/// - aller (content): Première implication ($⇒$, ou $⇐$ si `inverser` vaut `true`).
+/// - retour (content): Seconde implication ($⇐$, ou $⇒$ si `inverser` vaut `true`).
+/// -> content
+#let double-implication(inverser: false, aller, retour) = enum(
+  numbering: n => if (n == 1) != inverser [$⇒$] else [$⇐$],
+  aller,
+  retour,
+)
+
 /// Place un tilde large au-dessus du contenu mathématique, notamment pour le miroir.
 ///
 /// - body (content): Mot, langage ou autre expression à accentuer.

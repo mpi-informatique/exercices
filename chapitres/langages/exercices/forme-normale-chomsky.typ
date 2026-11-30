@@ -59,6 +59,6 @@
       Partant d'une variable, chaque règle binaire augmente de $1$ le nombre de variables, et chaque règle terminale le diminue de $1$.
       Il y a donc $n-1$ règles binaires et $p = 2n-1$.
     ],
-    tp[#underline[Remarque] : L'algorithme CYK permet de tester par programmation dynamique si un mot $m$ est engendré par une grammaire en forme normale de Chomsky, en temps $O(|m|^3)$.],
+    tp[#underline[Remarque] : L'algorithme CYK permet de tester par programmation dynamique si un mot $m$ est engendré par une grammaire en forme normale de Chomsky, en temps $cal(O)(|m|^3)$.],
   ),
 )

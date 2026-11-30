@@ -304,7 +304,7 @@
       bareme: 1.5,
       notation: [Vérifier que la méthode renvoie l'état d'entrée et le nombre de déplacements depuis l'état initial. Le plus petit numéro d'état dans le cycle ne donne ni l'un ni l'autre en général. Un doublon dans le tableau peut provenir d'états inaccessibles et ne suffit pas à déterminer $μ$. Tenir compte du cas $μ=0$.],
     )[
-      À partir de l'état de la première rencontre $q_(k) = q_(2k)$, proposer une méthode pour déterminer $μ$ et l'état d'entrée du cycle $q_(μ)$ en complexité mémoire $O(1)$, sans modifier le tableau de transitions.
+      À partir de l'état de la première rencontre $q_(k) = q_(2k)$, proposer une méthode pour déterminer $μ$ et l'état d'entrée du cycle $q_(μ)$ en complexité mémoire $cal(O)(1)$, sans modifier le tableau de transitions.
     ][
       Replacer la tortue en $q_(0)$ et laisser le lièvre en $q_(k)$. Les faire avancer chacun d'une transition par étape jusqu'à leur rencontre, en comptant les étapes effectuées. Le compteur est initialisé à $0$ et la rencontre est testée avant chaque déplacement.
 
@@ -312,17 +312,17 @@
 
       Pour $i < μ$, la tortue est encore dans le chemin, tandis que le lièvre est dans le cycle puisque $k ≥ μ$. Ils ne peuvent pas être égaux.
       La première rencontre a donc lieu exactement après $μ$ étapes, en $q_(μ)$.
-      Le compteur donne $μ$ et la position commune donne $q_(μ)$, y compris si $μ = 0$. Seuls deux états et un compteur sont conservés : l'espace auxiliaire est $O(1)$.
+      Le compteur donne $μ$ et la position commune donne $q_(μ)$, y compris si $μ = 0$. Seuls deux états et un compteur sont conservés : l'espace auxiliaire est $cal(O)(1)$.
     ]
 
     #question(bareme: 1)[
-      Une fois $q_(μ)$ déterminé, proposer une méthode pour calculer $λ$ en complexité mémoire $O(1)$, sans modifier le tableau de transitions. Démontrer la correction de la méthode proposée.
+      Une fois $q_(μ)$ déterminé, proposer une méthode pour calculer $λ$ en complexité mémoire $cal(O)(1)$, sans modifier le tableau de transitions. Démontrer la correction de la méthode proposée.
     ][
       Immobiliser la tortue en $q_(μ)$ et y placer le lièvre. Faire avancer le lièvre d'au moins une transition, puis poursuivre jusqu'à son premier retour à la tortue, en comptant tous ses déplacements.
 
       Après $j ≥ 1$ déplacements, le lièvre se trouve en $q_(μ + j)$. Il retrouve $q_(μ)$ si et seulement si $j$ est un multiple de $λ$.
       Le plus petit tel entier strictement positif est $λ$.
-      Le compteur donne donc $λ$. Seuls deux états et un compteur sont conservés : l'espace auxiliaire est $O(1)$.
+      Le compteur donne donc $λ$. Seuls deux états et un compteur sont conservés : l'espace auxiliaire est $cal(O)(1)$.
     ]
 
     #question(
@@ -336,24 +336,24 @@
     ][
       #code("forme")
       Les trois boucles terminent d'après les questions précédentes. La première effectue $k - 1$ itérations, où $k ≤ μ + λ$ est l'indice de la première rencontre. La deuxième en effectue exactement $μ$ et la troisième $λ - 1$, le premier déplacement ayant lieu avant la boucle.
-      Le temps total est donc $O(μ + λ)$, donc $O(n)$ puisque $μ + λ ≤ n$.
+      Le temps total est donc $cal(O)(μ + λ)$, donc $cal(O)(n)$ puisque $μ + λ ≤ n$.
 
       L'algorithme ne conserve qu'un nombre constant d'états et de
-      compteurs : son espace auxiliaire est $O(1)$.
+      compteurs : son espace auxiliaire est $cal(O)(1)$.
     ]
 
     #question(
       bareme: 1,
       notation: [Le rang réduit est un nombre de transitions, pas nécessairement un numéro d'état. Exiger le traitement des longueurs avant l'entrée du cycle et la consultation du tableau des états finaux à l'état effectivement atteint. Justifier les complexités à partir du nombre de transitions suivies et de la mémoire auxiliaire. Le tableau des états finaux fait partie de l'entrée.],
     )[
-      Les entiers $(μ, λ)$ ayant été calculés, expliquer comment tester en temps $O(n)$ si $a^p$ est reconnu par l'automate, pour $p ∈ NN$.
+      Les entiers $(μ, λ)$ ayant été calculés, expliquer comment tester en temps $cal(O)(n)$ si $a^p$ est reconnu par l'automate, pour $p ∈ NN$.
       Les états finaux sont indiqués par un tableau de booléens ```ocaml final```, indexé par les états.
       Justifier cette complexité et déterminer la complexité en mémoire, en supposant les opérations arithmétiques de coût constant.
     ][
       Si $p < μ$, poser $j = p$. Sinon, poser $j = μ + ((p - μ) mod λ)$. La périodicité des états donne dans les deux cas $q_(p) = q_(j)$.
       Partir de l'état $0$, suivre $j$ transitions à l'aide de ```ocaml delta```, puis consulter ```ocaml final``` à l'indice obtenu.
 
-      On a $0 ≤ j < μ + λ$, donc au plus $μ + λ - 1$ transitions sont effectuées. Le temps est $O(μ + λ)$, donc $O(n)$, et l'espace auxiliaire est $O(1)$.
+      On a $0 ≤ j < μ + λ$, donc au plus $μ + λ - 1$ transitions sont effectuées. Le temps est $cal(O)(μ + λ)$, donc $cal(O)(n)$, et l'espace auxiliaire est $cal(O)(1)$.
       Ces coûts ne comprennent pas le calcul préalable de $(μ, λ)$, qui a les mêmes bornes.
     ]
   ]

@@ -39,7 +39,7 @@
           Rejeter le mot vide. Pour chaque $1≤d≤floor(abs(w)/2)$ qui divise $abs(w)$, tester $w_i=w_(i+d)$ pour $1≤i≤abs(w)-d$.
           Si un test réussit, $w$ est la puissance d'exposant $abs(w)/d$ de son préfixe de taille $d$ : le rejeter. Sinon, l'accepter.
           Toute puissance non triviale possède une telle taille de bloc, ce qui prouve la correction.
-          Au plus $abs(w)$ tests de divisibilité et $abs(w)$ comparaisons par candidat donnent $O(abs(w)^2)$ en temps et $O(1)$ en espace auxiliaire, sans copier les facteurs.
+          Au plus $abs(w)$ tests de divisibilité et $abs(w)$ comparaisons par candidat donnent $cal(O)(abs(w)^2)$ en temps et $cal(O)(1)$ en espace auxiliaire, sans copier les facteurs.
         ]
 
   #question[
@@ -68,7 +68,7 @@
           La condition équivaut à ce que tout état accessible soit coaccessible.
           En effet, un mot $u$ atteint un unique état $q$ ; un prolongement $v$ est accepté exactement lorsqu'il mène de $q$ à un état final.
           Marquer les états accessibles depuis l'état initial, puis les coaccessibles depuis les états finaux dans le graphe renversé, et vérifier l'inclusion.
-          Avec $N$ états et $m$ transitions, chaque parcours et la construction du graphe renversé prennent $O(N+m)$ en temps et en espace.
+          Avec $N$ états et $m$ transitions, chaque parcours et la construction du graphe renversé prennent $cal(O)(N+m)$ en temps et en espace.
           Ici $m=N abs(Σ)$ ; il faut compter les transitions, et pas seulement la taille de l'alphabet.
         ]
 

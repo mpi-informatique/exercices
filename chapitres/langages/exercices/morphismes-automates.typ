@@ -107,7 +107,7 @@
           Pour chaque lettre $x$, poser $r=δ_A(q,x)$ et $r'=δ_(A')(f(q),x)$.
           Si $f(r)$ n'est pas défini, lui affecter $r'$ et ajouter $r$ à la file ; sinon vérifier $f(r)=r'$.
           Toute contradiction exclut un morphisme, puisque la valeur sur un état accessible est imposée par un mot qui l'atteint. Sans contradiction, toutes les conditions ont été vérifiées sur tous les états : le tableau est un morphisme.
-          Avec $N=abs(Q_A)$, $N'=abs(Q_(A'))$ et $k=abs(Σ)=2$, le parcours coûte $O(k N)$, et la lecture des deux automates $O(k(N+N'))$ ; espace auxiliaire $O(N)$.
+          Avec $N=abs(Q_A)$, $N'=abs(Q_(A'))$ et $k=abs(Σ)=2$, le parcours coûte $cal(O)(k N)$, et la lecture des deux automates $cal(O)(k(N+N'))$ ; espace auxiliaire $cal(O)(N)$.
           Sans accessibilité de $A$, ce parcours ne vérifierait pas ses états inaccessibles, comme le montre $A_3$.
         ]
 
@@ -155,8 +155,8 @@
           Pour chaque $q∈Q_B$, unir $q$ au représentant de sa fibre pour $f$, puis à celui de sa fibre pour $g$, lorsqu'ils existent ; sinon initialiser ces représentants.
           Les unions engendrent exactement les chaînes définissant $≡$ : les ensembles obtenus sont donc les classes cherchées.
           Posons $N=abs(Q_B)$. Les surjectivités de la question 4 donnent $abs(Q_A),abs(Q_(A'))≤N$.
-          Il y a $O(N)$ opérations. Avec des arbres unis par taille sans compression, chaque profondeur est au plus $log_2 N$ : chaque augmentation de profondeur double la taille de la composante.
-          D'où $O(N log(N+1))$ en temps et $O(N)$ en espace, collecte des classes comprise.
+          Il y a $cal(O)(N)$ opérations. Avec des arbres unis par taille sans compression, chaque profondeur est au plus $log_2 N$ : chaque augmentation de profondeur double la taille de la composante.
+          D'où $cal(O)(N log(N+1))$ en temps et $cal(O)(N)$ en espace, collecte des classes comprise.
         ]
 
   #question[

@@ -4,8 +4,8 @@
   nombre-questions, partie, question, sujet-colle, texte-concours, titre-concours, titre-exercice, verifier-bareme,
 )
 #import "lib/document.typ": (
-  PP, auteur-par-defaut, completer, document-pedagogique, hp, lien, liste-a-completer, paragraphe, pb, sep,
-  substituer, tableau, telecharger, texte-duree, tp, widetilde,
+  PP, auteur-par-defaut, completer, document-pedagogique, double-implication, hp, lien, liste-a-completer, paragraphe,
+  pb, sep, substituer, tableau, telecharger, texte-duree, tp, widetilde,
 )
 #import "lib/blocs.typ": bloc-solution, coeur-en-marge, epaisseur-trait, marge
 #import "lib/meta.typ" as meta

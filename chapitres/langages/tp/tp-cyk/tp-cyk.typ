@@ -55,9 +55,9 @@
             + *Renvoyer* $t[n][0][0]$.
           ]
           Notons $r_1$ et $r_2$ les nombres de règles terminales et binaires.
-          L'initialisation coûte $O(n^2 k + n r_1)$ pour $n ≥ 1$.
-          Les boucles de récurrence effectuent $r_2 sum_(l = 2)^n (n - l + 1)(l - 1) = O(r_2 n^3)$ opérations.
-          La complexité totale est donc $O(n^2 k + n r_1 + r_2 n^3)$ en temps et $O(n^2 k)$ en espace.
+          L'initialisation coûte $cal(O)(n^2 k + n r_1)$ pour $n ≥ 1$.
+          Les boucles de récurrence effectuent $r_2 sum_(l = 2)^n (n - l + 1)(l - 1) = cal(O)(r_2 n^3)$ opérations.
+          La complexité totale est donc $cal(O)(n^2 k + n r_1 + r_2 n^3)$ en temps et $cal(O)(n^2 k)$ en espace.
         ]
 
   = Implémentation

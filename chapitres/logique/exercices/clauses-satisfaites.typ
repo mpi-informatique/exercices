@@ -45,7 +45,7 @@
 
     Par récurrence, la suite des espérances est croissante : à l'issue des $n$ choix, toutes les variables sont fixées, donc $S_φ (a_1, …, a_n) = E(a_1, …, a_n) ≥ E() = 7m / 8$, d'où $S_φ (a_1, …, a_n) ≥ ceil(7m / 8)$ puisque ce nombre est entier.
 
-    Pour calculer $E(a_1, …, a_k)$, on somme par linéarité les contributions de chacune des $m$ clauses : $1$ si la clause est déjà satisfaite, $0$ si tous ses littéraux sont déjà faux, et $1 - 2^(-r)$ s'il reste $r$ littéraux non fixés et que les autres sont faux. Chaque étape examine $m$ clauses de trois littéraux, soit un coût total en $O(n m)$ (et comme $r ≤ 3$, multiplier par $8$ permet d'effectuer tous les calculs en arithmétique entière exacte).
+    Pour calculer $E(a_1, …, a_k)$, on somme par linéarité les contributions de chacune des $m$ clauses : $1$ si la clause est déjà satisfaite, $0$ si tous ses littéraux sont déjà faux, et $1 - 2^(-r)$ s'il reste $r$ littéraux non fixés et que les autres sont faux. Chaque étape examine $m$ clauses de trois littéraux, soit un coût total en $cal(O)(n m)$ (et comme $r ≤ 3$, multiplier par $8$ permet d'effectuer tous les calculs en arithmétique entière exacte).
 
     _Remarque._ Cette méthode (dite des espérances conditionnelles) donne un algorithme déterministe d'approximation de facteur $7 / 8$ pour le problème d'optimisation MAX-3-SAT.
   ]

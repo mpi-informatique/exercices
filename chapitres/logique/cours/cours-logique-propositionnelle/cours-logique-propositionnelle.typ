@@ -544,7 +544,7 @@ On peut alors faire l'analogie entre formules et réels : $a(b + c) = a b + a c$
   $ ⊤ ↔ ψ ≡ ψ, quad ⊥ ↔ ψ ≡ ¬ ψ, $
   ainsi que les identités symétriques pour $↔$.
 
-  Un parcours postfixe de l'arbre traite chaque nœud une seule fois, en temps constant par nœud, en réutilisant les sous-arbres conservés. Le coût total est donc $O(|φ|)$.
+  Un parcours postfixe de l'arbre traite chaque nœud une seule fois, en temps constant par nœud, en réutilisant les sous-arbres conservés. Le coût total est donc $cal(O)(|φ|)$.
 ]
 
 // #theoreme[Décomposition de Shannon][
@@ -595,5 +595,5 @@ On peut alors faire l'analogie entre formules et réels : $a(b + c) = a b + a c$
 #slides-only[== Complexité de Quine]
 #underline[Complexité] : #completer()
 #solution[
-  l'arbre a une hauteur au plus $n$ et au plus $2^(n + 1) - 1$ nœuds. Avec une simplification, une substitution et un choix de variable en $O(|φ|)$ par nœud, le coût est $O(2^n |φ|)$. Les simplifications peuvent arrêter l'exploration bien plus tôt.
+  l'arbre a une hauteur au plus $n$ et au plus $2^(n + 1) - 1$ nœuds. Avec une simplification, une substitution et un choix de variable en $cal(O)(|φ|)$ par nœud, le coût est $cal(O)(2^n |φ|)$. Les simplifications peuvent arrêter l'exploration bien plus tôt.
 ]

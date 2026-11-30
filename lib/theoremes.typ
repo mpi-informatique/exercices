@@ -193,7 +193,7 @@
           inset: (left: 0.8em, right: 0.5em, y: 0.4em),
           {
             set text(style: "normal", weight: "regular")
-            block(below: 0.4em, titre-annote)
+            block(below: 0.7em, titre-annote)
             body
           },
         ),

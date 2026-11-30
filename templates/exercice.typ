@@ -17,11 +17,11 @@
 
   #question[Proposer un algorithme qui détecte un cycle dans $G$.][Effectuer un parcours en profondeur avec trois couleurs.
           Une arête vers un sommet gris révèle un cycle.
-          La complexité est $O(abs(S) + abs(A))$ avec des listes d'adjacence.]
+          La complexité est $cal(O)(abs(S) + abs(A))$ avec des listes d'adjacence.]
 
   On suppose désormais que le graphe est représenté par des listes d'adjacence.
 
-  #question[Quel est l'espace auxiliaire utilisé par cet algorithme ?][Les couleurs et la pile du parcours occupent $O(abs(S))$ cases.]
+  #question[Quel est l'espace auxiliaire utilisé par cet algorithme ?][Les couleurs et la pile du parcours occupent $cal(O)(abs(S))$ cases.]
 
   Préciser toujours si le stockage du graphe est compté dans l'espace annoncé.
 ]

@@ -84,12 +84,12 @@
 
           Chaque fonction est traitée une seule fois : le parcours termine après au plus $N≤n^n$ itérations.
 
-          Chaque composition coûte $O(n)$ et la recherche de son tableau dans la liste coûte $O(n N)$.
-          Au plus $k N$ compositions sont examinées, soit $O(k n N^2)$ en temps et $O(n N+k n)$ en espace, donc au pire $O(k n^(2n+1))$ en temps.
+          Chaque composition coûte $cal(O)(n)$ et la recherche de son tableau dans la liste coûte $cal(O)(n N)$.
+          Au plus $k N$ compositions sont examinées, soit $cal(O)(k n N^2)$ en temps et $cal(O)(n N+k n)$ en espace, donc au pire $cal(O)(k n^(2n+1))$ en temps.
 
-          c) Énumérer les $n^n$ tableaux et appliquer ce test à chacun donne la borne $O(k n^(3n+1))$ en temps, avec réutilisation de l'espace de travail. C'est une méthode volontairement naïve ; l'alphabet est fixé pour exprimer la borne en fonction de $n$ seul.
+          c) Énumérer les $n^n$ tableaux et appliquer ce test à chacun donne la borne $cal(O)(k n^(3n+1))$ en temps, avec réutilisation de l'espace de travail. C'est une méthode volontairement naïve ; l'alphabet est fixé pour exprimer la borne en fonction de $n$ seul.
 
-          d) Une exploration complète de b), poursuivie jusqu'à ce que la file soit vide, énumère directement les $N$ fonctions : $O(k n N^2)$ en temps et $O(n N+k n)$ en espace, polynomiaux dans les paramètres demandés.
+          d) Une exploration complète de b), poursuivie jusqu'à ce que la file soit vide, énumère directement les $N$ fonctions : $cal(O)(k n N^2)$ en temps et $cal(O)(n N+k n)$ en espace, polynomiaux dans les paramètres demandés.
           On peut accélérer la détection des doublons par une table de hachage de tableaux, à condition d'avoir aucun coût de hachage constant pour une fonction entière.
 
           e) Noter $M$ le monoïde des transitions et $L=cal(L)(cal(A))$.
@@ -149,10 +149,10 @@
 
           b) Le mot $m$ est accepté si et seulement si $R_m∩(I×F)≠∅$. Cette condition ne dépend que de $R_m$, donc le morphisme $m↦R_m$ reconnaît le langage.
 
-          c) Représenter une relation par sa matrice booléenne $n×n$. La composition se calcule par trois boucles en $O(n^3)$.
+          c) Représenter une relation par sa matrice booléenne $n×n$. La composition se calcule par trois boucles en $cal(O)(n^3)$.
           Saturer depuis la diagonale par composition à droite avec chaque $R_a$.
-          S'il y a $N_R≤2^(n^2)$ relations atteignables, une recherche des doublons dans une liste coûte $O(N_R n^2)$ par candidate.
-          Le temps est donc $O(k N_R(n^3+N_R n^2))$ et l'espace $O((N_R+k)n^2)$.
+          S'il y a $N_R≤2^(n^2)$ relations atteignables, une recherche des doublons dans une liste coûte $cal(O)(N_R n^2)$ par candidate.
+          Le temps est donc $cal(O)(k N_R(n^3+N_R n^2))$ et l'espace $cal(O)((N_R+k)n^2)$.
           La terminaison et l'exhaustivité se prouvent comme pour les transformations.
         ]
 

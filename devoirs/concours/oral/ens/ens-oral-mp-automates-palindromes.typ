@@ -68,8 +68,8 @@
 
           Posons $N=abs(Q)$ et $m_a$ le nombre de transitions de $A$ étiquetées $a$.
           Le produit a $N^2$ états et $M=∑_(a∈Σ)m_a^2$ transitions, construites en appariant les transitions de même lettre.
-          Construction et parcours coûtent $O(N^2+M)$ en temps et en espace, donc $O((N+abs(δ))^2)$.
-          Pour un automate déterministe, $m_a≤N$, d'où $O((1+abs(Σ))N^2)$.
+          Construction et parcours coûtent $cal(O)(N^2+M)$ en temps et en espace, donc $cal(O)((N+abs(δ))^2)$.
+          Pour un automate déterministe, $m_a≤N$, d'où $cal(O)((1+abs(Σ))N^2)$.
         ]
 
   #question[
@@ -81,8 +81,8 @@
           La somme porte sur les transitions, y compris lorsque plusieurs lettres mènent au même état.
           Le résultat est $∑_(s∈I×F)c(s)$, en ne conservant que les états utiles.
           L'unicité des chemins acceptants justifie que ce compte de chemins soit un compte de mots.
-          Il y a $O(N^2+M)$ opérations arithmétiques et autant de mémoire structurelle.
-          En coût binaire, si les compteurs ont au plus $b$ bits, les additions coûtent $O(b)$ et les compteurs $O(N^2 b)$ bits ; on peut prendre $b=O(1+N^2 log(1+abs(Σ)))$, puisque les mots acceptés ont une taille inférieure à $N^2$.
+          Il y a $cal(O)(N^2+M)$ opérations arithmétiques et autant de mémoire structurelle.
+          En coût binaire, si les compteurs ont au plus $b$ bits, les additions coûtent $cal(O)(b)$ et les compteurs $cal(O)(N^2 b)$ bits ; on peut prendre $b=cal(O)(1+N^2 log(1+abs(Σ)))$, puisque les mots acceptés ont une taille inférieure à $N^2$.
         ]
 
   #question[

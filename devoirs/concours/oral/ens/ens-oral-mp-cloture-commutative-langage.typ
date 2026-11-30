@@ -81,13 +81,13 @@
           Représenter $L$ par un automate sans transitions $ε$ et l'émonder.
           Il n'est pas $a$-borné si et seulement si une transition sur $a$ appartient à un cycle : on peut alors répéter ce cycle sur un chemin acceptant.
           Sinon, aucune transition sur $a$ ne peut se répéter sur un tel chemin, ce qui borne leur nombre.
-          Calculer les composantes fortement connexes par Kosaraju, puis chercher une transition sur $a$ interne à une composante, en $O(N+m)$ en temps et en espace.
+          Calculer les composantes fortement connexes par Kosaraju, puis chercher une transition sur $a$ interne à une composante, en $cal(O)(N+m)$ en temps et en espace.
 
           Dans le graphe acyclique des composantes, marquer par $a$ les composantes contenant un cycle avec $a$, et de même pour $b$.
           Le langage n'est pas $a b$-borné exactement lorsqu'un chemin visite une composante marquée $a$ et une composante marquée $b$, éventuellement la même.
           Le sens direct du critère vient de la répétition des deux cycles.
           Réciproquement, sur un chemin de composantes sans ces deux types, l'une des deux lettres n'étiquette aucune transition interne ; elle apparaît donc au plus $N-1$ fois entre composantes. Cette borne est uniforme.
-          Deux propagations d'accessibilité, depuis toutes les composantes marquées $a$ puis depuis celles marquées $b$, testent le critère en $O(N+m)$.
+          Deux propagations d'accessibilité, depuis toutes les composantes marquées $a$ puis depuis celles marquées $b$, testent le critère en $cal(O)(N+m)$.
           Un automate vide après émondage est borné dans les deux sens.
         ]
 

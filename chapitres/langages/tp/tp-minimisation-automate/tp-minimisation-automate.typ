@@ -204,10 +204,10 @@
   ]
 
   #question[
-    *Pour aller plus loin.* Estimer le coût d'un raffinement puis celui de l'algorithme complet, en supposant que chaque accès à la table de hachage coûte $O(p)$, comparaisons de signatures comprises.
+    *Pour aller plus loin.* Estimer le coût d'un raffinement puis celui de l'algorithme complet, en supposant que chaque accès à la table de hachage coûte $cal(O)(p)$, comparaisons de signatures comprises.
 
   ][
-    Sous cette hypothèse, un raffinement coûte $O(n p)$ et il y a au plus $n$ raffinements, d'où un coût total en $O(p n^2)$. Il ne s'agit pas d'une garantie dans le pire cas pour `Hashtbl`, dont les performances dépendent des collisions. L'initialisation et la construction du quotient sont également couvertes par cette borne.
+    Sous cette hypothèse, un raffinement coûte $cal(O)(n p)$ et il y a au plus $n$ raffinements, d'où un coût total en $cal(O)(p n^2)$. Il ne s'agit pas d'une garantie dans le pire cas pour `Hashtbl`, dont les performances dépendent des collisions. L'initialisation et la construction du quotient sont également couvertes par cette borne.
   ]
 
   Pour traiter un automate qui n'est pas accessible, supprimer d'abord ses états inaccessibles. Conserver en revanche les états accessibles depuis lesquels aucun état final n'est atteignable : les supprimer pourrait rendre l'automate incomplet.

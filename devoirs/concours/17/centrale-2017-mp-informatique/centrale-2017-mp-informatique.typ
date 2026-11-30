@@ -187,7 +187,7 @@
     #align(center)[Figure 1 : la machine $M_0$.]
     On pourra observer que les mots $11$ et $10$ sont tous les deux synchronisants pour la machine $M_0$.
 
-    Dans tout le sujet, si une question demande la complexité d'un programme ou d'un algorithme, on attend une complexité temporelle exprimée en $O(…)$.
+    Dans tout le sujet, si une question demande la complexité d'un programme ou d'un algorithme, on attend une complexité temporelle exprimée en $cal(O)(…)$.
   ]
 
   #partie(
@@ -296,7 +296,7 @@
                 val retire : 'a file -> 'a
                 ```][#code("retire")]
 
-    #question(jury: [```ocaml Array.length``` coûte $O(1)$, contrairement à la longueur d'une liste.])[Quelle est la complexité de ces fonctions ?][Les deux fonctions effectuent un nombre constant d'accès au tableau, de tests et d'opérations arithmétiques : leur complexité est $O(1)$.]
+    #question(jury: [```ocaml Array.length``` coûte $cal(O)(1)$, contrairement à la longueur d'une liste.])[Quelle est la complexité de ces fonctions ?][Les deux fonctions effectuent un nombre constant d'accès au tableau, de tests et d'opérations arithmétiques : leur complexité est $cal(O)(1)$.]
 
     On considère l'algorithme 1 suivant s'appliquant à un graphe d'automate $G=(S,A)$ et à un ensemble de sommets $X$ (on note $n=abs(S)$ et $∞$, « vide » et « rien » des valeurs particulières).
     #block(inset: 8pt, stroke: 0.4pt)[
@@ -324,7 +324,7 @@
 
     #question(jury: [Identifier un parcours en largeur ne remplace pas sa justification.])[Justifier que l'algorithme 1 termine toujours.][Un sommet est ajouté à la file seulement quand sa distance vaut $∞$, puis sa distance devient finie et ne change plus. Chaque sommet est donc ajouté au plus une fois. Chaque tour retire un sommet de la file : il y a au plus $abs(S)$ tours.]
 
-    #question[Donner la complexité de cet algorithme en fonction de $abs(S)$ et $abs(A)$. Justifier la réponse.][L'initialisation coûte $O(abs(S))$ et la première boucle $O(abs(X))$, avec $abs(X) ≤ abs(S)$. Chaque sommet est retiré au plus une fois, et sa liste d'arcs sortants est parcourue une fois. Chaque arc traité demande un temps constant. La complexité totale est $O(abs(S)+abs(A))$.]
+    #question[Donner la complexité de cet algorithme en fonction de $abs(S)$ et $abs(A)$. Justifier la réponse.][L'initialisation coûte $cal(O)(abs(S))$ et la première boucle $cal(O)(abs(X))$, avec $abs(X) ≤ abs(S)$. Chaque sommet est retiré au plus une fois, et sa liste d'arcs sortants est parcourue une fois. Chaque arc traité demande un temps constant. La complexité totale est $cal(O)(abs(S)+abs(A))$.]
 
     #question[Justifier qu'au début de chaque passage dans la boucle « tant que $F$ n'est pas vide », si $F$ contient dans l'ordre les sommets $s_1,s_2,…,s_r$, alors $D[s_1] ≤ D[s_2] ≤ … ≤ D[s_r]$ et $D[s_r]-D[s_1] ≤ 1$.][Au départ, tous les sommets en file ont distance $0$.
                 Supposons la propriété vraie et posons $d=D[s_1]$. Après avoir retiré $s_1$, les sommets restants ont des distances croissantes, comprises entre $d$ et $d+1$. Les nouveaux sommets sont ajoutés en fin de file avec distance $d+1$ : l'ordre et l'écart maximal sont conservés.

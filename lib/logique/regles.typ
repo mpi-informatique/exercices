@@ -4,7 +4,7 @@
 #import "@preview/curryst:0.6.0": prooftree, rule
 
 /// Notation de l'arithmétique de Peano.
-#let PA = $upright("PA")$
+#let PA = $"PA"$
 
 /// Affiche un séquent et le lie au prouveur interactif.
 /// Exemple : `sequent(($A → B, A$, $B$))`.

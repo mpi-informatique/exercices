@@ -113,7 +113,7 @@
     Préciser la complexité de chaque opération.
   ][
     #code-extrait(corrige, ("dict", "creer_dictionnaire", "trouver", "inserer"))
-    La création est en $O(1)$. Les opérations `trouver` et `inserer` sont en $O(h)$ où $h$ est la hauteur de l'arbre, donc en $O(n)$ au pire sans équilibrage (avec $n$ le nombre d'éléments).
+    La création est en $cal(O)(1)$. Les opérations `trouver` et `inserer` sont en $cal(O)(h)$ où $h$ est la hauteur de l'arbre, donc en $cal(O)(n)$ au pire sans équilibrage (avec $n$ le nombre d'éléments).
   ]
 
   #code-extrait(squelette, "test_dict")

@@ -57,9 +57,9 @@
           ```
 
           Les tests du « tant que » sont évalués de gauche à droite, avec court-circuit.
-          Pour $1 <= ell <= n$, le temps au pire est $O(1 + m + m (n - ell + 1) ell)$, donc $O(n m ell)$ si $m >= 1$.
-          L'espace auxiliaire est $O(1)$ : seuls des indices sont conservés, sans compter les entrées.
-          Si $ell > n$, le temps est $O(1 + m)$.
+          Pour $1 <= ell <= n$, le temps au pire est $cal(O)(1 + m + m (n - ell + 1) ell)$, donc $cal(O)(n m ell)$ si $m >= 1$.
+          L'espace auxiliaire est $cal(O)(1)$ : seuls des indices sont conservés, sans compter les entrées.
+          Si $ell > n$, le temps est $cal(O)(1 + m)$.
           L'ensemble vide est toujours évité ; si $epsilon in S$, aucun mot ne l'évite.
         ]
 
@@ -129,14 +129,14 @@
           Il suffit donc d'énumérer les $r^N$ mots de taille *exactement* $N$ et de les tester avec l'algorithme de la question 2.
           Un seul témoin évitant suffit pour répondre « évitable ».
 
-          Le coût au pire est $O(r^N N L)$ en temps et $O(N)$ en espace auxiliaire, en générant un seul mot à la fois.
+          Le coût au pire est $cal(O)(r^N N L)$ en temps et $cal(O)(N)$ en espace auxiliaire, en générant un seul mot à la fois.
           Pour $r >= 2$ fixé, cette borne en temps est doublement exponentielle en $k$.
           Le stockage des entrées est exclu.
 
           *Amélioration.* On peut construire directement le graphe précédent et y
           chercher un cycle par parcours en profondeur.
-          Il possède au plus $r^k$ sommets et $r^(k+1)$ arêtes ; une fois le graphe construit, ce parcours coûte $O(r^k + r^(k+1))$.
-          Il faut aussi compter la construction, notamment les tests d'évitement des sommets, qui coûtent $O(r^k k L)$ avec la méthode naïve.
+          Il possède au plus $r^k$ sommets et $r^(k+1)$ arêtes ; une fois le graphe construit, ce parcours coûte $cal(O)(r^k + r^(k+1))$.
+          Il faut aussi compter la construction, notamment les tests d'évitement des sommets, qui coûtent $cal(O)(r^k k L)$ avec la méthode naïve.
         ]
 
   #question[
