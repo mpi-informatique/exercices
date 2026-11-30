@@ -371,16 +371,16 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
 
 == Compléments
 
-#taille-presentation(18pt)[
-  #exercice()[Théorèmes de Church–Turing et d'incomplétude de Gödel][
+#exercice()[Théorèmes de Church–Turing et d'incomplétude de Gödel][
+  #taille-presentation(18pt)[
     On admet qu'à toute machine de Turing $M$ et toute entrée $x$, on peut associer algorithmiquement une formule close $φ_(M, x)$ du premier ordre exprimant que $M(x)$ termine (en codant l'état initial, les transitions et l'atteinte d'un état d'arrêt), de sorte que $M(x)$ termine si et seulement si $⊢ φ_(M, x)$.
     + _Théorème de Church–Turing_. Montrer qu'en logique du premier ordre, @pb-preuve et @pb-consequence sont indécidables, et que $overline(#[@pb-preuve])$ n'est pas semi-décidable.
     + _Premier théorème d'incomplétude de Gödel_. Soit $T$ une théorie cohérente contenant l'arithmétique de Peano et dont l'ensemble des axiomes est décidable, dans laquelle on peut construire $φ_(M, x)$. \
       Montrer qu'il existe une formule close $A$ telle que $⊬_T A$ et $⊬_T ¬ A$.
-  ][
-    + La fonction calculable $(M, x) ⟼ (∅, φ_(M, x))$ vérifie : $M(x)$ termine si et seulement si $∅ ⊢ φ_(M, x)$. Elle réalise donc $#[@pb-arret] ≤_m #[@pb-preuve]$, d'où l'indécidabilité de @pb-preuve (et de @pb-consequence, qui lui est équivalent par complétude). Comme @pb-preuve est semi-décidable, $overline(#[@pb-preuve])$ ne l'est pas d'après l'@ex-complementaire[!].
-    + Supposons par l'absurde que pour toute formule close $A$, on ait $⊢_T A$ ou $⊢_T ¬ A$. Comme l'ensemble des axiomes de $T$ est décidable, un vérifieur peut contrôler un arbre de preuve dans $T$ : le problème « $⊢_T A$ ? » est donc semi-décidable d'après @thm-certificat. Par cohérence de $T$, on a alors $⊬_T A <==> thin ⊢_T ¬ A$ pour toute formule close $A$, si bien que le problème complémentaire est aussi semi-décidable (on applique le semi-décideur à $¬ A$). D'après l'@ex-complementaire[!], la démontrabilité dans $T$ serait décidable. Or la fonction calculable $(M, x) ⟼ φ_(M, x)$ réduit @pb-arret à ce problème, qui est donc indécidable : contradiction.
   ]
+][
+  + La fonction calculable $(M, x) ⟼ (∅, φ_(M, x))$ vérifie : $M(x)$ termine si et seulement si $∅ ⊢ φ_(M, x)$. Elle réalise donc $#[@pb-arret] ≤_m #[@pb-preuve]$, d'où l'indécidabilité de @pb-preuve (et de @pb-consequence, qui lui est équivalent par complétude). Comme @pb-preuve est semi-décidable, $overline(#[@pb-preuve])$ ne l'est pas d'après l'@ex-complementaire[!].
+  + Supposons par l'absurde que pour toute formule close $A$, on ait $⊢_T A$ ou $⊢_T ¬ A$. Comme l'ensemble des axiomes de $T$ est décidable, un vérifieur peut contrôler un arbre de preuve dans $T$ : le problème « $⊢_T A$ ? » est donc semi-décidable d'après @thm-certificat. Par cohérence de $T$, on a alors $⊬_T A <==> thin ⊢_T ¬ A$ pour toute formule close $A$, si bien que le problème complémentaire est aussi semi-décidable (on applique le semi-décideur à $¬ A$). D'après l'@ex-complementaire[!], la démontrabilité dans $T$ serait décidable. Or la fonction calculable $(M, x) ⟼ φ_(M, x)$ réduit @pb-arret à ce problème, qui est donc indécidable : contradiction.
 ]
 
 #slide()
@@ -405,10 +405,11 @@ Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$
 Certains problèmes indécidables ne parlent pas de programmes :
 #theoreme(hp: true)[Problème de correspondance de Post (admis)][
   #colonnes-cours(
+    empiler-presentation: false,
     columns: (auto, 1fr),
     [Le problème @pb-pcp est indécidable.],
     [
-      #probleme[PCP][
+      #probleme(pause: false)[PCP][
         - Instance : couples de mots $(u_1, v_1), …, (u_n, v_n)$ sur un alphabet $Σ$.
         - Question : existe-t-il $i_1, …, i_m$ ($m ≥ 1$) tels que $u_(i_1) … u_(i_m) = v_(i_1) … v_(i_m)$ ?
       ] <pb-pcp>
