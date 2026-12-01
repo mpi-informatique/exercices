@@ -45,18 +45,20 @@ Toute instance $x$ (entier, graphe, formule, programme…) peut être _encodée_
   Un _programme_ est l'implémentation d'un algorithme dans un langage de programmation (OCaml, C...), encodée comme un mot fini appelé _code source_.
 ]
 
+#let definition-machine-turing(hp: false) = definition(hp: hp)[Machine de Turing (MT)][
+  Une _machine de Turing_ est un $8$-uplet $M = (Q, Σ, Γ, □, q_0, q_"oui", q_"non", δ)$ où :
+  - $Q$ est un ensemble fini d'états, contenant un état initial $q_0$ et deux états d'arrêt distincts $q_"oui"$ et $q_"non"$
+  - $Σ$ (alphabet d'entrée) et $Γ$ (alphabet du ruban) sont finis avec $Σ ⊂ Γ$ et $□ ∈ Γ ∖ Σ$ (symbole _blanc_)
+  - $δ : Q × Γ ⟶ Q × Γ × {-1, +1}$ (déterministe) ou $δ : Q × Γ ⟶ cal(P)(Q × Γ × {-1, +1})$ (non-déterministe)
+  En l'état $q$ avec $a ∈ Γ$ en case $i$, $M$ applique $(q', b, μ) = δ(q, a)$ (ou choisit $(q', b, μ) ∈ δ(q, a)$), écrit $b$ en case $i$, passe en $i + μ$ et en l'état $q'$. Le calcul s'arrête dès que $q_"oui"$ (acceptation) ou $q_"non"$ (rejet) est atteint.\
+  Le _langage reconnu_ par $M$ est $cal(L)(M) = {m ∈ Σ^* ∣ M$ accepte $m}$.
+]
+
 #slide()
 #taille-presentation(17pt)[
   On peut formaliser la notion d'algorithme par une machine de Turing (MT) munie d'un ruban infini de cases (contenant l'entrée complétée par des blancs $□$) et d'une tête de lecture/écriture guidée par un état interne :
   #v(-.5em)
-  #definition(hp: true)[Machine de Turing (MT)][
-    Une _machine de Turing_ est un $8$-uplet $M = (Q, Σ, Γ, □, q_0, q_"oui", q_"non", δ)$ où :
-    - $Q$ est un ensemble fini d'états, contenant un état initial $q_0$ et deux états d'arrêt distincts $q_"oui"$ et $q_"non"$
-    - $Σ$ (alphabet d'entrée) et $Γ$ (alphabet du ruban) sont finis avec $Σ ⊂ Γ$ et $□ ∈ Γ ∖ Σ$
-    - $δ : Q × Γ ⟶ Q × Γ × {-1, +1}$ (déterministe) ou $δ : Q × Γ ⟶ cal(P)(Q × Γ × {-1, +1})$ (non-déterministe)
-    Dans la configuration $(q, i)$ avec $a ∈ Γ$ en case $i$, $M$ choisit $(q', b, d) ∈ δ(q, a)$, écrit $b$ en case $i$, se déplace en $i + d$ et passe en l'état $q'$. Le calcul s'arrête dès que $q_"oui"$ (acceptation) ou $q_"non"$ (rejet) est atteint.\
-    Le _langage reconnu_ par $M$ est $cal(L)(M) = {m ∈ Σ^* ∣ M$ accepte $m}$.
-  ]
+  #definition-machine-turing(hp: true)
 ]
 
 La _thèse de Church-Turing_ affirme que tout modèle de calcul raisonnable (OCaml, C, MT, grammaire contextuelle, $λ$-calcul…) définit les mêmes fonctions calculables et les mêmes problèmes décidables.
@@ -154,6 +156,11 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 - On dit que $V$ est un _vérifieur_ et $c$ un _certificat_ (preuve) de l'appartenance de $x$ à $I^+$.
 - Un problème est donc semi-décidable s'il est possible de vérifier qu'une instance est positive à l'aide d'un certificat.
 
+#let probleme-preuve(contexte: $Γ$, pause: false) = probleme(pause: pause)[PREUVE][
+  - Instance : un ensemble fini $#contexte$ de formules et une formule $φ$.
+  - Question : $#contexte ⊢ φ$ est-il prouvable ?
+]
+
 #slide()
 #taille-presentation(18pt)[
   #exercice(pause: false)[Décidabilité de @pb-preuve et @pb-consequence][
@@ -161,10 +168,7 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
       align: top,
       empiler-presentation: false,
       [
-        #probleme(pause: false)[PREUVE][
-          - Instance : ensemble fini $Γ$ de formules, formule $φ$.
-          - Question : $Γ ⊢ φ$ est-il prouvable ?
-        ] <pb-preuve>
+        #probleme-preuve() <pb-preuve>
       ],
       [
         #probleme(pause: false)[CONSEQUENCE][
@@ -198,10 +202,12 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 
 == Problème de l'arrêt
 
-#probleme[ARRET][
+#let probleme-arret = probleme[ARRET][
   - Instance : le code source $f$ d'un programme et une entrée $x$ pour ce programme.
   - Question : l'exécution de $f$ sur $x$ s'arrête-t-elle en temps fini ?
-] <pb-arret>
+]
+
+#probleme-arret <pb-arret>
 
 #theoreme(coeur: true)[Le problème @pb-arret est indécidable.]
 

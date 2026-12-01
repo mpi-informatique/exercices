@@ -461,13 +461,18 @@
       * colonnes, column-gutter: 1.5em, row-gutter: if espacement == auto { par.spacing } else {
       espacement
     }, ..questions)
-  for q in aplatir(ex.contenu, textes: not corrige or afficher-contexte, jury: corrige) {
+  for q in aplatir(
+    ex.contenu,
+    niveau: if afficher-titre { 2 } else { 1 },
+    textes: not corrige or afficher-contexte,
+    jury: corrige,
+  ) {
     if type(q) == content {
       if questions.len() > 0 {
         afficher-questions(questions)
         questions = ()
       }
-      block(width: 100%, above: espacement, below: espacement, q)
+      block(width: 100%, above: espacement, below: espacement, sticky: q.func() == block and q.fields().at("sticky", default: false), q)
       continue
     }
     // Chaque énoncé est un paragraphe distinct ; les longues questions restent sécables.

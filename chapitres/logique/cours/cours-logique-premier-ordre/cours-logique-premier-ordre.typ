@@ -4,7 +4,7 @@
 )
 #import "@preview/curryst:0.6.0": prooftree, rule
 #import "/load.typ": logique
-#import logique: PA, arbre, tableau-regles
+#import logique: PA, arbre, regles, tableau-regles
 #import theoremes: definition, exemple, exercice, theoreme
 
 #show: cours-et-presentation.with(titre: "Logique du premier ordre", niveau: "MPI")
@@ -185,28 +185,31 @@ ZFC s'obtient en ajoutant à ZF l'_axiome du choix_ : pour toute famille $(A_i)_
 
 #hp[= Sémantique]
 
-#definition[Structure et interprétation][
-  Une _structure_ $cal(M)$ pour une signature $Σ$ est donnée par :
+#let definition-structure(signature: $Σ$) = definition[Structure et interprétation][
+  Une _structure_ $cal(M)$ pour une signature $#signature$ est donnée par :
   - un _domaine_ non vide $D$
   - pour chaque constante $c$, un élément $c^cal(M) ∈ D$
-  - pour chaque symbole de fonction $f$ d'arité $n > 0$, une fonction $f^cal(M) : D^n → D$
+  - pour chaque symbole de fonction $f$ d'arité $n > 0$, une fonction $f^cal(M) : D^n ⟶ D$
   - pour chaque symbole de relation $R$ d'arité $n$, une relation $R^cal(M) ⊂ D^n$
 ]
+
+#definition-structure()
 #underline[Convention] : dans une structure avec égalité, le symbole $=$ est toujours interprété par $\{(a, a) | a ∈ D\}$.
 
 #slides-only[== Affectations et valeur des termes]
-#definition[Affectation][
-  Une _affectation_ $ρ : V → D$ donne une valeur aux variables. La _valeur_ $⟦t⟧_(cal(M), ρ) ∈ D$ d'un terme $t$ est définie par :
+#let definition-affectation = definition[Affectation][
+  Une _affectation_ $ρ : V ⟶ D$ donne une valeur aux variables. La _valeur_ $⟦t⟧_(cal(M), ρ) ∈ D$ d'un terme $t$ est définie par :
   #formules-reparties(
     $⟦x⟧_(cal(M), ρ) = ρ(x)$,
     $⟦c⟧_(cal(M), ρ) = c^cal(M)$,
     $⟦f(t_1, …, t_n)⟧_(cal(M), ρ) = f^cal(M)(⟦t_1⟧_(cal(M), ρ), …, ⟦t_n⟧_(cal(M), ρ))$,
   )
   On note $ρ[x := a]$ l'affectation qui coïncide avec $ρ$ sur toutes les variables sauf $x$, pour laquelle elle donne la valeur $a$.
-]#pause
+]
+#definition-affectation#pause
 
 #slides-only[== Valeur de vérité]
-#definition[Valeur de vérité][
+#let definition-valeur-verite = definition[Valeur de vérité][
   La valeur de vérité $⟦A⟧_(cal(M), ρ) ∈ {0, 1}$ est définie inductivement :
   #taille-presentation(0.7em)[
     #align(center, tableau(
@@ -217,19 +220,21 @@ ZFC s'obtient en ajoutant à ZF l'_axiome du choix_ : pour toute famille $(A_i)_
       [Toujours],
       [Jamais],
       [$(⟦t_1⟧_(cal(M), ρ), …, ⟦t_n⟧_(cal(M), ρ)) ∈ R^cal(M)$],
-      [$∀ a ∈ D, ⟦B⟧_(cal(M), ρ[x := a]) = 1$],
-      [$∃ a ∈ D, ⟦B⟧_(cal(M), ρ[x := a]) = 1$],
+      [$∀ a ∈ D, thick ⟦B⟧_(cal(M), ρ[x := a]) = 1$],
+      [$∃ a ∈ D, thick ⟦B⟧_(cal(M), ρ[x := a]) = 1$],
     ))
   ]
   Les connecteurs logiques sont définis comme en logique propositionnelle.
 ]
+#definition-valeur-verite
 
 #slides-only[== Satisfaction et modèles]
-#definition[Satisfaction et modèle][
+#let definition-satisfaction = definition[Satisfaction et modèle][
   - $A$ est _vraie_ dans $cal(M)$ pour $ρ$, noté $(cal(M), ρ) ⊨ A$, si $⟦A⟧_(cal(M), ρ) = 1$.
   - $cal(M)$ est un _modèle_ de $A$, noté $cal(M) ⊨ A$, si $(cal(M), ρ) ⊨ A$ pour toute affectation $ρ$.
-  - $cal(M)$ est un _modèle_ d'une théorie $T$, noté $cal(M) ⊨ T$, si elle satisfait tous ses axiomes : $∀ A ∈ T, cal(M) ⊨ A.$
+  - $cal(M)$ est un _modèle_ d'une théorie $T$, noté $cal(M) ⊨ T$, si elle satisfait tous ses axiomes : $∀ A ∈ T, thick cal(M) ⊨ A.$
 ]
+#definition-satisfaction
 
 #slides-only[== Exemples de modèles]
 // Source : Andrew Marks, Computability theory (2024), §10.1, p. 47.
@@ -272,20 +277,7 @@ $A$ est donc _valide_ dans $T$ si elle est vraie dans tous les modèles de $T$.
 
 #article-only[== Quantificateurs]
 
-#tableau-regles(conditions-dessus: true, rempli: true, progressif: false, (
-  (
-    titre: [$∀$],
-    condition-introduction: [Si $x$ n'est pas une variable libre de $Γ$ :],
-    introduction: (rule(name: [$∀_i$], [$Γ ⊢ X$], [$Γ ⊢ ∀ x X$]),),
-    elimination: (rule(name: [$∀_e$], [$Γ ⊢ ∀ x X$], [$Γ ⊢ X[x := t]$]),),
-  ),
-  (
-    titre: [$∃$],
-    condition-elimination: [Si $x$ n'est une variable libre ni de $Y$ ni de $Γ$ :],
-    introduction: (rule(name: [$∃_i$], [$Γ ⊢ X[x := t]$], [$Γ ⊢ ∃ x X$]),),
-    elimination: (rule(name: [$∃_e$], [$Γ ⊢ ∃ x X$], [$Γ, X ⊢ Y$], [$Γ ⊢ Y$]),),
-  ),
-))
+#tableau-regles(conditions-dessus: true, rempli: true, progressif: false, (regles.universel, regles.existentiel))
 
 #slides-only[== Quantificateurs – exercices]
 #exercice[
@@ -340,13 +332,7 @@ $A$ est donc _valide_ dans $T$ si elle est vraie dans tous les modèles de $T$.
 #article-only[== Égalité]
 
 L'égalité est une relation qui appartient à la plupart des signatures du premier ordre, avec les règles suivantes :
-#tableau-regles((
-  (
-    titre: [Égalité],
-    introduction: (rule(name: [$scripts(=)_i$], [$Γ ⊢ t = t$]),),
-    elimination: (rule(name: [$scripts(=)_e$], [$Γ ⊢ s = t$], [$Γ ⊢ A[x := s]$], [$Γ ⊢ A[x := t]$]),),
-  ),
-))
+#tableau-regles((regles.egalite,))
 
 #slides-only[== Involution et égalité]
 #exercice[Involution][

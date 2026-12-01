@@ -190,52 +190,88 @@
   }
 }
 
-// Schémas communs au cours et au TP. Le TP omet les constantes.
-#let axiome = rule(name: [ax], [$Γ, X ⊢ X$])
-/// Règle du raisonnement par l'absurde (logique classique).
-#let raa = rule(name: [raa], [$Γ, ¬ X ⊢ ⊥$], [$Γ ⊢ X$])
-/// Règle du tiers exclu (logique classique).
-#let te = rule(name: [te], [$Γ ⊢ X ∨ ¬ X$])
-#let regles = (
+/// Construit les règles de déduction naturelle pour un symbole de contexte donné.
+///
+/// - contexte (content): Symbole du contexte d'hypothèses (par défaut `$Γ$`).
+/// -> dictionary
+#let regles-deduction(contexte: $Γ$) = (
+  axiome: rule(name: [ax], [$#contexte, X ⊢ X$]),
+  raa: rule(name: [raa], [$#contexte, ¬ X ⊢ ⊥$], [$#contexte ⊢ X$]),
+  te: rule(name: [te], [$#contexte ⊢ X ∨ ¬ X$]),
   constantes: (
     titre: [Vrai $⊤$ et faux $⊥$],
-    introduction: (rule(name: [$⊤_i$], [$Γ ⊢ ⊤$]),),
-    elimination: (rule(name: [$⊥_e$], [$Γ ⊢ ⊥$], [$Γ ⊢ X$]),),
+    introduction: (rule(name: [$⊤_i$], [$#contexte ⊢ ⊤$]),),
+    elimination: (rule(name: [$⊥_e$], [$#contexte ⊢ ⊥$], [$#contexte ⊢ X$]),),
   ),
   implication: (
     titre: [Implication $→$],
-    introduction: (rule(name: [$scripts(→)_i$], [$Γ, X ⊢ Y$], [$Γ ⊢ X → Y$]),),
-    elimination: (rule(name: [$scripts(→)_e$], [$Γ ⊢ X → Y$], [$Γ ⊢ X$], [$Γ ⊢ Y$]),),
+    introduction: (rule(name: [$scripts(→)_i$], [$#contexte, X ⊢ Y$], [$#contexte ⊢ X → Y$]),),
+    elimination: (rule(name: [$scripts(→)_e$], [$#contexte ⊢ X → Y$], [$#contexte ⊢ X$], [$#contexte ⊢ Y$]),),
   ),
   conjonction: (
     titre: [Conjonction $∧$],
-    introduction: (rule(name: [$∧_i$], [$Γ ⊢ X$], [$Γ ⊢ Y$], [$Γ ⊢ X ∧ Y$]),),
+    introduction: (rule(name: [$∧_i$], [$#contexte ⊢ X$], [$#contexte ⊢ Y$], [$#contexte ⊢ X ∧ Y$]),),
     elimination: (
-      rule(name: [$∧_e^g$], [$Γ ⊢ X ∧ Y$], [$Γ ⊢ X$]),
-      rule(name: [$∧_e^d$], [$Γ ⊢ X ∧ Y$], [$Γ ⊢ Y$]),
+      rule(name: [$∧_e^g$], [$#contexte ⊢ X ∧ Y$], [$#contexte ⊢ X$]),
+      rule(name: [$∧_e^d$], [$#contexte ⊢ X ∧ Y$], [$#contexte ⊢ Y$]),
     ),
   ),
   disjonction: (
     titre: [Disjonction $∨$],
     introduction: (
-      rule(name: [$∨_i^g$], [$Γ ⊢ X$], [$Γ ⊢ X ∨ Y$]),
-      rule(name: [$∨_i^d$], [$Γ ⊢ Y$], [$Γ ⊢ X ∨ Y$]),
+      rule(name: [$∨_i^g$], [$#contexte ⊢ X$], [$#contexte ⊢ X ∨ Y$]),
+      rule(name: [$∨_i^d$], [$#contexte ⊢ Y$], [$#contexte ⊢ X ∨ Y$]),
     ),
     elimination: (
       rule(
         name: [$∨_e$],
-        [$Γ, X ⊢ Z$],
-        [$Γ, Y ⊢ Z$],
-        [$Γ ⊢ X ∨ Y$],
-        [$Γ ⊢ Z$],
+        [$#contexte, X ⊢ Z$],
+        [$#contexte, Y ⊢ Z$],
+        [$#contexte ⊢ X ∨ Y$],
+        [$#contexte ⊢ Z$],
       ),
     ),
   ),
   negation: (
     titre: [Négation $¬$],
-    introduction: (rule(name: [$¬_i$], [$Γ, X ⊢ ⊥$], [$Γ ⊢ ¬ X$]),),
-    elimination: (rule(name: [$¬_e$], [$Γ ⊢ X$], [$Γ ⊢ ¬ X$], [$Γ ⊢ ⊥$]),),
+    introduction: (rule(name: [$¬_i$], [$#contexte, X ⊢ ⊥$], [$#contexte ⊢ ¬ X$]),),
+    elimination: (rule(name: [$¬_e$], [$#contexte ⊢ X$], [$#contexte ⊢ ¬ X$], [$#contexte ⊢ ⊥$]),),
   ),
+  universel: (
+    titre: [$∀$],
+    condition-introduction: [Si $x$ n'est pas une variable libre de $#contexte$ :],
+    introduction: (rule(name: [$∀_i$], [$#contexte ⊢ X$], [$#contexte ⊢ ∀ x X$]),),
+    elimination: (rule(name: [$∀_e$], [$#contexte ⊢ ∀ x X$], [$#contexte ⊢ X[x := t]$]),),
+  ),
+  existentiel: (
+    titre: [$∃$],
+    condition-elimination: [Si $x$ n'est une variable libre ni de $Y$ ni de $#contexte$ :],
+    introduction: (rule(name: [$∃_i$], [$#contexte ⊢ X[x := t]$], [$#contexte ⊢ ∃ x X$]),),
+    elimination: (rule(name: [$∃_e$], [$#contexte ⊢ ∃ x X$], [$#contexte, X ⊢ Y$], [$#contexte ⊢ Y$]),),
+  ),
+  egalite: (
+    titre: [Égalité],
+    introduction: (rule(name: [$scripts(=)_i$], [$#contexte ⊢ t = t$]),),
+    elimination: (rule(name: [$scripts(=)_e$], [$#contexte ⊢ s = t$], [$#contexte ⊢ A[x := s]$], [$#contexte ⊢ A[x := t]$]),),
+  ),
+)
+
+// Schémas communs au cours et au TP. Le TP omet les constantes.
+#let _defaut = regles-deduction()
+#let axiome = _defaut.axiome
+/// Règle du raisonnement par l'absurde (logique classique).
+#let raa = _defaut.raa
+/// Règle du tiers exclu (logique classique).
+#let te = _defaut.te
+#let regles = (
+  constantes: _defaut.constantes,
+  implication: _defaut.implication,
+  conjonction: _defaut.conjonction,
+  disjonction: _defaut.disjonction,
+  negation: _defaut.negation,
+  universel: _defaut.universel,
+  existentiel: _defaut.existentiel,
+  egalite: _defaut.egalite,
 )
 
 /// Répartit les règles de déduction naturelle sur des lignes équilibrées, par exemple dans une colle ou un exercice.
