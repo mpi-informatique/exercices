@@ -49,7 +49,7 @@ let rec print_expression1 (e : expression1) : unit =
 
 let test_print1 () =
   let e = Let ("f", Fun ("x", Int, App (Op "+", Couple (Var "x", Const 1))), App (Var "f", Const 2)) in
-  print_expression1 e; print_newline ();
+  print_expression1 e; print_newline (); 
   print_typ1 (Arrow (Product (Int, Int), Int)); print_newline ()
 
 (* Question 6 *)
@@ -93,55 +93,56 @@ type expression2 =
   | Couple of expression2 * expression2
   | Let of string * expression2 * expression2
 
-(* Question 7 *)
-
-let rec print_typ2 (t : typ2) : unit =
-  failwith "TODO: print_typ2"
-
-let rec print_expression2 (e : expression2) : unit =
-  failwith "TODO: print_expression2"
-
-let test_print2 () =
-  print_expression2 (Fun ("x", App (Var "x", Const 2))); print_newline ();
-  print_typ2 (Arrow (Arrow (Int, Tvar 0), Tvar 0)); print_newline ()
-
-(* Question 9 *)
+(* Question 8 *)
 
 let rec appliquer (s : (int, typ2) dict) (t : typ2) : typ2 =
   failwith "TODO: appliquer"
 
 let test_appliquer () =
+  (* s = {0 -> 1, 1 -> int} : appliquer s (0 -> 2) = int -> 2 *)
   let s = inserer 1 Int (inserer 0 (Tvar 1) (creer_dictionnaire ())) in
   assert (appliquer s (Arrow (Tvar 0, Tvar 2)) = Arrow (Int, Tvar 2))
 
-(* Question 10 *)
+(* Question 9 *)
 
 let rec unification (s : (int, typ2) dict) (t1 : typ2) (t2 : typ2) : (int, typ2) dict =
   failwith "TODO: unification"
 
 let test_unification () =
   let s0 = creer_dictionnaire () in
+  (* ('a -> int) = ('b -> 'c) : unifiable en 'b -> int *)
   let s1 = unification s0 (Arrow (Tvar 0, Int)) (Arrow (Tvar 1, Tvar 2)) in
   assert (match appliquer s1 (Arrow (Tvar 0, Int)) with Arrow (Tvar _, Int) -> true | _ -> false);
+  (* ('a -> 'a) = (int -> 'b) : unifiable en int -> int *)
   let s2 = unification s0 (Arrow (Tvar 0, Tvar 0)) (Arrow (Int, Tvar 1)) in
   assert (appliquer s2 (Arrow (Tvar 0, Tvar 0)) = Arrow (Int, Int));
+  (* ('a -> int) = ('b * 'c) : échec *)
   assert (echec (fun () -> unification s0 (Arrow (Tvar 0, Int)) (Product (Tvar 1, Tvar 2))));
+  (* 'a = ('a -> int) : échec (type infini) *)
   assert (echec (fun () -> unification s0 (Tvar 0) (Arrow (Tvar 0, Int))))
 
-(* Questions 11 et 13 *)
+(* Questions 10 et 12 *)
 
 let w (e : expression2) : typ2 =
   failwith "TODO: w"
 
 let test_w () =
+  (* fun x -> x + x : int -> int *)
   assert (w (Fun ("x", App (Op "+", Couple (Var "x", Var "x")))) = Arrow (Int, Int));
+  (* fun x -> x 2 : (int -> 'a) -> 'a *)
   assert (match w (Fun ("x", App (Var "x", Const 2))) with Arrow (Arrow (Int, Tvar a), Tvar b) -> a = b | _ -> false);
+  (* (fun f -> (+) (f 1)) (fun x -> x) : échec *)
   assert (echec (fun () -> w (App (Fun ("f", App (Op "+", App (Var "f", Const 1))), Fun ("x", Var "x")))));
+  (* fun x -> (x 1, x (1, 2)) : échec *)
   assert (echec (fun () -> w (Fun ("x", Couple (App (Var "x", Const 1), App (Var "x", Couple (Const 1, Const 2)))))))
 
 let test_w_poly () =
   let id = Fun ("x", Var "x") in
+  (* let f = fun x -> x + 1 in f 2 : int *)
   assert (w (Let ("f", Fun ("x", App (Op "+", Couple (Var "x", Const 1))), App (Var "f", Const 2))) = Int);
+  (* let f = id in f f : 'a -> 'a *)
   assert (match w (Let ("f", id, App (Var "f", Var "f"))) with Arrow (Tvar a, Tvar b) -> a = b | _ -> false);
+  (* let id = id in (id 1, id (1, 2)) : int * (int * int) *)
   assert (w (Let ("id", id, Couple (App (Var "id", Const 1), App (Var "id", Couple (Const 1, Const 2))))) = Product (Int, Product (Int, Int)));
+  (* fun x -> let z = x in (z 1, z (1, 2)) : échec (x n'est pas polymorphe) *)
   assert (echec (fun () -> w (Fun ("x", Let ("z", Var "x", Couple (App (Var "z", Const 1), App (Var "z", Couple (Const 1, Const 2))))))))

@@ -51,7 +51,7 @@
 
   Depuis le dossier du TP, lancer `utop`, puis charger le fichier : ```ocaml #use "tp-inference-type.ml";;```
 
-  Pour tester une question, appeler la fonction correspondante, par exemple `test_dict ();;` après la question sur les dictionnaires. Une assertion réussie ne produit aucun message.
+  Pour tester une question, appeler la fonction correspondante, par exemple `test_dict ();;`. Une assertion réussie ne produit aucun message. La fonction `echec f`, fournie dans le squelette, vérifie que l'appel `f ()` lève une exception.
 
   = Déduction naturelle
 
@@ -125,8 +125,7 @@
     columns: (2fr, 3fr),
     column-gutter: 1.5em,
     align: left + top,
-    code-extrait(squelette, "typ1"),
-    code-extrait(squelette, "expression1"),
+    code-extrait(squelette, "typ1"), code-extrait(squelette, "expression1"),
   )
 
   Dans cette première version, le type du paramètre d'une fonction est indiqué explicitement. Le seul type de base est `Int`, correspondant à `int`, et tous les opérateurs `Op` ont le type `(int * int) -> int`.
@@ -210,18 +209,8 @@
     columns: (2fr, 3fr),
     column-gutter: 1.5em,
     align: left + top,
-    code-extrait(squelette, "typ2"),
-    code-extrait(squelette, "expression2"),
+    code-extrait(squelette, "typ2"), code-extrait(squelette, "expression2"),
   )
-
-  #question[
-    Écrire les fonctions `print_typ2 : typ2 -> unit` et `print_expression2 : expression2 -> unit` correspondantes.
-  ][
-    Le principe est identique à la question précédente, avec un cas supplémentaire pour `Tvar`.
-    #code-extrait(corrige, ("print_typ2", "print_expression2"))
-  ]
-
-  #code-extrait(squelette, "test_print2")
 
   Dans toute la suite de cette partie, on ne considère que des expressions sans `Let`. Les règles du système de typage sont alors :
 
@@ -271,6 +260,8 @@
 
   #question[
     Écrire une fonction `appliquer : (int, typ2) dict -> typ2 -> typ2` qui remplace dans un type chaque variable apparaissant dans la substitution par le type associé.
+
+    _Indication._ Suivre les substitutions récursivement : si $s$ contient $0 ⟼ 1$ et $1 ⟼ tint$, alors `appliquer s (Tvar 0)` doit renvoyer `Int` (et non `Tvar 1`).
   ][
     #code-extrait(corrige, "appliquer")
   ]
@@ -286,17 +277,11 @@
     - sur $t, t$, renvoyer la substitution courante
     - sur $t_1 → t'_1, thick t_2 → t'_2$, unifier $t_1$ et $t_2$, puis $t'_1$ et $t'_2$
     - sur $t_1 * t'_1, thick t_2 * t'_2$, procéder de même
-    - sur $α, t$ ou $t, α$, si $α$ apparaît dans $t$ alors échouer, sinon remplacer $α$ par $t$ dans la substitution et y ajouter $α ⟼ t$
+    - sur $α, t$ ou $t, α$, si $α$ apparaît dans $t$ alors échouer (par exemple $0$ et $0 → tint$ ne sont pas unifiables), sinon ajouter $α ⟼ t$ à la substitution
     - dans tous les autres cas, échouer
   ][
-    On définit des fonctions auxiliaires sur les dictionnaires (`map_dict`), la substitution d'une variable (`subst_var`) et le test d'occurrence (`occ`), qui empêche de construire un type infini.
-    #code-extrait(corrige, (
-      "map_dict",
-      "subst_var",
-      "occ",
-      "etendre",
-      "unification",
-    ))
+    On définit d'abord le test d'occurrence (`occ`), qui empêche de construire un type infini. Comme `appliquer` suit la substitution récursivement et qu'elle est appliquée à $t_1$ et $t_2$ avant `occ`, il suffit d'ajouter $α ⟼ t$ à la substitution sans propager le remplacement dans les valeurs déjà présentes.
+    #code-extrait(corrige, ("occ", "unification"))
   ]
 
   #code-extrait(squelette, "test_unification")
@@ -305,6 +290,10 @@
 
   #question[
     Écrire une fonction `w : expression2 -> typ2` implémentant cet algorithme pour les expressions sans `Let`.
+
+    _Indication._ Utiliser un compteur mutable (`ref 0`) pour générer des variables de type fraîches, et une fonction récursive `infer env s e` qui renvoie le couple `(s', t)` formé de la substitution mise à jour et du type inféré :
+    - pour `Fun (x, e)`, introduire une variable fraîche $v$ pour $x$, inférer $e$ dans l'environnement étendu et renvoyer `Arrow (appliquer s' v, t)` ;
+    - pour `App (e1, e2)`, inférer $t_1$ puis $t_2$, introduire une variable fraîche `res` pour le résultat, puis unifier $t_1$ avec `Arrow (t2, res)`.
   ][
     Dans le corrigé complet, cette première version est nommée `w_mono` afin de réserver `w` à la version polymorphe finale.
     #code-extrait(corrige, ("cpt", "reset_cpt", "nouv_var", "w_mono"))
@@ -370,22 +359,20 @@
 
   #question[
     Écrire la nouvelle version de `w : expression2 -> typ2` implémentant l'algorithme W polymorphe.
+
+    _Indication._ Représenter un schéma $∀ a_1 … a_n, thick t$ par `type schema = Schema of int list * typ2` et associer un schéma à chaque variable de l'environnement :
+    - `generaliser s env t` collecte les variables libres de `appliquer s t` qui n'apparaissent pas libres dans l'environnement (après application de `s`) ;
+    - `instancier (Schema (vs, t))` remplace chaque variable de `vs` par une variable fraîche ;
+    - dans `infer`, seuls les cas `Var` (instancier puis appliquer `s`), `Fun` (insérer `Schema ([], v)`) et `Let` (généraliser le type de $e_1$ avant de typer $e_2$) changent par rapport à la question précédente.
   ][
-    On représente un schéma de types par la liste de ses variables quantifiées et son type sous-jacent. On définit les opérations sur les ensembles de variables libres, l'application d'une substitution à un schéma (sans remplacer les variables quantifiées) et à un environnement, puis `generaliser` et `instancier`.
+    Comme les variables quantifiées d'un schéma ne sont jamais réutilisées comme clés dans la substitution, il suffit d'appliquer `s` dans `Var` (après `instancier`) et dans `fv_env` (lors de `generaliser`), sans avoir à propager `s` dans tout l'environnement.
     #code-extrait(
       corrige,
       (
         "fold_dict",
         "schema",
-        "ajout",
-        "union",
-        "diff",
         "fv_typ",
-        "fv_schema",
         "fv_env",
-        "appliquer_sauf",
-        "appliquer_schema",
-        "appliquer_env",
         "generaliser",
         "instancier",
         "w",

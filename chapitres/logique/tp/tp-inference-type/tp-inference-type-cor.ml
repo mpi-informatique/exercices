@@ -20,10 +20,6 @@ let rec inserer k v = function
     else if k < k' then N (inserer k v g, k', v', d)
     else N (g, k', v', inserer k v d)
 
-let rec map_dict f = function
-  | V -> V
-  | N (g, k, v, d) -> N (map_dict f g, k, f v, map_dict f d)
-
 let rec fold_dict f d acc =
   match d with
   | V -> acc
@@ -118,7 +114,7 @@ type expression2 =
   | Couple of expression2 * expression2
   | Let of string * expression2 * expression2
 
-(* Question 7 *)
+(* Affichage de typ2 et expression2 *)
 
 let rec print_typ2 = function
   | Int -> Printf.printf "int"
@@ -150,14 +146,7 @@ let nouv_var () =
   incr cpt;
   n
 
-let rec subst_var v t = function
-  | Int -> Int
-  | Tvar n when n = v -> t
-  | Tvar n -> Tvar n
-  | Arrow (g, d) -> Arrow (subst_var v t g, subst_var v t d)
-  | Product (g, d) -> Product (subst_var v t g, subst_var v t d)
-
-(* Question 9 *)
+(* Question 8 *)
 
 let rec appliquer s = function
   | Int -> Int
@@ -170,16 +159,12 @@ let rec appliquer s = function
   | Arrow (g, d) -> Arrow (appliquer s g, appliquer s d)
   | Product (g, d) -> Product (appliquer s g, appliquer s d)
 
-(* Question 10 *)
+(* Question 9 *)
 
 let rec occ v = function (* occ v t teste si v apparaît dans t *)
   | Int -> false
   | Tvar n -> n = v
   | Arrow (g, d) | Product (g, d) -> occ v g || occ v d
-
-let etendre s v t = (* ajoute v -> t à s en propageant le remplacement *)
-  let t = appliquer s t in
-  inserer v t (map_dict (subst_var v t) s)
 
 let rec unification s t1 t2 =
   let t1 = appliquer s t1 in
@@ -195,10 +180,10 @@ let rec unification s t1 t2 =
       unification s d1 d2
     | Tvar v, t | t, Tvar v ->
       if occ v t then failwith "types non unifiables"
-      else etendre s v t
+      else inserer v t s
     | _ -> failwith "types non unifiables"
 
-(* Question 11 *)
+(* Question 10 *)
 
 let w_mono e =
   let rec infer env s = function
@@ -225,54 +210,38 @@ let w_mono e =
   let _, t = infer (creer_dictionnaire ()) (creer_dictionnaire ()) e in
   t
 
-(* Question 13 : inférence avec polymorphisme *)
+(* Question 12 : inférence avec polymorphisme *)
 
 type schema = Schema of int list * typ2
-
-let ajout x l = if List.mem x l then l else x :: l
-
-let union l1 l2 = List.fold_left (fun acc x -> ajout x acc) l2 l1
-
-let diff l1 l2 = List.filter (fun x -> not (List.mem x l2)) l1
 
 let rec fv_typ = function (* fv_typ t renvoie les variables libres de t *)
   | Int -> []
   | Tvar n -> [n]
-  | Arrow (g, d) | Product (g, d) -> union (fv_typ g) (fv_typ d)
+  | Arrow (g, d) | Product (g, d) -> fv_typ g @ fv_typ d
 
-let fv_schema (Schema (vs, t)) = diff (fv_typ t) vs
+let fv_env s env =
+  fold_dict
+    (fun acc _ (Schema (vs, t)) ->
+      List.filter (fun v -> not (List.mem v vs)) (fv_typ (appliquer s t)) @ acc)
+    env []
 
-let fv_env env = fold_dict (fun acc _ sc -> union acc (fv_schema sc)) env []
-
-let rec appliquer_sauf liees s = function (* applique s en ignorant les variables de liees *)
-  | Int -> Int
-  | Tvar n when List.mem n liees -> Tvar n
-  | Tvar n ->
-    begin
-      match trouver n s with
-      | None -> Tvar n
-      | Some t -> appliquer_sauf liees s t
-    end
-  | Arrow (g, d) -> Arrow (appliquer_sauf liees s g, appliquer_sauf liees s d)
-  | Product (g, d) -> Product (appliquer_sauf liees s g, appliquer_sauf liees s d)
-
-let appliquer_schema s (Schema (vs, t)) = Schema (vs, appliquer_sauf vs s t)
-
-let appliquer_env s env = map_dict (appliquer_schema s) env
-
-let generaliser env t = Schema (diff (fv_typ t) (fv_env env), t)
+let generaliser s env t =
+  let t = appliquer s t in
+  let libres_env = fv_env s env in
+  let vs = List.filter (fun v -> not (List.mem v libres_env)) (fv_typ t) in
+  Schema (List.sort_uniq compare vs, t)
 
 let instancier (Schema (vs, t)) =
-  let s =
+  let sub =
     List.fold_left
       (fun acc v -> inserer v (Tvar (nouv_var ())) acc)
       (creer_dictionnaire ()) vs
   in
-  appliquer s t
+  appliquer sub t
 
 let w e =
   let rec infer env s = function
-    | Var x -> (s, instancier (appliquer_schema s (chercher x env)))
+    | Var x -> (s, appliquer s (instancier (chercher x env)))
     | Const _ -> (s, Int)
     | Op _ -> (s, Arrow (Product (Int, Int), Int))
     | Fun (x, e) ->
@@ -281,21 +250,17 @@ let w e =
       (s, Arrow (appliquer s v, t))
     | App (e1, e2) ->
       let s, t1 = infer env s e1 in
-      let env = appliquer_env s env in
       let s, t2 = infer env s e2 in
       let res = Tvar (nouv_var ()) in
       let s = unification s t1 (Arrow (t2, res)) in
       (s, appliquer s res)
     | Couple (e1, e2) ->
       let s, t1 = infer env s e1 in
-      let env = appliquer_env s env in
       let s, t2 = infer env s e2 in
       (s, Product (appliquer s t1, appliquer s t2))
     | Let (x, e1, e2) ->
       let s, t1 = infer env s e1 in
-      let env = appliquer_env s env in
-      let sc = generaliser env (appliquer s t1) in
-      infer (inserer x sc env) s e2
+      infer (inserer x (generaliser s env t1) env) s e2
   in
   reset_cpt ();
   let _, t = infer (creer_dictionnaire ()) (creer_dictionnaire ()) e in
