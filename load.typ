@@ -4,7 +4,7 @@
   nombre-questions, partie, question, sujet-colle, texte-concours, titre-concours, titre-exercice, verifier-bareme,
 )
 #import "lib/competences.typ": (
-  afficher-competences, competence, competences-cours, extrait-programme, feuille-competences,
+  afficher-competences, competence, competences-cours, feuille-competences,
 )
 #import "lib/document.typ": (
   PP, auteur-par-defaut, completer, document-pedagogique, double-implication, hp, lien, liste-a-completer, paragraphe,

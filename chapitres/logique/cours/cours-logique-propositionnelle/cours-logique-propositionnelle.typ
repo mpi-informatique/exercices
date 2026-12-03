@@ -1,7 +1,7 @@
 #import "/load.typ": (
-  code, colonnes-cours, completer, cours-et-presentation, equation-slide, est-corrige, est-presentation,
-  formules-reparties, item-by-item, liste-cours, pb, saut-page-cours, sep, slide, slides-only, solution, substituer,
-  taille-presentation, theoremes,
+  code, colonnes-cours, competence, competences-cours, completer, cours-et-presentation, equation-slide, est-corrige,
+  est-presentation, formules-reparties, item-by-item, liste-cours, pb, saut-page-cours, sep, slide, slides-only,
+  solution, substituer, taille-presentation, theoremes,
 )
 #import theoremes: algorithme, commentaire, corollaire, definition, exercice, probleme, propriete, theoreme
 #import code: code-extrait
@@ -17,8 +17,23 @@
 
 #let ocaml = read("cours-logique-propositionnelle-cor.ml")
 
-#import "competences.typ": competences
-#show: cours-et-presentation.with(titre: "Logique propositionnelle – MP2I", niveau: "MPI", competences: competences)
+#let competences = competences-cours(
+  titre: "Logique propositionnelle – MP2I",
+  cours: "cours-logique-propositionnelle",
+  competence("syntaxe-formule", [Manipuler l'arbre d'une formule et raisonner par induction structurelle])[
+    Distinguer formule, sous-formule et arbre syntaxique. Prouver une propriété sur $cal(F)(V)$ par induction (cas de base $⊤, ⊥, x$, puis $¬ φ$ et $φ ⋆ ψ$, ex. $|φ| = 2 b(φ) + n(φ) + 1$).
+  ],
+  competence("valuations-modeles", [Étudier satisfiabilité, équivalence et conséquence logique])[
+    Évaluer une formule, utiliser $Γ ⊨ ψ <==> ⊨ (φ_1 ∧ … ∧ φ_k) → ψ$ ou exhiber un contre-modèle pour réfuter $Γ ⊨ ψ$ (ex. pour $Γ = {x ∨ y, x → z, y → z}$, $(0, 1, 1)$ montre $Γ ⊭ x$).
+  ],
+  competence("formes-normales", [Mettre une formule sous FNN, FNC ou FND])[
+    Éliminer $→$ et $↔$, pousser les négations (De Morgan), puis distribuer ou lire la table de vérité. Exemple : $(x → y) ∧ (y → z) ≡ (¬ x ∨ y) ∧ (¬ y ∨ z)$ (FNC). Garder en tête l'explosion exponentielle de taille.
+  ],
+  competence("algorithme-quine", [Appliquer l'algorithme de Quine et manipuler un arbre de décision])[
+    Brancher sur $substituer(φ, x, ⊥)$ et $substituer(φ, x, ⊤)$ en simplifiant les constantes à chaque nœud ($cal(O)(2^n |φ|)$). Ne pas confondre arbre syntaxique et arbre de décision.
+  ],
+)
+#show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)
 #set text(size: 10.5pt) if not est-presentation()
 #show <syntaxe>: set block(above: 0pt) if not est-presentation()
 #show <formes-normales>: set block(below: 0.4em) if not est-presentation()

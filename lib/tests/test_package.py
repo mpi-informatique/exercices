@@ -175,14 +175,13 @@ Voir @theoreme-test.
     for format, corrige in (('cours', 'false'), ('cours', 'true'), ('presentation', 'false'), ('presentation', 'true')):
         compiler(format + '-' + corrige, 'format=' + format, 'corrige=' + corrige)
 
-    source.write_text('''#import "@mpi-informatique/exercices:0.1.0": competence, competences-cours, cours-et-presentation, extrait-programme, feuille-competences
+    source.write_text('''#import "@mpi-informatique/exercices:0.1.0": competence, competences-cours, cours-et-presentation
 #let fiche = competences-cours(
   titre: "Cours test",
   cours: "cours-test",
-  programme: extrait-programme(reference: "§ 6", lignes: (([Notion.], [Commentaire.]),)),
-  competence("test-comp", [Compétence test], [Définition et exemple.], exercices: ((id: "ex-test", titre: "Exercice test"),)),
+  competence("test-comp", [Compétence test], [Méthode et exemple.], exercices: ((id: "ex-test", titre: "Exercice test"),)),
 )
-#show: cours-et-presentation.with(titre: "Cours test", competences: fiche)
+#show: cours-et-presentation.with(titre: fiche.titre, competences: fiche)
 = Section
 Contenu du cours.
 ''', encoding='utf-8')

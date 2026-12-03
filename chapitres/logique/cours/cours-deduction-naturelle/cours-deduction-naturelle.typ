@@ -1,6 +1,7 @@
 #import "/load.typ": (
-  article-only, colonnes-cours, cours-et-presentation, est-corrige, est-presentation, formules-reparties, hp,
-  liste-cours, marge, pause, slide, slides-only, solution, tableau, taille-presentation, theoremes, uncover,
+  article-only, colonnes-cours, competence, competences-cours, cours-et-presentation, est-corrige, est-presentation,
+  formules-reparties, hp, liste-cours, marge, pause, slide, slides-only, solution, tableau, taille-presentation,
+  theoremes, uncover,
 )
 #import "@preview/curryst:0.6.0": prooftree, rule
 #import "/load.typ": logique
@@ -8,8 +9,23 @@
 #import "semantique-ouverts.typ": ex as semantique-ouverts
 #import theoremes: corollaire, definition, exercice, methode, theoreme
 
-#import "competences.typ": competences
-#show: cours-et-presentation.with(titre: "Déduction naturelle", niveau: "MPI", competences: competences)
+#let competences = competences-cours(
+  titre: "Déduction naturelle",
+  cours: "cours-deduction-naturelle",
+  competence("systeme-formel", [Manipuler un système formel et raisonner par induction sur un arbre de preuve])[
+    Lire des règles d'inférence, vérifier qu'un arbre est valide (feuilles = axiomes) et établir une propriété structurelle par induction sur la preuve (ex. affaiblissement, typage OCaml, logique de Hoare).
+  ],
+  competence("derivation-sequent", [Démontrer un séquent en déduction naturelle])[
+    Construire l'arbre de bas en haut : introduire le connecteur principal ($scripts(→)_i$, $∧_i$, $¬_i$, $∨_i$) ou éliminer une hypothèse ($scripts(→)_e$, $∧_e$, $∨_e$ par cas, $¬_e$ puis $⊥_e$). Exemple : $A ⊢ ¬ ¬ A$ par $¬_i$ puis $¬_e$.
+  ],
+  competence("correction-deduction", [Utiliser le théorème de correction pour montrer une non-dérivabilité])[
+    Savoir prouver la correction par récurrence sur la hauteur d'arbre, et l'utiliser par contraposée : un contre-modèle $v ⊨ Γ$ avec $v ⊭ A$ prouve $Γ scripts(⊬)_c A$ (et en particulier la cohérence $scripts(⊬)_c ⊥$).
+  ],
+  competence("classique-intuitionniste", [Distinguer logique minimale, intuitionniste et classique])[
+    Repérer quand `raa` ou `te` est nécessaire ($x ∨ ¬ x$, $¬ ¬ x → x$, loi de Peirce) et savoir passer de `raa` à `te` et réciproquement.
+  ],
+)
+#show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)
 
 = Systèmes formels
 

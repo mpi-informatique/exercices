@@ -1,14 +1,27 @@
 #import "/load.typ": (
-  article-only, colonnes-cours, cours-et-presentation, article-only, est-presentation, formules-reparties, hp,
-  liste-cours, paragraphe, pause, slide, slides-only, solution, tableau, taille-presentation, theoremes,
+  article-only, colonnes-cours, competence, competences-cours, cours-et-presentation, est-presentation,
+  formules-reparties, hp, liste-cours, paragraphe, pause, slide, slides-only, solution, tableau, taille-presentation,
+  theoremes,
 )
 #import "@preview/curryst:0.6.0": prooftree, rule
 #import "/load.typ": logique
 #import logique: PA, arbre, regles, tableau-regles
 #import theoremes: definition, exemple, exercice, theoreme
 
-#import "competences.typ": competences
-#show: cours-et-presentation.with(titre: "Logique du premier ordre", niveau: "MPI", competences: competences)
+#let competences = competences-cours(
+  titre: "Logique du premier ordre",
+  cours: "cours-logique-premier-ordre",
+  competence("syntaxe-premier-ordre", [Identifier variables libres/liées et effectuer une substitution sans capture])[
+    Distinguer termes et formules dans une signature $Σ$. Pour $φ[x := t]$, remplacer uniquement les occurrences libres de $x$ après renommage des variables liées capturées (ex. $(∃ y (x = y))[x := y ⋆ y] = ∃ z (y ⋆ y = z)$).
+  ],
+  competence("formalisation-premier-ordre", [Formaliser un énoncé et utiliser un contre-modèle dans une théorie])[
+    Soigner l'ordre des quantificateurs ($∀ x ∃ y R(x, y)$ vs $∃ x ∀ y (¬(y = x) → R(x, y))$). Pour réfuter $scripts(⊨)_T A$, exhiber un modèle de $T$ où $A$ est fausse (ex. $S_3$ pour la commutativité des groupes).
+  ],
+  competence("derivation-premier-ordre", [Prouver un séquent avec quantificateurs en déduction naturelle])[
+    Appliquer $∀_i$, $∀_e$, $∃_i$, $∃_e$ en vérifiant les conditions de fraîcheur ($x$ non libre dans $Γ$ pour $∀_i$, variable fraîche $y$ non libre dans $Γ$ ni la conclusion pour $∃_e$). Exemple : $¬(∃ x A) ⊢ ∀ x ¬ A$.
+  ],
+)
+#show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)
 
 La logique du premier ordre permet de raisonner sur d'autres objets que les booléens de la logique propositionnelle.
 

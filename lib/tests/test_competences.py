@@ -34,7 +34,7 @@ for ident, chemin in sorted(disponibles.items()):
 
 assert len(vues) == len(set(vues)), f"Compétence définie dans plusieurs cours : {vues}"
 assert set(vues) == set(declarees), (
-    f"Écart entre lib/meta.typ et les fiches competences.typ : "
+    f"Écart entre lib/meta.typ et les cours : "
     f"manquantes={sorted(set(declarees) - set(vues))}, inconnues={sorted(set(vues) - set(declarees))}"
 )
 

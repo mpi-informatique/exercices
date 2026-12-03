@@ -1,14 +1,13 @@
 #import "document.typ": auteur-par-defaut, couleur-liens, document-pedagogique, lien
-#import "meta.typ": competences-programme
 
 #let exercices-par-competence = json("exercices-competences.json")
 
-/// Décrit une compétence attendue avec sa définition ou son exemple.
+/// Décrit une compétence attendue avec une méthode, un piège ou un court exemple.
 /// Si `exercices` vaut `auto`, les exercices publics associés sont lus dans l'index généré.
 ///
 /// - id (str): Identifiant unique de la compétence (déclaré dans `lib/meta.typ`).
 /// - titre (content, str): Intitulé de la compétence.
-/// - corps (content): Définition, méthode ou exemple illustrant la compétence.
+/// - corps (content): Méthode, piège classique ou exemple concis.
 /// - exercices (array, auto): Liste manuelle de couples `(id: ..., titre: ...)` ou `auto`.
 /// -> dictionary
 #let competence(id, titre, corps, exercices: auto) = {
@@ -22,14 +21,13 @@
   (id: id, titre: titre, corps: corps, exercices: exercices)
 }
 
-/// Regroupe l'extrait du programme officiel et les compétences d'un cours.
+/// Regroupe les compétences d'un cours.
 ///
-/// - titre (str, none): Titre du cours (utilisé dans une feuille multi-cours).
+/// - titre (str, none): Titre du cours (réutilisable dans `cours-et-presentation` et `feuille-competences`).
 /// - cours (str, none): Identifiant du cours sur le site (ex. `"cours-decidabilite"`).
-/// - programme (content, none): Extrait du programme officiel.
 /// - ..items (arguments): Compétences créées avec `competence`.
 /// -> dictionary
-#let competences-cours(titre: none, cours: none, programme: none, ..items) = {
+#let competences-cours(titre: none, cours: none, ..items) = {
   assert(items.named().len() == 0, message: "Arguments nommés inconnus dans competences-cours")
   let liste = items.pos()
   assert(liste.len() > 0, message: "competences-cours attend au moins une compétence")
@@ -39,7 +37,7 @@
     assert(item.id not in vus, message: "Compétence dupliquée : " + item.id)
     vus.push(item.id)
   }
-  (titre: titre, cours: cours, programme: programme, liste: liste)
+  (titre: titre, cours: cours, liste: liste)
 }
 
 /// Extrait les identifiants des compétences d'une fiche (`()` si `none`).
@@ -50,65 +48,16 @@
   if fiche == none { () } else { fiche.liste.map(c => c.id) }
 }
 
-/// Met en forme un extrait du programme officiel (Notions / Commentaires / Mise en œuvre).
-///
-/// - reference (str, content, none): Section et page du programme officiel.
-/// - intro (content, none): Texte introductif officiel.
-/// - lignes (array): Couples `([Notions], [Commentaires])`.
-/// - mise-en-oeuvre (content, none): Encadré « Mise en œuvre » éventuel.
-/// -> content
-#let extrait-programme(reference: none, intro: none, lignes: (), mise-en-oeuvre: none) = {
-  block(
-    width: 100%,
-    fill: luma(97%),
-    stroke: 0.5pt + luma(195),
-    radius: 2pt,
-    inset: 0.7em,
-    above: 0.5em,
-    below: 0.9em,
-    {
-      set text(size: 0.9em)
-      set par(leading: 0.55em)
-      block(sticky: true, below: 0.45em)[
-        #text(weight: "bold", fill: couleur-liens)[Programme officiel#if reference != none [ -- #reference]]
-      ]
-      if intro != none {
-        block(below: 0.5em, intro)
-      }
-      if lignes.len() > 0 or mise-en-oeuvre != none {
-        table(
-          columns: (1fr, 1.55fr),
-          align: left + top,
-          inset: (x: 0.5em, y: 0.35em),
-          stroke: 0.4pt + luma(195),
-          fill: (_, y) => if y == 0 { luma(92%) } else { white },
-          table.header([*Notions*], [*Commentaires*]),
-          ..lignes.flatten(),
-          ..if mise-en-oeuvre != none {
-            (
-              table.cell(colspan: 2, fill: luma(95%))[
-                *Mise en œuvre.* #mise-en-oeuvre
-              ],
-            )
-          } else { () },
-        )
-      }
-    },
-  )
-}
-
-/// Affiche les compétences d'un cours, son extrait du programme et les liens vers les exercices.
+/// Affiche les compétences d'un cours et les liens vers les exercices publics associés.
 ///
 /// - fiche (dictionary): Données produites par `competences-cours`.
 /// - afficher-titre (bool): Afficher un titre de section pour le cours.
-/// - inclure-programme (bool): Inclure l'extrait du programme officiel.
 /// - selection (array, none): Identifiants à conserver (`none` pour tout afficher).
 /// - exercices-index (dictionary, auto): Index `{id: ((id, titre), ...)}` ; `auto` lit l'index de la banque.
 /// -> content
 #let afficher-competences(
   fiche,
   afficher-titre: false,
-  inclure-programme: true,
   selection: none,
   exercices-index: auto,
 ) = {
@@ -120,23 +69,20 @@
       #if fiche.cours != none { lien(fiche.cours)[#fiche.titre] } else { fiche.titre }
     ]
   }
-  if inclure-programme and fiche.programme != none {
-    fiche.programme
-  }
   for item in items {
     let exos = if item.exercices == auto { index.at(item.id, default: ()) } else { item.exercices }
-    block(width: 100%, breakable: false, above: 0.8em, below: 0.6em, {
-      block(sticky: true, below: 0.35em)[
+    block(width: 100%, breakable: false, above: 0.7em, below: 0.5em, {
+      block(sticky: true, below: 0.25em)[
         #text(fill: couleur-liens, weight: "bold")[#box(baseline: 0.05em, text(size: 0.95em)[$square.stroked$]) #h(0.25em) #item.titre]
       ]
       block(
         width: 100%,
-        inset: (left: 0.75em, top: 0.1em, bottom: 0.15em),
+        inset: (left: 0.75em, top: 0.05em, bottom: 0.1em),
         stroke: (left: 1.2pt + luma(205)),
         {
           item.corps
           if exos.len() > 0 {
-            block(above: 0.45em, below: 0pt, text(size: 0.92em)[
+            block(above: 0.35em, below: 0pt, text(size: 0.92em)[
               *Exercices :* #exos.map(ex => lien(ex.id)[#ex.titre]).join([ · ])
             ])
           }
@@ -163,7 +109,7 @@
     taille: taille,
   )
   [#metadata((type: "cours", titre: titre, niveau: niveau, corrige: false, competences: ids-competences(fiche))) <document-meta>]
-  afficher-competences(fiche, afficher-titre: false, inclure-programme: true)
+  afficher-competences(fiche, afficher-titre: false)
 }
 
 /// Compose un document réunissant les compétences de plusieurs cours, par exemple en vue d'un devoir.
@@ -172,7 +118,6 @@
 /// - niveau (str, none): Niveau affiché dans l'en-tête.
 /// - auteur (str, none): Auteur.
 /// - taille (length): Taille du texte.
-/// - inclure-programme (bool): Inclure les extraits du programme officiel de chaque cours.
 /// - selection (array, none): Identifiants de compétences à retenir (`none` pour toutes).
 /// - cours (array): Liste de fiches produites par `competences-cours`.
 /// - body (content): Introduction ou remarques éventuelles affichées avant les compétences.
@@ -182,7 +127,6 @@
   niveau: "MPI",
   auteur: auteur-par-defaut,
   taille: 10pt,
-  inclure-programme: true,
   selection: none,
   cours: (),
   body,
@@ -199,6 +143,6 @@
   [#metadata((type: "competences", titre: titre, niveau: niveau, competences: ids-filtres)) <document-meta>]
   body
   for fiche in cours {
-    afficher-competences(fiche, afficher-titre: true, inclure-programme: inclure-programme, selection: selection)
+    afficher-competences(fiche, afficher-titre: true, selection: selection)
   }
 }

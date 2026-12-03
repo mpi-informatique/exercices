@@ -1,12 +1,28 @@
 #import "/load.typ": (
-  article-only, colonnes-cours, completer, cours-et-presentation, double-implication, est-corrige, est-presentation,
-  formules-reparties, liste-cours, pb, slide, slides-only, solution, tableau, taille-presentation, theoremes,
+  article-only, colonnes-cours, competence, competences-cours, completer, cours-et-presentation, double-implication,
+  est-corrige, est-presentation, formules-reparties, liste-cours, pb, slide, slides-only, solution, tableau,
+  taille-presentation, theoremes,
 )
 #import theoremes: definition, exercice, methode, probleme, theoreme
 #import "@preview/cetz:0.4.2" as cetz
 
-#import "competences.typ": competences
-#show: cours-et-presentation.with(titre: "Complexité", niveau: "MPI", competences: competences)
+#let competences = competences-cours(
+  titre: "Complexité",
+  cours: "cours-complexite",
+  competence("taille-instance-classe-p", [Calculer la taille d'une instance et montrer l'appartenance à P])[
+    Évaluer $|x|$ en encodage raisonnable (binaire pour un entier : $|n| = Θ(log(n + 1))$, jamais unaire) et éviter le piège des algorithmes pseudo-polynomiaux (ex. Euclide $∈$ P vs divisions jusqu'à $sqrt(n)$ en $cal(O)(2^(|n| slash 2))$).
+  ],
+  competence("certificat-classe-np", [Exhiber un certificat et un vérificateur pour montrer l'appartenance à NP])[
+    Préciser le certificat $c$, justifier $|c| ≤ Q(|x|)$ (taille polynomiale : ex. un mot d'une grammaire peut être exponentiel) et que $V(x, c)$ s'exécute en temps polynomial et caractérise $x ∈ I^+$.
+  ],
+  competence("reduction-polynomiale", [Construire une réduction polynomiale et passer par un seuil])[
+    Ramener un problème d'optimisation à la décision par un seuil $k$, et construire $ρ$ calculable en temps polynomial vérifiant $x ∈ I_1^+ <==> ρ(x) ∈ I_2^+$ (ex. $(G, k) ⟼ (overline(G), k)$ pour $#pb("STABLE") scripts(≤)_p #pb("CLIQUE")$).
+  ],
+  competence("np-completude", [Démontrer qu'un problème est NP-complet])[
+    Procéder en deux étapes : (1) montrer $Π ∈ "NP"$ et (2) réduire un problème NP-complet connu ($#pb("SAT")$, $3$-#pb("SAT"), #pb("STABLE")…) *vers* $Π$ en prouvant la complexité polynomiale et les deux sens de l'équivalence.
+  ],
+)
+#show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)
 
 
 = Taille d'une instance

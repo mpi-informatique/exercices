@@ -16,22 +16,19 @@ INDEX_PATH = ROOT / "lib/exercices-competences.json"
 
 
 def cours_avec_competences(root=ROOT):
-    """Retourner {id_cours: chemin_competences_typ} pour tous les cours dotés d'une fiche de compétences."""
+    """Retourner {id_cours: chemin_cours_typ} pour tous les cours déclarant des compétences."""
     result = {}
     for relative, kind in sources():
         if kind not in ("cours-presentation", "cours"):
             continue
         path = root / relative
-        if not has_competences(path.read_text()):
-            continue
-        fiche = path.parent / "competences.typ"
-        if fiche.is_file():
-            result[path.stem] = fiche.relative_to(root).as_posix()
+        if has_competences(path.read_text()):
+            result[path.stem] = relative
     return result
 
 
 def resoudre_cours(noms, disponibles, root=ROOT):
-    """Résoudre des identifiants de cours (avec ou sans préfixe `cours-`) ou chemins `competences.typ`."""
+    """Résoudre des identifiants de cours (avec ou sans préfixe `cours-`) ou chemins `.typ`."""
     chemins = []
     for nom in noms:
         if nom in disponibles:
@@ -60,7 +57,6 @@ def main():
     parser.add_argument("--titre", default="Compétences attendues", help="Titre du PDF généré")
     parser.add_argument("--niveau", default="MPI", help="Niveau affiché dans l'en-tête")
     parser.add_argument("--sortie", "-o", type=Path, default=Path("build/competences.pdf"), help="Chemin du PDF")
-    parser.add_argument("--sans-programme", action="store_true", help="Masquer les extraits du programme officiel")
     parser.add_argument("--lister", action="store_true", help="Lister les cours disposant de compétences")
     parser.add_argument("--index", action="store_true", help="Actualiser lib/exercices-competences.json")
     parser.add_argument("--typst", default=TYPST, help="Exécutable Typst")
@@ -92,7 +88,6 @@ def main():
         args.typst, "compile", "--root", str(ROOT), "--ignore-system-fonts",
         "--input", "titre=" + args.titre,
         "--input", "niveau=" + args.niveau,
-        "--input", "programme=" + ("false" if args.sans_programme else "true"),
         "--input", "cours=" + json.dumps(chemins),
         str(ROOT / "templates/competences.typ"),
         str(sortie),

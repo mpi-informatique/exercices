@@ -77,7 +77,7 @@ Consulter les commentaires `///` de [lib/presentation.typ](../lib/presentation.t
 
 ## Compétences
 
-Chaque cours peut déclarer un fichier voisin `competences.typ` exportant `competences` via `competences-cours` et `competence` ([lib/competences.typ](../lib/competences.typ)), puis le passer à `cours` ou `cours-et-presentation` avec `competences: competences`. La compilation produit alors aussi `competences-<nom>.pdf` (affiché dans l'onglet *Compétences* du lecteur web).
+Chaque cours peut déclarer `#let competences = competences-cours(titre: ..., cours: ..., competence(...), ...)` directement en tête de fichier ([lib/competences.typ](../lib/competences.typ)), puis passer `titre: competences.titre, competences: competences` à `cours` ou `cours-et-presentation`. La compilation produit alors aussi `competences-<nom>.pdf` (affiché dans l'onglet *Compétences* du lecteur web).
 
 Les identifiants autorisés sont listés dans [lib/meta.typ](../lib/meta.typ) (`competences-programme`). Les exercices s'y rattachent via `meta.competences` ; après ajout ou modification, exécuter `just competences --index` pour mettre à jour [lib/exercices-competences.json](../lib/exercices-competences.json).
 
@@ -87,7 +87,7 @@ Pour générer un PDF regroupant les compétences de plusieurs cours en vue d'un
 just competences --titre "Compétences – DS 3" --sortie build/ds3-competences.pdf cours-logique-propositionnelle cours-deduction-naturelle cours-decidabilite
 ```
 
-On peut aussi composer un document Typst personnalisé avec `#show: feuille-competences.with(titre: ..., cours: (...))` (modèle [templates/competences.typ](../templates/competences.typ)).
+On peut aussi composer un document Typst personnalisé avec `#show: feuille-competences.with(titre: ..., cours: (...))` en important `competences` depuis les cours concernés (modèle [templates/competences.typ](../templates/competences.typ)).
 
 ## Algorithmes
 
