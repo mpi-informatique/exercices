@@ -37,7 +37,8 @@ type expression1 =
   | Fun of string * typ1 * expression1 (* fun (x : t) -> e *)
   | App of expression1 * expression1 (* e1 e2 *)
   | Couple of expression1 * expression1 (* e1, e2 *)
-  | Let of string * expression1 * expression1 (* let x = e1 in e2 *)
+  (* Let (x, e1, e2) représente let x = e1 in e2 *)
+  | Let of string * expression1 * expression1
 
 (* Question 5 *)
 
