@@ -122,10 +122,10 @@
 
   On représente d'abord le langage et ses types par `expression1` et `typ1` :
   #grid(
-    columns: (2fr, 3fr),
+    columns: (3fr, 2fr),
     column-gutter: 1.5em,
     align: left + top,
-    code-extrait(squelette, "typ1"), code-extrait(squelette, "expression1"),
+    code-extrait(squelette, "expression1"), code-extrait(squelette, "typ1"),
   )
 
   Dans cette première version, le type du paramètre d'une fonction est indiqué explicitement. Le seul type de base est `Int`, correspondant à `int`, et tous les opérateurs `Op` ont le type `(int * int) -> int`.
