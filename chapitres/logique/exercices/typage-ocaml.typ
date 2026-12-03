@@ -5,6 +5,7 @@
 #let ex = exercice(meta: (
   titre: "Typage OCaml et correspondance de Curry–Howard",
   chapitres: ("logique",),
+  competences: ("systeme-formel", "derivation-sequent"),
   difficulte: 2,
   niveaux: ("MPI",),
   source: "exos-src/exos/logic/proof/ocaml_type/ocaml_type.tex ; David A. Madore, Partie II : Typage simple et calcul propositionnel, sections 2, 3 et 6, https://perso.telecom-paristech.fr/madore/inf110/notes-inf110-02-typage.pdf",

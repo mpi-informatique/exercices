@@ -5,6 +5,7 @@
 #let ex = exercice(meta: (
   titre: "Déduction naturelle en logique trivaluée",
   chapitres: ("logique",),
+  competences: ("systeme-formel", "correction-deduction"),
   difficulte: 3,
   niveaux: ("MPI",),
 ))[

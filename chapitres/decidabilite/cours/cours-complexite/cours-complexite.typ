@@ -5,7 +5,8 @@
 #import theoremes: definition, exercice, methode, probleme, theoreme
 #import "@preview/cetz:0.4.2" as cetz
 
-#show: cours-et-presentation.with(titre: "Complexité", niveau: "MPI")
+#import "competences.typ": competences
+#show: cours-et-presentation.with(titre: "Complexité", niveau: "MPI", competences: competences)
 
 
 = Taille d'une instance

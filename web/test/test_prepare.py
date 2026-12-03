@@ -94,6 +94,26 @@ class ExportPdfTests(unittest.TestCase):
             self.assertIn(b'format=presentation', presentation)
             self.assertNotIn(b'corrige=true', presentation)
 
+    def test_export_course_competences_pdf_when_declared(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            web = root / 'web'
+            bank = web / 'public/banque'
+            entries = [{'id': 'cours-exemple', 'fichier': 'chapitres/cours-exemple.typ', 'competences': ['comp-a']}]
+
+            def compile_pdf(source, output, signature, *inputs, exercice=False):
+                target = root / output
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(b'%PDF-test\n' + repr(inputs).encode())
+
+            with patch('prepare.ROOT', root), patch('prepare.WEB', web), patch('prepare.sources', return_value=[('chapitres/cours-exemple.typ', 'cours-presentation')]), patch('prepare.compiler', side_effect=compile_pdf):
+                export_pdfs(entries, bank, '1234567890abcdef' * 4, {'cours-exemple': False})
+
+            self.assertEqual(set(entries[0]['pdfs']), {'enonce', 'corrige', 'presentation', 'competences'})
+            competences = (web / 'public' / entries[0]['pdfs']['competences']).read_bytes()
+            self.assertIn(b'format=competences', competences)
+            self.assertIn(b'corrige=false', competences)
+
 
 class TpExportTests(unittest.TestCase):
     def test_tp_and_colle_outside_course_get_both_pdfs(self):

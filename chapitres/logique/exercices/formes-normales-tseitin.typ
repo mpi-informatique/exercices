@@ -3,6 +3,7 @@
 #let ex = exercice(meta: (
   titre: "Formes normales et variables auxiliaires",
   chapitres: ("logique",),
+  competences: ("formes-normales", "np-completude"),
   difficulte: 3,
   niveaux: ("MPI",),
 ))[

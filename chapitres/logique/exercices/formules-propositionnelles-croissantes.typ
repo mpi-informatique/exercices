@@ -4,6 +4,7 @@
   meta: (
     titre: "Formules propositionnelles croissantes",
     chapitres: ("logique",),
+    competences: ("syntaxe-formule", "valuations-modeles", "formes-normales"),
     difficulte: 2,
     niveaux: ("MP2I", "MPI"),
     concours: (nom: "CCINP", annee: 2023, filiere: "MPI", oral: true),

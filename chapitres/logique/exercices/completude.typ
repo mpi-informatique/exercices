@@ -5,6 +5,7 @@
 #let ex = exercice(meta: (
   titre: "Complétude de la logique classique",
   chapitres: ("logique",),
+  competences: ("derivation-sequent", "correction-deduction"),
   difficulte: 4,
   niveaux: ("MPI",),
   source: "cours-src/logique/deduction/td/td_deduction.tex, section Complétude de la logique classique",

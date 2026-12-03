@@ -1,6 +1,6 @@
 #import "/load.typ": exercice, question
 
-#let ex = exercice(meta: (titre: "Calcul propositionnel", chapitres: ("logique",), difficulte: 1, niveaux: ("MP2I",)))[
+#let ex = exercice(meta: (titre: "Calcul propositionnel", chapitres: ("logique",), competences: ("valuations-modeles", "formes-normales"), difficulte: 1, niveaux: ("MP2I",)))[
   #question[
     Simplifier $φ = ¬ y ∨ (y ∧ ¬ x)$, puis donner une FNC et une FND de $ψ = (x → y) ∧ (y → z)$.
   ][

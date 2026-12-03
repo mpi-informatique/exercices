@@ -63,7 +63,7 @@ def export_pdfs(entries, bank, signature, pages):
             continue
         source = entry['fichier']
         kind = kinds[source]
-        for variant, inputs in variants(kind).items():
+        for variant, inputs in variants(kind, competences=bool(entry.get('competences'))).items():
             # « cor » règle le lecteur du cours. Préparer aussi les corrigés
             # masqués permet de les activer sans republier la banque.
             filename = pdf_filename(source, variant, kind)
@@ -147,6 +147,7 @@ def document(typst, source, kind="document"):
         "difficulte": max((ex["difficulte"] for ex in exercises), default=None),
         "nombreExercices": len(exercises),
         **({'tp': meta['tp']} if 'tp' in meta else {}),
+        "competences": sorted({*meta.get("competences", []), *(value for ex in exercises for value in ex.get("competences", []))}),
         **{field: sorted({value for ex in exercises for value in ex.get(field, [])})
            for field in ("chapitres", "algorithmes", "structures", "langages", "niveaux")},
     }

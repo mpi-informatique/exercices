@@ -3,6 +3,7 @@
 #let ex = exercice(meta: (
   titre: "Satisfaire beaucoup de clauses",
   chapitres: ("logique", "algorithmique"),
+  competences: ("valuations-modeles", "formes-normales"),
   difficulte: 2,
   niveaux: ("MPI",),
 ))[

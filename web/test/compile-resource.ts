@@ -6,7 +6,8 @@ const id = process.argv[2];
 const resource = resources.find(resource => resource.id === id);
 assert.ok(resource, `Ressource inconnue : ${id}`);
 const code = await source(resource);
-for (const variant of availableVariants(resource.type)) {
+const hasCompetences = (resource.type === 'cours-presentation' || resource.type === 'cours') && Boolean(resource.competences?.length);
+for (const variant of availableVariants(resource.type, hasCompetences)) {
   const result = await engine.compile(resource, code, variant).catch(cause => {
     throw new Error(`Échec de compilation : ${resource.id} / ${variant}`, { cause });
   });

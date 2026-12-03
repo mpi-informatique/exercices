@@ -1,0 +1,186 @@
+{
+  "algorithme-quine": [
+    {
+      "id": "arbres-decision",
+      "titre": "Arbres de décision et fonctions booléennes"
+    }
+  ],
+  "classique-intuitionniste": [
+    {
+      "id": "ccp-deduction",
+      "titre": "Exercice CCP (sujet zéro MPI)"
+    },
+    {
+      "id": "deduction-peirce-double-negation",
+      "titre": "Loi de Peirce et logique intuitionniste"
+    },
+    {
+      "id": "lois-de-morgan",
+      "titre": "Lois de De Morgan"
+    },
+    {
+      "id": "modeles-kripke",
+      "titre": "Modèles de Kripke"
+    },
+    {
+      "id": "semantique-ouverts",
+      "titre": "Sémantique des ouverts et incomplétude de la logique intuitionniste"
+    }
+  ],
+  "correction-deduction": [
+    {
+      "id": "completude",
+      "titre": "Complétude de la logique classique"
+    },
+    {
+      "id": "logiques-trivaluees",
+      "titre": "Déduction naturelle en logique trivaluée"
+    },
+    {
+      "id": "deduction-implication-negation",
+      "titre": "Implication, négation et correction"
+    },
+    {
+      "id": "modeles-kripke",
+      "titre": "Modèles de Kripke"
+    },
+    {
+      "id": "semantique-ouverts",
+      "titre": "Sémantique des ouverts et incomplétude de la logique intuitionniste"
+    }
+  ],
+  "derivation-premier-ordre": [
+    {
+      "id": "quantificateurs",
+      "titre": "Quantificateurs"
+    }
+  ],
+  "derivation-sequent": [
+    {
+      "id": "completude",
+      "titre": "Complétude de la logique classique"
+    },
+    {
+      "id": "ccp-deduction",
+      "titre": "Exercice CCP (sujet zéro MPI)"
+    },
+    {
+      "id": "deduction-implication-negation",
+      "titre": "Implication, négation et correction"
+    },
+    {
+      "id": "deduction-peirce-double-negation",
+      "titre": "Loi de Peirce et logique intuitionniste"
+    },
+    {
+      "id": "lois-de-morgan",
+      "titre": "Lois de De Morgan"
+    },
+    {
+      "id": "typage-ocaml",
+      "titre": "Typage OCaml et correspondance de Curry–Howard"
+    },
+    {
+      "id": "coupures",
+      "titre": "Élimination des coupures en déduction naturelle"
+    }
+  ],
+  "formalisation-premier-ordre": [
+    {
+      "id": "quantificateurs",
+      "titre": "Quantificateurs"
+    }
+  ],
+  "formes-normales": [
+    {
+      "id": "calcul-propositionnel",
+      "titre": "Calcul propositionnel"
+    },
+    {
+      "id": "formes-normales-tseitin",
+      "titre": "Formes normales et variables auxiliaires"
+    },
+    {
+      "id": "formules-propositionnelles-croissantes",
+      "titre": "Formules propositionnelles croissantes"
+    },
+    {
+      "id": "clauses-satisfaites",
+      "titre": "Satisfaire beaucoup de clauses"
+    }
+  ],
+  "np-completude": [
+    {
+      "id": "formes-normales-tseitin",
+      "titre": "Formes normales et variables auxiliaires"
+    }
+  ],
+  "syntaxe-formule": [
+    {
+      "id": "arbres-decision",
+      "titre": "Arbres de décision et fonctions booléennes"
+    },
+    {
+      "id": "formules-propositionnelles-croissantes",
+      "titre": "Formules propositionnelles croissantes"
+    },
+    {
+      "id": "systemes-connecteurs",
+      "titre": "Système complet de connecteurs"
+    },
+    {
+      "id": "compacite",
+      "titre": "Théorème de compacité"
+    }
+  ],
+  "syntaxe-premier-ordre": [
+    {
+      "id": "quantificateurs",
+      "titre": "Quantificateurs"
+    }
+  ],
+  "systeme-formel": [
+    {
+      "id": "logiques-trivaluees",
+      "titre": "Déduction naturelle en logique trivaluée"
+    },
+    {
+      "id": "hoare",
+      "titre": "Introduction à la logique de Hoare"
+    },
+    {
+      "id": "typage-ocaml",
+      "titre": "Typage OCaml et correspondance de Curry–Howard"
+    },
+    {
+      "id": "coupures",
+      "titre": "Élimination des coupures en déduction naturelle"
+    }
+  ],
+  "valuations-modeles": [
+    {
+      "id": "automates-valuations",
+      "titre": "Automates de valuations et ordre des variables"
+    },
+    {
+      "id": "calcul-propositionnel",
+      "titre": "Calcul propositionnel"
+    },
+    {
+      "id": "formules-propositionnelles-croissantes",
+      "titre": "Formules propositionnelles croissantes"
+    },
+    {
+      "id": "clauses-satisfaites",
+      "titre": "Satisfaire beaucoup de clauses"
+    },
+    {
+      "id": "systemes-connecteurs",
+      "titre": "Système complet de connecteurs"
+    },
+    {
+      "id": "compacite",
+      "titre": "Théorème de compacité"
+    }
+  ]
+}

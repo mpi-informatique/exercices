@@ -7,7 +7,8 @@
 #import logique: PA, arbre, regles, tableau-regles
 #import theoremes: definition, exemple, exercice, theoreme
 
-#show: cours-et-presentation.with(titre: "Logique du premier ordre", niveau: "MPI")
+#import "competences.typ": competences
+#show: cours-et-presentation.with(titre: "Logique du premier ordre", niveau: "MPI", competences: competences)
 
 La logique du premier ordre permet de raisonner sur d'autres objets que les booléens de la logique propositionnelle.
 

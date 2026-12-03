@@ -6,6 +6,7 @@
   meta: (
     titre: "Élimination des coupures en déduction naturelle",
     chapitres: ("logique",),
+    competences: ("systeme-formel", "derivation-sequent"),
     difficulte: 4,
     niveaux: ("MPI",),
     duree: (1, 15),

@@ -73,6 +73,17 @@ test('les documents à un seul format exposent leurs métadonnées', async () =>
   }
 });
 
+test('un cours avec compétences compile aussi sa fiche de compétences en WASM et expose ses métadonnées', async () => {
+  const resource = resources.find(resource => resource.id === 'cours-decidabilite')!;
+  assert.ok(resource.competences && resource.competences.length > 0);
+  const code = await source(resource);
+  const competencesPdf = await engine.compile(resource, code, 'competences');
+  assert.equal(new TextDecoder().decode(competencesPdf.pdf.slice(0, 5)), '%PDF-');
+  assert.ok(competencesPdf.pdf.length > 1000);
+  const metadata = await engine.inspect(resource.fichier, 'document', resource.type);
+  assert.deepEqual(metadata.competences, resource.competences);
+});
+
 test('le titre compilé pointe vers la page publique de la ressource', async () => {
   const resource = resources.find(resource => resource.id === 'cours-kleene')!;
   const url = 'https://mpi-informatique.github.io/exercices/cours-kleene/';

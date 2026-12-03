@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
-from sources import classify, document_url, ocaml_tests, pdf_filename, sources, variants
+from sources import classify, document_url, has_competences, ocaml_tests, pdf_filename, sources, variants
 
 assert document_url('chapitres/langages/cours/cours-automates.typ') == 'https://mpi-informatique.github.io/exercices/cours-automates/'
 assert document_url('lib/tests/test.typ') == ''
@@ -17,7 +17,9 @@ assert pdf_filename('chapitres/langages/cours/cours-kleene.typ', 'presentation',
 assert pdf_filename('chapitres/langages/support.typ', 'cours', 'cours') == 'support.pdf'
 assert pdf_filename('chapitres/langages/support.typ', 'corrige', 'cours') == 'support-cor.pdf'
 assert pdf_filename('chapitres/langages/cours/cours-kleene.typ', 'corrige', 'cours-presentation') == 'cours-kleene-cor.pdf'
+assert pdf_filename('chapitres/langages/cours/cours-kleene.typ', 'competences', 'cours-presentation') == 'competences-kleene.pdf'
 assert pdf_filename('chapitres/langages/support.typ', 'corrige', 'cours-presentation') == 'cours-support-cor.pdf'
+assert pdf_filename('chapitres/langages/support.typ', 'competences', 'cours') == 'competences-support.pdf'
 
 assert classify('#let ex = exercice()', '2026/graphes/un.typ') == 'exercice'
 assert classify('#show: feuille.with(type: "devoir", exercices: ())', 'ds.typ') == 'document'
@@ -34,10 +36,17 @@ assert classify('#import "sujet.typ": autre as ex', 'a.typ') == 'exercice'
 assert classify('#show: cours.with(titre: "Cours")', 'libre/a.typ') == 'cours'
 assert classify('#show: presentation.with(titre: "Présentation")', 'libre/b.typ') == 'presentation'
 assert classify('#show: cours-et-presentation.with(titre: "Cours")', 'libre/c.typ') == 'cours-presentation'
+assert classify('#show: feuille-competences.with(cours: ())', 'libre/d.typ') == 'competences'
 assert classify('// #show: cours-et-presentation.with()\n`#show: presentation.with()`', 'a.typ') is None
+assert has_competences('#show: cours-et-presentation.with(titre: "Cours", competences: comp)')
+assert not has_competences('#show: cours-et-presentation.with(titre: "Cours", competences: none)')
+assert not has_competences('#show: cours-et-presentation.with(titre: "Cours")')
 assert variants('cours-presentation') == {'cours': ('format=cours', 'corrige=false'), 'corrige': ('format=cours', 'corrige=true'), 'presentation': ('format=presentation', 'corrige=false')}
+assert variants('cours-presentation', competences=True)['competences'] == ('format=competences', 'corrige=false')
 assert variants('cours') == {'cours': ('corrige=false',), 'corrige': ('corrige=true',)}
+assert variants('cours', competences=True)['competences'] == ('format=competences', 'corrige=false')
 assert variants('presentation') == {'presentation': ()}
+assert variants('competences') == {'enonce': ()}
 assert variants('exercice') == variants('document') == {'enonce': ('corrige=false',), 'corrige': ('corrige=true',)}
 print('Découverte des sources et variantes : exercices, documents, cours et présentations vérifiés.')
 

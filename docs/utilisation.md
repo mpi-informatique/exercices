@@ -75,6 +75,20 @@ Les titres `=` structurent les parties ; `==` ouvre une diapositive. Réserver l
 
 Consulter les commentaires `///` de [lib/presentation.typ](../lib/presentation.typ) pour les sauts, animations, colonnes et options du thème, et [lib/cours.typ](../lib/cours.typ) pour la mise en page du cours.
 
+## Compétences
+
+Chaque cours peut déclarer un fichier voisin `competences.typ` exportant `competences` via `competences-cours` et `competence` ([lib/competences.typ](../lib/competences.typ)), puis le passer à `cours` ou `cours-et-presentation` avec `competences: competences`. La compilation produit alors aussi `competences-<nom>.pdf` (affiché dans l'onglet *Compétences* du lecteur web).
+
+Les identifiants autorisés sont listés dans [lib/meta.typ](../lib/meta.typ) (`competences-programme`). Les exercices s'y rattachent via `meta.competences` ; après ajout ou modification, exécuter `just competences --index` pour mettre à jour [lib/exercices-competences.json](../lib/exercices-competences.json).
+
+Pour générer un PDF regroupant les compétences de plusieurs cours en vue d'un devoir :
+
+```sh
+just competences --titre "Compétences – DS 3" --sortie build/ds3-competences.pdf cours-logique-propositionnelle cours-deduction-naturelle cours-decidabilite
+```
+
+On peut aussi composer un document Typst personnalisé avec `#show: feuille-competences.with(titre: ..., cours: (...))` (modèle [templates/competences.typ](../templates/competences.typ)).
+
 ## Algorithmes
 
 Les listes imbriquées de `theoremes.algorithme` représentent les blocs du pseudocode :

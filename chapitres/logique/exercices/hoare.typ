@@ -5,6 +5,7 @@
 #let ex = exercice(meta: (
   titre: "Introduction à la logique de Hoare",
   chapitres: ("logique", "methodes-de-programmation"),
+  competences: ("systeme-formel",),
   difficulte: 2,
   niveaux: ("MPI",),
   source: "Exercice ajouté au TD, inspiré de exos-src/exos/logic/proof/hoare/hoare.tex, questions 1 et 2",

@@ -6,7 +6,7 @@ export type ResourceSearch = ReturnType<typeof createSearch>;
 
 export function createSearch(resources: Resource[]) {
   const index = new MiniSearch({
-    fields: ['titre', 'id', 'chapitres', 'algorithmes', 'structures', 'langages', 'niveaux', 'concours'],
+    fields: ['titre', 'id', 'chapitres', 'competences', 'algorithmes', 'structures', 'langages', 'niveaux', 'concours'],
     processTerm: normalize,
     extractField: (document, field) => {
       const value = document[field];

@@ -6,6 +6,7 @@
   meta: (
     titre: "Implication, négation et correction",
     chapitres: ("logique",),
+    competences: ("derivation-sequent", "correction-deduction"),
     difficulte: 1,
     niveaux: ("MPI",),
   ),

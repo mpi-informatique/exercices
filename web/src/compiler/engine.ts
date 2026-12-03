@@ -55,6 +55,7 @@ export async function createEngine({ bundle, fonts, wasm }: Assets) {
         concours: base.concours ?? null, duree: base.duree ?? null,
         difficulte: meta.exercises.length ? Math.max(...meta.exercises.map((ex: { difficulte: number }) => ex.difficulte)) : null,
         nombreExercices: meta.exercises.length,
+        competences: [...new Set<string>([...(document?.competences ?? []), ...meta.exercises.flatMap((ex: Record<string, string[]>) => ex.competences ?? [])])].sort(),
         ...Object.fromEntries(fields.map(field => [field, [...new Set<string>(meta.exercises.flatMap((ex: Record<string, string[]>) => ex[field] ?? []))]])) as Pick<Resource, typeof fields[number]>,
       };
     },

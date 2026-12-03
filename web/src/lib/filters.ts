@@ -13,7 +13,7 @@ export function fieldValues(resource: Resource, key: FilterField): string[] {
   if (key === 'concours') return resource.concours?.nom ? [resource.concours.nom] : [];
   if (key === 'annee') return resource.concours?.annee === undefined ? [] : [String(resource.concours.annee)];
   if (key === 'difficulte') return resource.difficulte === null ? [] : [String(resource.difficulte)];
-  return resource[key];
+  return resource[key] ?? [];
 }
 
 const normalizedValue = (value: string) => normalize(value).replace(/[-_]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -46,6 +46,7 @@ export function fitYearRange(range: YearRange | undefined, bounds: YearRange | u
 const aliases: Record<string, FilterField> = {
   visibilite: 'visibilite', prive: 'visibilite', tag: 'visibilite',
   type: 'type', types: 'type', chapitre: 'chapitres', chapitres: 'chapitres',
+  competence: 'competences', competences: 'competences',
   algorithme: 'algorithmes', algorithmes: 'algorithmes', structure: 'structures', structures: 'structures',
   langage: 'langages', langages: 'langages', niveau: 'niveaux', niveaux: 'niveaux',
   concours: 'concours', annee: 'annee', annees: 'annee', difficulte: 'difficulte', difficultes: 'difficulte',

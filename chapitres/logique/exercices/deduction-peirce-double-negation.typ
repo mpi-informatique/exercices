@@ -6,6 +6,7 @@
   meta: (
     titre: "Loi de Peirce et logique intuitionniste",
     chapitres: ("logique",),
+    competences: ("derivation-sequent", "classique-intuitionniste"),
     difficulte: 2,
     niveaux: ("MPI",),
   ),

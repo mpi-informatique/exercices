@@ -4,6 +4,7 @@
 #let ex = exercice(meta: (
   titre: "Automates de valuations et ordre des variables",
   chapitres: ("logique", "automates-finis"),
+  competences: ("valuations-modeles",),
   difficulte: 3,
   niveaux: ("MPI",),
 ))[

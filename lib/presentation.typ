@@ -1,6 +1,7 @@
 #import "options.typ": est-presentation
 #import "@preview/touying:0.8.0" as touying
 #import touying: article-only, item-by-item, only, pause, slide, slides-only, uncover
+#import "competences.typ": cours-competences, ids-competences
 #import "cours.typ": cours
 #import "document.typ": auteur-par-defaut, configurer-figures, configurer-formules, titre-lie
 #import "theoremes.typ": configurer-theoremes
@@ -98,6 +99,7 @@
 /// - police (array, str): Police ou liste de polices de secours.
 /// - animations (bool): Conserver les étapes ; sinon produire le mode handout.
 /// - article (bool): Produire le cours A4 avec les règles de Touying.
+/// - competences (dictionary, none): Compétences produites par `competences-cours`.
 /// - body (content): Contenu commun ou projeté.
 /// -> content
 #let presentation(
@@ -111,6 +113,7 @@
   police: ("New Computer Modern Sans", "New Computer Modern"),
   animations: true,
   article: false,
+  competences: none,
   body,
 ) = {
   show: configurer-theoremes
@@ -142,7 +145,7 @@
           let enfants = it.body.fields().at("children", default: (it.body,))
           if enfants.len() > 0 and enfants.all(enfant => enfant == parbreak() or enfant == [ ]) { [] } else { it }
         }
-        cours(titre: titre, niveau: niveau, auteur: auteur, body)
+        cours(titre: titre, niveau: niveau, auteur: auteur, competences: competences, body)
       },
       breakable: false,
       detect-overflow: true,
@@ -151,7 +154,7 @@
   )
   touying.slides-only(titre-madrid(
     [
-      #metadata((type: "presentation", titre: titre, niveau: niveau)) <document-meta>
+      #metadata((type: "presentation", titre: titre, niveau: niveau, competences: ids-competences(competences))) <document-meta>
       #titre-lie(titre)
     ],
     niveau: niveau,
@@ -161,15 +164,25 @@
   body
 }
 
-/// Produit un cours et une présentation à partir de la même source.
+/// Produit un cours, une présentation et éventuellement une fiche de compétences à partir de la même source.
 ///
-/// - format (str): `cours` ou `presentation`, issu de l'entrée système si omis.
+/// - format (str): `cours`, `presentation` ou `competences`, issu de l'entrée système si omis.
+/// - competences (dictionary, none): Compétences produites par `competences-cours`.
 /// - ..args (arguments): Options transmises à `presentation`.
 /// - body (content): Source commune.
 /// -> content
-#let cours-et-presentation(format: sys.inputs.at("format", default: "cours"), ..args, body) = {
-  assert(format in ("cours", "presentation"), message: "format doit valoir cours ou presentation")
-  presentation(..args, article: format == "cours", body)
+#let cours-et-presentation(format: sys.inputs.at("format", default: "cours"), competences: none, ..args, body) = {
+  assert(format in ("cours", "presentation", "competences"), message: "format doit valoir cours, presentation ou competences")
+  if format == "competences" {
+    let nommes = args.named()
+    return cours-competences(
+      competences,
+      titre: nommes.at("titre", default: "Cours"),
+      niveau: nommes.at("niveau", default: none),
+      auteur: nommes.at("auteur", default: auteur-par-defaut),
+    )
+  }
+  presentation(..args, competences: competences, article: format == "cours", body)
 }
 
 /// Dispose les contenus en colonnes dans le cours et, par défaut, à la suite dans la présentation.

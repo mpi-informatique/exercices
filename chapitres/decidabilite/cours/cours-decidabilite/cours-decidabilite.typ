@@ -4,7 +4,8 @@
 )
 #import theoremes: definition, exercice, methode, probleme, theoreme
 
-#show: cours-et-presentation.with(titre: "Décidabilité", niveau: "MPI")
+#import "competences.typ": competences
+#show: cours-et-presentation.with(titre: "Décidabilité", niveau: "MPI", competences: competences)
 
 = Problèmes de décision
 

@@ -47,7 +47,8 @@ export default function Workbench({ resources: publicResources, initialId }: Pro
   const [query, setQuery] = useState('');
   const [filters, setFilters] = useState<SearchFilters>({});
   const [requestedVariant, setVariant] = useState<Variant>('enonce');
-  const variants = availableVariants(resource?.type);
+  const hasCompetences = (item?: Resource) => (item?.type === 'cours-presentation' || item?.type === 'cours') && Boolean(item.competences?.length);
+  const variants = availableVariants(resource?.type, hasCompetences(resource));
   const variant = variants.includes(requestedVariant) ? requestedVariant : variants[0]!;
   const labels = variantLabels(resource?.type);
   const [dark, setDark] = useState(false);
@@ -124,7 +125,7 @@ export default function Workbench({ resources: publicResources, initialId }: Pro
   }, [resource]);
 
   function navigate(resource: Resource, nextVariant: Variant = variant) {
-    if (!availableVariants(resource.type).includes(nextVariant)) nextVariant = 'enonce';
+    if (!availableVariants(resource.type, hasCompetences(resource)).includes(nextVariant)) nextVariant = 'enonce';
     history.pushState({}, '', exerciseUrl(resource.id, nextVariant));
     if (resource.id !== selected) setOpenedCode(undefined);
     setSelected(resource.id); setVariant(nextVariant);
@@ -204,9 +205,11 @@ export default function Workbench({ resources: publicResources, initialId }: Pro
     if (!resource || !compilation.pdf || !canDownloadPdf) return;
     const stem = resource.fichier.split('/').at(-1)!.slice(0, -4);
     const suffix = variant === 'corrige' ? '-cor' : '';
-    const privateFilename = resource.type === 'cours-presentation'
-      ? `${variant === 'presentation' ? 'presentation' : 'cours'}-${stem.replace(/^cours-/, '')}${suffix}.pdf`
-      : `${stem}${suffix}.pdf`;
+    const privateFilename = variant === 'competences'
+      ? `competences-${stem.replace(/^cours-/, '')}.pdf`
+      : resource.type === 'cours-presentation'
+        ? `${variant === 'presentation' ? 'presentation' : 'cours'}-${stem.replace(/^cours-/, '')}${suffix}.pdf`
+        : `${stem}${suffix}.pdf`;
     download(compilation.pdf, privateResource ? privateFilename : pdfFilename(resource.fichier, variant, resource.type), 'application/pdf');
   }
   const commands: Command[] = [
@@ -216,7 +219,7 @@ export default function Workbench({ resources: publicResources, initialId }: Pro
     { id: 'pdf-focus', label: 'Afficher l’aperçu PDF', keywords: 'document focus', run: () => focusPanel('pdf') },
     { id: 'sidebar', label: sidebarOpen ? 'Masquer la recherche' : 'Afficher la recherche', keywords: 'panneau latéral', run: () => sidebarOpen ? closeSidebar() : focusPanel('search') },
     { id: 'editor', label: editorOpen ? 'Masquer le code Typst' : 'Afficher le code Typst', keywords: 'panneau éditeur source', run: toggleEditor },
-    ...variants.map(value => ({ id: value, label: `Voir : ${labels[value]}`, keywords: 'version solution correction cours présentation', disabled: !resource, run: () => { if (resource) navigate(resource, value); focusPanel('pdf'); } })),
+    ...variants.map(value => ({ id: value, label: `Voir : ${labels[value]}`, keywords: 'version solution correction cours présentation compétences', disabled: !resource, run: () => { if (resource) navigate(resource, value); focusPanel('pdf'); } })),
     { id: 'pdf-download', label: 'Télécharger le PDF', keywords: 'export document', disabled: !canDownloadPdf, run: downloadPdf },
     { id: 'source-download', label: 'Télécharger le fichier Typst', keywords: 'export source', disabled: !code, run: downloadSource },
     { id: 'theme', label: dark ? 'Activer le thème clair' : 'Activer le thème sombre', keywords: 'apparence dark mode', run: toggleTheme },
@@ -263,7 +266,7 @@ export default function Workbench({ resources: publicResources, initialId }: Pro
           {editorOpen && <ResizeHandle label="Largeur de l’éditeur" value={editorWidth} min={280} max={900} onChange={value => { setEditorWidth(value); store('editor-width', String(value)); }} />}
           <section className="preview-panel" aria-label="Document PDF">
             <Suspense fallback={<div className="pane-loading" aria-busy="true" />}><PdfViewer dark={dark} pdf={compilation.pdf} pending={compilation.pending} onReady={focusPending} toolbar={<>
-              <VariantTabs documentType={resource?.type} variant={variant} onChange={value => resource && navigate(resource, value)} />
+              <VariantTabs documentType={resource?.type} variants={variants} variant={variant} onChange={value => resource && navigate(resource, value)} />
               <TpCodespaceButton resource={resource} />
               <span className={`compilation-status ${compilation.error || loadError ? 'has-error' : ''}`} title={status} role="status">{compilation.pending ? <span className="loading loading-spinner loading-xs" /> : compilation.error || loadError ? <CircleAlert size={13} /> : <span className="status-dot" />}<span className="sr-only">{status}</span></span>
             </>} actions={<>

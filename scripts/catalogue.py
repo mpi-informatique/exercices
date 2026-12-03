@@ -40,11 +40,25 @@ def catalogue(typst):
     return entries
 
 
+def exercices_par_competence(entries):
+    """Regrouper les exercices publics par identifiant de compétence, triés par titre."""
+    index = {}
+    for entry in entries:
+        ident = Path(entry["fichier"]).stem
+        for comp in entry.get("competences", []):
+            index.setdefault(comp, []).append({"id": ident, "titre": entry["titre"]})
+    return {
+        comp: sorted(items, key=lambda item: (item["titre"].casefold(), item["id"]))
+        for comp, items in sorted(index.items())
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--typst", default="typst", help="Exécutable Typst")
     parser.add_argument("--sortie", type=Path, help="Fichier JSON ; sinon sortie standard")
     parser.add_argument("--chapitre")
+    parser.add_argument("--competence")
     parser.add_argument("--algorithme")
     parser.add_argument("--structure")
     parser.add_argument("--niveau")
@@ -54,9 +68,9 @@ def main():
     args = parser.parse_args()
     try:
         entries = catalogue(args.typst)
-        for attribute, field in (("chapitre", "chapitres"), ("algorithme", "algorithmes"),
-                                 ("structure", "structures"), ("niveau", "niveaux"),
-                                 ("langage", "langages")):
+        for attribute, field in (("chapitre", "chapitres"), ("competence", "competences"),
+                                 ("algorithme", "algorithmes"), ("structure", "structures"),
+                                 ("niveau", "niveaux"), ("langage", "langages")):
             value = getattr(args, attribute)
             if value is not None:
                 entries = [entry for entry in entries if value in entry[field]]

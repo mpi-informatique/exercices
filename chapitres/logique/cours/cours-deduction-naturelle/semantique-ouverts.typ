@@ -7,6 +7,7 @@
   meta: (
     titre: "Sémantique des ouverts et incomplétude de la logique intuitionniste",
     chapitres: ("logique",),
+    competences: ("classique-intuitionniste", "correction-deduction"),
     difficulte: 3,
     niveaux: ("MPI",),
     source: "ups-mpi/mpi_gluher/Exercices/Semantique_Heyting.tex et Corriges/Semantique_Heyting_corrige.tex",

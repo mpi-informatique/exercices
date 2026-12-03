@@ -174,4 +174,28 @@ Voir @theoreme-test.
 ''', encoding='utf-8')
     for format, corrige in (('cours', 'false'), ('cours', 'true'), ('presentation', 'false'), ('presentation', 'true')):
         compiler(format + '-' + corrige, 'format=' + format, 'corrige=' + corrige)
-print('Package : installation, ressources, énoncé, corrigé, cours et présentation vérifiés.')
+
+    source.write_text('''#import "@mpi-informatique/exercices:0.1.0": competence, competences-cours, cours-et-presentation, extrait-programme, feuille-competences
+#let fiche = competences-cours(
+  titre: "Cours test",
+  cours: "cours-test",
+  programme: extrait-programme(reference: "§ 6", lignes: (([Notion.], [Commentaire.]),)),
+  competence("test-comp", [Compétence test], [Définition et exemple.], exercices: ((id: "ex-test", titre: "Exercice test"),)),
+)
+#show: cours-et-presentation.with(titre: "Cours test", competences: fiche)
+= Section
+Contenu du cours.
+''', encoding='utf-8')
+    for format in ('cours', 'presentation', 'competences'):
+        compiler('cours-comp-' + format, 'format=' + format)
+
+    source.write_text('''#import "@mpi-informatique/exercices:0.1.0": competence, competences-cours, feuille-competences
+#let fiche = competences-cours(
+  titre: "Cours test",
+  competence("test-comp", [Compétence test], [Exemple.], exercices: ()),
+)
+#show: feuille-competences.with(titre: "Compétences – DS", cours: (fiche,))
+Introduction au devoir.
+''', encoding='utf-8')
+    compiler('feuille-competences')
+print('Package : installation, ressources, énoncé, corrigé, cours, présentation et compétences vérifiés.')

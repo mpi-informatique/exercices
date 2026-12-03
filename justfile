@@ -23,6 +23,10 @@ documents:
 catalogue:
     {{python}} scripts/build.py catalogue
 
+# Générer un PDF de compétences pour une liste de cours (--lister, --index, --titre, --sortie…).
+competences *args:
+    {{python}} scripts/competences.py "$@"
+
 # Compiler les variantes d'une source : énoncé/corrigé ou cours/cours corrigé/présentation.
 c source:
     {{python}} scripts/build.py c "$1"

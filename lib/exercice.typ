@@ -1,7 +1,7 @@
 #import "blocs.typ": bloc-solution
 #import "meta.typ": (
-  algorithmes-programme, chapitres-programme, concours-possibles, filieres-possibles, langages-possibles,
-  niveaux-par-chapitre, structures-programme,
+  algorithmes-programme, chapitres-programme, competences-programme, concours-possibles, filieres-possibles,
+  langages-possibles, niveaux-par-chapitre, structures-programme,
 )
 #import "document.typ": auteur-par-defaut, document-pedagogique, texte-duree
 
@@ -296,8 +296,8 @@
   }
   assert(not ("id" in meta), message: "id est déduit du nom du fichier .typ")
   assert(type(meta.titre) == str and meta.titre != "", message: "titre doit être une chaîne non vide")
-  let meta = (algorithmes: (), structures: (), langages: (), ..meta)
-  for champ in ("chapitres", "algorithmes", "structures", "langages") {
+  let meta = (algorithmes: (), structures: (), langages: (), competences: (), ..meta)
+  for champ in ("chapitres", "algorithmes", "structures", "langages", "competences") {
     assert(type(meta.at(champ)) == array, message: champ + " doit être un tableau")
     for valeur in meta.at(champ) {
       assert(type(valeur) == str, message: champ + " doit contenir des chaînes")
@@ -307,6 +307,7 @@
     ("chapitres", chapitres-programme),
     ("algorithmes", algorithmes-programme),
     ("structures", structures-programme),
+    ("competences", competences-programme),
   ) {
     for valeur in meta.at(champ) {
       assert(valeur in valeurs, message: champ + " : étiquette absente du programme : " + valeur)

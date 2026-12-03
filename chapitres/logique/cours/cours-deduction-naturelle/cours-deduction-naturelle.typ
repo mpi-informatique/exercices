@@ -8,7 +8,8 @@
 #import "semantique-ouverts.typ": ex as semantique-ouverts
 #import theoremes: corollaire, definition, exercice, methode, theoreme
 
-#show: cours-et-presentation.with(titre: "Déduction naturelle", niveau: "MPI")
+#import "competences.typ": competences
+#show: cours-et-presentation.with(titre: "Déduction naturelle", niveau: "MPI", competences: competences)
 
 = Systèmes formels
 

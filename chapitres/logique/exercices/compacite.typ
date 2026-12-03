@@ -4,6 +4,7 @@
   meta: (
     titre: "Théorème de compacité",
     chapitres: ("logique",),
+    competences: ("syntaxe-formule", "valuations-modeles"),
     difficulte: 3,
     niveaux: ("MPI",),
     duree: (0, 40),

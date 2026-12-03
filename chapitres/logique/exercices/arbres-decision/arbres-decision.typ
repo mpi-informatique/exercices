@@ -14,6 +14,7 @@
 #let ex = exercice(meta: (
   titre: "Arbres de décision et fonctions booléennes",
   chapitres: ("logique", "structures"),
+  competences: ("syntaxe-formule", "algorithme-quine"),
   structures: ("arbre-binaire",),
   langages: ("OCaml",),
   difficulte: 3,

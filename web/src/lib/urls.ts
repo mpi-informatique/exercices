@@ -12,5 +12,5 @@ export function routeId(pathname: string, hash = ''): string | undefined {
 
 export function routeVariant(search: string): Variant {
   const value = new URLSearchParams(search).get('vue');
-  return value === 'corrige' || value === 'presentation' ? value : 'enonce';
+  return value === 'corrige' || value === 'presentation' || value === 'competences' ? value : 'enonce';
 }

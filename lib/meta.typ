@@ -213,3 +213,30 @@
 )
 
 #let langages-possibles = ("C", "OCaml", "Python", "SQL")
+
+// Compétences déclarées par les cours (voir `lib/competences.typ`).
+#let competences-programme = (
+  // Logique propositionnelle (§ 6.1–6.2, p. 15)
+  "syntaxe-formule",
+  "valuations-modeles",
+  "formes-normales",
+  "algorithme-quine",
+  // Déduction naturelle (§ 6.3, p. 16)
+  "systeme-formel",
+  "derivation-sequent",
+  "correction-deduction",
+  "classique-intuitionniste",
+  // Logique du premier ordre (§ 6.1 et 6.3, p. 15–16)
+  "syntaxe-premier-ordre",
+  "formalisation-premier-ordre",
+  "derivation-premier-ordre",
+  // Décidabilité (§ 9, p. 20)
+  "probleme-decision-decidabilite",
+  "machine-universelle-arret",
+  "reduction-indecidabilite",
+  // Complexité (§ 9, p. 20)
+  "taille-instance-classe-p",
+  "certificat-classe-np",
+  "reduction-polynomiale",
+  "np-completude",
+)

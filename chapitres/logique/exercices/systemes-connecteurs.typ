@@ -3,6 +3,7 @@
 #let ex = exercice(meta: (
   titre: "Système complet de connecteurs",
   chapitres: ("logique",),
+  competences: ("syntaxe-formule", "valuations-modeles"),
   difficulte: 2,
   niveaux: ("MPI",),
 ))[

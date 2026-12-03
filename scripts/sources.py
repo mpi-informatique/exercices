@@ -63,6 +63,8 @@ def classify(text, source):
     for template, kind in (("cours-et-presentation", "cours-presentation"), ("cours", "cours"), ("presentation", "presentation")):
         if re.search(r'#show\s*:\s*' + template + r'\.with\s*\(', code):
             return kind
+    if re.search(r'#show\s*:\s*feuille-competences\.with\s*\(', code):
+        return "competences"
     if re.search(r'#show\s*:\s*feuille\.with\s*\(', code):
         return "document"
     reexports = any(re.fullmatch(r'(?:ex|[\w-]+\s+as\s+ex)', member.strip())
@@ -73,20 +75,55 @@ def classify(text, source):
     return None
 
 
-def variants(kind):
+def has_competences(text):
+    """Indiquer si un cours déclare un argument `competences:` non nul dans sa règle `show`."""
+    code = mask(text)
+    match = re.search(r'#show\s*:\s*(?:cours-et-presentation|cours)\.with\s*\(', code)
+    if not match:
+        return False
+    depth, i = 1, match.end()
+    while i < len(code) and depth:
+        if code[i] == '(':
+            depth += 1
+        elif code[i] == ')':
+            depth -= 1
+        i += 1
+    args = code[match.end():i - 1]
+    arg = re.search(r'\bcompetences\s*:\s*([^\s,)]+)', args)
+    return bool(arg and arg.group(1) != 'none')
+
+
+def variants(kind, competences=False):
     """Les sorties d'une source et les paramètres de compilation correspondants."""
     if kind == 'cours-presentation':
-        return {'cours': ('format=cours', 'corrige=false'), 'corrige': ('format=cours', 'corrige=true'), 'presentation': ('format=presentation', 'corrige=false')}
+        result = {'cours': ('format=cours', 'corrige=false'), 'corrige': ('format=cours', 'corrige=true'), 'presentation': ('format=presentation', 'corrige=false')}
+        if competences:
+            result['competences'] = ('format=competences', 'corrige=false')
+        return result
     if kind == 'cours':
-        return {'cours': ('corrige=false',), 'corrige': ('corrige=true',)}
+        result = {'cours': ('corrige=false',), 'corrige': ('corrige=true',)}
+        if competences:
+            result['competences'] = ('format=competences', 'corrige=false')
+        return result
     if kind == 'presentation':
         return {'presentation': ()}
+    if kind == 'competences':
+        return {'enonce': ()}
     return {'enonce': ('corrige=false',), 'corrige': ('corrige=true',)}
+
+
+def source_variants(source, kind, root=ROOT):
+    """Variantes d'une source donnée, incluant `competences` si le cours en définit."""
+    if kind in ('cours-presentation', 'cours'):
+        return variants(kind, competences=has_competences((root / source).read_text()))
+    return variants(kind)
 
 
 def pdf_filename(source, variant, kind=None):
     """Nom de PDF commun à la compilation, à la surveillance et aux exports."""
     stem = Path(source).stem
+    if variant == 'competences':
+        return f'competences-{stem.removeprefix("cours-")}.pdf'
     if kind == 'cours-presentation':
         prefix = 'presentation' if variant == 'presentation' else 'cours'
         return f'{prefix}-{stem.removeprefix("cours-")}' + ('-cor' if variant == 'corrige' else '') + '.pdf'
@@ -149,7 +186,7 @@ def main():
     parser.add_argument('--list', choices=['exercices', 'documents', 'all'])
     parser.add_argument('--source')
     parser.add_argument('--output')
-    parser.add_argument('--variant', choices=['enonce', 'corrige', 'cours', 'presentation'])
+    parser.add_argument('--variant', choices=['enonce', 'corrige', 'cours', 'presentation', 'competences'])
     parser.add_argument('--typst', default='typst')
     parser.add_argument('--watch', action='store_true')
     args = parser.parse_args()
@@ -162,10 +199,11 @@ def main():
     if not source.is_relative_to(ROOT) or not source.is_file():
         parser.error('La source doit rester dans la banque.')
     relative = source.relative_to(ROOT).as_posix()
-    kind = classify(source.read_text(), relative)
+    text = source.read_text()
+    kind = classify(text, relative)
     if not kind:
         parser.error('Source non reconnue : exporter ex ou utiliser un modèle de document.')
-    available = variants(kind)
+    available = variants(kind, competences=has_competences(text))
     variant = args.variant or next(iter(available))
     if variant not in available:
         parser.error('Variantes disponibles : ' + ', '.join(available))
