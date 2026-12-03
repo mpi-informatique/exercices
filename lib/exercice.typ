@@ -140,7 +140,7 @@
 
 /// Compose un titre insécable avec son préfixe et l'attribution à droite.
 ///
-/// - titre (str): Intitulé.
+/// - titre (str, none): Intitulé ; `none` ou `""` affiche uniquement le préfixe.
 /// - prefixe (content, str): Numéro ou nom précédant le titre.
 /// - concours (dictionary, none): Attribution facultative.
 /// - niveau (int): Niveau de titre Typst.
@@ -152,7 +152,7 @@
         columns: (1fr, auto),
         column-gutter: 1em,
         align: (left, right),
-        [#prefixe -- #titre],
+        if titre == none or titre == "" [#prefixe] else [#prefixe -- #titre],
         [#if concours != none {
           text(fill: luma(35%).transparentize(30%))[
             #texte-concours(concours)
@@ -424,6 +424,7 @@
 /// - numero (int, none): Numéro d'exercice ; `none` utilise le préfixe I.
 /// - corrige (bool): Afficher les éléments du corrigé.
 /// - afficher-titre (bool): Afficher le titre et l'attribution.
+/// - afficher-intitule (bool): Afficher l'intitulé de l'exercice après son numéro.
 /// - afficher-contexte (bool): Conserver les textes libres dans le corrigé.
 /// - bareme (array, none): Remplacer le barème global ; `none` conserve celui de l'exercice.
 /// - espacement (length, auto): Espacement vertical entre les blocs.
@@ -433,6 +434,7 @@
   numero: none,
   corrige: false,
   afficher-titre: true,
+  afficher-intitule: true,
   afficher-contexte: true,
   bareme: none,
   espacement: auto,
@@ -445,7 +447,11 @@
   [#metadata(ex.meta) <exercice-meta>]
   if afficher-titre {
     let prefixe = if numero == none { "I" } else { numbering("I", numero) }
-    titre-exercice(ex.meta.titre, prefixe, concours: ex.meta.concours)
+    titre-exercice(
+      if afficher-intitule { ex.meta.titre } else { none },
+      prefixe,
+      concours: ex.meta.concours,
+    )
   }
   if corrige and ex.jury != none {
     block(width: 100%, above: espacement, below: espacement)[

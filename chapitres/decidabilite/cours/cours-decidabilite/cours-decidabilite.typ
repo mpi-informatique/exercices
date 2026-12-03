@@ -45,13 +45,15 @@ Toute instance $x$ (entier, graphe, formule, programme…) peut être _encodée_
   Un _programme_ est l'implémentation d'un algorithme dans un langage de programmation (OCaml, C...), encodée comme un mot fini appelé _code source_.
 ]
 
-#let definition-machine-turing(hp: false) = definition(hp: hp)[Machine de Turing (MT)][
+#let definition-machine-turing(hp: false, deterministe: false, langage: true) = definition(
+  hp: hp,
+)[Machine de Turing (MT)][
   Une _machine de Turing_ est un $8$-uplet $M = (Q, Σ, Γ, □, q_0, q_"oui", q_"non", δ)$ où :
   - $Q$ est un ensemble fini d'états, contenant un état initial $q_0$ et deux états d'arrêt distincts $q_"oui"$ et $q_"non"$
   - $Σ$ (alphabet d'entrée) et $Γ$ (alphabet du ruban) sont finis avec $Σ ⊂ Γ$ et $□ ∈ Γ ∖ Σ$ (symbole _blanc_)
-  - $δ : Q × Γ ⟶ Q × Γ × {-1, +1}$ (déterministe) ou $δ : Q × Γ ⟶ cal(P)(Q × Γ × {-1, +1})$ (non-déterministe)
-  En l'état $q$ avec $a ∈ Γ$ en case $i$, $M$ applique $(q', b, μ) = δ(q, a)$ (ou choisit $(q', b, μ) ∈ δ(q, a)$), écrit $b$ en case $i$, passe en $i + μ$ et en l'état $q'$. Le calcul s'arrête dès que $q_"oui"$ (acceptation) ou $q_"non"$ (rejet) est atteint.\
-  Le _langage reconnu_ par $M$ est $cal(L)(M) = {m ∈ Σ^* ∣ M$ accepte $m}$.
+  - #if deterministe [$δ : Q × Γ ⟶ Q × Γ × {-1, +1}$] else [$δ : Q × Γ ⟶ Q × Γ × {-1, +1}$ (déterministe) ou $δ : Q × Γ ⟶ cal(P)(Q × Γ × {-1, +1})$ (non-déterministe)]
+  En l'état $q$ avec $a ∈ Γ$ en case $i$, #if deterministe [si $δ(q, a) = (q', b, μ)$, ] else [pour $(q', b, μ) = δ(q, a)$ (ou un choix $(q', b, μ) ∈ δ(q, a)$), ]$M$ écrit $b$ en case $i$, se déplace en case $i + μ$ et passe dans l'état $q'$. Le calcul s'arrête dès que $q_"oui"$ (acceptation) ou $q_"non"$ (rejet) est atteint.#if langage [\
+    Le _langage reconnu_ par $M$ est $cal(L)(M) = {m ∈ Σ^* ∣ M$ accepte $m}$.]
 ]
 
 #slide()
@@ -107,9 +109,10 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 
 #slides-only[== Semi-décidabilité]
 
-#definition(hp: true)[Problème semi-décidable][
+#let definition-semi-decidable(hp: false) = definition(hp: hp)[Problème semi-décidable][
   $Π = (I, I^+)$ est un _problème semi-décidable_ (ou : _récursivement énumérable_) s'il existe un algorithme qui, pour tout $x ∈ I$, termine et renvoie `true` si $x ∈ I^+$, et renvoie `false` ou ne termine pas si $x ∉ I^+$.
 ]
+#definition-semi-decidable(hp: true)
 #underline[Remarque] : tout problème décidable est semi-décidable.
 
 #exercice[Existence de problèmes indécidables][

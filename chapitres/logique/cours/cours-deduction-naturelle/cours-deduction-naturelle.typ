@@ -10,9 +10,6 @@
 
 #show: cours-et-presentation.with(titre: "Déduction naturelle", niveau: "MPI")
 
-// TODO : Théorème de compacité
-// https://chatgpt.com/share/6aedca09-89bc-83ed-8d0a-6c33ab0c3cb3?ogimg=plain
-
 = Systèmes formels
 
 #definition[Système formel][
