@@ -108,7 +108,7 @@
     Implémenter une structure persistante de dictionnaire à l'aide d'arbres binaires de recherche dans un type `('a, 'b) dict`, où `'a` est le type des clés et `'b` celui des valeurs. Seules trois opérations sont nécessaires :
     - créer un dictionnaire vide (`creer_dictionnaire`)
     - récupérer la valeur associée à une clé (`trouver`)
-    - insérer une paire clé-valeur (`inserer`)
+    - insérer une paire clé-valeur (`inserer`), en remplaçant la valeur si la clé est déjà présente
 
     Préciser la complexité de chaque opération.
   ][
