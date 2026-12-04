@@ -5,7 +5,7 @@
 #let ex = exercice(meta: (
   titre: "Exercice CCP (sujet zéro MPI)",
   chapitres: ("logique",),
-  competences: ("derivation-sequent", "classique-intuitionniste"),
+  competences: ("derivation-sequent",),
   difficulte: 2,
   niveaux: ("MPI",),
   source: "exos-src/exos/proof/proof_ccp_mpi_0/proof_ccp_mpi_0.tex",

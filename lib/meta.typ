@@ -225,10 +225,8 @@
   "systeme-formel",
   "derivation-sequent",
   "correction-deduction",
-  "classique-intuitionniste",
   // Logique du premier ordre (§ 6.1 et 6.3, p. 15–16)
   "syntaxe-premier-ordre",
-  "formalisation-premier-ordre",
   "derivation-premier-ordre",
   // Décidabilité (§ 9, p. 20)
   "probleme-decision-decidabilite",

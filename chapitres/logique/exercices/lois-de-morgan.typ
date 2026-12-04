@@ -7,7 +7,7 @@
   meta: (
     titre: "Lois de De Morgan",
     chapitres: ("logique",),
-    competences: ("derivation-sequent", "classique-intuitionniste"),
+    competences: ("derivation-sequent",),
     difficulte: 2,
     niveaux: ("MPI",),
     source: "exos-src/exos/proof/morgan/morgan.tex",

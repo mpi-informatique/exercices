@@ -5,28 +5,6 @@
       "titre": "Arbres de décision et fonctions booléennes"
     }
   ],
-  "classique-intuitionniste": [
-    {
-      "id": "ccp-deduction",
-      "titre": "Exercice CCP (sujet zéro MPI)"
-    },
-    {
-      "id": "deduction-peirce-double-negation",
-      "titre": "Loi de Peirce et logique intuitionniste"
-    },
-    {
-      "id": "lois-de-morgan",
-      "titre": "Lois de De Morgan"
-    },
-    {
-      "id": "modeles-kripke",
-      "titre": "Modèles de Kripke"
-    },
-    {
-      "id": "semantique-ouverts",
-      "titre": "Sémantique des ouverts et incomplétude de la logique intuitionniste"
-    }
-  ],
   "correction-deduction": [
     {
       "id": "completude",
@@ -83,12 +61,6 @@
     {
       "id": "coupures",
       "titre": "Élimination des coupures en déduction naturelle"
-    }
-  ],
-  "formalisation-premier-ordre": [
-    {
-      "id": "quantificateurs",
-      "titre": "Quantificateurs"
     }
   ],
   "formes-normales": [

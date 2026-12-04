@@ -43,5 +43,11 @@ actuel = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
 assert actuel == attendu, "lib/exercices-competences.json n'est pas à jour : lancer `just competences --index`"
 
 premier = next(iter(sorted(disponibles)))
-assert resoudre_cours([premier, premier.removeprefix("cours-")], disponibles) == [disponibles[premier]] * 2
+assert resoudre_cours([premier, premier.removeprefix("cours-")], disponibles) == [disponibles[premier]]
+assert resoudre_cours(["logique", "decidabilite"], disponibles) == [
+    disponibles["cours-logique-propositionnelle"],
+    disponibles["cours-deduction-naturelle"],
+    disponibles["cours-logique-premier-ordre"],
+    disponibles["cours-decidabilite"],
+]
 print(f"Compétences vérifiées : {len(disponibles)} cours, {len(vues)} compétences, {len(actuel)} reliées à des exercices publics.")

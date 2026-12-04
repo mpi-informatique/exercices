@@ -5,7 +5,7 @@
 #let ex = exercice(meta: (
   titre: "Quantificateurs",
   chapitres: ("logique",),
-  competences: ("syntaxe-premier-ordre", "formalisation-premier-ordre", "derivation-premier-ordre"),
+  competences: ("syntaxe-premier-ordre", "derivation-premier-ordre"),
   difficulte: 2,
   niveaux: ("MPI",),
   source: "cours-src/logique/deduction/td/td_deduction.tex, section Quantificateurs",

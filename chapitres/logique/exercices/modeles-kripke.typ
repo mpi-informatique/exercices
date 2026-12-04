@@ -4,7 +4,7 @@
 #let ex = exercice(meta: (
   titre: "Modèles de Kripke",
   chapitres: ("logique", "recursivite-et-induction", "graphes"),
-  competences: ("classique-intuitionniste", "correction-deduction"),
+  competences: ("correction-deduction",),
   structures: ("graphe",),
   difficulte: 3,
   niveaux: ("MPI",),
