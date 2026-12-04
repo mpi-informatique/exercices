@@ -28,7 +28,6 @@ interface Props {
 export default function SearchSidebar({ resources, search, selected, query, filters, onQuery, onFilters, onSelect }: Props) {
   const results = useMemo(() => search(query, filters), [search, query, filters]);
   const list = useRef<HTMLElement>(null);
-  const advanced = useRef<HTMLDetailsElement>(null);
   const [focused, setFocused] = useState(selected);
   const active = results.find(resource => resource.id === focused) ?? results.find(resource => resource.id === selected) ?? results[0];
   useEffect(() => { setFocused(selected); list.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' }); }, [selected]);
@@ -36,7 +35,6 @@ export default function SearchSidebar({ resources, search, selected, query, filt
   const yearBounds = useMemo(() => contestYearBounds(resources, filters.concours ?? []), [resources, filters.concours]);
   const hasFilters = hasActiveSearch(query, filters);
   const advancedCount = advancedFields.filter(key => filters[key]?.length).length;
-  useEffect(() => { if (advancedCount > 0 && advanced.current) advanced.current.open = true; }, [advancedCount > 0]);
   function changeFilter(key: FilterField, values: string[]) {
     const next = { ...filters, [key]: values };
     if (key === 'concours') next.concoursAnnees = fitYearRange(filters.concoursAnnees, contestYearBounds(resources, values));
@@ -55,7 +53,7 @@ export default function SearchSidebar({ resources, search, selected, query, filt
       <div className="primary-filters">
         {primaryFields.map(select)}
       </div>
-      <details ref={advanced} className="advanced-filters"><summary><SlidersHorizontal size={13} /> Filtres <span>{advancedCount || ''}</span></summary>
+      <details className="advanced-filters"><summary><SlidersHorizontal size={13} /> Filtres <span>{advancedCount || ''}</span></summary>
         <div className="filter-grid">{advancedFields.map(select)}</div>
       </details>
     </div>
