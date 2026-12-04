@@ -105,7 +105,7 @@ Comme $log_b (a) = ln(a) / ln(b)$, les complexités sont alors les mêmes à une
 
 On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 
-#underline[Attention] : Un algorithme en complexité $2^(2^n)$ ne prouve pas l'appartenance à EXP (ce n'est pas une complexité exponentielle).
+#underline[Attention] : un algorithme en complexité $2^(2^n)$ ne prouve pas l'appartenance à EXP (ce n'est pas une complexité exponentielle).
 
 #slide()
 

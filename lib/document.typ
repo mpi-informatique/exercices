@@ -143,8 +143,8 @@
   set table(
     align: center + horizon,
     inset: (x: 0.6em, y: 0.5em),
-    stroke: 0.4pt + luma(190),
-    fill: (x, y) => if x * y == 0 { luma(95%) },
+    stroke: 0.4pt + luma(0%),
+    fill: (x, y) => if x * y == 0 { luma(100%) },
   )
   table(..args)
 }

@@ -41,8 +41,28 @@
     On utilise la variable libre $x$ comme terme $t$ pour $∀_e$ puis comme témoin pour $∃_i$. Sémantiquement, cette validité repose sur le fait que le domaine d'une structure du premier ordre est supposé non vide.
   ]
 
-  #question[$∃ x ¬ A scripts(⊢)_i ¬ (∀ x A)$.][
-    On pose $Γ = {∃ x ¬ A, ∀ x A}$.
+  #question[
+    On pose $Γ = {∃ x ¬ A, ∀ x A}$. Un élève propose la preuve suivante de $∃ x ¬ A scripts(⊢)_i ¬ (∀ x A)$ :
+    #arbre[#prooftree(rule(
+      name: [$¬_i$],
+      rule(
+        name: [$¬_e$],
+        rule(name: [$∀_e$], rule(name: [ax], [$Γ ⊢ ∀ x A$]), [$Γ ⊢ A$]),
+        rule(
+          name: [$∃_e$],
+          rule(name: [ax], [$Γ ⊢ ∃ x ¬ A$]),
+          rule(name: [ax], [$Γ, ¬ A ⊢ ¬ A$]),
+          [$Γ ⊢ ¬ A$],
+        ),
+        [$Γ ⊢ ⊥$],
+      ),
+      [$∃ x ¬ A ⊢ ¬ (∀ x A)$],
+    ))]
+    Quelle règle est mal appliquée ? Corriger la preuve.
+  ][
+    L'application de $∃_e$ est incorrecte : la formule conclue $Y = ¬ A$ contient en général $x$ libre, ce qui viole la condition de la règle. Ce n'est pas qu'un détail technique : $∃ x ¬ A$ affirme que $A$ est fausse pour _un certain_ $x$, pas pour le $x$ libre considéré. Par exemple, $∃ x ¬ P(x) ⊢ ¬ P(x)$ n'est pas valide : sur le domaine ${0, 1}$ avec $P$ vrai seulement en $0$, l'hypothèse est vraie mais la conclusion est fausse lorsque $x$ est interprété par $0$.
+
+    Pour corriger, on applique $∃_e$ avec une conclusion $Y$ où $x$ n'est pas libre, ici $Y = ⊥$ : l'hypothèse $¬ A$ n'est alors utilisée qu'à l'intérieur de la branche droite de $∃_e$.
     #arbre[#prooftree(rule(
       name: [$¬_i$],
       rule(

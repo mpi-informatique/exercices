@@ -40,6 +40,7 @@
     structures: ("arbre-binaire-de-recherche", "arbre", "liste"),
     langages: ("OCaml",),
     niveaux: ("MPI",),
+    duree: (3, 30),
     difficulte: 3,
     concours: (nom: "Mines-Ponts", annee: 2025, filiere: "MPI", oral: true),
     mots-cles: ("inférence de type", "unification", "algorithme W", "polymorphisme"),
@@ -49,7 +50,7 @@
 
   Le fichier à compléter est #telecharger("https://mpi-informatique.github.io/exercices/banque/chapitres/logique/tp/tp-inference-type/tp-inference-type.ml")[`tp-inference-type.ml`].
 
-  Depuis le dossier du TP, lancer `utop`, puis charger le fichier : ```ocaml #use "tp-inference-type.ml";;```
+  Depuis le dossier du TP : lancer `utop`, puis charger le fichier : ```ocaml #use "tp-inference-type.ml";;```
 
   Pour tester une question, appeler la fonction correspondante, par exemple `test_dict ();;`. Une assertion réussie ne produit aucun message. La fonction `echec f`, fournie dans le squelette, vérifie que l'appel `f ()` lève une exception.
 

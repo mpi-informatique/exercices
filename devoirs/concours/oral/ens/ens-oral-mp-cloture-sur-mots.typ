@@ -10,6 +10,7 @@
       concours: (nom: "ENS", filiere: "MP", oral: true),
     ),
   corrections: [
+      - Question 5 : démonstration du lemme de Higman déplacée avant ses conséquences (anciennement question 8) avec une indication.
       - Questions 9 à 13 : ajoutées au sujet (antichaînes, comparaison avec l'ordre facteur).
     ],
 )[
@@ -73,46 +74,9 @@
         ]
 
   #question[
-          On admet pour cette question le résultat suivant : pour toute suite $(w_n)_(n in NN)$ de mots de $Sigma^*$, il existe $i<j$ tels que $w_i ≼ w_j$.
+          Montrer que, pour toute suite $(w_n)_(n in NN)$ de mots de $Sigma^*$, il existe $i<j$ tels que $w_i ≼ w_j$.
 
-          Montrer que, pour tout langage $L$, non nécessairement régulier, il existe un langage fini $F subset.eq L$ tel que $overline(F)=overline(L)$.
-        ][
-          Si $L=emptyset$, prendre $F=emptyset$.
-          Sinon, on énumère les mots de $L$ dans une suite infinie $(w_n)$, éventuellement avec des répétitions.
-          Une position $i$ est dite *innovante* s'il n'existe aucun $j<i$ avec $w_j ≼ w_i$.
-          On prend $F={w_i | i " est innovante"}$.
-
-          Il n'y a qu'un nombre fini de positions innovantes : sinon, la sous-suite des mots situés à ces positions contredirait le résultat admis.
-          Ainsi $F$ est fini, et $F subset.eq L$ donne $overline(F) subset.eq overline(L)$.
-
-          Par récurrence sur $i$, on montre que $w_i in overline(F)$.
-          Si $i$ est innovante, $w_i in F$.
-          Sinon, il existe $j<i$ tel que $w_j ≼ w_i$ ; l'hypothèse de récurrence et la transitivité donnent encore $w_i in overline(F)$.
-          Ainsi $L subset.eq overline(F)$ et, par monotonie et par la question 2, $overline(L) subset.eq overline(overline(F))=overline(F)$.
-        ]
-
-  #question[
-          Un langage $L$ est *clos par sur-mots* si, pour tout $u in L$ et tout $v in Sigma^*$ tel que $u ≼ v$, on a $v in L$.
-          Déduire de la question précédente que tout langage clos par sur-mots est régulier.
-        ][
-          Par définition, $L=overline(L)$.
-          La question 5 fournit un langage fini $F subset.eq L$ tel que $overline(F)=overline(L)=L$.
-          Le langage $F$ est régulier car fini ; sa clôture est régulière par la question 4.
-        ]
-
-  #question[
-          On admet que les langages réguliers sont stables par complémentaire.
-          Un langage $L$ est *clos par sous-mots* si, pour tout $u in L$ et tout $v in Sigma^*$ tel que $v ≼ u$, on a $v in L$.
-          Montrer que tout langage clos par sous-mots est régulier.
-        ][
-          Son complémentaire $L'=Sigma^* without L$ est clos par sur-mots.
-          En effet, si $u in L'$ et $u ≼ v$, on ne peut avoir $v in L$, car la clôture par sous-mots donnerait $u in L$, contradiction.
-          Par la question 6, $L'$ est régulier.
-          Son complémentaire $L$ est donc régulier.
-        ]
-
-  #question[
-          Démontrer le résultat admis à la question 5.
+          _Indication._ Raisonner par l'absurde en appelant *mauvaise* une suite ne vérifiant pas cette propriété. Construire une mauvaise suite terme à terme en choisissant successivement chaque $w_n$ de taille minimale parmi les mots pouvant prolonger $(w_0, dots, w_(n-1))$ en une mauvaise suite, puis extraire une sous-suite de mots commençant par une même lettre $a in Sigma$ pour contredire la minimalité en retirant cette lettre.
         ][
           C'est le lemme de Higman pour un alphabet fini.
           Appelons *mauvaise* une suite $(w_n)$ pour laquelle il n'existe aucun $i<j$ tel que $w_i ≼ w_j$.
@@ -134,6 +98,43 @@
           Cette suite coïncide avec la suite minimale jusqu'à l'indice $i_0-1$, puis contient $v_0$, plus court d'une lettre que $w_(i_0)$.
           Elle contredit le choix minimal de $w_(i_0)$.
           Il n'existe donc pas de mauvaise suite.
+        ]
+
+  #question[
+          En déduire que, pour tout langage $L$, non nécessairement régulier, il existe un langage fini $F subset.eq L$ tel que $overline(F)=overline(L)$.
+        ][
+          Si $L=emptyset$, prendre $F=emptyset$.
+          Sinon, on énumère les mots de $L$ dans une suite infinie $(w_n)$, éventuellement avec des répétitions.
+          Une position $i$ est dite *innovante* s'il n'existe aucun $j<i$ avec $w_j ≼ w_i$.
+          On prend $F={w_i | i " est innovante"}$.
+
+          Il n'y a qu'un nombre fini de positions innovantes : sinon, la sous-suite des mots situés à ces positions contredirait la question 5.
+          Ainsi $F$ est fini, et $F subset.eq L$ donne $overline(F) subset.eq overline(L)$.
+
+          Par récurrence sur $i$, on montre que $w_i in overline(F)$.
+          Si $i$ est innovante, $w_i in F$.
+          Sinon, il existe $j<i$ tel que $w_j ≼ w_i$ ; l'hypothèse de récurrence et la transitivité donnent encore $w_i in overline(F)$.
+          Ainsi $L subset.eq overline(F)$ et, par monotonie et par la question 2, $overline(L) subset.eq overline(overline(F))=overline(F)$.
+        ]
+
+  #question[
+          Un langage $L$ est *clos par sur-mots* si, pour tout $u in L$ et tout $v in Sigma^*$ tel que $u ≼ v$, on a $v in L$.
+          Déduire de la question précédente que tout langage clos par sur-mots est régulier.
+        ][
+          Par définition, $L=overline(L)$.
+          La question 6 fournit un langage fini $F subset.eq L$ tel que $overline(F)=overline(L)=L$.
+          Le langage $F$ est régulier car fini ; sa clôture est régulière par la question 4.
+        ]
+
+  #question[
+          On admet que les langages réguliers sont stables par complémentaire.
+          Un langage $L$ est *clos par sous-mots* si, pour tout $u in L$ et tout $v in Sigma^*$ tel que $v ≼ u$, on a $v in L$.
+          Montrer que tout langage clos par sous-mots est régulier.
+        ][
+          Son complémentaire $L'=Sigma^* without L$ est clos par sur-mots.
+          En effet, si $u in L'$ et $u ≼ v$, on ne peut avoir $v in L$, car la clôture par sous-mots donnerait $u in L$, contradiction.
+          Par la question 7, $L'$ est régulier.
+          Son complémentaire $L$ est donc régulier.
         ]
 
   Une *antichaîne* est un ensemble $A subset.eq Sigma^*$ de mots deux à deux incomparables : si $u, v in A$ et $u ≼ v$, alors $u = v$.
@@ -190,7 +191,7 @@
   On suppose que $Sigma$ contient deux lettres distinctes $a$ et $b$.
 
   #question[
-          Montrer que le résultat admis à la question 5 devient faux lorsqu'on remplace $≼$ par $⊑$.
+          Montrer que le résultat de la question 5 devient faux lorsqu'on remplace $≼$ par $⊑$.
           Donner un langage $S$ tel que $Sigma^* S Sigma^* != Sigma^* F Sigma^*$ pour tout langage fini $F$.
         ][
           Si $a b^m a ⊑ a b^n a$, le facteur $a b^m a$ contient deux $a$.
@@ -204,7 +205,7 @@
           Comme $f in Sigma^* S Sigma^*$, il possède lui-même un facteur $a b^m a$.
           Alors $a b^m a ⊑ f ⊑ a b^N a$, donc $m = N$ d'après ce qui précède et $abs(f) >= N + 2$, ce qui contredit le choix de $N$.
 
-          Contrairement à la question 5, on ne peut donc pas remplacer $S$ par une partie finie.
+          Contrairement à la question 6, on ne peut donc pas remplacer $S$ par une partie finie.
           Dans l'exercice « Ensembles inévitables de mots », une telle extraction n'est possible que parce que l'ensemble des mots évitant $S$ est supposé fini.
         ]
 
@@ -229,6 +230,6 @@
           L'application $P |-> L_P$ est donc injective.
           Comme l'ensemble des parties de $NN$ n'est pas dénombrable, alors que les expressions régulières le sont, l'un des $L_P$ n'est pas régulier.
 
-          La question 6 n'a donc pas d'analogue pour les facteurs.
+          La question 7 n'a donc pas d'analogue pour les facteurs.
         ]
 ]
