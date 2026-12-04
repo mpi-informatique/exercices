@@ -21,10 +21,10 @@
   titre: "Logique propositionnelle – MP2I",
   cours: "cours-logique-propositionnelle",
   competence("syntaxe-formule", [Manipuler l'arbre d'une formule et raisonner par induction structurelle])[
-    Distinguer formule, sous-formule et arbre syntaxique. Prouver une propriété sur $cal(F)(V)$ par induction.
+    Prouver une propriété sur $cal(F)(V)$ par induction.
   ],
   competence("valuations-modeles", [Étudier satisfiabilité, équivalence et conséquence logique])[
-    Évaluer une formule, utiliser une tableau de vérité et les équivalences classiques.
+    Évaluer une formule, utiliser une table de vérité et les équivalences classiques.
   ],
   competence("formes-normales", [Mettre une formule sous FNN, FNC ou FND])[
     Éliminer $→$ et $↔$, pousser les négations (De Morgan), puis distribuer ou lire la table de vérité.
