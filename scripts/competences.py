@@ -5,6 +5,7 @@ import argparse
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 
@@ -27,9 +28,26 @@ def cours_avec_competences(root=ROOT):
     return result
 
 
+def ordre_competences(root=ROOT):
+    """Extraire l'ordre chronologique des identifiants dans `competences-programme` (`lib/meta.typ`)."""
+    texte = re.sub(r"//.*", "", (root / "lib/meta.typ").read_text(encoding="utf-8"))
+    bloc = re.search(r"#let\s+competences-programme\s*=\s*\((.*?)\)", texte, re.S)
+    if not bloc:
+        return {}
+    return {cid: i for i, cid in enumerate(re.findall(r'"([^"]+)"', bloc.group(1)))}
+
+
+def rang_cours(chemin, ordre, root=ROOT):
+    """Position du premier identifiant de compétence du cours dans `competences-programme`."""
+    texte = (root / chemin).read_text(encoding="utf-8")
+    rangs = [ordre[cid] for cid in re.findall(r'competence\s*\(\s*"([^"]+)"', texte) if cid in ordre]
+    return (min(rangs) if rangs else len(ordre), chemin)
+
+
 def resoudre_cours(noms, disponibles, root=ROOT):
     """Résoudre des identifiants de cours, noms de dossiers de chapitres ou chemins `.typ`."""
     chemins = []
+    ordre = ordre_competences(root)
     def ajouter(chemin):
         if chemin not in chemins:
             chemins.append(chemin)
@@ -44,9 +62,9 @@ def resoudre_cours(noms, disponibles, root=ROOT):
         else:
             dossier = nom.strip("/")
             prefixes = (f"chapitres/{dossier}/", f"{dossier}/")
-            trouves = [chemin for _, chemin in sorted(disponibles.items()) if chemin.startswith(prefixes)]
+            trouves = [chemin for _, chemin in disponibles.items() if chemin.startswith(prefixes)]
             if trouves:
-                for chemin in trouves:
+                for chemin in sorted(trouves, key=lambda c: rang_cours(c, ordre, root)):
                     ajouter(chemin)
             else:
                 valides = ", ".join(sorted(disponibles))

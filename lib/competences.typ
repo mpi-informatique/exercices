@@ -21,10 +21,10 @@
 
 #let symbole-lien = [#sym.wj#h(0.15em)#icone-lien]
 
-#let lien-exercices(url) = if url != none {
-  block(above: 0pt, below: 0.9em, text(size: 0.95em)[
-    #link(url, text(fill: couleur-liens)[*Tous les exercices*#symbole-lien])
-  ])
+#let titre-avec-lien(titre, url) = if url != none {
+  link(url, text(fill: couleur-liens)[#titre#symbole-lien])
+} else {
+  titre
 }
 
 /// Décrit une compétence attendue avec une méthode, un piège ou un court exemple.
@@ -139,6 +139,7 @@
   let cible = if url == auto { if ids.len() > 0 { url-competences(ids) } else { none } } else { url }
   show: document-pedagogique.with(
     titre: titre + " – Compétences",
+    titre-entete: titre-avec-lien(titre + " – Compétences", cible),
     niveau: niveau,
     auteur: auteur,
     taille: taille,
@@ -150,7 +151,6 @@
     corrige: false,
     competences: ids,
   )) <document-meta>]
-  lien-exercices(cible)
   afficher-competences(fiche, afficher-titre: false)
 }
 
@@ -184,13 +184,13 @@
   let cible = if url == auto { if ids-filtres.len() > 0 { url-competences(ids-filtres) } else { none } } else { url }
   show: document-pedagogique.with(
     titre: titre,
+    titre-entete: titre-avec-lien(titre, cible),
     niveau: niveau,
     auteur: auteur,
     taille: taille,
   )
   [#metadata((type: "competences", titre: titre, niveau: niveau, competences: ids-filtres)) <document-meta>]
   body
-  lien-exercices(cible)
   for fiche in cours {
     afficher-competences(fiche, afficher-titre: true, selection: selection)
   }
