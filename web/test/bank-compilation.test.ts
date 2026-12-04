@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process';
 import { readFile } from 'node:fs/promises';
+import { availableParallelism } from 'node:os';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -12,8 +13,14 @@ const files = process.env.CI_RESOURCES ? new Set<string>(JSON.parse(process.env.
 const selected = !files || process.env.CI_FULL_WASM === 'true' ? resources : resources.filter(resource => files.has(resource.fichier));
 
 // Libérer l'instance WASM entre les ressources, y compris ses caches globaux.
-test('les ressources concernées compilent avec le moteur WASM dans leurs formats disponibles', { skip: selected.length === 0 && 'Aucune ressource affectée.' }, async t => {
-  for (const resource of selected) {
-    await t.test(resource.id, () => compile(process.execPath, ['--experimental-strip-types', runner, resource.id]));
-  }
-});
+test(
+  'les ressources concernées compilent avec le moteur WASM dans leurs formats disponibles',
+  { skip: selected.length === 0 && 'Aucune ressource affectée.', concurrency: availableParallelism() },
+  async t => {
+    await Promise.all(
+      selected.map(resource =>
+        t.test(resource.id, () => compile(process.execPath, ['--experimental-strip-types', runner, resource.id])),
+      ),
+    );
+  },
+);

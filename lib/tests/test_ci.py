@@ -58,13 +58,13 @@ class SelectionTests(unittest.TestCase):
     def test_commentaires_et_code_brut_ne_creent_pas_de_dependances(self):
         self.assertNotIn('exercice/autre.typ', self.plan('exercice/principal.typ', 'exercice/image.svg')['resources'])
 
-    def test_fichiers_communs_imposent_une_verification_complete(self):
+    def test_fichiers_communs_imposent_une_verification_native_complete(self):
         for path in ('lib/base.typ', 'templates/fiche.typ', 'load.typ', 'nix/typst-packages.json', 'flake.lock', 'justfile', 'scripts/sources.py'):
             with self.subTest(path=path):
                 plan = self.plan(path)
                 self.assertTrue(plan['native_full'])
-                self.assertTrue(plan['wasm_full'])
-                self.assertEqual(plan['resources'], [source for source, _ in self.entries])
+                self.assertFalse(plan['wasm_full'])
+                self.assertEqual(plan['resources'], [])
 
     def test_moteur_web_impose_seulement_les_compilations_wasm(self):
         self.assertEqual(self.plan('web/src/compiler/engine.ts'), {'native_full': False, 'wasm_full': True, 'resources': []})
