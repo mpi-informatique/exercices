@@ -15,7 +15,7 @@
     Distinguer termes et formules dans une signature $Σ$. Pour $φ[x := t]$, remplacer uniquement les occurrences libres de $x$ après renommage des variables liées capturées (ex. $(∃ y (x = y))[x := y ⋆ y] = ∃ z (y ⋆ y = z)$).
   ],
   competence("derivation-premier-ordre", [Prouver un séquent avec quantificateurs en déduction naturelle])[
-    Appliquer $∀_i$, $∀_e$, $∃_i$, $∃_e$ en vérifiant les conditions de fraîcheur ($x$ non libre dans $Γ$ pour $∀_i$, variable fraîche $y$ non libre dans $Γ$ ni la conclusion pour $∃_e$).
+    Appliquer $∀_i$, $∀_e$, $∃_i$, $∃_e$ en vérifiant les conditions de liberté.
   ],
 )
 #show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)

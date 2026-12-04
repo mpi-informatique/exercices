@@ -127,7 +127,7 @@
     #question(
       bareme: 2,
       label: <q-unaires-structure>,
-      notation: [Créditer la description du chemin et du cycle si elle justifie la répétition après un tour. Vérifier aussi que la construction établit la distinction des premiers états et la borne. L'égalité $μ+λ=abs(Q)$ suppose que tous les états sont accessibles.],
+      notation: [],
     )[
       Montrer qu'il existe $μ ∈ NN$ et $λ ∈ NN^*$ tels que les états $q_(0), …, q_(μ + λ - 1)$ soient deux à deux distincts et $q_(n + λ) = q_(n)$ pour tout $n ≥ μ$. Justifier que $μ + λ ≤ abs(Q)$.
     ][
@@ -167,7 +167,7 @@
     #question(
       bareme: 1,
       label: <q-unaires-periodicite>,
-      notation: [Le seuil et la période doivent être précisés, et l'acceptation reliée au caractère final des états. Accepter une rédaction concise lorsque l'égalité des états établit immédiatement l'équivalence d'appartenance. Une répétition pour un décalage arbitraire ne convient pas.],
+      notation: [],
     )[Montrer que si $L$ est régulier alors $N(L) = {n ∈ NN | a^n ∈ L}$ est ultimement périodique.][
       On considère un automate déterministe complet reconnaissant $L$ et les entiers $μ, λ$ de la question précédente. Pour $n ≥ μ$ :
       $ a^n ∈ L <==> q_(n) ∈ F <==> q_(n + λ) ∈ F <==> a^(n + λ) ∈ L $
@@ -196,7 +196,7 @@
 
     #question(
       bareme: 2,
-      notation: [Évaluer séparément les deux sens. Pour le sens direct, vérifier que la construction conserve exactement les longueurs acceptées. Itérer un mot fixé ne suffit pas. Pour la réciproque, justifier la non-régularité du langage choisi et la périodicité de son ensemble de tailles.],
+      notation: [],
     )[
       Généraliser le résultat de la @q-unaires-periodicite à l'ensemble ${abs(w) | w ∈ L}$ des tailles des mots d'un langage régulier $L ⊂ Γ^*$ sur un alphabet quelconque $Γ$.
       Montrer que la réciproque est fausse lorsque $abs(Γ) ≥ 2$.
@@ -224,7 +224,7 @@
     #question(
       bareme: 2,
       label: <q-unaires-union-progressions>,
-      notation: [Évaluer séparément les deux implications. Pour le sens direct, exiger une union finie explicite couvrant aussi les tailles avant le seuil et la justification des deux inclusions. Un produit ou une décomposition en facteurs premiers de la période ne suffit pas à construire cette union. Ne pas confondre les combinaisons à coefficients naturels avec tous les multiples du pgcd : les petites tailles manquantes doivent être prises en compte. Une union indexée par toutes les longueurs de concaténation n'est pas encore une union finie. Pour la réciproque, la régularité des progressions et la stabilité par union finie suffisent.],
+      notation: [80% pour sens direct, 20% pour réciproque.],
     )[
       Montrer qu'un langage unaire est régulier si et seulement s'il est une union finie (éventuellement vide) de langages de la forme $L(α, β)$, avec $α, β ∈ NN$.
     ][
@@ -239,7 +239,7 @@
 
     #question(
       bareme: 1,
-      notation: [Accepter toute décomposition finie exacte, même redondante. Vérifier les tailles absentes et les concaténations mêlant les deux blocs. Ne pas pénaliser une omission locale dans un ensemble intermédiaire si la description des tailles et la décomposition finale sont sans ambiguïté et correctes.],
+      notation: [],
     )[Écrire ${a^2, a^3}^*$ comme une union finie de langages de la forme $L(α, β)$.][
       Le mot $ε$ appartient à ce langage, mais pas $a$. Tout entier pair $n ≥ 2$ est un multiple de $2$, et tout entier impair $n ≥ 3$ s'écrit $3 + 2k$ avec $k ∈ NN$.
       Ainsi ${a^2, a^3}^* = {ε} ∪ {a^n | n ≥ 2} = L(0, 0) ∪ L(1, 2)$.
@@ -247,7 +247,7 @@
 
     #question(
       bareme: 3,
-      notation: [Créditer le choix d'une taille positive fixée dont l'ajout conserve l'appartenance à $L^*$, même si le regroupement des tailles reste incomplet. Une union indexée par toutes les tailles de $L^*$ ne prouve pas sa régularité. Accepter toute autre preuve qui vaut pour un langage de départ quelconque.],
+      notation: [],
     )[
       Soit $L$ un langage unaire. Montrer que $L^*$ est régulier.
     ][
@@ -264,7 +264,7 @@
 
     #question(
       bareme: 2,
-      notation: [Exiger un argument portant sur la non-régularité de l'étoile, pas seulement sur celle du langage de départ. Un langage non régulier simplement cité ne suffit pas. Accepter tout contre-exemple dont la propriété demandée est effectivement démontrée.],
+      notation: [],
     )[Soit $L$ un langage sur ${a, b}$. Le langage $L^*$ est-il nécessairement régulier ?][
       Non. Prenons $K = {a^n b^n | n ∈ NN}$. On a $K^* ∩ a^* b^* = K$.
       On montre avec le lemme de l'étoile que $K$ n'est pas régulier. Si $K^*$ était régulier, $K$ le serait aussi par intersection avec le langage régulier $a^* b^*$. Donc $K^*$ n'est pas régulier.
@@ -281,7 +281,7 @@
 
     #question(
       bareme: 1,
-      notation: [50 % pour les deux paramètres, 50 % pour la simulation jusqu'à la première rencontre après au moins un déplacement. Créditer les étapes correctes d'une simulation partielle.],
+      notation: [50 % pour les deux paramètres, 50 % pour la simulation jusqu'à la première rencontre après au moins un déplacement.],
     )[
       Pour ```ocaml delta = [|1; 2; 3; 4; 2|]```, déterminer $μ$ et $λ$, puis donner les positions successives du lièvre et de la tortue jusqu'à leur première rencontre après au moins un déplacement.
     ][
@@ -291,7 +291,7 @@
 
     #question(
       bareme: 1.5,
-      notation: [La simulation de la question précédente ne prouve pas le résultat général : ne pas lui attribuer de nouveau crédit ici. Exiger un argument valable pour tout automate, établissant la rencontre, le seuil, la divisibilité et la borne demandés. Si $μ>0$ et $λ$ divise $μ$, la première rencontre a lieu à l'entrée du cycle. Si $μ=0$, la rencontre au départ ne compte pas.],
+      notation: [],
     )[
       Montrer qu'ils finissent par se rencontrer. Plus précisément, montrer que la première rencontre a lieu pour un entier $k ≥ μ$ qui est un multiple de $λ$, avec $k ≤ μ + λ$.
     ][
@@ -302,7 +302,7 @@
 
     #question(
       bareme: 1.5,
-      notation: [Vérifier que la méthode renvoie l'état d'entrée et le nombre de déplacements depuis l'état initial. Le plus petit numéro d'état dans le cycle ne donne ni l'un ni l'autre en général. Un doublon dans le tableau peut provenir d'états inaccessibles et ne suffit pas à déterminer $μ$. Tenir compte du cas $μ=0$.],
+      notation: [],
     )[
       À partir de l'état de la première rencontre $q_(k) = q_(2k)$, proposer une méthode pour déterminer $μ$ et l'état d'entrée du cycle $q_(μ)$ en complexité mémoire $cal(O)(1)$, sans modifier le tableau de transitions.
     ][
@@ -327,7 +327,7 @@
 
     #question(
       bareme: 2,
-      notation: [Évaluer les trois phases de Floyd et le couple renvoyé, puis les justifications de terminaison et de complexité. Vérifier que le calcul de $λ$ compte le premier déplacement et renvoie $1$ pour un cycle réduit à une boucle. Distinguer une erreur propre au programme d'une méthode erronée déjà pénalisée aux questions précédentes. Une boucle sautée dès l'initialisation ou une comparaison des numéros d'états à la place du test de rencontre est une erreur algorithmique, pas une petite erreur de syntaxe.],
+      notation: [],
     )[
       En déduire une fonction
       ```ocaml forme : int array -> int * int``` telle que
@@ -344,7 +344,7 @@
 
     #question(
       bareme: 1,
-      notation: [Le rang réduit est un nombre de transitions, pas nécessairement un numéro d'état. Exiger le traitement des longueurs avant l'entrée du cycle et la consultation du tableau des états finaux à l'état effectivement atteint. Justifier les complexités à partir du nombre de transitions suivies et de la mémoire auxiliaire. Le tableau des états finaux fait partie de l'entrée.],
+      notation: [],
     )[
       Les entiers $(μ, λ)$ ayant été calculés, expliquer comment tester en temps $cal(O)(n)$ si $a^p$ est reconnu par l'automate, pour $p ∈ NN$.
       Les états finaux sont indiqués par un tableau de booléens ```ocaml final```, indexé par les états.
@@ -361,7 +361,7 @@
   #partie("Tailles et preuve de non-régularité", numero: "IV")[
     #question(
       bareme: 0.5,
-      notation: [Accepter l'utilisation correcte du résultat sur l'union finie de progressions même si sa démonstration précédente est incomplète. Dans cette approche, relier l'infinitude de l'union à celle d'une composante. Accepter aussi une preuve par périodicité des tailles, en choisissant une taille acceptée au-delà du seuil et une période strictement positive.],
+      notation: [],
     )[Justifier que tout langage régulier unaire infini contient un langage $L(p, r)$ avec $p ≥ 1$.][
       C'est une conséquence de la @q-unaires-union-progressions : $L$ est une union finie de langages $L(α, β)$. Comme $L$ est infini, au moins l'un d'eux est infini, donc son paramètre $α$ est strictement positif.
     ]
@@ -369,7 +369,7 @@
     #question(
       bareme: 1.5,
       label: <q-unaires-ecarts>,
-      notation: [Créditer une borne correctement démontrée à partir d'un rang, même si les écarts initiaux sont omis. Pour une preuve par périodicité, vérifier que l'élève relie une taille acceptée suivante à la borne sur l'écart. La croissance stricte seule ne justifie pas cette borne.],
+      notation: [],
     )[Soit $(u_(n))_(n ∈ NN)$ une suite strictement croissante d'entiers naturels. Montrer que, si le langage ${a^(u_(n)) | n ∈ NN}$ est régulier, la suite $u_(n + 1) - u_(n)$ est bornée.][
       La question précédente fournit une progression $r + k p$ entièrement contenue dans l'ensemble des tailles.
       Pour $u_(n) ≥ r$, le premier terme de cette progression strictement supérieur à $u_(n)$ est au plus égal à $u_(n) + p$. Comme $u_(n + 1)$ est la taille acceptée suivante, $u_(n + 1) - u_(n) ≤ p$.
@@ -379,7 +379,7 @@
     #question(
       bareme: 1,
       label: <q-unaires-carres>,
-      notation: [50 % pour chaque langage : calcul de l'écart, caractère non borné et conclusion par contraposée. Ne pas exiger de redémontrer le résultat précédent. Une erreur locale de recopie dans une factorisation intermédiaire reste sans pénalité si l'écart final et son utilisation sont corrects et sans ambiguïté.],
+      notation: [50 % pour chaque langage.],
     )[En déduire que les langages ${a^(n^2) | n ∈ NN}$ et ${a^(3^n + 1) | n ∈ NN}$ ne sont pas réguliers.][
       Par contraposée, des écarts non bornés entre les tailles successives entraînent la non-régularité du langage.
       Pour $u_(n) = n^2$, l'écart vaut $2n + 1$, tandis que pour $u_(n) = 3^n + 1$, il vaut $2 · 3^n$. Ces deux suites d'écarts ne sont pas bornées : les deux langages ne sont pas réguliers.
@@ -420,7 +420,7 @@
 
     #question(
       bareme: 0.5,
-      notation: [Vérifier à la fois la forme imposée des règles et le langage engendré. Une grammaire équivalente à plusieurs lettres terminales par règle ne satisfait pas entièrement la définition donnée ; une grammaire engendrant un autre langage ne reçoit pas de crédit pour la seule présence des blocs de tailles deux et trois.],
+      notation: [],
     )[Construire une grammaire régulière à droite engendrant $L(3, 2)$.][
       Prenons $G = (Σ, {S, A, B}, R, S)$, où
       $ R = {S → a A, #sep A → a B, #sep B → ε, #sep B → a S}. $
@@ -431,7 +431,7 @@
     #question(
       bareme: 1,
       label: <q-unaires-grammaires-automates>,
-      notation: [Accorder un crédit partiel pour la traduction correcte des états et des transitions avec le bon axiome. Vérifier les règles de terminaison : elles doivent correspondre exactement aux états finaux, même si l'état initial est final. Sans règle de terminaison, la grammaire engendre le langage vide.],
+      notation: [],
     )[Transformer un automate fini déterministe sur $Σ$ en une grammaire régulière à droite qui engendre le même langage.][
       Soit $A = (Σ, Q, q_0, F, δ)$ un automate. Construisons la grammaire $G = (Σ, V, R, X_(q_0))$, où $V = {X_q | q ∈ Q}$ contient une variable par état et
       $ R = {X_q → a X_r | q, r ∈ Q, #sep δ(q, a) = r} ∪ {X_f → ε | f ∈ F}. $
@@ -440,7 +440,7 @@
 
     #question(
       bareme: 1,
-      notation: [Accorder un crédit partiel pour une traduction correcte des transitions avec le bon état initial. Associer un état distinct à chaque variable, conserver toutes les transitions possibles sur une même lettre et rendre finaux exactement les états dont la variable a une règle vers $ε$.],
+      notation: [],
     )[Transformer réciproquement une telle grammaire en un automate fini non déterministe.][
       Soit $G = (Σ, V, R, S)$ la grammaire donnée. Construisons l'automate $A = (Σ, V, {S}, F, T)$, où
       $ F = {X ∈ V | (X → ε) ∈ R}, quad T = {(X, a, Y) | X, Y ∈ V, #sep (X → a Y) ∈ R}. $
@@ -462,7 +462,7 @@
     #question(
       bareme: 1.5,
       label: <q-unaires-non-contextuels>,
-      notation: [Vérifier que l'union couvre exactement les tailles de $L$, y compris celles inférieures au seuil. Pour chaque reste présent au-delà du seuil, prendre la plus petite taille acceptée à partir du seuil et justifier les deux inclusions. Accorder un crédit partiel à une déduction correcte de la régularité à partir d'une union finie, même si la décomposition proposée est erronée.],
+      notation: [],
     )[En regroupant les tailles au moins égales à $n$ selon leur reste modulo $P$, écrire $L$ comme une union finie de langages de la forme $L(α, β)$. En déduire que tout langage non-contextuel unaire est régulier.][
       Soit $R$ l'ensemble des restes modulo $P$ des tailles au moins égales à $n$ de mots de $L$. Pour chaque $r ∈ R$, noter $m_r$ la plus petite de ces tailles ayant pour reste $r$.
       La question précédente donne, par récurrence, $L(P, m_r) ⊂ L$.
@@ -487,7 +487,7 @@
     #question(
       bareme: 1.5,
       label: <q-unaires-ambiguite>,
-      notation: [Évaluer séparément les deux réponses. Pour la première, exiger une construction qui impose une dérivation unique : la présence d'une seule variable à chaque étape ne suffit pas, même dans une grammaire régulière à droite. Pour la seconde, créditer un exemple valide de grammaire ambiguë ou une construction qui introduit deux dérivations distinctes d'un même mot.],
+      notation: [],
     )[
       Tout langage non-contextuel unaire peut-il être engendré par une grammaire non ambiguë ? Justifier.
       Toute grammaire qui l'engendre est-elle alors nécessairement non ambiguë ?
