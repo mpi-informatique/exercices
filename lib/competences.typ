@@ -1,4 +1,4 @@
-#import "document.typ": auteur-par-defaut, couleur-liens, document-pedagogique, lien
+#import "document.typ": auteur-par-defaut, couleur-liens, document-pedagogique, icone-lien, lien
 
 #let exercices-par-competence = json("exercices-competences.json")
 #let url-site = "https://mpi-informatique.github.io/exercices/"
@@ -19,11 +19,11 @@
   if params.len() == 0 { url-site } else { url-site + "?" + params.join("&") }
 }
 
-#let symbole-lien = [#sym.wj#super(sym.arrow.tr)]
+#let symbole-lien = [#sym.wj#h(0.15em)#icone-lien]
 
 #let lien-exercices(url) = if url != none {
   block(above: 0pt, below: 0.9em, text(size: 0.95em)[
-    *Exercices associés :* #link(url, text(fill: couleur-liens)[ouvrir la sélection sur le site#symbole-lien])
+    #link(url, text(fill: couleur-liens)[*Tous les exercices*#symbole-lien])
   ])
 }
 

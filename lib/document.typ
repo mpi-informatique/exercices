@@ -8,6 +8,18 @@
 
 #let couleur-liens = rgb("#233e6a")
 
+// Tracé de l'icône ExternalLink de Lucide (carré avec flèche).
+#let icone-lien = super(box(image(
+  bytes(
+    "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='"
+      + couleur-liens.to-hex()
+      + "' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'>"
+      + "<path d='M15 3h6v6'/><path d='M10 14 21 3'/><path d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6'/></svg>",
+  ),
+  format: "svg",
+  width: 0.7em,
+)))
+
 /// Affiche les liens en bleu foncé, sans symbole ajouté par défaut.
 /// Les références sont également affichées en bleu foncé.
 /// À utiliser comme règle `show` ; les modèles A4 et Madrid l'installent automatiquement.

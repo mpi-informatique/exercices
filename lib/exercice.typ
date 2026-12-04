@@ -3,7 +3,7 @@
   algorithmes-programme, chapitres-programme, competences-programme, concours-possibles, filieres-possibles,
   langages-possibles, niveaux-par-chapitre, structures-programme,
 )
-#import "document.typ": auteur-par-defaut, document-pedagogique, texte-duree
+#import "document.typ": auteur-par-defaut, document-pedagogique, icone-lien, texte-duree
 
 // Les blocs de rédaction sont convertis en données avant la mise en page.
 #let marquer-bloc(bloc) = metadata((exercices-bloc: true, bloc: bloc))
@@ -608,10 +608,9 @@
     concours: concours,
     ..if tp == none { (:) } else { (tp: tp) },
   )) <document-meta>]
-  let fleche = super(sym.arrow.tr)
-  // Exclure le lien porté par la flèche pour que la règle ne se réapplique pas à lui.
-  show link: it => if type == "tp" and std.type(it.dest) == str and it.body != fleche {
-    it + [#sym.wj#link(it.dest, fleche)]
+  // Exclure le lien porté par l'icône pour que la règle ne se réapplique pas à lui.
+  show link: it => if type == "tp" and std.type(it.dest) == str and it.body != icone-lien {
+    it + [#sym.wj#h(0.15em)#link(it.dest, icone-lien)]
   } else { it }
   body
   let afficher-contexte = type not in ("devoir", "concours") or concours == none or concours.at("oral", default: false)
