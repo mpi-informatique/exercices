@@ -9,6 +9,9 @@
       niveaux: ("MPI",),
       concours: (nom: "ENS", filiere: "MP", oral: true),
     ),
+  corrections: [
+      - Questions 9 à 13 : ajoutées au sujet (antichaînes, comparaison avec l'ordre facteur).
+    ],
 )[
   On fixe un alphabet fini non vide $Sigma$.
   Étant donnés deux mots $w,w' in Sigma^*$, on dit que $w'$ est un *sur-mot* de $w$, noté $w ≼ w'$, s'il existe une fonction strictement croissante $phi$ de ${1,dots,abs(w)}$ dans ${1,dots,abs(w')}$ telle que $w_i=w'_(phi(i))$ pour tout $1<=i<=abs(w)$.
@@ -131,5 +134,101 @@
           Cette suite coïncide avec la suite minimale jusqu'à l'indice $i_0-1$, puis contient $v_0$, plus court d'une lettre que $w_(i_0)$.
           Elle contredit le choix minimal de $w_(i_0)$.
           Il n'existe donc pas de mauvaise suite.
+        ]
+
+  Une *antichaîne* est un ensemble $A subset.eq Sigma^*$ de mots deux à deux incomparables : si $u, v in A$ et $u ≼ v$, alors $u = v$.
+  Elle est *maximale* si, pour tout $w in Sigma^* without A$, l'ensemble $A union {w}$ n'est pas une antichaîne.
+  On note $underline(L)$ le langage des sous-mots de mots de $L$ :
+  $ underline(L) = {w in Sigma^* | exists u in L, w ≼ u}. $
+
+  #question[
+          Montrer que toute antichaîne est finie.
+          Montrer que, pour tout $n in NN$, $Sigma^n$ est une antichaîne maximale.
+        ][
+          Supposons qu'une antichaîne $A$ soit infinie et choisissons une suite $(w_n)$ d'éléments de $A$ deux à deux distincts.
+          Le lemme de Higman fournit $i<j$ tels que $w_i ≼ w_j$, donc $w_i = w_j$ puisque $A$ est une antichaîne : contradiction.
+
+          Si $u ≼ v$ avec $abs(u) = abs(v) = n$, la seule fonction strictement croissante de ${1, dots, n}$ dans lui-même est l'identité, donc $u = v$.
+          Ainsi $Sigma^n$ est une antichaîne.
+          Soit $w in.not Sigma^n$.
+          Si $abs(w) > n$, le préfixe de taille $n$ de $w$ appartient à $Sigma^n$ et est un sous-mot de $w$.
+          Si $abs(w) < n$, on fixe une lettre $a in Sigma$ : $w$ est un sous-mot de $w a^(n - abs(w)) in Sigma^n$.
+          Dans les deux cas, $w$ est comparable à un mot de $Sigma^n$ distinct de $w$, donc $Sigma^n union {w}$ n'est pas une antichaîne.
+        ]
+
+  #question[
+          Soit $A$ une antichaîne.
+          Montrer que $A$ est maximale si et seulement si $Sigma^* = overline(A) union underline(A)$.
+          En déduire que, si $A$ est maximale, $Sigma^* without overline(A)$ est fini.
+        ][
+          Pour $w in.not A$, l'ensemble $A union {w}$ est une antichaîne si et seulement si $w$ n'est comparable à aucun mot de $A$, c'est-à-dire si $w in.not overline(A) union underline(A)$.
+          Ainsi $A$ est maximale si et seulement si $Sigma^* without A subset.eq overline(A) union underline(A)$.
+          Comme $A subset.eq overline(A)$ par réflexivité, cela équivaut à $Sigma^* = overline(A) union underline(A)$.
+
+          Si $A$ est maximale, on obtient $Sigma^* without overline(A) subset.eq underline(A)$.
+          Or $A$ est finie par la question précédente et un mot de taille $n$ possède au plus $2^n$ sous-mots.
+          Donc $underline(A)$ est fini, de cardinal au plus $sum_(u in A) 2^abs(u)$, et $Sigma^* without overline(A)$ aussi.
+        ]
+
+  #question[
+          On suppose dans cette question que $Sigma = {a, b}$.
+          Une antichaîne $A$ telle que $Sigma^* without overline(A)$ est fini est-elle nécessairement maximale ?
+        ][
+          Non : prenons $A = {a a, b a, b b}$, qui est une antichaîne d'après la question 9.
+
+          Soit $w = w_1 dots w_n in.not overline(A)$ avec $n >= 2$.
+          Pour tous $i<j$, le sous-mot $w_i w_j$ de $w$ n'appartient pas à $A$, donc vaut $a b$.
+          Toute lettre de $w$ sauf la dernière vaut donc $a$, et toute lettre sauf la première vaut $b$.
+          Si $n >= 3$, la lettre $w_2$ vaudrait à la fois $a$ et $b$, donc $n = 2$ et $w = a b$.
+          Ainsi $Sigma^* without overline(A) = {epsilon, a, b, a b}$ est fini.
+
+          Pourtant, $A union {a b} = Sigma^2$ est une antichaîne, donc $A$ n'est pas maximale.
+        ]
+
+  Pour $u, v in Sigma^*$, on note $u ⊑ v$ lorsque $u$ est un facteur de $v$, c'est-à-dire lorsque $v = x u y$ avec $x, y in Sigma^*$.
+  Pour un langage $S$, l'analogue de $overline(S)$ pour cet ordre est $Sigma^* S Sigma^*$, l'ensemble des mots qui possèdent un facteur dans $S$.
+  On suppose que $Sigma$ contient deux lettres distinctes $a$ et $b$.
+
+  #question[
+          Montrer que le résultat admis à la question 5 devient faux lorsqu'on remplace $≼$ par $⊑$.
+          Donner un langage $S$ tel que $Sigma^* S Sigma^* != Sigma^* F Sigma^*$ pour tout langage fini $F$.
+        ][
+          Si $a b^m a ⊑ a b^n a$, le facteur $a b^m a$ contient deux $a$.
+          Comme $a b^n a$ n'en contient que deux, ce facteur commence à la première lettre et finit à la dernière, donc $m = n$.
+          La suite $(a b^n a)_(n in NN)$ ne possède donc aucun couple $i<j$ tel que $a b^i a ⊑ a b^j a$.
+          Autrement dit, $S = {a b^n a | n in NN}$ est une antichaîne infinie pour $⊑$.
+
+          Ce langage $S$ convient pour la seconde partie.
+          Supposons que $Sigma^* S Sigma^* = Sigma^* F Sigma^*$ avec $F$ fini, et choisissons $N$ strictement supérieur à la taille de chaque mot de $F$.
+          Le mot $a b^N a$ appartient à $Sigma^* S Sigma^*$, donc possède un facteur $f in F$.
+          Comme $f in Sigma^* S Sigma^*$, il possède lui-même un facteur $a b^m a$.
+          Alors $a b^m a ⊑ f ⊑ a b^N a$, donc $m = N$ d'après ce qui précède et $abs(f) >= N + 2$, ce qui contredit le choix de $N$.
+
+          Contrairement à la question 5, on ne peut donc pas remplacer $S$ par une partie finie.
+          Dans l'exercice « Ensembles inévitables de mots », une telle extraction n'est possible que parce que l'ensemble des mots évitant $S$ est supposé fini.
+        ]
+
+  #question[
+          Un langage $L$ est *clos par sur-facteurs* si $x u y in L$ pour tout $u in L$ et tous $x, y in Sigma^*$.
+          Un tel langage est-il nécessairement régulier ?
+        ][
+          Non. Posons $S = {a b^(n^2) a | n in NN}$ et $L = Sigma^* S Sigma^*$, qui est clos par sur-facteurs.
+          Pour $k in NN$, le mot $a b^k a$ appartient à $L$ si et seulement s'il possède un facteur $a b^(n^2) a$.
+          D'après la question précédente, ce facteur est alors le mot tout entier, donc
+          $ L ∩ cal(L)(a b^* a) = {a b^(n^2) a | n in NN}. $
+
+          Supposons $L$ régulier.
+          Cette intersection est alors régulière et le lemme de l'étoile lui fournit un entier $p >= 1$.
+          Le mot $w = a b^(p^2) a$ se décompose en $w = x y z$ avec $abs(x y) <= p$, $abs(y) >= 1$ et $x y^k z$ dans l'intersection pour tout $k in NN$.
+          Si $y$ contient la première lettre $a$, le mot $x z$ ne contient qu'un $a$ : contradiction.
+          Sinon, $y = b^t$ avec $1 <= t <= p - 1$ et $x z = a b^(p^2 - t) a$.
+          Or $(p-1)^2 = p^2 - 2p + 1 < p^2 - t < p^2$, donc $p^2 - t$ n'est pas un carré : contradiction.
+
+          _Autre preuve._
+          Pour $P subset.eq NN$, le langage $L_P = Sigma^* {a b^n a | n in P} Sigma^*$ est clos par sur-facteurs et vérifie $L_P ∩ cal(L)(a b^* a) = {a b^n a | n in P}$ par le même argument.
+          L'application $P |-> L_P$ est donc injective.
+          Comme l'ensemble des parties de $NN$ n'est pas dénombrable, alors que les expressions régulières le sont, l'un des $L_P$ n'est pas régulier.
+
+          La question 6 n'a donc pas d'analogue pour les facteurs.
         ]
 ]
