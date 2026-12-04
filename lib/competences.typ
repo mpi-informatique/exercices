@@ -94,10 +94,9 @@
   if items.len() == 0 { return [] }
   if afficher-titre and fiche.titre != none {
     heading(level: 1, numbering: none)[
+      #link(url-competences(items.map(c => c.id)), text(fill: couleur-liens)[#fiche.titre#symbole-lien])
       #if fiche.cours != none {
-        lien(fiche.cours)[#fiche.titre#symbole-lien]
-      } else {
-        link(url-competences(items.map(c => c.id)), text(fill: couleur-liens)[#fiche.titre#symbole-lien])
+        [#h(0.4em)#text(size: 0.8em, weight: "regular")[(#lien(fiche.cours)[cours#symbole-lien])]]
       }
     ]
   }
