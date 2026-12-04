@@ -28,6 +28,56 @@ for (int *p = t + n - 1; p >= t; p--) {
 }
 ```
 
+== Débordement signé et non signé
+
+#propriete(coeur: true)[Arithmétique signée vs non signée][
+  - Le débordement d'un entier *signé* (`int`, `long`) est un _comportement indéfini_ : le compilateur peut par exemple supposer que `x + 1 > x` est toujours vrai.
+  - L'arithmétique sur les entiers *non signés* (`unsigned`, `size_t`) est bien définie et s'effectue modulo $2^b$ (où $b$ est la taille en bits).
+]
+
+#slide()
+
+```c
+// Boucle infinie : après i = 0, i-- vaut SIZE_MAX (>= 0)
+for (size_t i = n - 1; i >= 0; i--) {
+  t[i] = 0;
+}
+
+// Valide : on teste avant de décrémenter
+for (size_t i = n; i-- > 0;) {
+  t[i] = 0;
+}
+```
+
+== Ordre d'évaluation et effets de bord
+
+En C, l'ordre d'évaluation des arguments d'une fonction (`f(a(), b())`) et des opérandes d'un opérateur binaire (`a() + b()`) n'est _pas spécifié_ (sauf pour `&&`, `||`, `?:` et `,`, qui évaluent de gauche à droite).
+
+#propriete(coeur: true)[Modifications non séquencées][
+  Modifier une même variable deux fois (ou la lire et la modifier) sans point de séquence intermédiaire provoque un _comportement indéfini_.
+]
+
+```c
+t[i] = i++;        // comportement indéfini
+int r = f() + g(); // ordre d'appel de f et g non spécifié
+```
+
+== Dégradation d'un tableau en pointeur et `sizeof`
+
+Dans presque toutes les expressions, un tableau `t` de type `int[n]` se dégrade en un pointeur `int *` vers son premier élément. L'opérateur `sizeof` fait exception, mais uniquement dans la portée où `t` est déclaré comme tableau.
+
+#remarque[`sizeof` sur un paramètre tableau][
+  En paramètre de fonction, `int t[]` est strictement équivalent à `int *t` :
+  ```c
+  void f(int t[]) {
+    size_t s = sizeof(t); // taille d'un int *, pas du tableau
+  }
+
+  int a[10];
+  size_t n = sizeof(a) / sizeof(a[0]); // vaut 10 ici
+  ```
+]
+
 = OCaml
 
 == Le type `'a -> 'b`
@@ -63,6 +113,113 @@ Quant à `while true do () done`, le typeur d'OCaml le traite comme un cas parti
   Déterminer si une condition reste toujours vraie étant indécidable, le typeur attribue par défaut `unit` à `while`. De même, `let rec r x = 1 + r x` a pour type `'a -> int` et `let rec s n = s (n + 1)` a pour type `int -> 'a`.
 ]
 
+== Comparaison polymorphe : `<`
+
+En OCaml, `<` (comme `=`, `<=`, `>`, `>=` et `compare`) est une fonction polymorphe de type `'a -> 'a -> bool` qui effectue une comparaison structurelle générique.
+
+#propriete(coeur: true)[Ordre structurel de `<`][
+  - *Tuples, listes, tableaux, enregistrements* : ordre lexicographique (`[]` est plus petit que toute liste non vide).
+  - *Types sommes* : les constructeurs sans argument sont toujours plus petits que ceux avec arguments ; dans chaque catégorie, ils suivent l'ordre de déclaration, puis les arguments sont comparés lexicographiquement.
+]
+
+#slide()
+
+```ocaml
+(1, 5) < (2, 0)         (* true *)
+[1; 2] < [1; 2; 0]      (* true *)
+
+type t = A of int | B | C of int
+(* B < A 0  -> true  (sans argument < avec argument) *)
+(* A 5 < C 0 -> true (ordre de déclaration) *)
+(* A 1 < A 2 -> true (comparaison des arguments) *)
+```
+
+#remarque[Échec, non-terminaison et redéfinition][
+  - *Échec à l'exécution* : comparer deux fonctions lève `Invalid_argument "compare: functional value"`, par exemple `(fun x -> x) < (fun x -> x)`.
+  - *Non-terminaison* : sur des valeurs cycliques (`let rec l = 1 :: l in l < l`), la comparaison boucle indéfiniment.
+  - *Redéfinition* : `<` est un identifiant ordinaire que l'on peut redéfinir (`let (<) a b = ...`), mais cela masque la comparaison polymorphe dans la suite de la portée (y compris pour `int`, `float`, etc.).
+]
+
+== Types cycliques
+
+Par défaut, l'inférence de types d'OCaml rejette les _types cycliques_ (ou infinis) grâce au test d'occurrence lors de l'unification : une variable de type `'a` ne peut pas être unifiée avec un type qui la contient.
+
+```ocaml
+let f x = x x      (* rejeté : 'a apparaît dans 'a -> 'b *)
+let rec g x = g    (* rejeté : 'b apparaît dans 'a -> 'b *)
+let rec l = [l]    (* rejeté : 'a apparaît dans 'a list *)
+```
+
+#slide()
+
+#remarque[Option `-rectypes`, types algébriques et valeurs cycliques][
+  - L'option `-rectypes` autorise ces types (notés avec `as`, ex. `('a -> 'b as 'a) -> 'b` pour `f`), mais elle est désactivée par défaut car elle masque de nombreuses erreurs (argument oublié, liste mal formée).
+  - Un type récursif standard doit passer par un constructeur nommé (type somme ou enregistrement) : `type 'a liste = V | C of 'a * 'a liste`.
+  - Un type fini peut en revanche contenir des _valeurs_ cycliques : `let rec ones = 1 :: ones` est valide et de type `int list`.
+]
+
+== Égalité structurelle `=` et physique `==`
+
+#propriete(coeur: true)[`=` vs `==`][
+  - `=` (et `<>`) teste l'*égalité structurelle* : compare récursivement les valeurs (lève une exception sur les fonctions, boucle sur les cycles).
+  - `==` (et `!=`) teste l'*égalité physique* : compare les adresses en mémoire (ou les valeurs immédiates pour `int`, `bool`, constructeurs sans argument).
+]
+
+```ocaml
+[1; 2] = [1; 2]      (* true  : mêmes éléments *)
+[1; 2] == [1; 2]     (* false : deux blocs distincts en mémoire *)
+ref 0 = ref 0        (* true  : même contenu *)
+ref 0 == ref 0       (* false : deux références distinctes *)
+nan = nan            (* false : norme IEEE 754 *)
+```
+
+== Restriction de valeur (_value restriction_)
+
+Pour préserver la sûreté du typage en présence d'état mutable, OCaml ne généralise le type d'une déclaration `let x = e` que si `e` est syntaxiquement une _valeur_ (constante, variable, fonction `fun ... -> ...`, constructeur appliqué à des valeurs) et non un appel de fonction.
+
+```ocaml
+let r = ref []          (* '_weak1 list ref : monomorphe ! *)
+let () = r := [1]       (* fixe '_weak1 = int *)
+(* r := ["a"]           -> erreur de typage *)
+
+let id x = x
+let f = List.map id     (* '_weak2 list -> '_weak2 list *)
+let g l = List.map id l (* 'a list -> 'a list : η-expansion *)
+```
+
+#slide()
+
+#remarque[Pourquoi cette restriction ?][
+  Si `r` avait le type polymorphe `'a list ref`, on pourrait écrire `r := [1]` (en instanciant `'a = int`) puis lire `!r` comme une `string list`, ce qui briserait la sûreté du typage. Pour une fonction obtenue par application partielle (`f`), l'η-expansion (`fun l -> ... l`) rétablit le polymorphisme.
+]
+
+== Partage involontaire avec `Array.make`
+
+`Array.make n v` évalue `v` _une seule fois_ et remplit les `n` cases avec la même référence. Si `v` est mutable (tableau, référence, enregistrement mutable), toutes les cases partagent le même objet.
+
+```ocaml
+let m = Array.make 3 (Array.make 3 0)
+let () = m.(0).(0) <- 1
+(* m = [|[|1; 0; 0|]; [|1; 0; 0|]; [|1; 0; 0|]|] *)
+
+let m = Array.make_matrix 3 3 0
+let m = Array.init 3 (fun _ -> Array.make 3 0)
+```
+
+== Ordre d'évaluation non spécifié
+
+En OCaml, l'ordre d'évaluation des arguments d'une fonction, des opérandes d'un opérateur et des composantes d'un tuple n'est _pas spécifié_ (en pratique, l'implémentation évalue souvent de droite à gauche).
+
+```ocaml
+let x = ref 0
+let p = ((incr x; !x), !x) (* dépend de l'ordre : (1, 0) en OCaml *)
+
+(* À privilégier : expliciter l'ordre avec let ... in *)
+let a = (incr x; !x) in
+let b = !x in
+(a, b)
+```
+
 = Python
 
 == Comparaisons chaînées : `if 1 in L == True`
@@ -82,4 +239,72 @@ En Python, `in` est un opérateur de comparaison au même titre que `==`, `<` ou
 
 = SQL
 
-_À compléter._
+== Logique trivaluée et `NULL`
+
+En SQL, `NULL` représente une valeur inconnue ou absente. Toute comparaison avec `NULL` (y compris `NULL = NULL` et `NULL <> NULL`) s'évalue à `UNKNOWN`, et non `TRUE` ou `FALSE`. Or `WHERE` ne conserve que les lignes où la condition vaut `TRUE`.
+
+#propriete(coeur: true)[Manipuler `NULL`][
+  - Utiliser `IS NULL` et `IS NOT NULL` pour tester l'absence de valeur.
+  - `x NOT IN (SELECT y FROM t)` équivaut à `x <> y1 AND x <> y2 AND ...` : dès qu'un seul `y` vaut `NULL`, l'expression ne vaut jamais `TRUE` et la requête ne renvoie *aucune ligne*.
+]
+
+#slide()
+
+```sql
+-- Piège : renvoie 0 ligne si B.x contient au moins un NULL
+SELECT * FROM A WHERE A.x NOT IN (SELECT B.x FROM B);
+
+-- Correct : filtrer les NULL ou utiliser NOT EXISTS
+SELECT * FROM A WHERE NOT EXISTS (
+  SELECT 1 FROM B WHERE B.x = A.x
+);
+```
+
+== Ordre logique d'exécution : `WHERE` et `HAVING`
+
+Une requête `SELECT` s'évalue logiquement dans l'ordre suivant (différent de l'ordre d'écriture) :
+
+#align(center)[
+  `FROM` / `JOIN` $→$ `WHERE` $→$ `GROUP BY` $→$ `HAVING` $→$ `SELECT` $→$ `DISTINCT` $→$ `ORDER BY` $→$ `LIMIT`
+]
+
+#propriete(coeur: true)[`WHERE` vs `HAVING`][
+  - `WHERE` filtre les *lignes* avant le regroupement : il ne peut pas contenir de fonction d'agrégation (`COUNT`, `SUM`, `AVG`...).
+  - `HAVING` filtre les *groupes* après `GROUP BY` et peut utiliser des agrégats.
+]
+
+```sql
+SELECT dept, AVG(salaire)
+FROM employes
+WHERE actif = 1
+GROUP BY dept
+HAVING COUNT(*) >= 5;
+```
+
+== `LEFT JOIN` : condition dans `ON` ou dans `WHERE`
+
+Lors d'une jointure externe `A LEFT JOIN B ON ...`, une ligne de `A` sans correspondance dans `B` est conservée avec des `NULL` pour les colonnes de `B`.
+
+#remarque[Piège du filtre dans `WHERE`][
+  Une condition sur `B` placée dans `WHERE` s'applique _après_ la jointure : elle rejette les lignes où `B` vaut `NULL` et transforme silencieusement le `LEFT JOIN` en `INNER JOIN`.
+  ```sql
+  -- Conserve tous les clients (même sans commande en 2026)
+  SELECT c.nom, k.id
+  FROM clients c
+  LEFT JOIN commandes k ON k.client_id = c.id AND k.annee = 2026;
+
+  -- Élimine les clients sans commande en 2026 (devient un INNER JOIN)
+  SELECT c.nom, k.id
+  FROM clients c
+  LEFT JOIN commandes k ON k.client_id = c.id
+  WHERE k.annee = 2026;
+  ```
+]
+
+== `COUNT(*)` et `COUNT(col)`
+
+#propriete(coeur: true)[Comportement des agrégats et `NULL`][
+  - `COUNT(*)` compte toutes les lignes, y compris celles contenant des `NULL`.
+  - `COUNT(col)` (et `SUM`, `AVG`, `MIN`, `MAX`) ignore les valeurs `NULL` ; `COUNT(DISTINCT col)` compte les valeurs non nulles distinctes.
+  - Sur une table vide, `SELECT COUNT(*) FROM t` renvoie une ligne (`0`) et `SELECT SUM(col) FROM t` renvoie une ligne (`NULL`), mais avec un `GROUP BY` le résultat contient *0 ligne*.
+]

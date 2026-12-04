@@ -150,6 +150,18 @@
   )
 
   #question[
+    Faire le lien entre ces règles de typage et celles de la déduction naturelle : à quoi correspondent les types, les environnements, et quelles règles jouent le rôle de ax, $scripts(→)_i$, $scripts(→)_e$ et $∧_i$ ? Que représente la règle Let ?
+  ][
+    En oubliant les expressions pour ne garder que leurs types, on retrouve des règles de la déduction naturelle (correspondance de Curry-Howard) :
+    - les types correspondent aux formules (le type fonctionnel $t_1 → t_2$ à l'implication $X → Y$, le type produit $t_1 * t_2$ à la conjonction $X ∧ Y$), l'environnement $Γ$ au contexte d'hypothèses, et une dérivation de typage à une preuve ;
+    - Var correspond à l'axiome ax ;
+    - Fun correspond à $scripts(→)_i$ ;
+    - App correspond à $scripts(→)_e$ ;
+    - Couple correspond à $∧_i$ ;
+    - Let correspond à l'utilisation d'un lemme (règle de coupure : on démontre $t_1$ puis on l'ajoute aux hypothèses pour démontrer $t_2$, ce qui équivaut à combiner $scripts(→)_i$ et $scripts(→)_e$).
+  ]
+
+  #question[
     Dériver le typage de l'expression de la @q-expr1 dans ce système.
   ][
     #arbre(
