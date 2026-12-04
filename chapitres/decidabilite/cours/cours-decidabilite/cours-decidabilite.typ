@@ -8,13 +8,13 @@
   titre: "Décidabilité",
   cours: "cours-decidabilite",
   competence("probleme-decision-decidabilite", [Formaliser un problème de décision et montrer qu'il est décidable])[
-    Décrire $(I, I^+)$ et exhiber un algorithme qui termine sur toute instance et répond correctement, quelle que soit sa complexité (ex. #pb("SAT") par table de vérité, stabilité par complémentaire/union/intersection, cas $I^+$ fini).
   ],
-  competence("machine-universelle-arret", [Expliquer la machine universelle et l'indécidabilité du problème de l'arrêt])[
-    Comprendre qu'un programme reçoit un code source comme donnée et savoir refaire la preuve par argument diagonal (`paradoxe d`) que #pb("ARRET") est indécidable.
+  competence("arret", [Savoir que le problème de l'arrêt est indécidable et pouvoir le démontrer])[
+    Savoir refaire la preuve par argument diagonal (`paradoxe <paradoxe>`) que #pb("ARRET") est indécidable.
   ],
-  competence("reduction-indecidabilite", [Démontrer l'indécidabilité d'un problème par réduction])[
-    Réduire un problème indécidable connu *vers* le problème étudié ($#pb("ARRET") scripts(≤)_m Π$ ou $scripts(≤)_T$, jamais l'inverse) en construisant un code sans l'exécuter (ex. `let g () = f x` pour $#pb("ARRET") scripts(≤)_m #pb("ARRET-VIDE")$).
+  competence("reduction-indecidabilite", [Démontrer l'indécidabilité d'un problème $Π$ par réduction])[
+    Réduire un problème indécidable connu vers $Π$ : $#pb("ARRET") scripts(≤)_m Π$ ou $scripts(≤)_T Π$).\
+    Savoir montrer une réduction ($scripts(≤)_m$ ou $scripts(≤)_T$).
   ],
 )
 #show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)

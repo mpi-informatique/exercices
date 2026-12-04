@@ -25,5 +25,6 @@
   titre: sys.inputs.at("titre", default: "Compétences attendues"),
   niveau: sys.inputs.at("niveau", default: "MPI"),
   selection: if "selection" in sys.inputs { json(bytes(sys.inputs.selection)) } else { none },
+  url: if "url" in sys.inputs { if sys.inputs.url == "" { none } else { sys.inputs.url } } else { auto },
   cours: fiches,
 )

@@ -81,13 +81,13 @@ Chaque cours peut déclarer `#let competences = competences-cours(titre: ..., co
 
 Les identifiants autorisés sont listés dans [lib/meta.typ](../lib/meta.typ) (`competences-programme`). Les exercices s'y rattachent via `meta.competences` ; après ajout ou modification, exécuter `just competences --index` pour mettre à jour [lib/exercices-competences.json](../lib/exercices-competences.json).
 
-Pour générer un PDF regroupant les compétences de plusieurs cours en vue d'un devoir :
+Pour générer un PDF regroupant les compétences de plusieurs cours ou dossiers de chapitres (avec un lien automatique vers les exercices filtrés sur le site) :
 
 ```sh
-just competences --titre "Compétences – DS 3" --sortie build/ds3-competences.pdf cours-logique-propositionnelle cours-deduction-naturelle cours-decidabilite
+just competences logique decidabilite
 ```
 
-On peut aussi composer un document Typst personnalisé avec `#show: feuille-competences.with(titre: ..., cours: (...))` en important `competences` depuis les cours concernés (modèle [templates/competences.typ](../templates/competences.typ)).
+Par défaut, le PDF est écrit dans `build/competences-<arguments>.pdf` (options `--titre`, `--sortie`, `--url`, `--sans-url`). On peut aussi composer un document Typst personnalisé avec `#show: feuille-competences.with(titre: ..., cours: (...))` en important `competences` depuis les cours concernés (modèle [templates/competences.typ](../templates/competences.typ)).
 
 ## Algorithmes
 

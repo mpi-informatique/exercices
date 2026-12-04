@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Search, SlidersHorizontal, X } from 'lucide-react';
 import { typeLabel, type Resource } from '@mpi-informatique/exercices-core';
-import { contestYearBounds, fitYearRange, fieldValues, filterFields, filterLabels, type FilterField, type SearchFilters } from '../lib/filters';
+import { contestYearBounds, fitYearRange, fieldValues, filterFields, filterLabels, hasActiveSearch, type FilterField, type SearchFilters } from '../lib/filters';
 import { MultiSelect } from './MultiSelect';
 import { ContestYearRange } from './ContestYearRange';
 import type { ResourceSearch } from '../lib/search';
@@ -28,12 +28,15 @@ interface Props {
 export default function SearchSidebar({ resources, search, selected, query, filters, onQuery, onFilters, onSelect }: Props) {
   const results = useMemo(() => search(query, filters), [search, query, filters]);
   const list = useRef<HTMLElement>(null);
+  const advanced = useRef<HTMLDetailsElement>(null);
   const [focused, setFocused] = useState(selected);
   const active = results.find(resource => resource.id === focused) ?? results.find(resource => resource.id === selected) ?? results[0];
   useEffect(() => { setFocused(selected); list.current?.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest' }); }, [selected]);
   const options = useMemo(() => Object.fromEntries(filterFields.map(key => [key, [...new Set(resources.flatMap(resource => fieldValues(resource, key)))].sort((a, b) => a.localeCompare(b, 'fr', { numeric: true })).map(value => ({ value, label: key === 'type' ? typeLabel(value) : key === 'concours' ? value : key === 'difficulte' ? `${value} / 5` : value.replaceAll('-', ' ') }))])), [resources]);
   const yearBounds = useMemo(() => contestYearBounds(resources, filters.concours ?? []), [resources, filters.concours]);
-  const hasFilters = query || Object.values(filters).some(value => Array.isArray(value) ? value.length > 0 : value !== undefined);
+  const hasFilters = hasActiveSearch(query, filters);
+  const advancedCount = advancedFields.filter(key => filters[key]?.length).length;
+  useEffect(() => { if (advancedCount > 0 && advanced.current) advanced.current.open = true; }, [advancedCount > 0]);
   function changeFilter(key: FilterField, values: string[]) {
     const next = { ...filters, [key]: values };
     if (key === 'concours') next.concoursAnnees = fitYearRange(filters.concoursAnnees, contestYearBounds(resources, values));
@@ -52,7 +55,7 @@ export default function SearchSidebar({ resources, search, selected, query, filt
       <div className="primary-filters">
         {primaryFields.map(select)}
       </div>
-      <details className="advanced-filters"><summary><SlidersHorizontal size={13} /> Filtres <span>{advancedFields.filter(key => filters[key]?.length).length || ''}</span></summary>
+      <details ref={advanced} className="advanced-filters"><summary><SlidersHorizontal size={13} /> Filtres <span>{advancedCount || ''}</span></summary>
         <div className="filter-grid">{advancedFields.map(select)}</div>
       </details>
     </div>
@@ -66,7 +69,7 @@ export default function SearchSidebar({ resources, search, selected, query, filt
       const next = event.key === 'Home' ? 0 : event.key === 'End' ? links.length - 1 : Math.max(0, Math.min(links.length - 1, position + (event.key === 'ArrowDown' ? 1 : -1)));
       links[next]?.focus();
     }}>
-      {results.map(resource => <a key={resource.id} href={exerciseUrl(resource.id)} title={[resource.titre, resourceBadgeLabel(resource), resource.fichier, ...resource.chapitres].join('\n')} className={`result ${selected === resource.id ? 'selected' : ''}`} aria-current={selected === resource.id ? 'page' : undefined} tabIndex={active?.id === resource.id ? 0 : -1} onFocus={event => { setFocused(resource.id); event.currentTarget.scrollIntoView({ block: 'nearest' }); }}
+      {results.map(resource => <a key={resource.id} href={exerciseUrl(resource.id, 'enonce', { query, filters })} title={[resource.titre, resourceBadgeLabel(resource), resource.fichier, ...resource.chapitres].join('\n')} className={`result ${selected === resource.id ? 'selected' : ''}`} aria-current={selected === resource.id ? 'page' : undefined} tabIndex={active?.id === resource.id ? 0 : -1} onFocus={event => { setFocused(resource.id); event.currentTarget.scrollIntoView({ block: 'nearest' }); }}
         onClick={event => { if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); onSelect(resource); } }}>
         <span className="result-title">{resource.titre}</span>{isPrivate(resource) && <span className="private-badge">Privé</span>}<span className={`resource-type type-${resource.type}`}>{resourceBadgeLabel(resource)}</span>
       </a>)}

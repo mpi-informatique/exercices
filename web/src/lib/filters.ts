@@ -43,7 +43,7 @@ export function fitYearRange(range: YearRange | undefined, bounds: YearRange | u
   return [from, to];
 }
 
-const aliases: Record<string, FilterField> = {
+export const filterAliases: Record<string, FilterField> = {
   visibilite: 'visibilite', prive: 'visibilite', tag: 'visibilite',
   type: 'type', types: 'type', chapitre: 'chapitres', chapitres: 'chapitres',
   competence: 'competences', competences: 'competences',
@@ -52,12 +52,16 @@ const aliases: Record<string, FilterField> = {
   concours: 'concours', annee: 'annee', annees: 'annee', difficulte: 'difficulte', difficultes: 'difficulte',
 };
 
+export function hasActiveSearch(query: string, filters: SearchFilters): boolean {
+  return Boolean(query.trim()) || Object.values(filters).some(value => Array.isArray(value) ? value.length > 0 : value !== undefined);
+}
+
 export function parseSearchQuery(query: string): { text: string; filters: SearchFilters } {
   const filters: SearchFilters = {};
   const text = query.replace(/(^|\s)([\p{L}_-]+):("(?:\\.|[^"\\])*"|[^\s"]+)/gu, (match, space: string, name: string, raw: string) => {
     const alias = normalize(name);
-    if (!Object.hasOwn(aliases, alias)) return match;
-    const key = aliases[alias]!;
+    if (!Object.hasOwn(filterAliases, alias)) return match;
+    const key = filterAliases[alias]!;
     let values: string[];
     try { values = raw.startsWith('"') ? [JSON.parse(raw)] : raw.split(',').filter(Boolean); } catch { return match; }
     if (!values.length || values.every(value => !value.trim())) return match;

@@ -21,16 +21,15 @@
   titre: "Logique propositionnelle – MP2I",
   cours: "cours-logique-propositionnelle",
   competence("syntaxe-formule", [Manipuler l'arbre d'une formule et raisonner par induction structurelle])[
-    Distinguer formule, sous-formule et arbre syntaxique. Prouver une propriété sur $cal(F)(V)$ par induction (cas de base $⊤, ⊥, x$, puis $¬ φ$ et $φ ⋆ ψ$, ex. $|φ| = 2 b(φ) + n(φ) + 1$).
+    Distinguer formule, sous-formule et arbre syntaxique. Prouver une propriété sur $cal(F)(V)$ par induction.
   ],
   competence("valuations-modeles", [Étudier satisfiabilité, équivalence et conséquence logique])[
-    Évaluer une formule, utiliser $Γ ⊨ ψ <==> ⊨ (φ_1 ∧ … ∧ φ_k) → ψ$ ou exhiber un contre-modèle pour réfuter $Γ ⊨ ψ$ (ex. pour $Γ = {x ∨ y, x → z, y → z}$, $(0, 1, 1)$ montre $Γ ⊭ x$).
+    Évaluer une formule, utiliser une tableau de vérité et les équivalences classiques.
   ],
   competence("formes-normales", [Mettre une formule sous FNN, FNC ou FND])[
-    Éliminer $→$ et $↔$, pousser les négations (De Morgan), puis distribuer ou lire la table de vérité. Exemple : $(x → y) ∧ (y → z) ≡ (¬ x ∨ y) ∧ (¬ y ∨ z)$ (FNC). Garder en tête l'explosion exponentielle de taille.
+    Éliminer $→$ et $↔$, pousser les négations (De Morgan), puis distribuer ou lire la table de vérité.
   ],
-  competence("algorithme-quine", [Appliquer l'algorithme de Quine et manipuler un arbre de décision])[
-    Brancher sur $substituer(φ, x, ⊥)$ et $substituer(φ, x, ⊤)$ en simplifiant les constantes à chaque nœud ($cal(O)(2^n |φ|)$). Ne pas confondre arbre syntaxique et arbre de décision.
+  competence("algorithme-quine", [Appliquer l'algorithme de Quine])[
   ],
 )
 #show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)

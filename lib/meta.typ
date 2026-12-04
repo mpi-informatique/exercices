@@ -232,7 +232,7 @@
   "derivation-premier-ordre",
   // Décidabilité (§ 9, p. 20)
   "probleme-decision-decidabilite",
-  "machine-universelle-arret",
+  "arret",
   "reduction-indecidabilite",
   // Complexité (§ 9, p. 20)
   "taille-instance-classe-p",

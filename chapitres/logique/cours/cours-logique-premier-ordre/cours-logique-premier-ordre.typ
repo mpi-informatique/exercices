@@ -14,11 +14,8 @@
   competence("syntaxe-premier-ordre", [Identifier variables libres/liées et effectuer une substitution sans capture])[
     Distinguer termes et formules dans une signature $Σ$. Pour $φ[x := t]$, remplacer uniquement les occurrences libres de $x$ après renommage des variables liées capturées (ex. $(∃ y (x = y))[x := y ⋆ y] = ∃ z (y ⋆ y = z)$).
   ],
-  competence("formalisation-premier-ordre", [Formaliser un énoncé et utiliser un contre-modèle dans une théorie])[
-    Soigner l'ordre des quantificateurs ($∀ x ∃ y R(x, y)$ vs $∃ x ∀ y (¬(y = x) → R(x, y))$). Pour réfuter $scripts(⊨)_T A$, exhiber un modèle de $T$ où $A$ est fausse (ex. $S_3$ pour la commutativité des groupes).
-  ],
   competence("derivation-premier-ordre", [Prouver un séquent avec quantificateurs en déduction naturelle])[
-    Appliquer $∀_i$, $∀_e$, $∃_i$, $∃_e$ en vérifiant les conditions de fraîcheur ($x$ non libre dans $Γ$ pour $∀_i$, variable fraîche $y$ non libre dans $Γ$ ni la conclusion pour $∃_e$). Exemple : $¬(∃ x A) ⊢ ∀ x ¬ A$.
+    Appliquer $∀_i$, $∀_e$, $∃_i$, $∃_e$ en vérifiant les conditions de fraîcheur ($x$ non libre dans $Γ$ pour $∀_i$, variable fraîche $y$ non libre dans $Γ$ ni la conclusion pour $∃_e$).
   ],
 )
 #show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)

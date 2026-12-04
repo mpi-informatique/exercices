@@ -1,6 +1,31 @@
 #import "document.typ": auteur-par-defaut, couleur-liens, document-pedagogique, lien
 
 #let exercices-par-competence = json("exercices-competences.json")
+#let url-site = "https://mpi-informatique.github.io/exercices/"
+
+/// Construit l'URL du site filtrée sur un ensemble de compétences.
+///
+/// - ids (array): Identifiants de compétences.
+/// - types (array, none): Types de ressources à conserver (`none` pour tous).
+/// -> str
+#let url-competences(ids, types: ("exercice", "td", "concours")) = {
+  let params = ()
+  if types != none and types.len() > 0 {
+    params.push("type=" + types.join(","))
+  }
+  if ids.len() > 0 {
+    params.push("competences=" + ids.join(","))
+  }
+  if params.len() == 0 { url-site } else { url-site + "?" + params.join("&") }
+}
+
+#let symbole-lien = [#sym.wj#super(sym.arrow.tr)]
+
+#let lien-exercices(url) = if url != none {
+  block(above: 0pt, below: 0.9em, text(size: 0.95em)[
+    *Exercices associés :* #link(url, text(fill: couleur-liens)[ouvrir la sélection sur le site#symbole-lien])
+  ])
+}
 
 /// Décrit une compétence attendue avec une méthode, un piège ou un court exemple.
 /// Si `exercices` vaut `auto`, les exercices publics associés sont lus dans l'index généré.
@@ -33,7 +58,10 @@
   assert(liste.len() > 0, message: "competences-cours attend au moins une compétence")
   let vus = ()
   for item in liste {
-    assert(type(item) == dictionary and "id" in item and "titre" in item and "corps" in item, message: "Utiliser competence(...) dans competences-cours")
+    assert(
+      type(item) == dictionary and "id" in item and "titre" in item and "corps" in item,
+      message: "Utiliser competence(...) dans competences-cours",
+    )
     assert(item.id not in vus, message: "Compétence dupliquée : " + item.id)
     vus.push(item.id)
   }
@@ -66,14 +94,18 @@
   if items.len() == 0 { return [] }
   if afficher-titre and fiche.titre != none {
     heading(level: 1, numbering: none)[
-      #if fiche.cours != none { lien(fiche.cours)[#fiche.titre] } else { fiche.titre }
+      #if fiche.cours != none {
+        lien(fiche.cours)[#fiche.titre#symbole-lien]
+      } else {
+        link(url-competences(items.map(c => c.id)), text(fill: couleur-liens)[#fiche.titre#symbole-lien])
+      }
     ]
   }
   for item in items {
     let exos = if item.exercices == auto { index.at(item.id, default: ()) } else { item.exercices }
-    block(width: 100%, breakable: false, above: 0.7em, below: 0.5em, {
-      block(sticky: true, below: 0.25em)[
-        #text(fill: couleur-liens, weight: "bold")[#box(baseline: 0.05em, text(size: 0.95em)[$square.stroked$]) #h(0.25em) #item.titre]
+    block(width: 100%, breakable: false, above: 0.7em, below: 1em, {
+      block(sticky: true, below: .75em)[
+        - #link(url-competences((item.id,)), text(fill: couleur-liens, weight: "bold")[#item.titre#symbole-lien])
       ]
       block(
         width: 100%,
@@ -81,11 +113,11 @@
         stroke: (left: 1.2pt + luma(205)),
         {
           item.corps
-          if exos.len() > 0 {
-            block(above: 0.35em, below: 0pt, text(size: 0.92em)[
-              *Exercices :* #exos.map(ex => lien(ex.id)[#ex.titre]).join([ · ])
-            ])
-          }
+          // if exos.len() > 0 {
+          //   block(above: 0.75em, below: 0pt, text(size: 0.92em)[
+          //     *Exercices :* #exos.map(ex => lien(ex.id)[#ex.titre]).join([ · ])
+          //   ])
+          // }
         },
       )
     })
@@ -99,16 +131,26 @@
 /// - niveau (str, none): Niveau affiché.
 /// - auteur (str, none): Auteur.
 /// - taille (length): Taille du texte.
+/// - url (str, auto, none): Lien vers la sélection d'exercices (`auto` génère l'URL filtrée sur les compétences).
 /// -> content
-#let cours-competences(fiche, titre: "Cours", niveau: none, auteur: auteur-par-defaut, taille: 10pt) = {
+#let cours-competences(fiche, titre: "Cours", niveau: none, auteur: auteur-par-defaut, taille: 10pt, url: auto) = {
   assert(fiche != none, message: "Ce cours ne définit pas de compétences")
+  let ids = ids-competences(fiche)
+  let cible = if url == auto { if ids.len() > 0 { url-competences(ids) } else { none } } else { url }
   show: document-pedagogique.with(
     titre: titre + " – Compétences",
     niveau: niveau,
     auteur: auteur,
     taille: taille,
   )
-  [#metadata((type: "cours", titre: titre, niveau: niveau, corrige: false, competences: ids-competences(fiche))) <document-meta>]
+  [#metadata((
+    type: "cours",
+    titre: titre,
+    niveau: niveau,
+    corrige: false,
+    competences: ids,
+  )) <document-meta>]
+  lien-exercices(cible)
   afficher-competences(fiche, afficher-titre: false)
 }
 
@@ -119,6 +161,7 @@
 /// - auteur (str, none): Auteur.
 /// - taille (length): Taille du texte.
 /// - selection (array, none): Identifiants de compétences à retenir (`none` pour toutes).
+/// - url (str, auto, none): Lien vers la sélection d'exercices (`auto` génère l'URL filtrée sur les compétences).
 /// - cours (array): Liste de fiches produites par `competences-cours`.
 /// - body (content): Introduction ou remarques éventuelles affichées avant les compétences.
 /// -> content
@@ -128,12 +171,17 @@
   auteur: auteur-par-defaut,
   taille: 10pt,
   selection: none,
+  url: auto,
   cours: (),
   body,
 ) = {
-  assert(type(cours) == array and cours.len() > 0, message: "feuille-competences attend au moins une fiche de compétences")
+  assert(
+    type(cours) == array and cours.len() > 0,
+    message: "feuille-competences attend au moins une fiche de compétences",
+  )
   let ids = cours.map(ids-competences).flatten()
   let ids-filtres = if selection == none { ids } else { ids.filter(id => id in selection) }
+  let cible = if url == auto { if ids-filtres.len() > 0 { url-competences(ids-filtres) } else { none } } else { url }
   show: document-pedagogique.with(
     titre: titre,
     niveau: niveau,
@@ -142,6 +190,7 @@
   )
   [#metadata((type: "competences", titre: titre, niveau: niveau, competences: ids-filtres)) <document-meta>]
   body
+  lien-exercices(cible)
   for fiche in cours {
     afficher-competences(fiche, afficher-titre: true, selection: selection)
   }

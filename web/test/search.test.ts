@@ -3,6 +3,7 @@ import test from 'node:test';
 import { readFileSync } from 'node:fs';
 import { availableContestYears, contestYearBounds, fitYearRange, parseSearchQuery } from '../src/lib/filters.ts';
 import { createSearch } from '../src/lib/search.ts';
+import { exerciseUrl, filterUrl, routeSearch, searchQueryString } from '../src/lib/urls.ts';
 import type { Resource } from '../../shared/src/index.ts';
 
 const resources: Resource[] = JSON.parse(readFileSync(new URL('../src/generated/catalogue.json', import.meta.url), 'utf8'));
@@ -102,4 +103,30 @@ test('les chapitres sont regroupés selon le programme et une matière entière 
     assert.deepEqual(search('', { chapitres: group }), expected);
     assert.deepEqual(search('', { chapitres: group, type: ['exercice', 'concours'] }), expected.filter(resource => ['exercice', 'concours'].includes(resource.type)));
   }
+});
+
+test('les filtres de chapitres et de compétences se lisent et se sérialisent dans l’URL', () => {
+  const qs = searchQueryString('enonce', {
+    filters: { chapitres: ['logique', 'deduction-naturelle'], type: ['exercice', 'td'] },
+  });
+  assert.equal(qs, '?type=exercice,td&chapitres=logique,deduction-naturelle');
+  assert.deepEqual(routeSearch(qs), {
+    query: '',
+    filters: { type: ['exercice', 'td'], chapitres: ['logique', 'deduction-naturelle'] },
+  });
+  // Alias singuliers, paramètres répétés et compétences.
+  const parsed = routeSearch('?chapitre=logique&chapitre=deduction-naturelle&competence=syntaxe-formule,valuations-modeles&q=quine&periode=2019-2023');
+  assert.deepEqual(parsed, {
+    query: 'quine',
+    filters: {
+      chapitres: ['logique', 'deduction-naturelle'],
+      competences: ['syntaxe-formule', 'valuations-modeles'],
+      concoursAnnees: [2019, 2023],
+    },
+  });
+  assert.equal(filterUrl({ filters: { competences: ['syntaxe-formule', 'valuations-modeles'] } }), '/?competences=syntaxe-formule,valuations-modeles');
+  assert.equal(exerciseUrl('cours-decidabilite', 'competences', { filters: { chapitres: ['logique'] } }), '/cours-decidabilite/?vue=competences&chapitres=logique');
+  const compResults = search('', routeSearch('?type=exercice,td,concours&competences=syntaxe-formule,valuations-modeles').filters);
+  assert.ok(compResults.length > 0);
+  assert.ok(compResults.every(r => ['exercice', 'td', 'concours'].includes(r.type) && r.competences?.some(c => c === 'syntaxe-formule' || c === 'valuations-modeles')));
 });

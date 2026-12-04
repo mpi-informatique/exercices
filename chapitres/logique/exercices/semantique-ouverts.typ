@@ -13,7 +13,7 @@
     source: "ups-mpi/mpi_gluher/Exercices/Semantique_Heyting.tex et Corriges/Semantique_Heyting_corrige.tex",
   ),
 )[
-  On note $cal(F)$ l'ensemble des formules propositionnelles sur les variables $V = {x_1, …, x_n}$, avec $n ≥ 2$, et les connecteurs $⊥$, $⊤$, $¬$, $∧$, $∨$, $→$. L'objectif est de montrer qu'il existe des séquents prouvables en logique classique qui ne le sont pas en logique intuitionniste.
+  Soit $cal(F)$ l'ensemble des formules sur les variables $V = {x_1, …, x_n}$, avec $n ≥ 2$, et les connecteurs $⊥$, $⊤$, $¬$, $∧$, $∨$, $→$. On veut montrer qu'il existe des séquents prouvables en logique classique qui ne le sont pas en logique intuitionniste.
 
   On considère la _sémantique des ouverts_. Une valuation est ici une application $v : V → cal(O)(ℝ)$, où $cal(O)(ℝ)$ est l'ensemble des ouverts de $ℝ$. On note $upright("Int")(X)$ l'intérieur de $X$, c'est-à-dire le plus grand ouvert contenu dans $X$. On note $X^c$ le complémentaire de $X$ dans $ℝ$. On étend $v$ aux formules par induction :
   - $v(⊥) = ∅$ et $v(⊤) = ℝ$
@@ -22,7 +22,7 @@
   - $v(A ∨ B) = v(A) ∪ v(B)$
   - $v(A → B) = upright("Int")(v(A)^c ∪ v(B))$
 
-  Tous les contextes considérés dans cet exercice sont *finis*. Pour un contexte $Γ$, on pose $v(Γ) = inter.big_(A ∈ Γ) v(A)$, avec $v(∅) = ℝ$. Ainsi $v(Γ)$ est un ouvert.
+  Pour un contexte $Γ$, on pose $v(Γ) = inter.big_(A ∈ Γ) v(A)$, avec $v(∅) = ℝ$. Ainsi $v(Γ)$ est un ouvert.
 
   Un séquent $Γ ⊢ A$ est _valide_ pour cette sémantique si, pour toute valuation $v$, $v(Γ) ⊂ v(A)$. Une règle est _valide_ si la validité de ses prémisses entraîne celle de sa conclusion.
 
@@ -101,7 +101,7 @@
   ]
 
   #question[
-    Montrer que la règle du tiers exclu n'est pas valide. Qu'en déduire concernant la complétude de la déduction naturelle en logique intuitionniste pour la sémantique booléenne standard ?
+    Montrer que la règle du tiers exclu n'est pas valide dans la sémantique des ouverts. Qu'en déduire concernant la complétude de la déduction naturelle en logique intuitionniste pour la sémantique booléenne standard ?
   ][
     Prenons $v(x_1) = {0}^c$. On a $v(¬ x_1) = upright("Int")({0}) = ∅$, donc $v(x_1 ∨ ¬ x_1) = {0}^c ≠ ℝ$. Le séquent $⊢ x_1 ∨ ¬ x_1$ n'est pas valide et la règle du tiers exclu ne l'est donc pas non plus.
 

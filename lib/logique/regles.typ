@@ -146,7 +146,7 @@
       ligne.at("applications", default: [])
     }
   } else {
-    let hauteur = if compact { 2.4em } else { 3.4em }
+    let hauteur = if compact { 2.4em } else { 2.8em }
     let cellules = ()
     if axiome != none {
       cellules += (
@@ -183,7 +183,16 @@
     }
     block(breakable: false, tableau(
       columns: (auto, 1fr, 1fr),
-      inset: (x: 0.6em, y: if compact { 0.3em } else { 0.8em }),
+      inset: (x, y) => (
+        x: 0.6em,
+        y: if y == 0 {
+          if compact { 0.3em } else { 0.8em }
+        } else if compact {
+          0.3em
+        } else {
+          0.45em
+        },
+      ),
       table.header([*Opérateur*], [*Introduction*], [*Élimination*]),
       ..cellules,
     ))

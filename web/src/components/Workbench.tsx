@@ -11,9 +11,9 @@ import { GitHubIcon } from './GitHubIcon';
 import { VariantTabs } from './VariantTabs';
 import { TpCodespaceButton } from './TpCodespaceButton';
 import CommandPalette, { type Command } from './CommandPalette';
-import type { SearchFilters } from '../lib/filters';
+import { hasActiveSearch, type SearchFilters } from '../lib/filters';
 import { createSearch } from '../lib/search';
-import { exerciseUrl, routeId, routeVariant } from '../lib/urls';
+import { exerciseUrl, routeId, routeSearch, routeVariant, searchQueryString } from '../lib/urls';
 import { stored, store } from '../lib/storage';
 import { githubEditUrl, githubFileUrl, githubIssueUrl, repositoryUrl } from '../lib/github';
 import { authUrl, startContribution } from '../lib/githubAuth';
@@ -39,14 +39,21 @@ export default function Workbench({ resources: publicResources, initialId }: Pro
   const library = usePrivateBank();
   const resources = useMemo(() => [...publicResources, ...(library.bank?.resources ?? [])], [publicResources, library.bank]);
   const [privatePanelOpen, setPrivatePanelOpen] = useState(false);
-  const [selected, setSelected] = useState(initialId ?? defaultResourceId);
+  const initialSearch = useMemo(() => typeof window === 'undefined' ? { query: '', filters: {} as SearchFilters } : routeSearch(location.search), []);
+  const [selected, setSelected] = useState(() => {
+    if (initialId) return initialId;
+    if (hasActiveSearch(initialSearch.query, initialSearch.filters)) {
+      return createSearch(publicResources)(initialSearch.query, initialSearch.filters)[0]?.id ?? defaultResourceId;
+    }
+    return defaultResourceId;
+  });
   const selectedRef = useRef(selected);
   selectedRef.current = selected;
   const resource = resources.find(resource => resource.id === selected);
   const privateResource = isPrivate(resource);
-  const [query, setQuery] = useState('');
-  const [filters, setFilters] = useState<SearchFilters>({});
-  const [requestedVariant, setVariant] = useState<Variant>('enonce');
+  const [query, setQuery] = useState(initialSearch.query);
+  const [filters, setFilters] = useState<SearchFilters>(initialSearch.filters);
+  const [requestedVariant, setVariant] = useState<Variant>(() => typeof window === 'undefined' ? 'enonce' : routeVariant(location.search));
   const hasCompetences = (item?: Resource) => (item?.type === 'cours-presentation' || item?.type === 'cours') && Boolean(item.competences?.length);
   const variants = availableVariants(resource?.type, hasCompetences(resource));
   const variant = variants.includes(requestedVariant) ? requestedVariant : variants[0]!;
@@ -78,16 +85,21 @@ export default function Workbench({ resources: publicResources, initialId }: Pro
   useEffect(() => {
     if (isPrivate({ id: selected }) && !library.bank?.resources.some(item => item.id === selected)) {
       setSelected(defaultResourceId);
-      history.replaceState({}, '', exerciseUrl(defaultResourceId, variant));
+      history.replaceState({}, '', exerciseUrl(defaultResourceId, variant, { query, filters }));
     }
   }, [library.bank]);
+
+  useEffect(() => {
+    const qs = searchQueryString(variant, { query, filters });
+    if (qs !== location.search) history.replaceState({}, '', `${location.pathname}${qs}${location.hash}`);
+  }, [query, filters, variant]);
 
   useEffect(() => {
     setDark(document.documentElement.dataset.theme === 'exercices-dark');
     const themeObserver = new MutationObserver(() => setDark(document.documentElement.dataset.theme === 'exercices-dark'));
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     setVariant(routeVariant(location.search));
-    setSidebarOpen(window.innerWidth > 900);
+    setSidebarOpen(window.innerWidth > 900 || hasActiveSearch(initialSearch.query, initialSearch.filters));
     setEditorOpen(window.innerWidth > 1100 && stored('editor-open') !== 'false');
     const side = Number(stored('sidebar-width'));
     const editor = Number(stored('editor-width'));
@@ -96,6 +108,9 @@ export default function Workbench({ resources: publicResources, initialId }: Pro
     const pop = () => {
       setSelected(routeId(location.pathname, location.hash) ?? defaultResourceId);
       setVariant(routeVariant(location.search));
+      const next = routeSearch(location.search);
+      setQuery(next.query);
+      setFilters(next.filters);
     };
     window.addEventListener('popstate', pop);
     return () => { themeObserver.disconnect(); window.removeEventListener('popstate', pop); };
@@ -126,7 +141,7 @@ export default function Workbench({ resources: publicResources, initialId }: Pro
 
   function navigate(resource: Resource, nextVariant: Variant = variant) {
     if (!availableVariants(resource.type, hasCompetences(resource)).includes(nextVariant)) nextVariant = 'enonce';
-    history.pushState({}, '', exerciseUrl(resource.id, nextVariant));
+    history.pushState({}, '', exerciseUrl(resource.id, nextVariant, { query, filters }));
     if (resource.id !== selected) setOpenedCode(undefined);
     setSelected(resource.id); setVariant(nextVariant);
     if (window.innerWidth <= 900) {
