@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from prepare import copy_tree
-from prepare import export_pdfs, export_tp, parse_published_pages
+from prepare import export_pdfs, export_tp, mark_hidden, parse_published_pages
 
 
 class CopyTreeTests(unittest.TestCase):
@@ -172,6 +172,32 @@ class TpExportTests(unittest.TestCase):
                 data = {'ouvrir': 'main.ml', 'squelette': [{'source': name}]}
                 with self.subTest(name=name), patch('prepare.ROOT', root), self.assertRaisesRegex(ValueError, error):
                     export_tp([{'type': 'tp', 'fichier': 'sujet/sujet.typ', 'tp': data}], root / 'bank')
+
+
+class HiddenWebTests(unittest.TestCase):
+    def test_hides_courses_tds_and_td_exercises(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for rel, content in {
+                'chapitres/td/td-ex.typ': '#import "/chapitres/ex/in-td.typ": ex\n',
+                'chapitres/ex/in-td.typ': '#let ex = ()\n',
+                'chapitres/ex/libre.typ': '#let ex = ()\n',
+                'chapitres/cours/c.typ': '',
+                'devoirs/ds.typ': '#import "/chapitres/ex/libre.typ": ex\n',
+            }.items():
+                path = root / rel
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(content)
+            entries = [
+                {'id': 'td-ex', 'fichier': 'chapitres/td/td-ex.typ', 'type': 'td'},
+                {'id': 'in-td', 'fichier': 'chapitres/ex/in-td.typ', 'type': 'exercice'},
+                {'id': 'libre', 'fichier': 'chapitres/ex/libre.typ', 'type': 'exercice'},
+                {'id': 'c', 'fichier': 'chapitres/cours/c.typ', 'type': 'cours-presentation'},
+                {'id': 'ds', 'fichier': 'devoirs/ds.typ', 'type': 'devoir'},
+            ]
+            mark_hidden(entries, root=root)
+            masked = {e['id'] for e in entries if e.get('masque')}
+            self.assertEqual(masked, {'td-ex', 'in-td', 'c'})
 
 
 if __name__ == "__main__":

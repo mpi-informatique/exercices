@@ -10,7 +10,10 @@
   programme: extrait-programme(
     reference: "§ 9",
     lignes: (
-      ([Problème de décision.], [La notion de machine de Turing est hors programme. On s'en tient à une présentation intuitive du modèle de calcul (code exécuté avec une machine à mémoire infinie).]),
+      (
+        [Problème de décision.],
+        [La notion de machine de Turing est hors programme. On s'en tient à une présentation intuitive du modèle de calcul (code exécuté avec une machine à mémoire infinie).],
+      ),
       ([Notion de machine universelle. Problème de l'arrêt.], []),
     ),
     mise-en-oeuvre: [Le modèle de calcul est une machine à mémoire infinie qui exécute un programme rédigé en OCaml ou en C. La maîtrise ou la technicité dans des formalismes avancés n'est pas un objectif du programme.],
@@ -21,8 +24,8 @@
     Savoir refaire la preuve par argument diagonal (`paradoxe <paradoxe>`) que #pb("ARRET") est indécidable.
   ],
   competence("reduction-indecidabilite", [Démontrer l'indécidabilité d'un problème $Π$ par réduction])[
-    Réduire un problème indécidable connu vers $Π$ : $#pb("ARRET") scripts(≤)_m Π$ ou $scripts(≤)_T Π$).\
-    Savoir montrer une réduction ($scripts(≤)_m$ ou $scripts(≤)_T$).
+    Réduire un problème indécidable connu vers $Π$ : $#pb("ARRET") scripts(≤)_m Π$ (ou $scripts(≤)_T Π$).\
+    Savoir montrer une réduction en vérifiant toutes les conditions.
   ],
 )
 #show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)
@@ -279,7 +282,6 @@ _Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en ent
 #definition(coeur: true)[Réductions many-one et Turing][
   Soient $Π_1 = (I_1, I_1^+)$ et $Π_2 = (I_2, I_2^+)$ deux problèmes de décision.
   - $Π_1$ se _réduit many-one_ à $Π_2$, noté $Π_1 ≤_m Π_2$, s'il existe une fonction calculable $ρ : I_1 ⟶ I_2$ telle que :
-  #v(-.5em)
   $ ∀ x ∈ I_1, thick x ∈ I_1^+ <==> ρ(x) ∈ I_2^+ $
   - $Π_1$ se _réduit au sens de Turing_ à $Π_2$, noté $Π_1 ≤_T Π_2$, si, en disposant d'un algorithme $A_2$ qui décide $Π_2$, on peut construire un algorithme $A_1$ qui décide $Π_1$ en effectuant un nombre fini d'appels à $A_2$.
 
@@ -287,7 +289,7 @@ _Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en ent
 ] <def-reductions>
 
 #slide()
-Intuitivement, $Π_1 ≤ Π_2$ ($Π_1$ se réduit à $Π_2$) signifie que $Π_2$ est au moins aussi difficile que $Π_1$.
+#underline[Intuitivement] : $Π_1$ se réduit à $Π_2$ ($Π_1 ≤ Π_2$), signifie que $Π_2$ est au moins aussi difficile que $Π_1$, ou encore que résoudre $Π_1$ peut se ramener à la résolution de $Π_2$.
 
 #exercice[Propriétés des réductions][
   + Montrer que les relations $≤_m$ et $≤_T$ sont réflexives et transitives.

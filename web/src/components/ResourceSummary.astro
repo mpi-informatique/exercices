@@ -19,7 +19,7 @@ const { resources, resource } = Astro.props;
     <p><a href={import.meta.env.BASE_URL}>Toute la banque d’exercices</a></p>
   </>}
   <nav aria-label="Catalogue des ressources">
-    <h2 class="text-xl font-semibold">Exercices, cours et devoirs</h2>
+    <h2 class="text-xl font-semibold">Exercices, TP et devoirs</h2>
     <ul class="list-disc space-y-2 pl-5">
       {resources.map(item => <li><a href={exerciseUrl(item.id)}>{item.titre}</a>{item.niveaux.length > 0 && ` — ${item.niveaux.join(', ')}`}</li>)}
     </ul>

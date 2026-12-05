@@ -50,4 +50,6 @@ assert resoudre_cours(["logique", "decidabilite"], disponibles) == [
     disponibles["cours-logique-premier-ordre"],
     disponibles["cours-decidabilite"],
 ]
+assert eval_typst('import "/lib/competences.typ": url-competences; url-competences(("a",))') == "https://mpi-informatique.github.io/exercices/?type=exercice,td,concours&competences=a&code=0"
+assert eval_typst('import "/lib/competences.typ": url-competences; url-competences(("a",), code: true)') == "https://mpi-informatique.github.io/exercices/?type=exercice,td,concours&competences=a"
 print(f"Compétences vérifiées : {len(disponibles)} cours, {len(vues)} compétences, {len(actuel)} reliées à des exercices publics.")

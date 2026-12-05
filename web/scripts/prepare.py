@@ -16,8 +16,20 @@ WEB = Path(__file__).resolve().parents[1]
 ROOT = WEB.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from catalogue import catalogue
+from ci import references
 from sources import sources, variants, pdf_filename
 from build import compiler, empreinte
+
+HIDDEN_WEB_TYPES = {'cours', 'cours-presentation', 'presentation', 'competences', 'td'}
+
+
+def mark_hidden(entries, root=None):
+    """Masquer cours, TD et exercices importés par un TD dans le site web."""
+    base = ROOT if root is None else root
+    td_refs = {dep for e in entries if e.get('type') == 'td' for dep in references(base, e['fichier'])}
+    for e in entries:
+        if e.get('type') in HIDDEN_WEB_TYPES or e['fichier'] in td_refs:
+            e['masque'] = True
 
 
 def published_pages():
@@ -205,6 +217,7 @@ def prepare():
     bank.mkdir(parents=True)
     export_pdfs(entries, bank, empreinte(), pages)
     tp_files = export_tp(entries, bank)
+    mark_hidden(entries)
     (bank / 'catalogue.json').write_text(json.dumps(entries, ensure_ascii=False))
     files = []
     shutil.copyfile(ROOT / "load.typ", bank / "load.typ")

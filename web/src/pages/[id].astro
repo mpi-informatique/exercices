@@ -3,13 +3,15 @@ import WorkbenchLayout from '../layouts/WorkbenchLayout.astro';
 import Workbench from '../components/Workbench';
 import ResourceSummary from '../components/ResourceSummary.astro';
 import { resourceDescription } from '../lib/seo';
+import { isWebVisible } from '../lib/filters';
 import { exerciseUrl } from '../lib/urls';
-import resources from '../generated/catalogue.json';
+import catalogue from '../generated/catalogue.json';
 import type { Resource } from '@mpi-informatique/exercices-core';
 
 export function getStaticPaths() {
-  return resources.map(resource => ({ params: { id: resource.id }, props: { resource } }));
+  return (catalogue as Resource[]).filter(isWebVisible).map(resource => ({ params: { id: resource.id }, props: { resource } }));
 }
+const resources = (catalogue as Resource[]).filter(isWebVisible);
 const { resource } = Astro.props;
 const description = resourceDescription(resource as Resource);
 const structuredData = {

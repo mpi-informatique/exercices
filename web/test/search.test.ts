@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { availableContestYears, contestYearBounds, fitYearRange, parseSearchQuery } from '../src/lib/filters.ts';
+import { availableContestYears, contestYearBounds, fitYearRange, isWebVisible, parseSearchQuery } from '../src/lib/filters.ts';
 import { createSearch } from '../src/lib/search.ts';
-import { exerciseUrl, filterUrl, routeSearch, searchQueryString } from '../src/lib/urls.ts';
+import { exerciseUrl, filterUrl, routeCode, routeSearch, searchQueryString } from '../src/lib/urls.ts';
 import type { Resource } from '../../shared/src/index.ts';
 
 const resources: Resource[] = JSON.parse(readFileSync(new URL('../src/generated/catalogue.json', import.meta.url), 'utf8'));
@@ -129,4 +129,18 @@ test('les filtres de chapitres et de compétences se lisent et se sérialisent d
   const compResults = search('', routeSearch('?type=exercice,td,concours&competences=syntaxe-formule,valuations-modeles').filters);
   assert.ok(compResults.length > 0);
   assert.ok(compResults.every(r => ['exercice', 'td', 'concours'].includes(r.type) && r.competences?.some(c => c === 'syntaxe-formule' || c === 'valuations-modeles')));
+  assert.equal(routeCode('?competences=syntaxe-formule&code=0'), false);
+  assert.equal(routeCode('?code=1'), true);
+  assert.equal(routeCode('?competences=syntaxe-formule'), undefined);
+  assert.equal(searchQueryString('enonce', { filters: { competences: ['syntaxe-formule'] }, code: false }), '?competences=syntaxe-formule&code=0');
+});
+
+test('les cours, les TD et les ressources masquées sont exclus de la banque web', () => {
+  for (const type of ['cours', 'cours-presentation', 'presentation', 'competences', 'td']) {
+    assert.equal(isWebVisible({ type }), false);
+  }
+  for (const type of ['exercice', 'concours', 'tp', 'devoir', 'colle']) {
+    assert.equal(isWebVisible({ type }), true);
+    assert.equal(isWebVisible({ type, masque: true }), false);
+  }
 });

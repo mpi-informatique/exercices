@@ -7,14 +7,18 @@
 ///
 /// - ids (array): Identifiants de compétences.
 /// - types (array, none): Types de ressources à conserver (`none` pour tous).
+/// - code (bool): Afficher l'éditeur Typst à l'ouverture (`false` ajoute `code=0`).
 /// -> str
-#let url-competences(ids, types: ("exercice", "td", "concours")) = {
+#let url-competences(ids, types: ("exercice", "td", "concours"), code: false) = {
   let params = ()
   if types != none and types.len() > 0 {
     params.push("type=" + types.join(","))
   }
   if ids.len() > 0 {
     params.push("competences=" + ids.join(","))
+  }
+  if not code {
+    params.push("code=0")
   }
   if params.len() == 0 { url-site } else { url-site + "?" + params.join("&") }
 }

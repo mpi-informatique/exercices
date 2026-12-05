@@ -13,7 +13,7 @@ import { TpCodespaceButton } from './TpCodespaceButton';
 import CommandPalette, { type Command } from './CommandPalette';
 import { hasActiveSearch, type SearchFilters } from '../lib/filters';
 import { createSearch } from '../lib/search';
-import { exerciseUrl, routeId, routeSearch, routeVariant, searchQueryString } from '../lib/urls';
+import { exerciseUrl, routeCode, routeId, routeSearch, routeVariant, searchQueryString } from '../lib/urls';
 import { stored, store } from '../lib/storage';
 import { githubEditUrl, githubFileUrl, githubIssueUrl, repositoryUrl } from '../lib/github';
 import { authUrl, startContribution } from '../lib/githubAuth';
@@ -23,7 +23,6 @@ import { isPrivate } from '../lib/privateBank';
 
 const TypstEditor = lazy(() => import('./TypstEditor'));
 const PdfViewer = lazy(() => import('./PdfViewer'));
-const defaultResourceId = 'cours-langages';
 interface Props { resources: Resource[]; initialId?: string }
 
 function download(data: BlobPart, name: string, type: string) {
@@ -36,10 +35,13 @@ function download(data: BlobPart, name: string, type: string) {
 }
 
 export default function Workbench({ resources: publicResources, initialId }: Props) {
+  const defaultResourceId = publicResources[0]?.id ?? '';
   const library = usePrivateBank();
   const resources = useMemo(() => [...publicResources, ...(library.bank?.resources ?? [])], [publicResources, library.bank]);
   const [privatePanelOpen, setPrivatePanelOpen] = useState(false);
   const initialSearch = useMemo(() => typeof window === 'undefined' ? { query: '', filters: {} as SearchFilters } : routeSearch(location.search), []);
+  const initialCode = useMemo(() => typeof window === 'undefined' ? undefined : routeCode(location.search), []);
+  const [codeParam, setCodeParam] = useState<boolean | undefined>(initialCode);
   const [selected, setSelected] = useState(() => {
     if (initialId) return initialId;
     if (hasActiveSearch(initialSearch.query, initialSearch.filters)) {
@@ -85,14 +87,14 @@ export default function Workbench({ resources: publicResources, initialId }: Pro
   useEffect(() => {
     if (isPrivate({ id: selected }) && !library.bank?.resources.some(item => item.id === selected)) {
       setSelected(defaultResourceId);
-      history.replaceState({}, '', exerciseUrl(defaultResourceId, variant, { query, filters }));
+      history.replaceState({}, '', exerciseUrl(defaultResourceId, variant, { query, filters, code: codeParam }));
     }
   }, [library.bank]);
 
   useEffect(() => {
-    const qs = searchQueryString(variant, { query, filters });
+    const qs = searchQueryString(variant, { query, filters, code: codeParam });
     if (qs !== location.search) history.replaceState({}, '', `${location.pathname}${qs}${location.hash}`);
-  }, [query, filters, variant]);
+  }, [query, filters, variant, codeParam]);
 
   useEffect(() => {
     setDark(document.documentElement.dataset.theme === 'exercices-dark');
@@ -100,7 +102,7 @@ export default function Workbench({ resources: publicResources, initialId }: Pro
     themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     setVariant(routeVariant(location.search));
     setSidebarOpen(window.innerWidth > 900 || hasActiveSearch(initialSearch.query, initialSearch.filters));
-    setEditorOpen(window.innerWidth > 1100 && stored('editor-open') !== 'false');
+    setEditorOpen(initialCode ?? (window.innerWidth > 1100 && stored('editor-open') !== 'false'));
     const side = Number(stored('sidebar-width'));
     const editor = Number(stored('editor-width'));
     if (side >= 240 && side <= 520) setSidebarWidth(side);
@@ -111,6 +113,9 @@ export default function Workbench({ resources: publicResources, initialId }: Pro
       const next = routeSearch(location.search);
       setQuery(next.query);
       setFilters(next.filters);
+      const nextCode = routeCode(location.search);
+      setCodeParam(nextCode);
+      if (nextCode !== undefined) setEditorOpen(nextCode);
     };
     window.addEventListener('popstate', pop);
     return () => { themeObserver.disconnect(); window.removeEventListener('popstate', pop); };
@@ -141,7 +146,7 @@ export default function Workbench({ resources: publicResources, initialId }: Pro
 
   function navigate(resource: Resource, nextVariant: Variant = variant) {
     if (!availableVariants(resource.type, hasCompetences(resource)).includes(nextVariant)) nextVariant = 'enonce';
-    history.pushState({}, '', exerciseUrl(resource.id, nextVariant, { query, filters }));
+    history.pushState({}, '', exerciseUrl(resource.id, nextVariant, { query, filters, code: codeParam }));
     if (resource.id !== selected) setOpenedCode(undefined);
     setSelected(resource.id); setVariant(nextVariant);
     if (window.innerWidth <= 900) {
@@ -155,7 +160,9 @@ export default function Workbench({ resources: publicResources, initialId }: Pro
     document.documentElement.dataset.theme = next ? 'exercices-dark' : 'exercices';
   }
   function toggleEditor() {
-    setEditorOpen(!editorOpen); store('editor-open', String(!editorOpen));
+    const next = !editorOpen;
+    setEditorOpen(next); store('editor-open', String(next));
+    if (next) setCodeParam(undefined);
     if (editorOpen && app.current?.querySelector('#editor-panel')?.contains(document.activeElement)) focusPanel('pdf');
   }
   function openCode(path: string) {
@@ -178,7 +185,7 @@ export default function Workbench({ resources: publicResources, initialId }: Pro
   function focusPanel(panel: 'search' | 'editor' | 'pdf') {
     focusTarget.current = panel;
     if (panel === 'search') setSidebarOpen(true);
-    if (panel === 'editor') { setEditorOpen(true); store('editor-open', 'true'); }
+    if (panel === 'editor') { setEditorOpen(true); setCodeParam(undefined); store('editor-open', 'true'); }
     if (panel === 'pdf' && window.innerWidth <= 1100) setEditorOpen(false);
     requestAnimationFrame(focusPending);
   }

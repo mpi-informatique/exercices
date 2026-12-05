@@ -2,6 +2,7 @@
 import WorkbenchLayout from '../../layouts/WorkbenchLayout.astro';
 import DocumentPreview, { type PublishedResource } from '../../components/DocumentPreview';
 import resources from '../../generated/catalogue.json';
+import { isWebVisible } from '../../lib/filters';
 import { exerciseUrl } from '../../lib/urls';
 import { resourceDescription } from '../../lib/seo';
 
@@ -10,6 +11,6 @@ export function getStaticPaths() {
 }
 const { resource } = Astro.props;
 ---
-<WorkbenchLayout title={`${resource.titre} · Aperçu PDF`} description={resourceDescription(resource)} canonicalPath={exerciseUrl(resource.id)} noindex>
+<WorkbenchLayout title={`${resource.titre} · Aperçu PDF`} description={resourceDescription(resource)} canonicalPath={isWebVisible(resource) ? exerciseUrl(resource.id) : undefined} noindex>
   <DocumentPreview resource={resource} client:only="react" />
 </WorkbenchLayout>

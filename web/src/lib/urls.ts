@@ -4,6 +4,7 @@ import { filterAliases, filterFields, type SearchFilters } from './filters.ts';
 export interface SearchState {
   query: string;
   filters: SearchFilters;
+  code?: boolean;
 }
 
 export const base = (import.meta.env?.BASE_URL ?? '').replace(/\/$/, '');
@@ -22,6 +23,7 @@ export function searchQueryString(variant: Variant = 'enonce', state?: Partial<S
     }
     if (filters.concoursAnnees) parts.push(`periode=${filters.concoursAnnees[0]}-${filters.concoursAnnees[1]}`);
   }
+  if (state?.code === false) parts.push('code=0');
   return parts.length ? `?${parts.join('&')}` : '';
 }
 
@@ -43,6 +45,13 @@ export function routeId(pathname: string, hash = ''): string | undefined {
 export function routeVariant(search: string): Variant {
   const value = new URLSearchParams(search).get('vue');
   return value === 'corrige' || value === 'presentation' || value === 'competences' ? value : 'enonce';
+}
+
+export function routeCode(search: string): boolean | undefined {
+  const value = new URLSearchParams(search).get('code');
+  if (value === '0' || value === 'false') return false;
+  if (value === '1' || value === 'true') return true;
+  return undefined;
 }
 
 export function routeSearch(search: string): SearchState {

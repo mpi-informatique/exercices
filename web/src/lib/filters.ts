@@ -1,6 +1,9 @@
 import { facets, labels, normalize, type Resource } from '@mpi-informatique/exercices-core';
 import { isPrivate } from './privateBank.ts';
 
+export const hiddenWebTypes = new Set(['cours', 'cours-presentation', 'presentation', 'competences', 'td']);
+export const isWebVisible = (resource: Pick<Resource, 'type'> & { masque?: boolean }): boolean => !resource.masque && !hiddenWebTypes.has(resource.type);
+
 export const filterFields = ['type', ...facets, 'annee', 'difficulte', 'visibilite'] as const;
 export type FilterField = typeof filterFields[number];
 export type YearRange = readonly [number, number];

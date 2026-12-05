@@ -3,9 +3,11 @@ import WorkbenchLayout from '../layouts/WorkbenchLayout.astro';
 import Workbench from '../components/Workbench';
 import ResourceSummary from '../components/ResourceSummary.astro';
 import { bankTitle, bankDescription } from '../lib/seo';
+import { isWebVisible } from '../lib/filters';
 import { exerciseUrl } from '../lib/urls';
-import resources from '../generated/catalogue.json';
+import catalogue from '../generated/catalogue.json';
 import type { Resource } from '@mpi-informatique/exercices-core';
+const resources = (catalogue as Resource[]).filter(isWebVisible);
 const structuredData = {
   '@type': 'CollectionPage',
   name: bankTitle,

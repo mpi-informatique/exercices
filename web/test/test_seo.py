@@ -9,6 +9,7 @@ import xml.etree.ElementTree as ET
 WEB = Path(__file__).resolve().parents[1]
 DIST = WEB / 'dist'
 NS = {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
+HIDDEN_TYPES = {'cours', 'cours-presentation', 'presentation', 'competences', 'td'}
 
 
 class Page(HTMLParser):
@@ -58,7 +59,10 @@ class SeoTests(unittest.TestCase):
     def setUpClass(cls):
         if not (DIST / 'index.html').exists():
             raise unittest.SkipTest('Construire le site avec npm run build avant les tests SEO.')
-        cls.resources = json.loads((WEB / 'src/generated/catalogue.json').read_text())
+        cls.all_resources = json.loads((WEB / 'src/generated/catalogue.json').read_text())
+        cls.resources = [r for r in cls.all_resources if not r.get('masque') and r['type'] not in HIDDEN_TYPES]
+        cls.hidden = [r for r in cls.all_resources if r.get('masque') or r['type'] in HIDDEN_TYPES]
+        cls.visible_ids = {r['id'] for r in cls.resources}
         cls.home = Page(DIST / 'index.html')
         cls.base = cls.home.canonical
         cls.urls = {entry.text for entry in ET.parse(DIST / 'sitemap-0.xml').findall('.//s:loc', NS)}
@@ -96,7 +100,23 @@ class SeoTests(unittest.TestCase):
                 page = Page(path)
                 self.assertEqual(page.meta['robots'], 'noindex, follow')
                 if path.parent.parent.name == 'apercu':
-                    self.assertEqual(page.canonical, urljoin(self.base, path.parent.name + '/'))
+                    rid = path.parent.name
+                    expected = urljoin(self.base, f'{rid}/' if rid in self.visible_ids else f'apercu/{rid}/')
+                    self.assertEqual(page.canonical, expected)
+
+    def test_courses_and_tds_are_hidden_from_web_but_keep_pdfs_and_previews(self):
+        self.assertTrue(self.hidden)
+        self.assertTrue(any(r['type'] == 'exercice' for r in self.hidden))
+        published = {r['id']: r for r in json.loads((DIST / 'banque/catalogue.json').read_text())}
+        for resource in self.hidden:
+            with self.subTest(resource=resource['id']):
+                self.assertFalse((DIST / resource['id'] / 'index.html').exists())
+                self.assertNotIn(urljoin(self.base, quote(resource['id']) + '/'), self.urls)
+                self.assertIn(resource['id'], published)
+                if resource.get('pdfs'):
+                    self.assertTrue((DIST / 'apercu' / resource['id'] / 'index.html').is_file())
+                    for pdf in resource['pdfs'].values():
+                        self.assertTrue((DIST / pdf).is_file())
 
 
 if __name__ == '__main__':

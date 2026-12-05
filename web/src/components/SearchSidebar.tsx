@@ -45,7 +45,7 @@ export default function SearchSidebar({ resources, search, selected, query, filt
 
   return <div className="search-panel" id="search-panel">
     <div className="sidebar-top">
-      <label className="search-input input"><Search size={15} /><input type="search" placeholder="Recherche, concours:CCINP…" title='Critères : concours:CCINP année:2022 type:td chapitre:"automates finis" difficulté:2,4. Plusieurs valeurs : concours:CCINP,ENS.' aria-label="Rechercher un exercice" aria-keyshortcuts="/" value={query} onChange={event => onQuery(event.target.value)} onKeyDown={event => {
+      <label className="search-input input"><Search size={15} /><input type="search" placeholder="Recherche, concours:CCINP…" title='Critères : concours:CCINP année:2022 type:tp chapitre:"automates finis" difficulté:2,4. Plusieurs valeurs : concours:CCINP,ENS.' aria-label="Rechercher un exercice" aria-keyshortcuts="/" value={query} onChange={event => onQuery(event.target.value)} onKeyDown={event => {
         if (event.nativeEvent.isComposing) return;
         if (event.key === 'ArrowDown' || event.key === 'ArrowUp') { event.preventDefault(); const links = list.current?.querySelectorAll<HTMLAnchorElement>('a'); links?.[event.key === 'ArrowDown' ? 0 : links.length - 1]?.focus(); }
         if (event.key === 'Enter' && results[0]) { event.preventDefault(); onSelect(results[0]); }

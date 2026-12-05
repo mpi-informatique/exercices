@@ -12,10 +12,22 @@
   programme: extrait-programme(
     reference: "§ 9",
     lignes: (
-      ([Problème de décision. Taille d'une instance. Complexité en ordre de grandeur en fonction de la taille d'une instance. Opération élémentaire. Complexité en temps d'un algorithme. Classe *P*.], [Les opérations élémentaires sont les lectures et écritures en mémoire, les opérations arithmétiques, etc. La notion de machine de Turing est hors programme. On s'en tient à une présentation intuitive du modèle de calcul (code exécuté avec une machine à mémoire infinie). On insiste sur le fait que la classe *P* concerne des problèmes de décision.]),
-      ([Réduction polynomiale d'un problème de décision à un autre problème de décision.], [On se limite à quelques exemples élémentaires.]),
-      ([Certificat. Classe *NP* comme la classe des problèmes que l'on peut vérifier en temps polynomial. Inclusion $"P" ⊆ "NP"$.], [Les modèles de calcul non-déterministes sont hors programme.]),
-      ([NP-complétude. Théorème de Cook-Levin (admis) : SAT est NP-complet.], [On présente des exemples de réduction de problèmes NP-complets à partir de SAT. La connaissance d'un catalogue de problèmes NP-complets n'est pas un objectif du programme.]),
+      (
+        [Problème de décision. Taille d'une instance. Complexité en ordre de grandeur en fonction de la taille d'une instance. Opération élémentaire. Complexité en temps d'un algorithme. Classe *P*.],
+        [Les opérations élémentaires sont les lectures et écritures en mémoire, les opérations arithmétiques, etc. La notion de machine de Turing est hors programme. On s'en tient à une présentation intuitive du modèle de calcul (code exécuté avec une machine à mémoire infinie). On insiste sur le fait que la classe *P* concerne des problèmes de décision.],
+      ),
+      (
+        [Réduction polynomiale d'un problème de décision à un autre problème de décision.],
+        [On se limite à quelques exemples élémentaires.],
+      ),
+      (
+        [Certificat. Classe *NP* comme la classe des problèmes que l'on peut vérifier en temps polynomial. Inclusion $"P" ⊆ "NP"$.],
+        [Les modèles de calcul non-déterministes sont hors programme.],
+      ),
+      (
+        [NP-complétude. Théorème de Cook-Levin (admis) : SAT est NP-complet.],
+        [On présente des exemples de réduction de problèmes NP-complets à partir de SAT. La connaissance d'un catalogue de problèmes NP-complets n'est pas un objectif du programme.],
+      ),
       ([Transformation d'un problème d'optimisation en un problème de décision à l'aide d'un seuil.], []),
     ),
     mise-en-oeuvre: [On prend soin de distinguer la notion de complexité d'un algorithme de la notion de classe de complexité d'un problème. Le modèle de calcul est une machine à mémoire infinie qui exécute un programme rédigé en OCaml ou en C. La maîtrise ou la technicité dans des formalismes avancés n'est pas un objectif du programme.],
@@ -297,7 +309,8 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
   $ ∀ x ∈ I_1, quad x ∈ I_1^+ <==> ρ(x) ∈ I_2^+ $
 ]
 
-Une réduction polynomiale $Π_1 ≤_p Π_2$ transforme une instance de $Π_1$ en une instance de $Π_2$ en conservant la positivité.
+Une réduction polynomiale $Π_1 ≤_p Π_2$ transforme une instance de $Π_1$ en une instance de $Π_2$ en conservant la positivité.\
+Il s'agit donc d'une reduction many-one comme dans le cours de décidabilité, avec la contrainte supplémentaire polynomiale.
 
 #slide()
 #exercice[][

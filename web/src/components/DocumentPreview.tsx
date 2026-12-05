@@ -2,13 +2,14 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { Download, ExternalLink } from 'lucide-react';
 import { availableVariants, pdfFilename, type Resource, type Variant } from '@mpi-informatique/exercices-core';
 import { assetUrl, exerciseUrl, routeVariant } from '../lib/urls';
+import { isWebVisible } from '../lib/filters';
 import { loadPublishedPdf } from '../lib/published-pdf';
 import { VariantTabs } from './VariantTabs';
 import { TpCodespaceButton } from './TpCodespaceButton';
 
 const PdfViewer = lazy(() => import('./PdfViewer'));
 
-export type PublishedResource = Resource & { pdfs: Partial<Record<Variant, string>> };
+export type PublishedResource = Resource & { pdfs: Partial<Record<Variant, string>>; masque?: boolean };
 
 export default function DocumentPreview({ resource }: { resource: PublishedResource }) {
   const [loaded, setLoaded] = useState<{ variant: Variant; pdf: Uint8Array<ArrayBuffer> }>();
@@ -86,7 +87,7 @@ export default function DocumentPreview({ resource }: { resource: PublishedResou
       </>}
       actions={<div>
         <button className="btn btn-ghost btn-sm btn-square" aria-label="Télécharger le PDF" title="Télécharger le PDF" onClick={download} disabled={!pdf || !!loadError}><Download size={17} /></button>
-        <a className="btn btn-ghost btn-sm btn-square" href={exerciseUrl(resource.id, variant)} target="_blank" rel="noopener noreferrer" aria-label="Ouvrir dans la banque d’exercices" title="Ouvrir dans la banque d’exercices"><ExternalLink size={17} /></a>
+        {isWebVisible(resource) && <a className="btn btn-ghost btn-sm btn-square" href={exerciseUrl(resource.id, variant)} target="_blank" rel="noopener noreferrer" aria-label="Ouvrir dans la banque d’exercices" title="Ouvrir dans la banque d’exercices"><ExternalLink size={17} /></a>}
       </div>} /></Suspense>
   </main>;
 }
