@@ -15,7 +15,6 @@
 #let c-tampon-bord = rgb("#b45309")
 #let c-clause = rgb("#dcfce7")
 #let c-gris = luma(55%)
-#let red = $scripts(≤)_p$
 
 // Compose un schéma CeTZ mis à l'échelle d'un facteur donné en présentation, police incluse.
 #let schema(unite, facteur: 1.6, contenu) = {
@@ -277,7 +276,7 @@
 #slides-only[== Plan de la démonstration]
 
 Ce complément démontre la NP-complétude du _cycle hamiltonien_ à partir de $3$-#pb("SAT") (vu en cours) en deux réductions :
-$ 3#text[-]#pb("SAT") quad red quad #[@pb-cho] quad red quad #[@pb-ch] $
+$ 3#text[-]#pb("SAT") quad ≤_p quad #[@pb-cho] quad ≤_p quad #[@pb-ch] $
 L'orientation encode naturellement la valeur d'une variable booléenne, puis se supprime par une transformation locale. On en déduit ensuite la NP-complétude du voyageur de commerce et du chemin hamiltonien.
 
 = Problèmes et appartenance à NP
@@ -523,7 +522,7 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
 #slides-only[
   Taille de $G_φ$ :
   - $n(3m + 3) + m$ sommets et au plus $n(6m + 5) + 6m$ arcs, soit $cal(O)(n m)$.
-  - La réduction $3#text[-]#pb("SAT") red #[@pb-cho]$ s'effectue en temps polynomial.
+  - La réduction $3#text[-]#pb("SAT") ≤_p #[@pb-cho]$ s'effectue en temps polynomial.
 ]
 #solution(cours: true)[
   On sait déjà que $#[@pb-cho] ∈ "NP"$. Chaque gadget $H_i$ compte $3m + 3$ sommets ($s_i$, $t_i$, $g_i$, $d_i$, $2m$ sommets de clauses et $m - 1$ tampons) et $6m + 4$ arcs ($6m$ arcs sur la chaîne bidirectionnelle et $4$ arcs de branchement). En comptant les $n$ liaisons $(t_i, s_(i + 1))$ (et $(t_n, s_1)$), les $m$ sommets $c_j$ et au plus $6m$ arcs vers les clauses, $G_φ$ possède $n(3m + 3) + m$ sommets et au plus $n(6m + 5) + 6m$ arcs : il se construit en temps polynomial $cal(O)(n m)$ en la taille de $φ$. Montrons l'équivalence :
@@ -534,13 +533,13 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
     Réciproquement, soit $Γ$ un cycle hamiltonien de $G_φ$. Par le @lem-pas-de-saut, chaque sommet $c_j$ est visité par un détour local entre $a_(i, j)$ et $b_(i, j)$ au sein d'un même gadget $H_i$. En remplaçant chaque détour par l'arc direct correspondant entre $a_(i, j)$ et $b_(i, j)$, on obtient un cycle hamiltonien du graphe sans clauses $G_0$. Chaque gadget $H_i$ est donc parcouru intégralement de $s_i$ à $t_i$ dans un unique sens. On définit une valuation $ν$ en posant $ν(x_i) = ⊤$ si $H_i$ est parcouru de gauche à droite et $ν(x_i) = ⊥$ sinon. Pour chaque clause $C_j$, le détour par $c_j$ s'effectue dans le sens de parcours d'un gadget $H_i$, ce qui assure que le littéral correspondant de $C_j$ est vrai sous $ν$. La valuation $ν$ satisfait donc $φ$.
   ]
 
-  On a ainsi $3#text[-]#pb("SAT") red #[@pb-cho]$. Comme $3$-#pb("SAT") est NP-complet, le problème @pb-cho est NP-complet.
+  On a ainsi $3#text[-]#pb("SAT") ≤_p #[@pb-cho]$. Comme $3$-#pb("SAT") est NP-complet, le problème @pb-cho est NP-complet.
 ]
 
 = Passage au cas non orienté
 
 #taille-presentation(18pt)[
-  Il reste à supprimer l'orientation des arcs pour obtenir $#[@pb-cho] red #[@pb-ch]$. L'idée est d'éclater chaque sommet en un petit chemin de trois sommets dont le sommet central, de degré $2$, force une traversée en bloc.
+  Il reste à supprimer l'orientation des arcs pour obtenir $#[@pb-cho] ≤_p #[@pb-ch]$. L'idée est d'éclater chaque sommet en un petit chemin de trois sommets dont le sommet central, de degré $2$, force une traversée en bloc.
 
   Soit $G = (S, A)$ un graphe orienté simple. On construit le graphe non orienté $G' = (S', A')$ défini par :
   - $S' = union.big_(u ∈ S) {u_"in", u_"mid", u_"out"}$ (chaque sommet $u$ est remplacé par un triplet),
@@ -579,7 +578,7 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
     Réciproquement, soit $Γ'$ un cycle hamiltonien de $G'$. Pour tout sommet $u ∈ S$, le sommet $u_"mid"$ est de degré $2$ dans $G'$, avec pour seuls voisins $u_"in"$ et $u_"out"$. Le cycle $Γ'$ doit donc traverser chaque triplet d'un seul bloc, soit dans le sens `in – mid – out`, soit dans le sens `out – mid – in`. Comme les arêtes reliant deux triplets distincts connectent exclusivement un sommet `out` à un sommet `in`, le sens de traversée d'un triplet impose le même sens au triplet suivant, et de proche en proche à tout le cycle. En parcourant le cycle non orienté $Γ'$ dans le sens où les triplets sont lus `in – mid – out`, chaque arête de liaison ${u_"out", v_"in"}$ correspond à un arc $(u, v) ∈ A$ : la suite des sommets $u$ ainsi rencontrés forme un cycle hamiltonien orienté de $G$.
   ]
 
-  On a donc $#[@pb-cho] red #[@pb-ch]$. Par le @thm-cho, le problème @pb-ch est NP-complet.
+  On a donc $#[@pb-cho] ≤_p #[@pb-ch]$. Par le @thm-cho, le problème @pb-ch est NP-complet.
 ]
 
 = Deux applications classiques
@@ -613,8 +612,8 @@ La NP-complétude de @pb-ch entraîne rapidement celle du _problème du voyageur
 #solution(cours: true)[
   L'appartenance à NP est immédiate pour les deux problèmes : un cycle (resp. un chemin) hamiltonien sert de certificat polynomial, vérifiable en temps polynomial (y compris la somme des poids pour @pb-pvc).
 
-  - *Réduction $#[@pb-ch] red #[@pb-pvc]$* : à $G = (S, A)$, on associe le graphe complet $K$ sur $S$ muni des poids $w(e) = 1$ si $e ∈ A$ et $w(e) = 2$ si $e ∉ A$, avec le seuil $k = |S|$ (construction en $cal(O)(|S|^2)$). Un cycle hamiltonien de $K$ comporte $|S|$ arêtes de poids au moins $1$ : son poids total vaut au plus $|S|$ si et seulement si toutes ses arêtes sont de poids $1$, donc s'il s'agit d'un cycle hamiltonien de $G$. (Les poids $1$ et $2$ vérifient même l'inégalité triangulaire : @pb-pvc reste NP-complet dans le cas métrique.)
-  - *Réduction $#[@pb-ch] red #[@pb-chemin-ham]$* : si $|S| ≤ 2$, on renvoie deux sommets isolés (instance négative). Sinon ($|S| ≥ 3$), on fixe $s ∈ S$, on le duplique en $s'$ de même voisinage et l'on accroche deux feuilles $u$ (à $s$) et $v$ (à $s'$) :
+  - *Réduction $#[@pb-ch] ≤_p #[@pb-pvc]$* : à $G = (S, A)$, on associe le graphe complet $K$ sur $S$ muni des poids $w(e) = 1$ si $e ∈ A$ et $w(e) = 2$ si $e ∉ A$, avec le seuil $k = |S|$ (construction en $cal(O)(|S|^2)$). Un cycle hamiltonien de $K$ comporte $|S|$ arêtes de poids au moins $1$ : son poids total vaut au plus $|S|$ si et seulement si toutes ses arêtes sont de poids $1$, donc s'il s'agit d'un cycle hamiltonien de $G$. (Les poids $1$ et $2$ vérifient même l'inégalité triangulaire : @pb-pvc reste NP-complet dans le cas métrique.)
+  - *Réduction $#[@pb-ch] ≤_p #[@pb-chemin-ham]$* : si $|S| ≤ 2$, on renvoie deux sommets isolés (instance négative). Sinon ($|S| ≥ 3$), on fixe $s ∈ S$, on le duplique en $s'$ de même voisinage et l'on accroche deux feuilles $u$ (à $s$) et $v$ (à $s'$) :
     $ S' = S ∪ {s', u, v}, quad A' = A ∪ {{s', w} mid(|) {s, w} ∈ A} ∪ {{u, s}, {s', v}}. $
     Si $(s_1, …, s_n)$ est un cycle hamiltonien de $G$ avec $s_1 = s$ alors $(u, s, s_2, …, s_n, s', v)$ est un chemin hamiltonien de $G'$. Réciproquement, dans tout chemin hamiltonien de $G'$, les feuilles $u$ et $v$ sont nécessairement les deux extrémités : le chemin s'écrit $(u, s, s_2, …, s_n, s', v)$ (ou son inverse) et, comme $n ≥ 3$ et ${s_n, s} ∈ A$, $(s, s_2, …, s_n)$ est un cycle hamiltonien de $G$.
 

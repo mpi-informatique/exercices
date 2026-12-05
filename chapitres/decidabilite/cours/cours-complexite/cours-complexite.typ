@@ -27,7 +27,7 @@
     Préciser le certificat $c$, justifier $|c| ≤ Q(|x|)$ (taille polynomiale : ex. un mot d'une grammaire peut être exponentiel) et que $V(x, c)$ s'exécute en temps polynomial et caractérise $x ∈ I^+$.
   ],
   competence("reduction-polynomiale", [Construire une réduction polynomiale et passer par un seuil])[
-    Ramener un problème d'optimisation à la décision par un seuil $k$, et construire $ρ$ calculable en temps polynomial vérifiant $x ∈ I_1^+ <==> ρ(x) ∈ I_2^+$ (ex. $(G, k) ⟼ (overline(G), k)$ pour $#pb("STABLE") scripts(≤)_p #pb("CLIQUE")$).
+    Ramener un problème d'optimisation à la décision par un seuil $k$, et construire $ρ$ calculable en temps polynomial vérifiant $x ∈ I_1^+ <==> ρ(x) ∈ I_2^+$ (ex. $(G, k) ⟼ (overline(G), k)$ pour $#pb("STABLE") ≤_p #pb("CLIQUE")$).
   ],
   competence("np-completude", [Démontrer qu'un problème est NP-complet])[
     Procéder en deux étapes : (1) montrer $Π ∈ "NP"$ et (2) réduire un problème NP-complet connu ($#pb("SAT")$, $3$-#pb("SAT"), #pb("STABLE")…) *vers* $Π$ en prouvant la complexité polynomiale et les deux sens de l'équivalence.

@@ -134,13 +134,14 @@
   body
 }
 
-/// Applique l'espacement commun des formules centrées aux documents et aux présentations.
+/// Applique l'espacement commun des formules centrées et place les indices de `≤` en indice latéral.
 /// À utiliser comme règle `show`.
 ///
 /// - body (content): Contenu à mettre en forme.
 /// -> content
 #let configurer-formules(body) = {
   show math.equation.where(block: true): set block(spacing: 0.8em)
+  show sym.lt.eq: math.scripts
   body
 }
 
