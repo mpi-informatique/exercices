@@ -1,12 +1,13 @@
 #import "/load.typ": (
-  cours, double-implication, pb, solution, theoremes,
+  article-only, colonnes-cours, cours-et-presentation, double-implication, est-presentation, only, pause, pb, slide,
+  slides-only, solution, taille-presentation, theoremes,
 )
 #import theoremes: corollaire, lemme, probleme, proposition, remarque, theoreme
 #import "@preview/cetz:0.4.2" as cetz
 
-#show: cours.with(titre: "Complexité : cycle hamiltonien (bonus)", niveau: "MPI")
+#show: cours-et-presentation.with(titre: "Complexité : cycle hamiltonien (bonus)", niveau: "MPI")
 
-// Palette douce et helpers graphiques CeTZ pour des schémas cohérents.
+// Palette douce et helpers graphiques CeTZ à mise à l'échelle homothétique (cours / diapositives).
 #let c-bleu = rgb("#1d4ed8")
 #let c-rouge = rgb("#b91c1c")
 #let c-vert = rgb("#15803d")
@@ -16,7 +17,16 @@
 #let c-gris = luma(55%)
 #let red = $scripts(≤)_p$
 
-#let sommet(pos, etiq, r: 0.34, fill: white, stroke: 0.75pt + black, texte: black, taille: 8.5pt) = {
+// Compose un schéma CeTZ mis à l'échelle d'un facteur donné en présentation, police incluse.
+#let schema(unite, facteur: 1.6, contenu) = {
+  let k = if est-presentation() { facteur } else { 1 }
+  set text(size: 10pt * k)
+  align(center, cetz.canvas(length: unite * k, contenu))
+}
+
+#let legende(body) = if est-presentation() { none } else { body }
+
+#let sommet(pos, etiq, r: 0.34, fill: white, stroke: 0.75pt + black, texte: black, taille: 0.85em) = {
   import cetz.draw: circle, content
   circle(pos, radius: r, fill: fill, stroke: stroke)
   content(pos, text(size: taille, fill: texte, etiq))
@@ -62,6 +72,210 @@
   arc(p2, p1, r1: r, r2: r, courbe: courbe, stroke: bas, marque: m-bas)
 }
 
+// Schémas de l'exemple complet (avec ou sans mise en valeur du cycle hamiltonien).
+#let dessin-exemple(montrer-cycle: true, facteur: 1.55) = schema(0.82cm, facteur: facteur, {
+  import cetz.draw: bezier, content
+  let r = 0.31
+  let xs = (0, 1.25, 2.5, 3.75, 5.0, 6.25, 7.5)
+  let y1 = 1.90
+  let y2 = -1.90
+  let p1 = xs.map(x => (x, y1))
+  let p2 = xs.map(x => (x, y2))
+  let s1 = (3.75, 2.95)
+  let t1 = (3.75, 0.92)
+  let s2 = (3.75, -0.92)
+  let t2 = (3.75, -2.95)
+  let c1 = (1.875, 0)
+  let c2 = (5.625, 0)
+
+  let fin = if montrer-cycle { 0.5pt + luma(68%) } else { 0.75pt + luma(35%) }
+  let mfin = if montrer-cycle { luma(68%) } else { luma(35%) }
+  let fort-b = if montrer-cycle { 1.65pt + c-bleu } else { 0.75pt + luma(35%) }
+  let fort-r = if montrer-cycle { 1.65pt + c-rouge } else { 0.75pt + luma(35%) }
+  let fort-n = if montrer-cycle { 1.4pt + black } else { 0.75pt + luma(35%) }
+  let mb = if montrer-cycle { c-bleu } else { mfin }
+  let mr = if montrer-cycle { c-rouge } else { mfin }
+  let mn = if montrer-cycle { black } else { mfin }
+
+  // Chaîne H1 : g1 -> a11 -> c1 -> b11 -> z11 -> a12 -> b12 -> d1
+  for k in range(6) {
+    let actif = k != 1
+    bi-arc(p1.at(k), p1.at(k + 1), r: r, courbe: 0.18, haut: if actif { fort-b } else { fin }, bas: fin, m-haut: if actif { mb } else { mfin }, m-bas: mfin)
+  }
+  arc(s1, p1.first(), r1: r, r2: r, courbe: 0.28, stroke: fort-b, marque: mb)
+  arc(p1.last(), t1, r1: r, r2: r, courbe: 0.28, stroke: fort-b, marque: mb)
+  arc(s1, p1.last(), r1: r, r2: r, courbe: -0.28, stroke: fin, marque: mfin)
+  arc(p1.first(), t1, r1: r, r2: r, courbe: -0.28, stroke: fin, marque: mfin)
+
+  // Chaîne H2 : d2 -> b22 -> c2 -> a22 -> z21 -> b21 -> a21 -> g2
+  for k in range(6) {
+    let actif = k != 4
+    bi-arc(p2.at(k), p2.at(k + 1), r: r, courbe: 0.18, haut: fin, bas: if actif { fort-r } else { fin }, m-haut: mfin, m-bas: if actif { mr } else { mfin })
+  }
+  arc(s2, p2.last(), r1: r, r2: r, courbe: -0.28, stroke: fort-r, marque: mr)
+  arc(p2.first(), t2, r1: r, r2: r, courbe: -0.28, stroke: fort-r, marque: mr)
+  arc(s2, p2.first(), r1: r, r2: r, courbe: 0.28, stroke: fin, marque: mfin)
+  arc(p2.last(), t2, r1: r, r2: r, courbe: 0.28, stroke: fin, marque: mfin)
+
+  // Liaisons entre gadgets : t1 -> s2 et retour t2 -> s1
+  arc(t1, s2, r1: r, r2: r, stroke: fort-n, marque: mn)
+  bezier((3.44, -2.95), (-1.15, 0), (-1.15, -2.95), (-1.15, -1.5), stroke: fort-n)
+  bezier((-1.15, 0), (3.44, 2.95), (-1.15, 1.5), (-1.15, 2.95), stroke: fort-n, mark: (end: "stealth", fill: mn, scale: 0.55))
+
+  // Arcs vers c1 (x1 \/ x2)
+  arc(p1.at(1), c1, r1: r, r2: r, stroke: fort-b, marque: mb)
+  arc(c1, p1.at(2), r1: r, r2: r, stroke: fort-b, marque: mb)
+  arc(p2.at(1), c1, r1: r, r2: r, stroke: fin, marque: mfin)
+  arc(c1, p2.at(2), r1: r, r2: r, stroke: fin, marque: mfin)
+
+  // Arcs vers c2 (~x1 \/ ~x2)
+  arc(p1.at(5), c2, r1: r, r2: r, stroke: fin, marque: mfin)
+  arc(c2, p1.at(4), r1: r, r2: r, stroke: fin, marque: mfin)
+  arc(p2.at(5), c2, r1: r, r2: r, stroke: fort-r, marque: mr)
+  arc(c2, p2.at(4), r1: r, r2: r, stroke: fort-r, marque: mr)
+
+  // Sommets
+  let noms1 = ($g_1$, $a_(1,1)$, $b_(1,1)$, $z_(1,1)$, $a_(1,2)$, $b_(1,2)$, $d_1$)
+  let noms2 = ($g_2$, $a_(2,1)$, $b_(2,1)$, $z_(2,1)$, $a_(2,2)$, $b_(2,2)$, $d_2$)
+  for k in range(7) {
+    if k == 3 {
+      sommet(p1.at(k), noms1.at(k), r: r, taille: 0.70em, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
+      sommet(p2.at(k), noms2.at(k), r: r, taille: 0.70em, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
+    } else {
+      sommet(p1.at(k), noms1.at(k), r: r, taille: 0.70em)
+      sommet(p2.at(k), noms2.at(k), r: r, taille: 0.70em)
+    }
+  }
+  sommet(s1, $s_1$, r: r, taille: 0.80em)
+  sommet(t1, $t_1$, r: r, taille: 0.80em)
+  sommet(s2, $s_2$, r: r, taille: 0.80em)
+  sommet(t2, $t_2$, r: r, taille: 0.80em)
+  sommet(c1, $c_1$, r: r, taille: 0.80em, fill: c-clause, stroke: 0.9pt + c-vert, texte: c-vert)
+  sommet(c2, $c_2$, r: r, taille: 0.80em, fill: c-clause, stroke: 0.9pt + c-vert, texte: c-vert)
+
+  content((8.05, y1), anchor: "west", text(size: 0.85em, fill: if montrer-cycle { c-bleu } else { black })[
+    #if montrer-cycle [$H_1$ ($x_1 = ⊤$)] else [$H_1$ #hide[($x_1 = ⊤$)]]
+  ])
+  content((8.05, y2), anchor: "west", text(size: 0.85em, fill: if montrer-cycle { c-rouge } else { black })[
+    #if montrer-cycle [$H_2$ ($x_2 = ⊥$)] else [$H_2$ #hide[($x_2 = ⊥$)]]
+  ])
+})
+
+// Schémas des deux cas de blocage local (lemme d'impossibilité de saut).
+#let dessin-blocage(facteur: 1.55) = align(center, grid(
+  columns: (1fr, 1fr),
+  column-gutter: 0.5cm,
+  schema(0.85cm, facteur: facteur, {
+    import cetz.draw: content
+    let r = 0.40
+    let z0 = (0, 0)
+    let a = (1.65, 0)
+    let b = (3.3, 0)
+    let z1 = (4.95, 0)
+    let c = (2.475, 1.45)
+    let w = (4.2, 1.65)
+    arc(z0, a, r1: r, r2: r, stroke: 1.35pt + c-bleu, marque: c-bleu)
+    arc(a, c, r1: r, r2: r, stroke: 1.35pt + c-bleu, marque: c-bleu)
+    arc(c, w, r1: r, r2: 0.1, stroke: (paint: c-bleu, thickness: 1.35pt, dash: "dashed"), marque: c-bleu)
+    bi-arc(b, z1, r: r, courbe: 0.2, haut: 0.65pt + c-gris, bas: 0.65pt + c-gris, m-haut: c-gris, m-bas: c-gris)
+    arc(c, b, r1: r, r2: r, stroke: (paint: c-gris, thickness: 0.6pt, dash: "dotted"), marque: c-gris)
+    bi-arc(a, b, r: r, courbe: 0.18, haut: (paint: c-gris, thickness: 0.6pt, dash: "dotted"), bas: (paint: c-gris, thickness: 0.6pt, dash: "dotted"), m-haut: c-gris, m-bas: c-gris)
+    sommet(z0, $z_(i,j-1)$, r: r, taille: 0.65em, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
+    sommet(a, $a_(i,j)$, r: r, taille: 0.75em)
+    sommet(b, $b_(i,j)$, r: r, taille: 0.75em, fill: rgb("#fee2e2"), stroke: 1pt + c-rouge, texte: c-rouge)
+    sommet(z1, $z_(i,j)$, r: r, taille: 0.75em, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
+    sommet(c, $c_j$, r: r, taille: 0.80em, fill: c-clause, stroke: 0.8pt + c-vert, texte: c-vert)
+    content((4.55, 1.65), text(size: 0.85em, fill: c-bleu)[$w$])
+    content((2.475, -0.82), text(size: 0.85em)[*Cas 1* : $b_(i, j)$ est piégé (un seul voisin libre)])
+  }),
+  schema(0.85cm, facteur: facteur, {
+    import cetz.draw: content
+    let r = 0.40
+    let bm = (0, 0)
+    let z0 = (1.65, 0)
+    let a = (3.3, 0)
+    let b = (4.95, 0)
+    let c = (4.125, 1.45)
+    let w = (5.6, 1.65)
+    bi-arc(bm, z0, r: r, courbe: 0.2, haut: 0.65pt + c-gris, bas: 0.65pt + c-gris, m-haut: c-gris, m-bas: c-gris)
+    bi-arc(z0, a, r: r, courbe: 0.18, haut: (paint: c-gris, thickness: 0.6pt, dash: "dotted"), bas: (paint: c-gris, thickness: 0.6pt, dash: "dotted"), m-haut: c-gris, m-bas: c-gris)
+    arc(b, a, r1: r, r2: r, stroke: 1.35pt + c-rouge, marque: c-rouge)
+    arc(a, c, r1: r, r2: r, stroke: 1.35pt + c-rouge, marque: c-rouge)
+    arc(c, w, r1: r, r2: 0.1, stroke: (paint: c-rouge, thickness: 1.35pt, dash: "dashed"), marque: c-rouge)
+    sommet(bm, $b_(i,j-1)$, r: r, taille: 0.65em)
+    sommet(z0, $z_(i,j-1)$, r: r, taille: 0.65em, fill: rgb("#fee2e2"), stroke: 1pt + c-rouge, texte: c-rouge)
+    sommet(a, $a_(i,j)$, r: r, taille: 0.75em)
+    sommet(b, $b_(i,j)$, r: r, taille: 0.75em)
+    sommet(c, $c_j$, r: r, taille: 0.80em, fill: c-clause, stroke: 0.8pt + c-vert, texte: c-vert)
+    content((5.95, 1.65), text(size: 0.85em, fill: c-rouge)[$w$])
+    content((2.6, -0.82), text(size: 0.85em)[*Cas 2* : le tampon $z_(i, j - 1)$ est piégé])
+  }),
+))
+
+// Schéma de la transformation orienté -> non orienté (avec ou sans cycle surligné).
+#let dessin-non-oriente(montrer-cycle: true, facteur: 1.55) = schema(0.78cm, facteur: facteur, {
+  import cetz.draw: bezier, content, rect
+  let r = 0.31
+  let fort = if montrer-cycle { 1.5pt + c-bleu } else { 0.85pt + black }
+  let mfort = if montrer-cycle { c-bleu } else { black }
+  let discret = if montrer-cycle { 0.7pt + c-gris } else { 0.85pt + black }
+  let mdiscret = if montrer-cycle { c-gris } else { black }
+
+  // Graphe orienté G à gauche
+  let u = (0, 1.45)
+  let v = (1.85, 0)
+  let w = (0, -1.45)
+  arc(u, v, r1: r, r2: r, stroke: fort, marque: mfort)
+  arc(v, w, r1: r, r2: r, stroke: fort, marque: mfort)
+  arc(w, u, r1: r, r2: r, stroke: fort, marque: mfort)
+  arc(u, w, r1: r, r2: r, courbe: -0.45, stroke: discret, marque: mdiscret)
+  sommet(u, $u$, r: r, taille: 0.80em)
+  sommet(v, $v$, r: r, taille: 0.80em)
+  sommet(w, $w$, r: r, taille: 0.80em)
+  content((0.92, -2.35), text(size: 0.85em)[Graphe orienté $G$])
+
+  // Flèche de transformation
+  arc((2.7, 0), (3.8, 0), r1: 0, r2: 0, stroke: 1pt + black, marque: black)
+
+  // Graphe non orienté G' à droite
+  let r2 = 0.37
+  let dx = 1.18
+  let triplet(x, y, nom) = {
+    let p-in = (x - dx, y)
+    let p-mid = (x, y)
+    let p-out = (x + dx, y)
+    rect((x - dx - 0.50, y - 0.50), (x + dx + 0.50, y + 0.50), radius: 0.16, stroke: (paint: luma(70%), thickness: 0.6pt, dash: "dashed"), fill: luma(98%))
+    arc(p-in, p-mid, r1: r2, r2: r2, stroke: fort, fleche: false)
+    arc(p-mid, p-out, r1: r2, r2: r2, stroke: fort, fleche: false)
+    sommet(p-in, $#nom _"in"$, r: r2, taille: 0.65em)
+    sommet(p-mid, $#nom _"mid"$, r: r2, taille: 0.62em, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
+    sommet(p-out, $#nom _"out"$, r: r2, taille: 0.62em)
+  }
+
+  let cx1 = 6.55
+  let cx2 = 10.95
+  let u-in = (cx1 - dx, 1.50)
+  let u-out = (cx1 + dx, 1.50)
+  let v-in = (cx2 - dx, 0)
+  let v-out = (cx2 + dx, 0)
+  let w-in = (cx1 - dx, -1.50)
+  let w-out = (cx1 + dx, -1.50)
+
+  // Arêtes inter-triplets (courbées nettement à l'extérieur des boîtes)
+  arc(u-out, v-in, r1: r2, r2: r2, stroke: fort, fleche: false)
+  bezier((v-out.at(0), v-out.at(1) - r2), (w-in.at(0), w-in.at(1) - r2), (12.1, -2.85), (5.37, -2.85), stroke: fort)
+  bezier((w-out.at(0), w-out.at(1) + r2), (u-in.at(0), u-in.at(1) - r2), (7.6, -0.3), (5.5, 0.3), stroke: fort)
+  arc(u-out, w-in, r1: r2, r2: r2, stroke: discret, fleche: false)
+
+  triplet(cx1, 1.50, $u$)
+  triplet(cx2, 0, $v$)
+  triplet(cx1, -1.50, $w$)
+
+  content((8.75, -3.15), text(size: 0.85em)[Graphe non orienté $G'$ (les sommets `mid` sont de degré $2$)])
+})
+
+#slides-only[== Plan de la démonstration]
+
 Ce complément démontre la NP-complétude du _cycle hamiltonien_ à partir de $3$-#pb("SAT") (vu en cours) en deux réductions :
 $ 3#text[-]#pb("SAT") quad red quad #[@pb-cho] quad red quad #[@pb-ch] $
 L'orientation encode naturellement la valeur d'une variable booléenne, puis se supprime par une transformation locale. On en déduit ensuite la NP-complétude du voyageur de commerce et du chemin hamiltonien.
@@ -70,23 +284,27 @@ L'orientation encode naturellement la valeur d'une variable booléenne, puis se 
 
 Dans un graphe simple $G = (S, A)$ sans boucle, un _cycle hamiltonien_ est un cycle élémentaire passant une et une seule fois par chaque sommet de $S$ (donc de longueur $|S| ≥ 2$ en graphe orienté, et $|S| ≥ 3$ en graphe non orienté). On considère le problème du _cycle hamiltonien orienté_ (@pb-cho) et sa version non orientée (@pb-ch) :
 
-#grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1em,
-  [
-    #probleme(pause: false)[CHO][
-      - Instance : un graphe orienté $G = (S, A)$.
-      - Question : $G$ admet-il un cycle hamiltonien ?
-    ] <pb-cho>
-  ],
-  [
-    #probleme(pause: false)[CH][
-      - Instance : un graphe non orienté $G = (S, A)$.
-      - Question : $G$ admet-il un cycle hamiltonien ?
-    ] <pb-ch>
-  ],
-)
+#taille-presentation(18pt)[
+  #colonnes-cours(
+    empiler-presentation: false,
+    column-gutter: 1em,
+    align: left + top,
+    [
+      #probleme(pause: false)[CHO][
+        - Instance : un graphe orienté $G = (S, A)$.
+        - Question : $G$ admet-il un cycle hamiltonien ?
+      ] <pb-cho>
+    ],
+    [
+      #probleme(pause: false)[CH][
+        - Instance : un graphe non orienté $G = (S, A)$.
+        - Question : $G$ admet-il un cycle hamiltonien ?
+      ] <pb-ch>
+    ],
+  )
+]
 
+#pause
 #proposition[
   Les problèmes @pb-cho et @pb-ch appartiennent à NP.
 ]
@@ -100,16 +318,19 @@ Soit $φ = C_1 ∧ ⋯ ∧ C_m$ une formule en $3$-FNC portant sur $n$ variables
 
 == Encoder une valuation : les gadgets de variables
 
-Pour chaque variable $x_i$, on construit un sous-graphe $H_i$ en forme de losange, composé de :
-- un sommet d'entrée $s_i$ et un sommet de sortie $t_i$,
-- une chaîne horizontale bidirectionnelle (deux arcs opposés entre chaque paire de sommets voisins) reliant $g_i$ à $d_i$ :
-  $ g_i ⇄ a_(i, 1) ⇄ b_(i, 1) ⇄ z_(i, 1) ⇄ a_(i, 2) ⇄ b_(i, 2) ⇄ ⋯ ⇄ z_(i, m - 1) ⇄ a_(i, m) ⇄ b_(i, m) ⇄ d_i, $
-- quatre arcs de branchement : $(s_i, g_i)$, $(s_i, d_i)$, $(g_i, t_i)$ et $(d_i, t_i)$.
+#taille-presentation(19pt)[
+  Pour chaque variable $x_i$, on construit un sous-graphe $H_i$ en forme de losange, composé de :
+  - un sommet d'entrée $s_i$ et un sommet de sortie $t_i$,
+  - une chaîne horizontale bidirectionnelle (deux arcs opposés entre chaque paire de sommets voisins) reliant $g_i$ à $d_i$ :
+    $ g_i ⇄ a_(i, 1) ⇄ b_(i, 1) ⇄ z_(i, 1) ⇄ a_(i, 2) ⇄ b_(i, 2) ⇄ ⋯ ⇄ z_(i, m - 1) ⇄ a_(i, m) ⇄ b_(i, m) ⇄ d_i, $
+  - quatre arcs de branchement : $(s_i, g_i)$, $(s_i, d_i)$, $(g_i, t_i)$ et $(d_i, t_i)$.
 
-Chaque clause $C_j$ dispose sur cette chaîne de sa propre paire $(a_(i, j), b_(i, j))$. Entre deux paires consécutives $(a_(i, j), b_(i, j))$ et $(a_(i, j + 1), b_(i, j + 1))$, on intercale un _sommet tampon_ $z_(i, j)$ dont le rôle sera d'empêcher tout « saut » illégal d'une variable à une autre.
+  Chaque clause $C_j$ dispose sur cette chaîne de sa propre paire $(a_(i, j), b_(i, j))$. Entre deux paires consécutives $(a_(i, j), b_(i, j))$ et $(a_(i, j + 1), b_(i, j + 1))$, on intercale un _sommet tampon_ $z_(i, j)$ dont le rôle sera d'empêcher tout « saut » illégal d'une variable à une autre.
+]
 
+#slide()
 #figure(
-  cetz.canvas(length: 0.90cm, {
+  schema(0.90cm, facteur: 2.0, {
     import cetz.draw: content
     let xs = (0, 1.35, 2.7, 4.05, 5.4, 6.75, 8.1)
     let pts = xs.map(x => (x, 0))
@@ -136,7 +357,7 @@ Chaque clause $C_j$ dispose sur cette chaîne de sa propre paire $(a_(i, j), b_(
     sommet(s, $s_i$, r: r)
     sommet(t, $t_i$, r: r)
 
-    content((4.05, 1.62), text(size: 8.5pt, [
+    content((4.05, 1.62), text(size: 0.85em, [
       #text(fill: c-bleu)[$⟶$ gauche vers droite ($x_i = ⊤$)]
       #h(1.8em)
       #text(fill: c-rouge)[$⟵$ droite vers gauche ($x_i = ⊥$)]
@@ -144,13 +365,14 @@ Chaque clause $C_j$ dispose sur cette chaîne de sa propre paire $(a_(i, j), b_(
       #text(fill: c-tampon-bord)[tampon $z_(i, 1)$]
     ]))
   }),
-  caption: [Gadget $H_i$ associé à la variable $x_i$ pour $m = 2$ clauses.],
+  caption: legende([Gadget $H_i$ associé à la variable $x_i$ pour $m = 2$ clauses.]),
 ) <fig-gadget>
 
+#slide()
 On assemble ensuite les $n$ gadgets $H_1, …, H_n$ en boucle par les arcs $(t_i, s_(i + 1))$ ($1 ≤ i < n$) et $(t_n, s_1)$ pour former $G_0$.
 
 #figure(
-  cetz.canvas(length: 0.78cm, {
+  schema(0.78cm, facteur: 1.85, {
     import cetz.draw: bezier, content
     let r = 0.27
     let centres = (0, 3.4, 8.2)
@@ -167,11 +389,11 @@ On assemble ensuite les $n$ gadgets $H_1, …, H_n$ en boucle par les arcs $(t_i
       arc((cx - 0.78, 0.09), (cx + 0.78, 0.09), r1: 0, r2: 0, stroke: (paint: c-bleu, thickness: 0.8pt, dash: "dashed"), marque: c-bleu)
       arc((cx + 0.78, -0.09), (cx - 0.78, -0.09), r1: 0, r2: 0, stroke: (paint: c-rouge, thickness: 0.8pt, dash: "dashed"), marque: c-rouge)
       let ind = if idx == 2 { $n$ } else { idx + 1 }
-      sommet(s, $s_#ind$, r: r, taille: 7.5pt)
-      sommet(t, $t_#ind$, r: r, taille: 7.5pt)
+      sommet(s, $s_#ind$, r: r, taille: 0.75em)
+      sommet(t, $t_#ind$, r: r, taille: 0.75em)
       sommet(g, [], r: 0.14, fill: white)
       sommet(d, [], r: 0.14, fill: white)
-      content((cx, 1.28), text(size: 8.5pt, noms.at(idx)))
+      content((cx, 1.28), text(size: 0.85em, noms.at(idx)))
     }
     // Liaisons t_i -> s_{i+1}
     bezier((0.27, -0.78), (3.13, 0.78), (1.7, -0.78), (1.7, 0.78), stroke: 0.75pt + black, mark: (end: "stealth", fill: black, scale: 0.55))
@@ -182,23 +404,32 @@ On assemble ensuite les $n$ gadgets $H_1, …, H_n$ en boucle par les arcs $(t_i
     bezier((8.2, -1.05), (-1.55, -1.42), (8.2, -1.50), (3.0, -1.42), stroke: 0.75pt + black)
     bezier((-1.55, -1.42), (-0.27, 0.78), (-2.05, -1.42), (-2.05, 0.78), stroke: 0.75pt + black, mark: (end: "stealth", fill: black, scale: 0.55))
   }),
-  caption: [Graphe intermédiaire $G_0$ : enchaînement en boucle des $n$ gadgets $H_1, …, H_n$.],
+  caption: legende([Graphe intermédiaire $G_0$ : enchaînement en boucle des $n$ gadgets $H_1, …, H_n$.]),
 ) <fig-boucle>
 
-Dans $G_0$, un cycle hamiltonien entrant dans $H_i$ par $s_i$ part vers $g_i$ ou vers $d_i$. S'il suit $(s_i, g_i)$, il ne peut pas enchaîner immédiatement par $(g_i, t_i)$, sinon $d_i$ n'aurait plus que $b_(i, m)$ comme voisin disponible et ne pourrait pas être traversé. Il s'engage donc sur la chaîne vers la droite, et chaque sommet interne n'ayant que deux voisins, le parcours se poursuit de proche en proche jusqu'à $d_i$ puis $t_i$ (codant $x_i = ⊤$). Symétriquement, depuis $(s_i, d_i)$, il parcourt la chaîne de droite à gauche jusqu'à $g_i$ puis $t_i$ (codant $x_i = ⊥$). Le graphe $G_0$ possède ainsi exactement $2^n$ cycles hamiltoniens, en bijection avec les $2^n$ valuations de ${x_1, …, x_n}$.
+#article-only[
+  Dans $G_0$, un cycle hamiltonien entrant dans $H_i$ par $s_i$ part vers $g_i$ ou vers $d_i$. S'il suit $(s_i, g_i)$, il ne peut pas enchaîner immédiatement par $(g_i, t_i)$, sinon $d_i$ n'aurait plus que $b_(i, m)$ comme voisin disponible et ne pourrait pas être traversé. Il s'engage donc sur la chaîne vers la droite, et chaque sommet interne n'ayant que deux voisins, le parcours se poursuit de proche en proche jusqu'à $d_i$ puis $t_i$ (codant $x_i = ⊤$). Symétriquement, depuis $(s_i, d_i)$, il parcourt la chaîne de droite à gauche jusqu'à $g_i$ puis $t_i$ (codant $x_i = ⊥$). Le graphe $G_0$ possède ainsi exactement $2^n$ cycles hamiltoniens, en bijection avec les $2^n$ valuations de ${x_1, …, x_n}$.
+]
+
+#slides-only[
+  #pause
+  Chaque $H_i$ est traversé intégralement dans un seul sens ($g_i ⟶ ⋯ ⟶ d_i$ ou $d_i ⟶ ⋯ ⟶ g_i$) : $G_0$ possède exactement *$2^n$ cycles hamiltoniens*, en bijection avec les $2^n$ valuations de ${x_1, …, x_n}$.
+]
 
 == Encoder les clauses : les détours
 
-Pour obtenir $G_φ$ à partir de $G_0$, on ajoute un sommet $c_j$ par clause $C_j$ ($1 ≤ j ≤ m$). Puis, pour chaque variable $x_i$ apparaissant dans $C_j$ :
-- si $x_i$ figure _positivement_ dans $C_j$, on ajoute les arcs $(a_(i, j), c_j)$ et $(c_j, b_(i, j))$ (détour permis dans le sens gauche vers droite, soit $x_i = ⊤$),
-- si $¬ x_i$ figure dans $C_j$, on ajoute les arcs $(b_(i, j), c_j)$ et $(c_j, a_(i, j))$ (détour permis dans le sens droite vers gauche, soit $x_i = ⊥$).
+#taille-presentation(18pt)[
+  Pour obtenir $G_φ$ à partir de $G_0$, on ajoute un sommet $c_j$ par clause $C_j$ ($1 ≤ j ≤ m$). Puis, pour chaque variable $x_i$ apparaissant dans $C_j$ :
+  - si $x_i$ figure _positivement_ dans $C_j$, on ajoute les arcs $(a_(i, j), c_j)$ et $(c_j, b_(i, j))$ (détour permis dans le sens gauche vers droite, soit $x_i = ⊤$),
+  - si $¬ x_i$ figure dans $C_j$, on ajoute les arcs $(b_(i, j), c_j)$ et $(c_j, a_(i, j))$ (détour permis dans le sens droite vers gauche, soit $x_i = ⊥$).
+]
 
 #figure(
   grid(
     columns: (1fr, 1fr),
     column-gutter: 1cm,
     align: center,
-    cetz.canvas(length: 0.92cm, {
+    schema(0.92cm, facteur: 1.7, {
       import cetz.draw: content
       let r = 0.34
       let a = (0, 0)
@@ -212,9 +443,9 @@ Pour obtenir $G_φ$ à partir de $G_0$, on ajoute un sommet $c_j$ par clause $C_
       sommet(a, $a_(i,j)$, r: r)
       sommet(b, $b_(i,j)$, r: r)
       sommet(c, $c_j$, r: r, fill: c-clause, stroke: 0.9pt + c-vert, texte: c-vert)
-      content((1.05, -0.72), text(size: 8.5pt)[Si $x_i ∈ C_j$ : détour permis quand $x_i = ⊤$])
+      content((1.05, -0.72), text(size: 0.85em)[Si $x_i ∈ C_j$ : détour permis quand $x_i = ⊤$])
     }),
-    cetz.canvas(length: 0.92cm, {
+    schema(0.92cm, facteur: 1.7, {
       import cetz.draw: content
       let r = 0.34
       let a = (0, 0)
@@ -228,99 +459,31 @@ Pour obtenir $G_φ$ à partir de $G_0$, on ajoute un sommet $c_j$ par clause $C_
       sommet(a, $a_(i,j)$, r: r)
       sommet(b, $b_(i,j)$, r: r)
       sommet(c, $c_j$, r: r, fill: c-clause, stroke: 0.9pt + c-vert, texte: c-vert)
-      content((1.05, -0.72), text(size: 8.5pt)[Si $¬ x_i ∈ C_j$ : détour permis quand $x_i = ⊥$])
+      content((1.05, -0.72), text(size: 0.85em)[Si $¬ x_i ∈ C_j$ : détour permis quand $x_i = ⊥$])
     }),
   ),
-  caption: [Connexion du sommet de clause $c_j$ à la paire $(a_(i, j), b_(i, j))$ selon la polarité du littéral.],
+  caption: legende([Connexion du sommet de clause $c_j$ à la paire $(a_(i, j), b_(i, j))$ selon la polarité du littéral.]),
 ) <fig-clause>
 
 == Exemple complet
 
-Considérons la formule $φ = underbrace((x_1 ∨ x_2), C_1) ∧ underbrace((¬ x_1 ∨ ¬ x_2), C_2)$, satisfaite par la valuation $x_1 = ⊤$ et $x_2 = ⊥$. Le graphe $G_φ$ complet est dessiné ci-dessous : en trait épais figure le cycle hamiltonien correspondant, qui parcourt $H_1$ de gauche à droite en faisant le détour par $c_1$ (car $x_1 ∈ C_1$), puis $H_2$ de droite à gauche en faisant le détour par $c_2$ (car $¬ x_2 ∈ C_2$).
+#article-only[
+  Considérons la formule $φ = underbrace((x_1 ∨ x_2), C_1) ∧ underbrace((¬ x_1 ∨ ¬ x_2), C_2)$, satisfaite par la valuation $x_1 = ⊤$ et $x_2 = ⊥$. Le graphe $G_φ$ complet est dessiné ci-dessous : en trait épais figure le cycle hamiltonien correspondant, qui parcourt $H_1$ de gauche à droite en faisant le détour par $c_1$ (car $x_1 ∈ C_1$), puis $H_2$ de droite à gauche en faisant le détour par $c_2$ (car $¬ x_2 ∈ C_2$).
 
-#figure(
-  cetz.canvas(length: 0.82cm, {
-    import cetz.draw: bezier, content
-    let r = 0.31
-    let xs = (0, 1.25, 2.5, 3.75, 5.0, 6.25, 7.5)
-    let y1 = 1.90
-    let y2 = -1.90
-    let p1 = xs.map(x => (x, y1))
-    let p2 = xs.map(x => (x, y2))
-    let s1 = (3.75, 2.95)
-    let t1 = (3.75, 0.92)
-    let s2 = (3.75, -0.92)
-    let t2 = (3.75, -2.95)
-    let c1 = (1.875, 0)
-    let c2 = (5.625, 0)
+  #figure(
+    dessin-exemple(montrer-cycle: true),
+    caption: [Graphe $G_φ$ pour $φ = (x_1 ∨ x_2) ∧ (¬ x_1 ∨ ¬ x_2)$ et cycle hamiltonien associé à $x_1 = ⊤$, $x_2 = ⊥$.],
+  ) <fig-exemple>
+]
 
-    let fin = 0.5pt + luma(68%)
-    let mfin = luma(68%)
-    let fort-b = 1.55pt + c-bleu
-    let fort-r = 1.55pt + c-rouge
-    let fort-n = 1.35pt + black
-
-    // Chaîne H1 : g1 -> a11 -> c1 -> b11 -> z11 -> a12 -> b12 -> d1
-    for k in range(6) {
-      let actif = k != 1
-      bi-arc(p1.at(k), p1.at(k + 1), r: r, courbe: 0.18, haut: if actif { fort-b } else { fin }, bas: fin, m-haut: if actif { c-bleu } else { mfin }, m-bas: mfin)
-    }
-    arc(s1, p1.first(), r1: r, r2: r, courbe: 0.28, stroke: fort-b, marque: c-bleu)
-    arc(p1.last(), t1, r1: r, r2: r, courbe: 0.28, stroke: fort-b, marque: c-bleu)
-    arc(s1, p1.last(), r1: r, r2: r, courbe: -0.28, stroke: fin, marque: mfin)
-    arc(p1.first(), t1, r1: r, r2: r, courbe: -0.28, stroke: fin, marque: mfin)
-
-    // Chaîne H2 : d2 -> b22 -> c2 -> a22 -> z21 -> b21 -> a21 -> g2
-    for k in range(6) {
-      let actif = k != 4
-      bi-arc(p2.at(k), p2.at(k + 1), r: r, courbe: 0.18, haut: fin, bas: if actif { fort-r } else { fin }, m-haut: mfin, m-bas: if actif { c-rouge } else { mfin })
-    }
-    arc(s2, p2.last(), r1: r, r2: r, courbe: -0.28, stroke: fort-r, marque: c-rouge)
-    arc(p2.first(), t2, r1: r, r2: r, courbe: -0.28, stroke: fort-r, marque: c-rouge)
-    arc(s2, p2.first(), r1: r, r2: r, courbe: 0.28, stroke: fin, marque: mfin)
-    arc(p2.last(), t2, r1: r, r2: r, courbe: 0.28, stroke: fin, marque: mfin)
-
-    // Liaisons entre gadgets : t1 -> s2 et retour t2 -> s1 contournant nettement à gauche de g1 et g2
-    arc(t1, s2, r1: r, r2: r, stroke: fort-n, marque: black)
-    bezier((3.44, -2.95), (-1.15, 0), (-1.15, -2.95), (-1.15, -1.5), stroke: fort-n)
-    bezier((-1.15, 0), (3.44, 2.95), (-1.15, 1.5), (-1.15, 2.95), stroke: fort-n, mark: (end: "stealth", fill: black, scale: 0.55))
-
-    // Arcs vers c1 (x1 \/ x2)
-    arc(p1.at(1), c1, r1: r, r2: r, stroke: fort-b, marque: c-bleu)
-    arc(c1, p1.at(2), r1: r, r2: r, stroke: fort-b, marque: c-bleu)
-    arc(p2.at(1), c1, r1: r, r2: r, stroke: fin, marque: mfin)
-    arc(c1, p2.at(2), r1: r, r2: r, stroke: fin, marque: mfin)
-
-    // Arcs vers c2 (~x1 \/ ~x2)
-    arc(p1.at(5), c2, r1: r, r2: r, stroke: fin, marque: mfin)
-    arc(c2, p1.at(4), r1: r, r2: r, stroke: fin, marque: mfin)
-    arc(p2.at(5), c2, r1: r, r2: r, stroke: fort-r, marque: c-rouge)
-    arc(c2, p2.at(4), r1: r, r2: r, stroke: fort-r, marque: c-rouge)
-
-    // Sommets
-    let noms1 = ($g_1$, $a_(1,1)$, $b_(1,1)$, $z_(1,1)$, $a_(1,2)$, $b_(1,2)$, $d_1$)
-    let noms2 = ($g_2$, $a_(2,1)$, $b_(2,1)$, $z_(2,1)$, $a_(2,2)$, $b_(2,2)$, $d_2$)
-    for k in range(7) {
-      if k == 3 {
-        sommet(p1.at(k), noms1.at(k), r: r, taille: 7pt, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
-        sommet(p2.at(k), noms2.at(k), r: r, taille: 7pt, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
-      } else {
-        sommet(p1.at(k), noms1.at(k), r: r, taille: 7pt)
-        sommet(p2.at(k), noms2.at(k), r: r, taille: 7pt)
-      }
-    }
-    sommet(s1, $s_1$, r: r, taille: 8pt)
-    sommet(t1, $t_1$, r: r, taille: 8pt)
-    sommet(s2, $s_2$, r: r, taille: 8pt)
-    sommet(t2, $t_2$, r: r, taille: 8pt)
-    sommet(c1, $c_1$, r: r, taille: 8pt, fill: c-clause, stroke: 0.9pt + c-vert, texte: c-vert)
-    sommet(c2, $c_2$, r: r, taille: 8pt, fill: c-clause, stroke: 0.9pt + c-vert, texte: c-vert)
-
-    content((8.05, y1), anchor: "west", text(size: 8.5pt, fill: c-bleu)[$H_1$ ($x_1 = ⊤$)])
-    content((8.05, y2), anchor: "west", text(size: 8.5pt, fill: c-rouge)[$H_2$ ($x_2 = ⊥$)])
-  }),
-  caption: [Graphe $G_φ$ pour $φ = (x_1 ∨ x_2) ∧ (¬ x_1 ∨ ¬ x_2)$ et cycle hamiltonien associé à $x_1 = ⊤$, $x_2 = ⊥$.],
-) <fig-exemple>
+#slides-only[
+  #taille-presentation(18pt)[
+    Formule $φ = underbrace((x_1 ∨ x_2), C_1) ∧ underbrace((¬ x_1 ∨ ¬ x_2), C_2)$ #only(2)[— valuation $x_1 = ⊤$, $x_2 = ⊥$]
+  ]
+  #v(0.2em)
+  #only(1, dessin-exemple(montrer-cycle: false, facteur: 1.55))
+  #only(2, dessin-exemple(montrer-cycle: true, facteur: 1.55))
+]
 
 == Correction et complexité de la réduction
 
@@ -332,55 +495,7 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
 #solution(cours: true)[
   Traitons le cas où $x_i ∈ C_j$ et où le cycle emprunte $(a_(i, j), c_j)$ (le cas $¬ x_i ∈ C_j$ avec $(b_(i, j), c_j)$ est symétrique). Supposons par l'absurde que le cycle sorte de $c_j$ vers un sommet $w ≠ b_(i, j)$. Posons $z_(i, 0) = g_i$ et $z_(i, m) = d_i$. Le cycle ne peut être entré dans $a_(i, j)$ que par l'un de ses deux voisins sur la chaîne :
 
-  #align(center, grid(
-    columns: (1fr, 1fr),
-    column-gutter: 0.5cm,
-    cetz.canvas(length: 0.85cm, {
-      import cetz.draw: content
-      let r = 0.40
-      let z0 = (0, 0)
-      let a = (1.65, 0)
-      let b = (3.3, 0)
-      let z1 = (4.95, 0)
-      let c = (2.475, 1.45)
-      let w = (4.2, 1.65)
-      arc(z0, a, r1: r, r2: r, stroke: 1.3pt + c-bleu, marque: c-bleu)
-      arc(a, c, r1: r, r2: r, stroke: 1.3pt + c-bleu, marque: c-bleu)
-      arc(c, w, r1: r, r2: 0.1, stroke: (paint: c-bleu, thickness: 1.3pt, dash: "dashed"), marque: c-bleu)
-      bi-arc(b, z1, r: r, courbe: 0.2, haut: 0.65pt + c-gris, bas: 0.65pt + c-gris, m-haut: c-gris, m-bas: c-gris)
-      arc(c, b, r1: r, r2: r, stroke: (paint: c-gris, thickness: 0.6pt, dash: "dotted"), marque: c-gris)
-      bi-arc(a, b, r: r, courbe: 0.18, haut: (paint: c-gris, thickness: 0.6pt, dash: "dotted"), bas: (paint: c-gris, thickness: 0.6pt, dash: "dotted"), m-haut: c-gris, m-bas: c-gris)
-      sommet(z0, $z_(i,j-1)$, r: r, taille: 6.5pt, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
-      sommet(a, $a_(i,j)$, r: r, taille: 7.5pt)
-      sommet(b, $b_(i,j)$, r: r, taille: 7.5pt, fill: rgb("#fee2e2"), stroke: 1pt + c-rouge, texte: c-rouge)
-      sommet(z1, $z_(i,j)$, r: r, taille: 7.5pt, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
-      sommet(c, $c_j$, r: r, taille: 8pt, fill: c-clause, stroke: 0.8pt + c-vert, texte: c-vert)
-      content((4.55, 1.65), text(size: 8.5pt, fill: c-bleu)[$w$])
-      content((2.475, -0.82), text(size: 8.5pt)[*Cas 1* : $b_(i, j)$ est piégé (un seul voisin libre)])
-    }),
-    cetz.canvas(length: 0.85cm, {
-      import cetz.draw: content
-      let r = 0.40
-      let bm = (0, 0)
-      let z0 = (1.65, 0)
-      let a = (3.3, 0)
-      let b = (4.95, 0)
-      let c = (4.125, 1.45)
-      let w = (5.6, 1.65)
-      bi-arc(bm, z0, r: r, courbe: 0.2, haut: 0.65pt + c-gris, bas: 0.65pt + c-gris, m-haut: c-gris, m-bas: c-gris)
-      bi-arc(z0, a, r: r, courbe: 0.18, haut: (paint: c-gris, thickness: 0.6pt, dash: "dotted"), bas: (paint: c-gris, thickness: 0.6pt, dash: "dotted"), m-haut: c-gris, m-bas: c-gris)
-      arc(b, a, r1: r, r2: r, stroke: 1.3pt + c-rouge, marque: c-rouge)
-      arc(a, c, r1: r, r2: r, stroke: 1.3pt + c-rouge, marque: c-rouge)
-      arc(c, w, r1: r, r2: 0.1, stroke: (paint: c-rouge, thickness: 1.3pt, dash: "dashed"), marque: c-rouge)
-      sommet(bm, $b_(i,j-1)$, r: r, taille: 6.5pt)
-      sommet(z0, $z_(i,j-1)$, r: r, taille: 6.5pt, fill: rgb("#fee2e2"), stroke: 1pt + c-rouge, texte: c-rouge)
-      sommet(a, $a_(i,j)$, r: r, taille: 7.5pt)
-      sommet(b, $b_(i,j)$, r: r, taille: 7.5pt)
-      sommet(c, $c_j$, r: r, taille: 8pt, fill: c-clause, stroke: 0.8pt + c-vert, texte: c-vert)
-      content((5.95, 1.65), text(size: 8.5pt, fill: c-rouge)[$w$])
-      content((2.6, -0.82), text(size: 8.5pt)[*Cas 2* : le tampon $z_(i, j - 1)$ est piégé])
-    }),
-  ))
+  #dessin-blocage()
 
   - *Cas 1 : entrée depuis $z_(i, j - 1)$* ($z_(i, j - 1) ⟶ a_(i, j) ⟶ c_j$). Les sommets $a_(i, j)$ et $c_j$ sont déjà traversés. Or les seuls voisins de $b_(i, j)$ dans $G_φ$ sont $a_(i, j)$, $c_j$ et $z_(i, j)$. Il ne reste donc qu'un seul voisin disponible pour $b_(i, j)$, ce qui empêche le cycle de le traverser.
   - *Cas 2 : entrée depuis $b_(i, j)$* ($b_(i, j) ⟶ a_(i, j) ⟶ c_j$). Le sommet $a_(i, j)$ est déjà traversé.
@@ -388,13 +503,28 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
     - Si $j = 1$, les seuls arcs entrants dans $g_i$ sont $(s_i, g_i)$ et $(a_(i, 1), g_i)$, et ses seuls arcs sortants sont $(g_i, t_i)$ et $(g_i, a_(i, 1))$. Comme $a_(i, 1)$ est déjà traversé, le cycle doit suivre $s_i ⟶ g_i ⟶ t_i$. Les sommets $s_i$ et $t_i$ sont alors occupés, si bien que $d_i$ n'a plus que $b_(i, m)$ comme voisin disponible, ce qui est encore impossible.
 ]
 
-#remarque[
-  Sans les sommets tampons $z_(i, j)$, le cas 2 ne bloquerait plus localement : $a_(i, j)$ serait directement voisin de $b_(i, j - 1)$, qui pourrait malgré tout être traversé en entrant depuis $c_(j - 1)$ (si $x_i ∈ C_(j - 1)$) puis en poursuivant vers $a_(i, j - 1)$. L'ajout d'un tampon de degré $2$ entre deux paires consécutives verrouille localement tout contournement.
+#slides-only[
+  #slide()
+  #dessin-blocage(facteur: 1.55)
+  #v(0.5em)
+  #pause
 ]
 
+#taille-presentation(18pt)[
+  #remarque[
+    Sans les sommets tampons $z_(i, j)$, le cas 2 ne bloquerait plus localement : $a_(i, j)$ serait directement voisin de $b_(i, j - 1)$, qui pourrait malgré tout être traversé en entrant depuis $c_(j - 1)$ (si $x_i ∈ C_(j - 1)$) puis en poursuivant vers $a_(i, j - 1)$. L'ajout d'un tampon de degré $2$ entre deux paires consécutives verrouille localement tout contournement.
+  ]
+]
+
+#slide()
 #theoreme[NP-complétude de CHO][
   Le problème @pb-cho est NP-complet.
 ] <thm-cho>
+#slides-only[
+  Taille de $G_φ$ :
+  - $n(3m + 3) + m$ sommets et au plus $n(6m + 5) + 6m$ arcs, soit $cal(O)(n m)$.
+  - La réduction $3#text[-]#pb("SAT") red #[@pb-cho]$ s'effectue en temps polynomial.
+]
 #solution(cours: true)[
   On sait déjà que $#[@pb-cho] ∈ "NP"$. Chaque gadget $H_i$ compte $3m + 3$ sommets ($s_i$, $t_i$, $g_i$, $d_i$, $2m$ sommets de clauses et $m - 1$ tampons) et $6m + 4$ arcs ($6m$ arcs sur la chaîne bidirectionnelle et $4$ arcs de branchement). En comptant les $n$ liaisons $(t_i, s_(i + 1))$ (et $(t_n, s_1)$), les $m$ sommets $c_j$ et au plus $6m$ arcs vers les clauses, $G_φ$ possède $n(3m + 3) + m$ sommets et au plus $n(6m + 5) + 6m$ arcs : il se construit en temps polynomial $cal(O)(n m)$ en la taille de $φ$. Montrons l'équivalence :
 
@@ -409,75 +539,35 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
 
 = Passage au cas non orienté
 
-Il reste à supprimer l'orientation des arcs pour obtenir $#[@pb-cho] red #[@pb-ch]$. L'idée est d'éclater chaque sommet en un petit chemin de trois sommets dont le sommet central, de degré $2$, force une traversée en bloc.
+#taille-presentation(18pt)[
+  Il reste à supprimer l'orientation des arcs pour obtenir $#[@pb-cho] red #[@pb-ch]$. L'idée est d'éclater chaque sommet en un petit chemin de trois sommets dont le sommet central, de degré $2$, force une traversée en bloc.
 
-Soit $G = (S, A)$ un graphe orienté simple. On construit le graphe non orienté $G' = (S', A')$ défini par :
-- $S' = union.big_(u ∈ S) {u_"in", u_"mid", u_"out"}$ (chaque sommet $u$ est remplacé par un triplet),
-- $A' = union.big_(u ∈ S) {{u_"in", u_"mid"}, {u_"mid", u_"out"}} ∪ {{u_"out", v_"in"} mid(|) (u, v) ∈ A}$.
+  Soit $G = (S, A)$ un graphe orienté simple. On construit le graphe non orienté $G' = (S', A')$ défini par :
+  - $S' = union.big_(u ∈ S) {u_"in", u_"mid", u_"out"}$ (chaque sommet $u$ est remplacé par un triplet),
+  - $A' = union.big_(u ∈ S) {{u_"in", u_"mid"}, {u_"mid", u_"out"}} ∪ {{u_"out", v_"in"} mid(|) (u, v) ∈ A}$.
+]
 
-#figure(
-  cetz.canvas(length: 0.78cm, {
-    import cetz.draw: bezier, content, rect
-    let r = 0.31
+#article-only[
+  #figure(
+    dessin-non-oriente(montrer-cycle: true),
+    caption: [Transformation d'un graphe orienté $G$ en un graphe non orienté $G'$ préservant l'existence d'un cycle hamiltonien.],
+  ) <fig-non-oriente>
+]
 
-    // Graphe orienté G à gauche
-    let u = (0, 1.45)
-    let v = (1.85, 0)
-    let w = (0, -1.45)
-    arc(u, v, r1: r, r2: r, stroke: 1.4pt + c-bleu, marque: c-bleu)
-    arc(v, w, r1: r, r2: r, stroke: 1.4pt + c-bleu, marque: c-bleu)
-    arc(w, u, r1: r, r2: r, stroke: 1.4pt + c-bleu, marque: c-bleu)
-    arc(u, w, r1: r, r2: r, courbe: -0.45, stroke: 0.7pt + c-gris, marque: c-gris)
-    sommet(u, $u$, r: r, taille: 8pt)
-    sommet(v, $v$, r: r, taille: 8pt)
-    sommet(w, $w$, r: r, taille: 8pt)
-    content((0.92, -2.35), text(size: 8.5pt)[Graphe orienté $G$])
+#slides-only[
+  #slide()
+  #only(1, dessin-non-oriente(montrer-cycle: false, facteur: 1.65))
+  #only(2, dessin-non-oriente(montrer-cycle: true, facteur: 1.65))
+]
 
-    // Flèche de transformation
-    arc((2.7, 0), (3.8, 0), r1: 0, r2: 0, stroke: 1pt + black, marque: black)
-
-    // Graphe non orienté G' à droite
-    let r2 = 0.37
-    let dx = 1.18
-    let triplet(x, y, nom) = {
-      let p-in = (x - dx, y)
-      let p-mid = (x, y)
-      let p-out = (x + dx, y)
-      rect((x - dx - 0.50, y - 0.50), (x + dx + 0.50, y + 0.50), radius: 0.16, stroke: (paint: luma(70%), thickness: 0.6pt, dash: "dashed"), fill: luma(98%))
-      arc(p-in, p-mid, r1: r2, r2: r2, stroke: 1.4pt + c-bleu, fleche: false)
-      arc(p-mid, p-out, r1: r2, r2: r2, stroke: 1.4pt + c-bleu, fleche: false)
-      sommet(p-in, $#nom _"in"$, r: r2, taille: 6.5pt)
-      sommet(p-mid, $#nom _"mid"$, r: r2, taille: 6.2pt, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
-      sommet(p-out, $#nom _"out"$, r: r2, taille: 6.2pt)
-    }
-
-    let cx1 = 6.55
-    let cx2 = 10.95
-    let u-in = (cx1 - dx, 1.50)
-    let u-out = (cx1 + dx, 1.50)
-    let v-in = (cx2 - dx, 0)
-    let v-out = (cx2 + dx, 0)
-    let w-in = (cx1 - dx, -1.50)
-    let w-out = (cx1 + dx, -1.50)
-
-    // Arêtes inter-triplets (courbées nettement à l'extérieur des boîtes)
-    arc(u-out, v-in, r1: r2, r2: r2, stroke: 1.4pt + c-bleu, fleche: false)
-    bezier((v-out.at(0), v-out.at(1) - r2), (w-in.at(0), w-in.at(1) - r2), (12.1, -2.85), (5.37, -2.85), stroke: 1.4pt + c-bleu)
-    bezier((w-out.at(0), w-out.at(1) + r2), (u-in.at(0), u-in.at(1) - r2), (7.6, -0.3), (5.5, 0.3), stroke: 1.4pt + c-bleu)
-    arc(u-out, w-in, r1: r2, r2: r2, stroke: 0.7pt + c-gris, fleche: false)
-
-    triplet(cx1, 1.50, $u$)
-    triplet(cx2, 0, $v$)
-    triplet(cx1, -1.50, $w$)
-
-    content((8.75, -3.15), text(size: 8.5pt)[Graphe non orienté $G'$ (les sommets `mid` sont de degré $2$)])
-  }),
-  caption: [Transformation d'un graphe orienté $G$ en un graphe non orienté $G'$ préservant l'existence d'un cycle hamiltonien.],
-) <fig-non-oriente>
-
+#slide()
 #theoreme[NP-complétude de CH][
   Le problème @pb-ch est NP-complet.
 ] <thm-ch>
+#slides-only[
+  - $G'$ possède $3 |S|$ sommets et $2 |S| + |A|$ arêtes : construction linéaire $cal(O)(|S| + |A|)$.
+  - Les sommets `mid` (degré $2$) imposent de traverser chaque triplet d'un bloc, et les liaisons `out`–`in` propagent un même sens à tout le cycle.
+]
 #solution(cours: true)[
   On sait déjà que $#[@pb-ch] ∈ "NP"$. Le graphe $G'$ compte $3 |S|$ sommets et $2 |S| + |A|$ arêtes, et se construit en temps linéaire $cal(O)(|S| + |A|)$. Si $|S| ≤ 1$, ni $G$ ni $G'$ n'admet de cycle hamiltonien. Pour $|S| ≥ 2$, montrons que $G$ admet un cycle hamiltonien orienté si et seulement si $G'$ admet un cycle hamiltonien non orienté :
 
@@ -496,23 +586,27 @@ Soit $G = (S, A)$ un graphe orienté simple. On construit le graphe non orienté
 
 La NP-complétude de @pb-ch entraîne rapidement celle du _problème du voyageur de commerce_ (PVC, ou _TSP_) et celle du _chemin hamiltonien_ non orienté.
 
-#grid(
-  columns: (1fr, 1fr),
-  column-gutter: 1em,
-  [
-    #probleme(pause: false)[PVC][
-      - Instance : un graphe complet non orienté $K = (S, A)$ muni de poids $w : A ⟶ NN$, et un seuil $k ∈ NN$.
-      - Question : $K$ admet-il un cycle hamiltonien de poids total au plus $k$ ?
-    ] <pb-pvc>
-  ],
-  [
-    #probleme(pause: false)[CHEMIN-HAM][
-      - Instance : un graphe non orienté $G = (S, A)$.
-      - Question : $G$ admet-il un chemin élémentaire passant une et une seule fois par chaque sommet de $S$ ?
-    ] <pb-chemin-ham>
-  ],
-)
+#taille-presentation(17pt)[
+  #colonnes-cours(
+    empiler-presentation: false,
+    column-gutter: 1em,
+    align: left + top,
+    [
+      #probleme(pause: false)[PVC][
+        - Instance : un graphe complet non orienté $K = (S, A)$ muni de poids $w : A ⟶ NN$, et un seuil $k ∈ NN$.
+        - Question : $K$ admet-il un cycle hamiltonien de poids total au plus $k$ ?
+      ] <pb-pvc>
+    ],
+    [
+      #probleme(pause: false)[CHEMIN-HAM][
+        - Instance : un graphe non orienté $G = (S, A)$.
+        - Question : $G$ admet-il un chemin élémentaire passant une et une seule fois par chaque sommet de $S$ ?
+      ] <pb-chemin-ham>
+    ],
+  )
+]
 
+#pause
 #corollaire[
   Les problèmes @pb-pvc et @pb-chemin-ham sont NP-complets.
 ]
@@ -527,7 +621,7 @@ La NP-complétude de @pb-ch entraîne rapidement celle du _problème du voyageur
   #align(center, grid(
     columns: (1fr, 1fr),
     column-gutter: 0.8cm,
-    cetz.canvas(length: 0.74cm, {
+    schema(0.74cm, {
       import cetz.draw: content
       let r = 0.28
       let pts(dx) = ((dx, 0.95), (dx + 1.8, 0.95), (dx + 1.8, -0.65), (dx, -0.65))
@@ -537,8 +631,8 @@ La NP-complétude de @pb-ch entraîne rapidement celle du _problème du voyageur
       for (i, j) in ((0, 1), (1, 2), (2, 3), (3, 0), (0, 2)) {
         arc(g.at(i), g.at(j), r1: r, r2: r, stroke: if (i, j) == (0, 2) { 0.7pt + c-gris } else { 1.25pt + c-bleu }, fleche: false)
       }
-      for (i, n) in ($a$, $b$, $c$, $d$).enumerate() { sommet(g.at(i), n, r: r, taille: 7.5pt) }
-      content((0.9, -1.25), text(size: 8pt)[$G$])
+      for (i, n) in ($a$, $b$, $c$, $d$).enumerate() { sommet(g.at(i), n, r: r, taille: 0.75em) }
+      content((0.9, -1.25), text(size: 0.80em)[$G$])
 
       arc((2.45, 0.15), (3.85, 0.15), r1: 0, r2: 0, stroke: 0.9pt + black, marque: black)
 
@@ -546,16 +640,16 @@ La NP-complétude de @pb-ch entraîne rapidement celle du _problème du voyageur
         arc(k.at(i), k.at(j), r1: r, r2: r, stroke: if (i, j) == (0, 2) { 0.7pt + c-gris } else { 1.25pt + c-bleu }, fleche: false)
       }
       arc(k.at(1), k.at(3), r1: r, r2: r, stroke: (paint: c-rouge, thickness: 0.8pt, dash: "dashed"), fleche: false)
-      content((5.4, 1.22), text(size: 7pt, fill: c-bleu)[$1$])
-      content((6.56, 0.15), text(size: 7pt, fill: c-bleu)[$1$])
-      content((5.4, -0.92), text(size: 7pt, fill: c-bleu)[$1$])
-      content((4.24, 0.15), text(size: 7pt, fill: c-bleu)[$1$])
-      content((4.90, 0.58), box(fill: white, inset: 1pt, text(size: 7pt, fill: c-gris)[$1$]))
-      content((5.90, 0.58), box(fill: white, inset: 1pt, text(size: 7pt, fill: c-rouge)[$2$]))
-      for (i, n) in ($a$, $b$, $c$, $d$).enumerate() { sommet(k.at(i), n, r: r, taille: 7.5pt) }
-      content((5.4, -1.25), text(size: 8pt)[$K$ ($k = 4$, #pb("PVC"))])
+      content((5.4, 1.22), text(size: 0.70em, fill: c-bleu)[$1$])
+      content((6.56, 0.15), text(size: 0.70em, fill: c-bleu)[$1$])
+      content((5.4, -0.92), text(size: 0.70em, fill: c-bleu)[$1$])
+      content((4.24, 0.15), text(size: 0.70em, fill: c-bleu)[$1$])
+      content((4.90, 0.58), box(fill: white, inset: 1pt, text(size: 0.70em, fill: c-gris)[$1$]))
+      content((5.90, 0.58), box(fill: white, inset: 1pt, text(size: 0.70em, fill: c-rouge)[$2$]))
+      for (i, n) in ($a$, $b$, $c$, $d$).enumerate() { sommet(k.at(i), n, r: r, taille: 0.75em) }
+      content((5.4, -1.25), text(size: 0.80em)[$K$ ($k = 4$, #pb("PVC"))])
     }),
-    cetz.canvas(length: 0.74cm, {
+    schema(0.74cm, {
       import cetz.draw: content
       let r = 0.28
       let u = (0, 0.90)
@@ -573,13 +667,13 @@ La NP-complétude de @pb-ch entraîne rapidement celle du _problème du voyageur
       arc(s, c, r1: r, r2: r, stroke: 0.7pt + c-gris, fleche: false)
       arc(sp, b, r1: r, r2: r, stroke: 0.7pt + c-gris, fleche: false)
 
-      sommet(u, $u$, r: r, taille: 7.5pt, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
-      sommet(s, $s$, r: r, taille: 7.5pt)
-      sommet(b, $b$, r: r, taille: 7.5pt)
-      sommet(c, $c$, r: r, taille: 7.5pt)
-      sommet(sp, $s'$, r: r, taille: 7.5pt, fill: c-clause, stroke: 0.8pt + c-vert, texte: c-vert)
-      sommet(v, $v$, r: r, taille: 7.5pt, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
-      content((1.5, -1.25), text(size: 8pt)[$G'$ pour un triangle $(s, b, c)$ (#pb("CHEMIN-HAM"))])
+      sommet(u, $u$, r: r, taille: 0.75em, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
+      sommet(s, $s$, r: r, taille: 0.75em)
+      sommet(b, $b$, r: r, taille: 0.75em)
+      sommet(c, $c$, r: r, taille: 0.75em)
+      sommet(sp, $s'$, r: r, taille: 0.75em, fill: c-clause, stroke: 0.8pt + c-vert, texte: c-vert)
+      sommet(v, $v$, r: r, taille: 0.75em, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
+      content((1.5, -1.25), text(size: 0.80em)[$G'$ pour un triangle $(s, b, c)$ (#pb("CHEMIN-HAM"))])
     }),
   ))
 ]
