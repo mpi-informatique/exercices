@@ -42,6 +42,7 @@ Appliquer ce skill en complément de [AGENTS.md](../../../AGENTS.md) et du skill
 ## Métadonnées, concours et barème
 
 - En mathématiques, renseigner `matiere: "mathématiques"`. Les vocabulaires autorisés sont dans `lib/meta.typ`.
+- **Durée** : indiquer la durée uniquement dans `meta` (`duree`), jamais dans le corps de l'énoncé.
 - **Sujets de concours** : conserver questions, définitions et figures ensemble. Comparer le corrigé à l'original, corriger les erreurs importantes et les signaler brièvement dans `corrections`. Placer les remarques du jury dans `jury` au niveau le plus précis. Réserver `notation` aux consignes pour le correcteur (critères, pourcentages, pénalités, tolérances) sans répéter le corrigé.
 - **Ordre des champs** (devoirs et concours) : énoncé, `jury`, `solution`, `bareme`, `notation`.
 - **Barème indicatif** : évidence `0.25`, facile `0.5`, moyen `1`, assez difficile `2`, difficile `3`, très difficile `4` (affiner en `.5`). Répartir librement les pourcentages dans `notation` (`100 / 3` pour un tiers).
