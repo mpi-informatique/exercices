@@ -7,7 +7,7 @@ import { assetUrl } from '../lib/urls';
 
 GlobalWorkerOptions.workerSrc = assetUrl('pdfjs/pdf.worker.min.mjs');
 
-function PdfPage({ document, number, width, dark }: { document: PDFDocumentProxy; number: number; width: number; dark: boolean }) {
+function PdfPage({ document, number, width, dark, pinch }: { document: PDFDocumentProxy; number: number; width: number; dark: boolean; pinch: number }) {
   const container = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const text = useRef<HTMLDivElement>(null);
@@ -26,7 +26,14 @@ function PdfPage({ document, number, width, dark }: { document: PDFDocumentProxy
 
   useEffect(() => {
     if (!page || !visible || !width) return;
-    const { viewport, task: render } = renderPdfPage(page, canvas.current!, width, dark);
+    const { task: render } = renderPdfPage(page, canvas.current!, width, dark, pinch);
+    render.promise.catch(error => { if (error?.name !== 'RenderingCancelledException' && error?.name !== 'AbortException') setError(String(error)); });
+    return () => { render.cancel(); };
+  }, [page, visible, width, dark, pinch]);
+
+  useEffect(() => {
+    if (!page || !visible || !width) return;
+    const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
     text.current!.replaceChildren();
     const layer = new TextLayer({ textContentSource: page.streamTextContent(), container: text.current!, viewport });
     let cancelled = false;
@@ -39,9 +46,9 @@ function PdfPage({ document, number, width, dark }: { document: PDFDocumentProxy
         return { url: annotation.url, left: Math.min(x1, x2), top: Math.min(y1, y2), width: Math.abs(x2 - x1), height: Math.abs(y2 - y1) };
       }));
     });
-    Promise.all([render.promise, layer.render(), annotations]).catch(error => { if (error?.name !== 'RenderingCancelledException' && error?.name !== 'AbortException') setError(String(error)); });
-    return () => { cancelled = true; render.cancel(); layer.cancel(); };
-  }, [page, visible, width, dark]);
+    Promise.all([layer.render(), annotations]).catch(error => { if (error?.name !== 'RenderingCancelledException' && error?.name !== 'AbortException') setError(String(error)); });
+    return () => { cancelled = true; layer.cancel(); };
+  }, [page, visible, width]);
 
   const viewport = page?.getViewport({ scale: 1 });
   return <div ref={container} className="pdf-page" id={`pdf-page-${number}`} role="region" aria-label={`Page ${number}`} style={{ width, height: viewport ? width * viewport.height / viewport.width : width * Math.SQRT2, '--scale-factor': viewport ? width / viewport.width : 1 } as React.CSSProperties}>
@@ -67,6 +74,7 @@ export default function PdfViewer({ pdf, pending, dark, toolbar, actions, onRead
   const [error, setError] = useState('');
   const [width, setWidth] = useState(600);
   const [zoom, setZoom] = useState(1);
+  const [pinch, setPinch] = useState(1);
   const [current, setCurrent] = useState(1);
   const [fullscreen, setFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState('');
@@ -92,6 +100,17 @@ export default function PdfViewer({ pdf, pending, dark, toolbar, actions, onRead
     observer.observe(scroll.current!);
     onReady();
     return () => observer.disconnect();
+  }, []);
+  useEffect(() => {
+    const vv = window.visualViewport;
+    if (!vv) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const sync = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => setPinch(Math.max(1, Math.round(vv.scale * 4) / 4)), 150);
+    };
+    vv.addEventListener('resize', sync);
+    return () => { clearTimeout(timer); vv.removeEventListener('resize', sync); };
   }, []);
   useEffect(() => {
     const changed = () => setFullscreen(globalThis.document.fullscreenElement === viewer.current);
@@ -159,11 +178,12 @@ export default function PdfViewer({ pdf, pending, dark, toolbar, actions, onRead
     {fullscreenError && <p className="viewer-error" role="alert">{fullscreenError}</p>}
     <div ref={scroll} className="pdf-scroll" id="pdf-preview" role="tabpanel" tabIndex={0} aria-label="Aperçu PDF" aria-busy={pending} onScroll={updateCurrentPage} onTouchStart={event => {
       const touch = event.touches[0];
-      swipe.current = fullscreen && event.touches.length === 1 && touch ? { id: touch.identifier, x: touch.clientX, y: touch.clientY } : undefined;
+      const zoomed = (window.visualViewport?.scale ?? 1) > 1.05 || zoom > 1;
+      swipe.current = fullscreen && !zoomed && event.touches.length === 1 && touch ? { id: touch.identifier, x: touch.clientX, y: touch.clientY } : undefined;
     }} onTouchCancel={() => { swipe.current = undefined; }} onTouchEnd={event => {
       const start = swipe.current;
       swipe.current = undefined;
-      if (!fullscreen || !start || event.touches.length) return;
+      if (!fullscreen || !start || event.touches.length || (window.visualViewport?.scale ?? 1) > 1.05 || zoom > 1) return;
       const touch = Array.from(event.changedTouches).find(touch => touch.identifier === start.id);
       if (!touch) return;
       const dx = touch.clientX - start.x;
@@ -181,7 +201,7 @@ export default function PdfViewer({ pdf, pending, dark, toolbar, actions, onRead
         goTo(event.key === 'Home' ? 1 : event.key === 'End' ? document?.numPages ?? 1 : current + (event.key === 'PageUp' || event.shiftKey ? -1 : 1));
       }
     }}>
-      {document && pages.map(number => <PdfPage key={`${document.loadingTask.docId}-${number}`} document={document} dark={dark} number={number} width={pageWidth} />)}
+      {document && pages.map(number => <PdfPage key={`${document.loadingTask.docId}-${number}`} document={document} dark={dark} number={number} width={pageWidth} pinch={pinch} />)}
       {!document && !error && <div className="preview-placeholder" aria-busy={pending || !!pdf}>{(pending || pdf) ? <span className="loading loading-spinner loading-sm" aria-label="Chargement" /> : <span>Aucun aperçu</span>}</div>}
       {error && <p className="viewer-error" role="alert">Impossible d’afficher le PDF : {error}</p>}
     </div>

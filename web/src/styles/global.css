@@ -214,7 +214,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="separator"]
 .pdf-viewer { display: flex; flex-direction: column; flex: 1; min-height: 0; background: var(--viewer-bg); }
 .pdf-viewer:fullscreen { width: 100%; height: 100%; color: var(--ink); }
 .pdf-fullscreen .pdf-controls { display: none; }
-.pdf-fullscreen .pdf-scroll { display: flex; align-items: center; justify-content: center; padding: 0; touch-action: pinch-zoom; }
+.pdf-fullscreen .pdf-scroll { display: flex; align-items: center; justify-content: center; padding: 0; }
 .pdf-fullscreen .pdf-scroll:focus-visible { outline: none; }
 .pdf-fullscreen .pdf-page { margin: 0; }
 .pdf-controls { justify-content: start; color: var(--muted); overflow-x: auto; }
@@ -222,7 +222,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="separator"]
 .page-controls, .zoom-controls { display: flex; align-items: center; gap: 1px; }
 .page-controls > span { font-size: 10px; font-variant-numeric: tabular-nums; min-width: 32px; text-align: center; }
 .zoom-reset { font-size: 10px; font-variant-numeric: tabular-nums; width: 42px; padding: 0; }
-.pdf-scroll { flex: 1; overflow: auto; min-height: 0; padding: 12px; overscroll-behavior: contain; position: relative; }
+.pdf-scroll { flex: 1; overflow: auto; min-height: 0; padding: 12px; position: relative; }
 .pdf-scroll:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .pdf-page { position: relative; background: var(--surface); box-shadow: 0 1px 5px #172a3c18; margin: 0 auto 12px; flex-shrink: 0; scroll-margin-top: 12px; }
 .pdf-page canvas { display: block; }

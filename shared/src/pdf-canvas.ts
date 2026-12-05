@@ -10,13 +10,20 @@ type Page<V extends Viewport, Task> = {
   render(options: { canvas: HTMLCanvasElement; viewport: V; transform: number[]; pageColors?: { background: string; foreground: string } }): Task;
 };
 
-export function renderPdfPage<V extends Viewport, Task>(page: Page<V, Task>, canvas: HTMLCanvasElement, width: number, dark = false) {
+const MAX_DIM = 4096;
+const MAX_PIXELS = 16_777_216;
+
+export function renderPdfPage<V extends Viewport, Task>(page: Page<V, Task>, canvas: HTMLCanvasElement, width: number, dark = false, zoom = 1) {
   const viewport = page.getViewport({ scale: width / page.getViewport({ scale: 1 }).width });
-  const ratio = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.ceil(viewport.width * ratio);
-  canvas.height = Math.ceil(viewport.height * ratio);
+  const dpr = window.devicePixelRatio || 1;
+  const cap = Math.min(MAX_DIM / viewport.width, MAX_DIM / viewport.height, Math.sqrt(MAX_PIXELS / (viewport.width * viewport.height)));
+  const ratio = Math.max(1, Math.min(dpr * Math.max(1, zoom), cap));
+  const w = Math.round(viewport.width * ratio);
+  const h = Math.round(viewport.height * ratio);
+  canvas.width = w;
+  canvas.height = h;
   canvas.style.width = viewport.width + 'px';
   canvas.style.height = viewport.height + 'px';
-  const task = page.render({ canvas, viewport, transform: [ratio, 0, 0, ratio, 0, 0], pageColors: dark ? { background: '#172129', foreground: '#e2e9ec' } : undefined });
+  const task = page.render({ canvas, viewport, transform: [w / viewport.width, 0, 0, h / viewport.height, 0, 0], pageColors: dark ? { background: '#172129', foreground: '#e2e9ec' } : undefined });
   return { viewport, task };
 }
