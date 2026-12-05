@@ -12,7 +12,7 @@
 )[
   Soit $A = (a_(i, j)) in M_(n)(RR)$, où $n >= 1$, telle que $forall i in \{1, dots, n\}, #sep abs(a_(i, i)) > sum_(j = 1, j != i)^n abs(a_(i, j))$.
 
-  #question[Montrer que $A$ est inversible.][Supposer $A X = 0$ et choisir $i$ tel que $abs(x_(i)) = max_(1 <= j <= n) abs(x_(j))$.
+  #question[Montrer que $A$ est inversible.][On suppose $A X = 0$ et on choisit $i$ tel que $abs(x_(i)) = max_(1 <= j <= n) abs(x_(j))$.
           Si $X != 0$, alors $abs(x_(i)) > 0$, tandis que la ligne $i$ de $A X = 0$ donne $abs(a_(i, i)) abs(x_(i)) <= sum_(j != i) abs(a_(i, j)) abs(x_(j)) <= abs(x_(i)) sum_(j != i) abs(a_(i, j))$.
           Après division par $abs(x_(i))$, cela contredit l'hypothèse. Le noyau de $A$ est nul : $A$ est donc inversible.]
 

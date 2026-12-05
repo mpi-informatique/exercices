@@ -18,7 +18,7 @@
             S_(1), S_(2), dots.h, S_(2);
             dots.v, dots.v, dots.down, dots.v;
             S_(1), S_(2), dots.h, S_(n)
-          ) $.][Effectuer $L_(i) arrow.l L_(i) - L_(i - 1)$ dans l'ordre $i = n, n - 1, dots, 2$.
+          ) $][On effectue $L_(i) arrow.l L_(i) - L_(i - 1)$ dans l'ordre $i = n, n - 1, dots, 2$.
           Les $i - 1$ premiers coefficients de la ligne $i$ deviennent nuls, et les suivants valent $S_(i) - S_(i - 1) = i$.
           On obtient
           $ D_(n) = mat(
@@ -27,5 +27,5 @@
             0, 2, dots.h, 2;
             dots.v, dots.down, dots.down, dots.v;
             0, dots.h, 0, n
-          ) = product_(i = 1)^n i = n! $.]
+          ) = product_(i = 1)^n i = n! $]
 ]

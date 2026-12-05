@@ -22,7 +22,7 @@
     )
   $
 
-  #question[Calculer $D_(n)$.][Pour $n >= 2$, effectuer $L_(i) arrow.l L_(i) - L_(i - 1)$ dans l'ordre $i = n, n - 1, dots, 2$.
+  #question[Calculer $D_(n)$.][Pour $n >= 2$, on effectue $L_(i) arrow.l L_(i) - L_(i - 1)$ dans l'ordre $i = n, n - 1, dots, 2$.
           La formule de Pascal donne $binom(i, j) - binom(i - 1, j) = binom(i - 1, j - 1)$.
           On obtient donc
           $

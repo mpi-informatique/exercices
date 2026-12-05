@@ -25,7 +25,7 @@
             dots.v, dots.down, dots.down, dots.down, 0;
             dots.v, dots.v, dots.down, 1, n;
             0, dots.h, dots.h, 0, 1
-          ) $.
+          ) $
           Elle est triangulaire supérieure, de diagonale constante égale à $1$, donc $det D = 1$.
           Pour $n = 0$, sa matrice est $(1)$ et le résultat reste vrai.]
 ]

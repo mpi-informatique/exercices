@@ -18,9 +18,9 @@
       dots.v, dots.down, dots.down, 1;
       1, dots.h, 1, 0
     ) brace.r
-  ) n $.
+  ) n $
 
-  #question[Calculer $D_(n)$ en établissant une relation de récurrence.][Pour $n >= 3$, effectuer $C_(1) arrow.l C_(1) - C_(n)$, puis $L_(1) arrow.l L_(1) - L_(n)$.
+  #question[Calculer $D_(n)$ en établissant une relation de récurrence.][Pour $n >= 3$, on effectue $C_(1) arrow.l C_(1) - C_(n)$, puis $L_(1) arrow.l L_(1) - L_(n)$.
           On obtient
           $ D_(n) = mat(
             delim: "|",
@@ -29,9 +29,9 @@
             dots.v, 1, dots.down, dots.down, dots.v;
             0, dots.v, dots.down, 0, 1;
             1, 1, dots.h, 1, 0
-          ) $.
+          ) $
           Dans le développement suivant la première ligne, le terme en $-2$ vaut $-2 D_(n - 1)$.
-          Dans le terme en $1$, développer le mineur suivant sa première colonne : le seul coefficient non nul vaut $1$, en dernière position.
+          Dans le terme en $1$, on développe le mineur suivant sa première colonne : le seul coefficient non nul vaut $1$, en dernière position.
           Le produit des signes vaut $(-1)^(1 + n) (-1)^n = -1$, et le bloc restant définit $D_(n - 2)$.
           Par conséquent, $D_(n) = -2 D_(n - 1) - D_(n - 2)$.
           L'équation caractéristique est $(r + 1)^2 = 0$, donc $D_(n) = (alpha + beta n) (-1)^n$.
