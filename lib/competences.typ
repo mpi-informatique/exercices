@@ -46,13 +46,48 @@
   (id: id, titre: titre, corps: corps, exercices: exercices)
 }
 
+/// Met en forme un extrait du programme officiel (Notions / Commentaires et mise en œuvre).
+///
+/// - reference (str, content, none): Référence de section du programme (ex. `"§ 6.1–6.2"`).
+/// - lignes (array): Couples `(notions, commentaires)` issus du programme officiel.
+/// - mise-en-oeuvre (content, none): Paragraphe « Mise en œuvre » éventuel.
+/// -> content
+#let extrait-programme(reference: none, lignes: (), mise-en-oeuvre: none) = {
+  assert(type(lignes) == array and lignes.len() > 0, message: "extrait-programme attend au moins une ligne")
+  let cellules = ()
+  for ligne in lignes {
+    assert(type(ligne) == array and ligne.len() == 2, message: "Chaque ligne doit être un couple (notions, commentaires)")
+    cellules.push(ligne.at(0))
+    cellules.push(ligne.at(1))
+  }
+  block(width: 100%, above: 0.3em, below: 0.9em, {
+    set text(size: 0.85em)
+    set par(justify: false)
+    table(
+      columns: (38%, 62%),
+      inset: (x: 5pt, y: 3.5pt),
+      stroke: 0.5pt + luma(200),
+      fill: (_, y) => if y == 0 { luma(245) } else { none },
+      table.header(
+        [*Programme officiel*#if reference != none [ (#reference)]],
+        [*Commentaires*],
+      ),
+      ..cellules,
+      ..if mise-en-oeuvre != none {
+        (table.cell(colspan: 2, fill: luma(250))[*Mise en œuvre :* #mise-en-oeuvre],)
+      } else { () },
+    )
+  })
+}
+
 /// Regroupe les compétences d'un cours.
 ///
 /// - titre (str, none): Titre du cours (réutilisable dans `cours-et-presentation` et `feuille-competences`).
 /// - cours (str, none): Identifiant du cours sur le site (ex. `"cours-decidabilite"`).
+/// - programme (content, none): Extrait du programme officiel (créé avec `extrait-programme`).
 /// - ..items (arguments): Compétences créées avec `competence`.
 /// -> dictionary
-#let competences-cours(titre: none, cours: none, ..items) = {
+#let competences-cours(titre: none, cours: none, programme: none, ..items) = {
   assert(items.named().len() == 0, message: "Arguments nommés inconnus dans competences-cours")
   let liste = items.pos()
   assert(liste.len() > 0, message: "competences-cours attend au moins une compétence")
@@ -65,7 +100,7 @@
     assert(item.id not in vus, message: "Compétence dupliquée : " + item.id)
     vus.push(item.id)
   }
-  (titre: titre, cours: cours, liste: liste)
+  (titre: titre, cours: cours, programme: programme, liste: liste)
 }
 
 /// Extrait les identifiants des compétences d'une fiche (`()` si `none`).
@@ -80,12 +115,14 @@
 ///
 /// - fiche (dictionary): Données produites par `competences-cours`.
 /// - afficher-titre (bool): Afficher un titre de section pour le cours.
+/// - afficher-programme (bool): Afficher l'extrait du programme officiel s'il est renseigné.
 /// - selection (array, none): Identifiants à conserver (`none` pour tout afficher).
 /// - exercices-index (dictionary, auto): Index `{id: ((id, titre), ...)}` ; `auto` lit l'index de la banque.
 /// -> content
 #let afficher-competences(
   fiche,
   afficher-titre: false,
+  afficher-programme: true,
   selection: none,
   exercices-index: auto,
 ) = {
@@ -99,6 +136,9 @@
         [#h(0.4em)#text(size: 0.8em, weight: "regular")[(#lien(fiche.cours)[cours#symbole-lien])]]
       }
     ]
+  }
+  if afficher-programme and fiche.at("programme", default: none) != none {
+    fiche.programme
   }
   for item in items {
     let exos = if item.exercices == auto { index.at(item.id, default: ()) } else { item.exercices }

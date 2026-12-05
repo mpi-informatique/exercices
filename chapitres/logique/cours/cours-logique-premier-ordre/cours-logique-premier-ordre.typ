@@ -1,7 +1,7 @@
 #import "/load.typ": (
   article-only, colonnes-cours, competence, competences-cours, cours-et-presentation, est-presentation,
-  formules-reparties, hp, liste-cours, paragraphe, pause, slide, slides-only, solution, tableau, taille-presentation,
-  theoremes,
+  extrait-programme, formules-reparties, hp, liste-cours, paragraphe, pause, slide, slides-only, solution, tableau,
+  taille-presentation, theoremes,
 )
 #import "@preview/curryst:0.6.0": prooftree, rule
 #import "/load.typ": logique
@@ -11,6 +11,13 @@
 #let competences = competences-cours(
   titre: "Logique du premier ordre",
   cours: "cours-logique-premier-ordre",
+  programme: extrait-programme(
+    reference: "§ 6.1 et § 6.3",
+    lignes: (
+      ([Quantificateurs universel et existentiel. Variables liées, variables libres, portée. Substitution d'une variable.], [On ne soulève aucune difficulté technique sur la substitution. L'unification est hors programme.]),
+      ([Règles d'introduction et d'élimination pour les quantificateurs universels et existentiels.], [On motive ces règles par une approche sémantique intuitive.]),
+    ),
+  ),
   competence("syntaxe-premier-ordre", [Identifier variables libres/liées et effectuer une substitution sans capture])[
     Distinguer termes et formules dans une signature $Σ$. Pour $φ[x := t]$, remplacer uniquement les occurrences libres de $x$ après renommage des variables liées capturées (ex. $(∃ y (x = y))[x := y ⋆ y] = ∃ z (y ⋆ y = z)$).
   ],

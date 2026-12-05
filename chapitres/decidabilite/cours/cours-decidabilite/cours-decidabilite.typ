@@ -1,12 +1,20 @@
 #import "/load.typ": (
-  colonnes-cours, competence, competences-cours, cours-et-presentation, double-implication, est-presentation, hp,
-  liste-cours, pb, slide, slides-only, solution, tableau, taille-presentation, theoremes,
+  colonnes-cours, competence, competences-cours, cours-et-presentation, double-implication, est-presentation,
+  extrait-programme, hp, liste-cours, pb, slide, slides-only, solution, tableau, taille-presentation, theoremes,
 )
 #import theoremes: definition, exercice, methode, probleme, theoreme
 
 #let competences = competences-cours(
   titre: "Décidabilité",
   cours: "cours-decidabilite",
+  programme: extrait-programme(
+    reference: "§ 9",
+    lignes: (
+      ([Problème de décision.], [La notion de machine de Turing est hors programme. On s'en tient à une présentation intuitive du modèle de calcul (code exécuté avec une machine à mémoire infinie).]),
+      ([Notion de machine universelle. Problème de l'arrêt.], []),
+    ),
+    mise-en-oeuvre: [Le modèle de calcul est une machine à mémoire infinie qui exécute un programme rédigé en OCaml ou en C. La maîtrise ou la technicité dans des formalismes avancés n'est pas un objectif du programme.],
+  ),
   competence("probleme-decision-decidabilite", [Formaliser un problème de décision et montrer qu'il est décidable])[
   ],
   competence("arret", [Savoir que le problème de l'arrêt est indécidable et pouvoir le démontrer])[

@@ -1,7 +1,7 @@
 #import "/load.typ": (
   article-only, colonnes-cours, competence, competences-cours, completer, cours-et-presentation, est-corrige,
-  est-presentation, formules-reparties, hp, lien, liste-cours, marge, pause, slide, slides-only, solution, tableau,
-  taille-presentation, theoremes, uncover,
+  est-presentation, extrait-programme, formules-reparties, hp, lien, liste-cours, marge, pause, slide, slides-only,
+  solution, tableau, taille-presentation, theoremes, uncover,
 )
 #import "@preview/curryst:0.6.0": prooftree, rule
 #import "/load.typ": logique
@@ -11,6 +11,16 @@
 #let competences = competences-cours(
   titre: "Déduction naturelle",
   cours: "cours-deduction-naturelle",
+  programme: extrait-programme(
+    reference: "§ 6.3",
+    lignes: (
+      ([Règle d'inférence, dérivation.], [Notation $⊢$. Séquent $H_1, …, H_n ⊢ C$. On présente des exemples tels que le _modus ponens_ ($p, p → q ⊢ q$) ou le syllogisme _barbara_ ($p → q, q → r ⊢ p → r$).]),
+      ([Définition inductive d'un arbre de preuve.], [On présente des exemples utilisant les règles précédentes.]),
+      ([Règles d'introduction et d'élimination de la déduction naturelle pour les formules propositionnelles.], [On présente les règles pour $∧, ∨, ¬$ et $→$. On écrit de petits exemples d'arbre de preuves (par exemple $⊢ (p → q) → ¬(p ∧ ¬q)$, etc.).]),
+      ([Correction de la déduction naturelle pour les formules propositionnelles.], []),
+    ),
+    mise-en-oeuvre: [Il ne s'agit pas d'implémenter ces règles mais plutôt d'être capable d'écrire de petites preuves dans ce système. On peut également présenter d'autres utilisations de règles d'inférences pour raisonner.],
+  ),
   competence("systeme-formel", [Manipuler un système formel et raisonner par induction sur un arbre de preuve])[
     Comprendre les règles d'inférence, savoir raisonner par induction sur un arbre de preuve.
   ],

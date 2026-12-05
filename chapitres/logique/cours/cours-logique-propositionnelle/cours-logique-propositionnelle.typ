@@ -1,7 +1,7 @@
 #import "/load.typ": (
   code, colonnes-cours, competence, competences-cours, completer, cours-et-presentation, equation-slide, est-corrige,
-  est-presentation, formules-reparties, item-by-item, liste-cours, pb, saut-page-cours, sep, slide, slides-only,
-  solution, substituer, taille-presentation, theoremes,
+  est-presentation, extrait-programme, formules-reparties, item-by-item, liste-cours, pb, saut-page-cours, sep, slide,
+  slides-only, solution, substituer, taille-presentation, theoremes,
 )
 #import theoremes: algorithme, commentaire, corollaire, definition, exercice, probleme, propriete, theoreme
 #import code: code-extrait
@@ -20,6 +20,22 @@
 #let competences = competences-cours(
   titre: "Logique propositionnelle – MP2I",
   cours: "cours-logique-propositionnelle",
+  programme: extrait-programme(
+    reference: "§ 6.1–6.2",
+    lignes: (
+      ([Variables propositionnelles, connecteurs logiques, arité.], [Notations : $¬, ∨, ∧, →, ↔$.]),
+      ([Formules propositionnelles, définition par induction, représentation comme un arbre. Sous-formule.], [Les formules sont des données informatiques. On fait le lien entre les écritures d'une formule comme mot et les parcours d'arbres.]),
+      ([Taille et hauteur d'une formule.], []),
+      ([Valuations, valeurs de vérité d'une formule propositionnelle.], [Notations $V$ pour la valeur vraie, $F$ pour la valeur fausse.]),
+      ([Satisfiabilité, modèle, ensemble de modèles, tautologie, antilogie.], [Une formule est satisfiable si elle admet un modèle, tautologique si toute valuation en est un modèle. On peut être amené à ajouter à la syntaxe une formule tautologique et une formule antilogique ; elles sont en ce cas notées $⊤$ et $⊥$.]),
+      ([Équivalence sur les formules.], [On présente les lois de De Morgan, le tiers exclu et la décomposition de l'implication.]),
+      ([Conséquence logique entre deux formules.], [On étend la notion à celle de conséquence $φ$ d'un ensemble de formules $Γ$ : on note $Γ ⊨ φ$. La compacité est hors programme.]),
+      ([Forme normale conjonctive, forme normale disjonctive.], [Lien entre forme normale disjonctive complète et table de vérité.]),
+      ([Mise sous forme normale.], [On peut représenter les formes normales comme des listes de listes de littéraux. Exemple de formule dont la taille des formes normales est exponentiellement plus grande.]),
+      ([Problème SAT, $n$-SAT, algorithme de Quine.], [On incarne SAT par la modélisation d'un problème (par exemple la coloration des sommets d'un graphe).]),
+    ),
+    mise-en-oeuvre: [On implémente uniquement les formules propositionnelles sous forme d'arbres.],
+  ),
   competence("syntaxe-formule", [Manipuler l'arbre d'une formule et raisonner par induction structurelle])[
     Prouver une propriété sur $cal(F)(V)$ par induction.
   ],
