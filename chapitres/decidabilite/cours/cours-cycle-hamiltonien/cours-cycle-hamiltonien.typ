@@ -99,7 +99,16 @@
   // Chaîne H1 : g1 -> a11 -> c1 -> b11 -> z11 -> a12 -> b12 -> d1
   for k in range(6) {
     let actif = k != 1
-    bi-arc(p1.at(k), p1.at(k + 1), r: r, courbe: 0.18, haut: if actif { fort-b } else { fin }, bas: fin, m-haut: if actif { mb } else { mfin }, m-bas: mfin)
+    bi-arc(
+      p1.at(k),
+      p1.at(k + 1),
+      r: r,
+      courbe: 0.18,
+      haut: if actif { fort-b } else { fin },
+      bas: fin,
+      m-haut: if actif { mb } else { mfin },
+      m-bas: mfin,
+    )
   }
   arc(s1, p1.first(), r1: r, r2: r, courbe: 0.28, stroke: fort-b, marque: mb)
   arc(p1.last(), t1, r1: r, r2: r, courbe: 0.28, stroke: fort-b, marque: mb)
@@ -109,7 +118,16 @@
   // Chaîne H2 : d2 -> b22 -> c2 -> a22 -> z21 -> b21 -> a21 -> g2
   for k in range(6) {
     let actif = k != 4
-    bi-arc(p2.at(k), p2.at(k + 1), r: r, courbe: 0.18, haut: fin, bas: if actif { fort-r } else { fin }, m-haut: mfin, m-bas: if actif { mr } else { mfin })
+    bi-arc(
+      p2.at(k),
+      p2.at(k + 1),
+      r: r,
+      courbe: 0.18,
+      haut: fin,
+      bas: if actif { fort-r } else { fin },
+      m-haut: mfin,
+      m-bas: if actif { mr } else { mfin },
+    )
   }
   arc(s2, p2.last(), r1: r, r2: r, courbe: -0.28, stroke: fort-r, marque: mr)
   arc(p2.first(), t2, r1: r, r2: r, courbe: -0.28, stroke: fort-r, marque: mr)
@@ -119,7 +137,11 @@
   // Liaisons entre gadgets : t1 -> s2 et retour t2 -> s1
   arc(t1, s2, r1: r, r2: r, stroke: fort-n, marque: mn)
   bezier((3.44, -2.95), (-1.15, 0), (-1.15, -2.95), (-1.15, -1.5), stroke: fort-n)
-  bezier((-1.15, 0), (3.44, 2.95), (-1.15, 1.5), (-1.15, 2.95), stroke: fort-n, mark: (end: "stealth", fill: mn, scale: 0.55))
+  bezier((-1.15, 0), (3.44, 2.95), (-1.15, 1.5), (-1.15, 2.95), stroke: fort-n, mark: (
+    end: "stealth",
+    fill: mn,
+    scale: 0.55,
+  ))
 
   // Arcs vers c1 (x1 \/ x2)
   arc(p1.at(1), c1, r1: r, r2: r, stroke: fort-b, marque: mb)
@@ -138,8 +160,24 @@
   let noms2 = ($g_2$, $a_(2,1)$, $b_(2,1)$, $z_(2,1)$, $a_(2,2)$, $b_(2,2)$, $d_2$)
   for k in range(7) {
     if k == 3 {
-      sommet(p1.at(k), noms1.at(k), r: r, taille: 0.70em, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
-      sommet(p2.at(k), noms2.at(k), r: r, taille: 0.70em, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
+      sommet(
+        p1.at(k),
+        noms1.at(k),
+        r: r,
+        taille: 0.70em,
+        fill: c-tampon,
+        stroke: 0.8pt + c-tampon-bord,
+        texte: c-tampon-bord,
+      )
+      sommet(
+        p2.at(k),
+        noms2.at(k),
+        r: r,
+        taille: 0.70em,
+        fill: c-tampon,
+        stroke: 0.8pt + c-tampon-bord,
+        texte: c-tampon-bord,
+      )
     } else {
       sommet(p1.at(k), noms1.at(k), r: r, taille: 0.70em)
       sommet(p2.at(k), noms2.at(k), r: r, taille: 0.70em)
@@ -178,7 +216,16 @@
     arc(c, w, r1: r, r2: 0.1, stroke: (paint: c-bleu, thickness: 1.35pt, dash: "dashed"), marque: c-bleu)
     bi-arc(b, z1, r: r, courbe: 0.2, haut: 0.65pt + c-gris, bas: 0.65pt + c-gris, m-haut: c-gris, m-bas: c-gris)
     arc(c, b, r1: r, r2: r, stroke: (paint: c-gris, thickness: 0.6pt, dash: "dotted"), marque: c-gris)
-    bi-arc(a, b, r: r, courbe: 0.18, haut: (paint: c-gris, thickness: 0.6pt, dash: "dotted"), bas: (paint: c-gris, thickness: 0.6pt, dash: "dotted"), m-haut: c-gris, m-bas: c-gris)
+    bi-arc(
+      a,
+      b,
+      r: r,
+      courbe: 0.18,
+      haut: (paint: c-gris, thickness: 0.6pt, dash: "dotted"),
+      bas: (paint: c-gris, thickness: 0.6pt, dash: "dotted"),
+      m-haut: c-gris,
+      m-bas: c-gris,
+    )
     sommet(z0, $z_(i,j-1)$, r: r, taille: 0.65em, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
     sommet(a, $a_(i,j)$, r: r, taille: 0.75em)
     sommet(b, $b_(i,j)$, r: r, taille: 0.75em, fill: rgb("#fee2e2"), stroke: 1pt + c-rouge, texte: c-rouge)
@@ -197,7 +244,16 @@
     let c = (4.125, 1.45)
     let w = (5.6, 1.65)
     bi-arc(bm, z0, r: r, courbe: 0.2, haut: 0.65pt + c-gris, bas: 0.65pt + c-gris, m-haut: c-gris, m-bas: c-gris)
-    bi-arc(z0, a, r: r, courbe: 0.18, haut: (paint: c-gris, thickness: 0.6pt, dash: "dotted"), bas: (paint: c-gris, thickness: 0.6pt, dash: "dotted"), m-haut: c-gris, m-bas: c-gris)
+    bi-arc(
+      z0,
+      a,
+      r: r,
+      courbe: 0.18,
+      haut: (paint: c-gris, thickness: 0.6pt, dash: "dotted"),
+      bas: (paint: c-gris, thickness: 0.6pt, dash: "dotted"),
+      m-haut: c-gris,
+      m-bas: c-gris,
+    )
     arc(b, a, r1: r, r2: r, stroke: 1.35pt + c-rouge, marque: c-rouge)
     arc(a, c, r1: r, r2: r, stroke: 1.35pt + c-rouge, marque: c-rouge)
     arc(c, w, r1: r, r2: 0.1, stroke: (paint: c-rouge, thickness: 1.35pt, dash: "dashed"), marque: c-rouge)
@@ -243,11 +299,25 @@
     let p-in = (x - dx, y)
     let p-mid = (x, y)
     let p-out = (x + dx, y)
-    rect((x - dx - 0.50, y - 0.50), (x + dx + 0.50, y + 0.50), radius: 0.16, stroke: (paint: luma(70%), thickness: 0.6pt, dash: "dashed"), fill: luma(98%))
+    rect(
+      (x - dx - 0.50, y - 0.50),
+      (x + dx + 0.50, y + 0.50),
+      radius: 0.16,
+      stroke: (paint: luma(70%), thickness: 0.6pt, dash: "dashed"),
+      fill: luma(98%),
+    )
     arc(p-in, p-mid, r1: r2, r2: r2, stroke: fort, fleche: false)
     arc(p-mid, p-out, r1: r2, r2: r2, stroke: fort, fleche: false)
     sommet(p-in, $#nom _"in"$, r: r2, taille: 0.65em)
-    sommet(p-mid, $#nom _"mid"$, r: r2, taille: 0.62em, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
+    sommet(
+      p-mid,
+      $#nom _"mid"$,
+      r: r2,
+      taille: 0.62em,
+      fill: c-tampon,
+      stroke: 0.8pt + c-tampon-bord,
+      texte: c-tampon-bord,
+    )
     sommet(p-out, $#nom _"out"$, r: r2, taille: 0.62em)
   }
 
@@ -275,13 +345,13 @@
 
 #slides-only[== Plan de la démonstration]
 
-Ce complément démontre la NP-complétude du _cycle hamiltonien_ à partir de $3$-#pb("SAT") (vu en cours) en deux réductions :
+On veut montrer que les problèmes @pb-cho et @pb-ch sont NP-complets par réduction depuis 3#text[-]#pb("SAT") :
 $ 3#text[-]#pb("SAT") quad ≤_p quad #[@pb-cho] quad ≤_p quad #[@pb-ch] $
-L'orientation encode naturellement la valeur d'une variable booléenne, puis se supprime par une transformation locale. On en déduit ensuite la NP-complétude du voyageur de commerce et du chemin hamiltonien.
 
 = Problèmes et appartenance à NP
 
-Dans un graphe simple $G = (S, A)$ sans boucle, un _cycle hamiltonien_ est un cycle élémentaire passant une et une seule fois par chaque sommet de $S$ (donc de longueur $|S| ≥ 2$ en graphe orienté, et $|S| ≥ 3$ en graphe non orienté). On considère le problème du _cycle hamiltonien orienté_ (@pb-cho) et sa version non orientée (@pb-ch) :
+Dans un graphe $G = (S, A)$, un _cycle hamiltonien_ est un cycle passant une et une seule fois par chaque sommet de $S$.\
+On considère le problème du _cycle hamiltonien orienté_ (@pb-cho) et sa version non orientée (@pb-ch) :
 
 #taille-presentation(18pt)[
   #colonnes-cours(
@@ -304,7 +374,7 @@ Dans un graphe simple $G = (S, A)$ sans boucle, un _cycle hamiltonien_ est un cy
 ]
 
 #pause
-#proposition[
+#theoreme[
   Les problèmes @pb-cho et @pb-ch appartiennent à NP.
 ]
 #solution(cours: true)[
@@ -313,7 +383,9 @@ Dans un graphe simple $G = (S, A)$ sans boucle, un _cycle hamiltonien_ est un cy
 
 = Réduction de $3$-SAT vers CHO
 
-Soit $φ = C_1 ∧ ⋯ ∧ C_m$ une formule en $3$-FNC portant sur $n$ variables $x_1, …, x_n$. Si $m = 0$, la formule est trivialement satisfiable et l'on renvoie une instance positive fixe (un cycle à $3$ sommets). On suppose donc $m ≥ 1$ et $n ≥ 1$. Quitte à retirer en temps polynomial toute clause contenant à la fois une variable et sa négation (toujours satisfaite), on suppose qu'aucune clause ne contient simultanément $x_i$ et $¬ x_i$. On construit en temps polynomial un graphe orienté $G_φ$ qui admet un cycle hamiltonien si et seulement si $φ$ est satisfiable.
+Soit $φ = C_1 ∧ ⋯ ∧ C_m$ une formule en $3$-FNC portant sur $n$ variables $x_1, …, x_n$. \
+Quitte à les retirer, on suppose qu'aucune clause ne contient simultanément une variable $x_i$ et sa négation $¬ x_i$. \
+On construit en temps polynomial un graphe orienté $G_φ$ qui admet un cycle hamiltonien si et seulement si $φ$ est satisfiable.
 
 == Encoder une valuation : les gadgets de variables
 
@@ -338,7 +410,16 @@ Soit $φ = C_1 ∧ ⋯ ∧ C_m$ une formule en $3$-FNC portant sur $n$ variables
     let r = 0.35
 
     for k in range(pts.len() - 1) {
-      bi-arc(pts.at(k), pts.at(k + 1), r: r, courbe: 0.21, haut: 0.8pt + c-bleu, bas: 0.8pt + c-rouge, m-haut: c-bleu, m-bas: c-rouge)
+      bi-arc(
+        pts.at(k),
+        pts.at(k + 1),
+        r: r,
+        courbe: 0.21,
+        haut: 0.8pt + c-bleu,
+        bas: 0.8pt + c-rouge,
+        m-haut: c-bleu,
+        m-bas: c-rouge,
+      )
     }
     arc(s, pts.first(), r1: r, r2: r, courbe: 0.26, stroke: 0.9pt + c-bleu, marque: c-bleu)
     arc(pts.last(), t, r1: r, r2: r, courbe: 0.26, stroke: 0.9pt + c-bleu, marque: c-bleu)
@@ -385,8 +466,22 @@ On assemble ensuite les $n$ gadgets $H_1, …, H_n$ en boucle par les arcs $(t_i
       arc(d, t, r1: 0.16, r2: r, stroke: 0.8pt + c-bleu, marque: c-bleu)
       arc(s, d, r1: r, r2: 0.16, stroke: 0.8pt + c-rouge, marque: c-rouge)
       arc(g, t, r1: 0.16, r2: r, stroke: 0.8pt + c-rouge, marque: c-rouge)
-      arc((cx - 0.78, 0.09), (cx + 0.78, 0.09), r1: 0, r2: 0, stroke: (paint: c-bleu, thickness: 0.8pt, dash: "dashed"), marque: c-bleu)
-      arc((cx + 0.78, -0.09), (cx - 0.78, -0.09), r1: 0, r2: 0, stroke: (paint: c-rouge, thickness: 0.8pt, dash: "dashed"), marque: c-rouge)
+      arc(
+        (cx - 0.78, 0.09),
+        (cx + 0.78, 0.09),
+        r1: 0,
+        r2: 0,
+        stroke: (paint: c-bleu, thickness: 0.8pt, dash: "dashed"),
+        marque: c-bleu,
+      )
+      arc(
+        (cx + 0.78, -0.09),
+        (cx - 0.78, -0.09),
+        r1: 0,
+        r2: 0,
+        stroke: (paint: c-rouge, thickness: 0.8pt, dash: "dashed"),
+        marque: c-rouge,
+      )
       let ind = if idx == 2 { $n$ } else { idx + 1 }
       sommet(s, $s_#ind$, r: r, taille: 0.75em)
       sommet(t, $t_#ind$, r: r, taille: 0.75em)
@@ -395,13 +490,29 @@ On assemble ensuite les $n$ gadgets $H_1, …, H_n$ en boucle par les arcs $(t_i
       content((cx, 1.28), text(size: 0.85em, noms.at(idx)))
     }
     // Liaisons t_i -> s_{i+1}
-    bezier((0.27, -0.78), (3.13, 0.78), (1.7, -0.78), (1.7, 0.78), stroke: 0.75pt + black, mark: (end: "stealth", fill: black, scale: 0.55))
-    bezier((3.67, -0.78), (5.2, 0), (4.7, -0.78), (4.85, 0), stroke: 0.75pt + black, mark: (end: "stealth", fill: black, scale: 0.55))
+    bezier((0.27, -0.78), (3.13, 0.78), (1.7, -0.78), (1.7, 0.78), stroke: 0.75pt + black, mark: (
+      end: "stealth",
+      fill: black,
+      scale: 0.55,
+    ))
+    bezier((3.67, -0.78), (5.2, 0), (4.7, -0.78), (4.85, 0), stroke: 0.75pt + black, mark: (
+      end: "stealth",
+      fill: black,
+      scale: 0.55,
+    ))
     content((5.8, 0), $⋯$)
-    bezier((6.4, 0), (7.93, 0.78), (6.95, 0), (7.1, 0.78), stroke: 0.75pt + black, mark: (end: "stealth", fill: black, scale: 0.55))
+    bezier((6.4, 0), (7.93, 0.78), (6.95, 0), (7.1, 0.78), stroke: 0.75pt + black, mark: (
+      end: "stealth",
+      fill: black,
+      scale: 0.55,
+    ))
     // Arc de retour t_n -> s_1 contournant librement par le bas et la gauche
     bezier((8.2, -1.05), (-1.55, -1.42), (8.2, -1.50), (3.0, -1.42), stroke: 0.75pt + black)
-    bezier((-1.55, -1.42), (-0.27, 0.78), (-2.05, -1.42), (-2.05, 0.78), stroke: 0.75pt + black, mark: (end: "stealth", fill: black, scale: 0.55))
+    bezier((-1.55, -1.42), (-0.27, 0.78), (-2.05, -1.42), (-2.05, 0.78), stroke: 0.75pt + black, mark: (
+      end: "stealth",
+      fill: black,
+      scale: 0.55,
+    ))
   }),
   caption: legende([Graphe intermédiaire $G_0$ : enchaînement en boucle des $n$ gadgets $H_1, …, H_n$.]),
 ) <fig-boucle>
@@ -461,7 +572,9 @@ On assemble ensuite les $n$ gadgets $H_1, …, H_n$ en boucle par les arcs $(t_i
       content((1.05, -0.72), text(size: 0.85em)[Si $¬ x_i ∈ C_j$ : détour permis quand $x_i = ⊥$])
     }),
   ),
-  caption: legende([Connexion du sommet de clause $c_j$ à la paire $(a_(i, j), b_(i, j))$ selon la polarité du littéral.]),
+  caption: legende(
+    [Connexion du sommet de clause $c_j$ à la paire $(a_(i, j), b_(i, j))$ selon la polarité du littéral.],
+  ),
 ) <fig-clause>
 
 == Exemple complet
@@ -572,7 +685,9 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
 
   #double-implication[
     Si $(u_1, …, u_n)$ est un cycle hamiltonien orienté de $G$ alors
-    $ (u_(1, "in"), u_(1, "mid"), u_(1, "out"), u_(2, "in"), u_(2, "mid"), u_(2, "out"), …, u_(n, "in"), u_(n, "mid"), u_(n, "out")) $
+    $
+      (u_(1, "in"), u_(1, "mid"), u_(1, "out"), u_(2, "in"), u_(2, "mid"), u_(2, "out"), …, u_(n, "in"), u_(n, "mid"), u_(n, "out"))
+    $
     est un cycle hamiltonien non orienté de $G'$ (de longueur $3n ≥ 6$).
   ][
     Réciproquement, soit $Γ'$ un cycle hamiltonien de $G'$. Pour tout sommet $u ∈ S$, le sommet $u_"mid"$ est de degré $2$ dans $G'$, avec pour seuls voisins $u_"in"$ et $u_"out"$. Le cycle $Γ'$ doit donc traverser chaque triplet d'un seul bloc, soit dans le sens `in – mid – out`, soit dans le sens `out – mid – in`. Comme les arêtes reliant deux triplets distincts connectent exclusivement un sommet `out` à un sommet `in`, le sens de traversée d'un triplet impose le même sens au triplet suivant, et de proche en proche à tout le cycle. En parcourant le cycle non orienté $Γ'$ dans le sens où les triplets sont lus `in – mid – out`, chaque arête de liaison ${u_"out", v_"in"}$ correspond à un arc $(u, v) ∈ A$ : la suite des sommets $u$ ainsi rencontrés forme un cycle hamiltonien orienté de $G$.
@@ -628,7 +743,14 @@ La NP-complétude de @pb-ch entraîne rapidement celle du _problème du voyageur
       let k = pts(4.5)
 
       for (i, j) in ((0, 1), (1, 2), (2, 3), (3, 0), (0, 2)) {
-        arc(g.at(i), g.at(j), r1: r, r2: r, stroke: if (i, j) == (0, 2) { 0.7pt + c-gris } else { 1.25pt + c-bleu }, fleche: false)
+        arc(
+          g.at(i),
+          g.at(j),
+          r1: r,
+          r2: r,
+          stroke: if (i, j) == (0, 2) { 0.7pt + c-gris } else { 1.25pt + c-bleu },
+          fleche: false,
+        )
       }
       for (i, n) in ($a$, $b$, $c$, $d$).enumerate() { sommet(g.at(i), n, r: r, taille: 0.75em) }
       content((0.9, -1.25), text(size: 0.80em)[$G$])
@@ -636,7 +758,14 @@ La NP-complétude de @pb-ch entraîne rapidement celle du _problème du voyageur
       arc((2.45, 0.15), (3.85, 0.15), r1: 0, r2: 0, stroke: 0.9pt + black, marque: black)
 
       for (i, j) in ((0, 1), (1, 2), (2, 3), (3, 0), (0, 2)) {
-        arc(k.at(i), k.at(j), r1: r, r2: r, stroke: if (i, j) == (0, 2) { 0.7pt + c-gris } else { 1.25pt + c-bleu }, fleche: false)
+        arc(
+          k.at(i),
+          k.at(j),
+          r1: r,
+          r2: r,
+          stroke: if (i, j) == (0, 2) { 0.7pt + c-gris } else { 1.25pt + c-bleu },
+          fleche: false,
+        )
       }
       arc(k.at(1), k.at(3), r1: r, r2: r, stroke: (paint: c-rouge, thickness: 0.8pt, dash: "dashed"), fleche: false)
       content((5.4, 1.22), text(size: 0.70em, fill: c-bleu)[$1$])
