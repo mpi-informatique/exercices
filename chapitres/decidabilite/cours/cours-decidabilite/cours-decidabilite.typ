@@ -435,39 +435,8 @@ _Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en ent
 - « $f$ termine-t-il en au plus $100$ étapes sur $0$ ? » n'est pas sémantique (deux programmes calculant la même fonction peuvent prendre un nombre différent d'étapes) : ce problème est décidable en simulant $f(0)$ pendant au plus $100$ étapes.
 
 #slide()
-Certains problèmes indécidables ne parlent pas de programmes :
-#theoreme(hp: true)[Problème de correspondance de Post (admis)][
-  #colonnes-cours(
-    empiler-presentation: false,
-    columns: (auto, 1fr),
-    [Le problème @pb-pcp est indécidable.],
-    [
-      #probleme(pause: false)[PCP][
-        - Instance : couples de mots $(u_1, v_1), …, (u_n, v_n)$ sur un alphabet $Σ$.
-        - Question : existe-t-il $i_1, …, i_m$ ($m ≥ 1$) tels que $u_(i_1) … u_(i_m) = v_(i_1) … v_(i_m)$ ?
-      ] <pb-pcp>
-    ],
-  )
-]
-
-#slide()
-#exercice[@pb-pcp et @pb-ambiguite][
-  + Montrer que $((a, b a a), (a b, a a), (b b a, b b))$ est une instance positive de @pb-pcp.
-  + Montrer que @pb-ambiguite est indécidable.
-  #probleme(pause: false)[AMBIGUÏTÉ][
-    - Instance : une grammaire non contextuelle $G$.
-    - Question : existe-t-il un mot ayant deux arbres de dérivation distincts dans $G$ ?
-  ] <pb-ambiguite>
-  #v(.5em)
-][
-  + La suite d'indices $(3, 2, 3, 1)$ convient :
-    $ u_3 u_2 u_3 u_1 = b b a · a b · b b a · a = b b a a b b b a a = b b · a a · b b · b a a = v_3 v_2 v_3 v_1 $
-  + Sur $Σ ∪ {a_1, …, a_n}$ (où les $a_i$ sont des lettres fraîches), on pose $S ⟶ U ∣ V$ et, pour chaque $i$, $U ⟶ u_i U a_i ∣ u_i a_i$ et $V ⟶ v_i V a_i ∣ v_i a_i$.
-    Une dérivation issue de $U$ engendre $u_(i_1) … u_(i_m) a_(i_m) … a_(i_1)$ et une dérivation issue de $V$ engendre la forme analogue avec les $v_i$. Le suffixe de lettres fraîches fixe la suite d'indices, donc chaque branche admet au plus un arbre par mot. Deux arbres distincts existent exactement lorsqu'un même mot est dérivé par $U$ et par $V$, c'est-à-dire pour une solution de @pb-pcp. Ainsi $#[@pb-pcp] ≤_m #[@pb-ambiguite]$, donc @pb-ambiguite est indécidable.
-]
-
-#slide()
-#underline[Autres problèmes indécidables] :
+#underline[Autres problèmes indécidables] (qui ne portent pas sur des programmes) :
+- Problème de correspondance de Post (#pb("PCP")) : déterminer s'il existe une suite non vide d'indices telle que les concaténations de deux familles de mots coïncident.
 - 10#super[e] problème de Hilbert (Matiyasevich) : déterminer si une équation polynomiale à coefficients entiers (équation diophantienne) admet une solution entière.
-- Grammaires non contextuelles : déterminer si $cal(L)(G_1) ∩ cal(L)(G_2) = ∅$, si $cal(L)(G) = Σ^*$ (universalité) ou si $cal(L)(G_1) = cal(L)(G_2)$ (équivalence).
+- Grammaires non contextuelles : déterminer si une grammaire est ambiguë, si $cal(L)(G_1) ∩ cal(L)(G_2) = ∅$, si $cal(L)(G) = Σ^*$ (universalité) ou si $cal(L)(G_1) = cal(L)(G_2)$ (équivalence).
 - Matrices mortelles : déterminer s'il existe un produit fini (avec répétitions) de matrices carrées d'un ensemble fini donné égal à la matrice nulle.

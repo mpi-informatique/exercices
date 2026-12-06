@@ -1,7 +1,7 @@
 #import "/load.typ": (
   article-only, colonnes-cours, competence, competences-cours, completer, cours-et-presentation, double-implication,
-  est-corrige, est-presentation, extrait-programme, formules-reparties, liste-cours, pb, slide, slides-only, solution,
-  tableau, taille-presentation, theoremes,
+  est-corrige, est-presentation, extrait-programme, lien, liste-cours, pb, slide, slides-only, solution, tableau,
+  taille-presentation, theoremes,
 )
 #import theoremes: definition, exercice, methode, probleme, theoreme
 #import "@preview/cetz:0.4.2" as cetz
@@ -59,7 +59,7 @@
 ][
   - *Huffman* : attribue à chaque symbole d'un texte un code binaire préfixe d'autant plus court que le symbole est fréquent, à l'aide d'un arbre binaire construit gloutonnement à partir des fréquences.
   - *LZW* : construit dynamiquement un dictionnaire de facteurs (initialisé aux symboles de l'alphabet) en remplaçant à chaque étape le plus long préfixe présent dans le dictionnaire par son indice, puis en ajoutant ce préfixe suivi du caractère suivant.
-  - *Encodages* : oui, car ce sont des algorithmes de compression *sans perte* (la décompression retrouve de manière unique le texte initial, en incluant l'arbre ou la table de fréquences pour Huffman), donc l'application associée est injective.
+  - *Encodages* : oui, car ce sont des algorithmes de compression sans perte (la décompression retrouve de manière unique le texte initial, en incluant l'arbre ou la table de fréquences pour Huffman), donc l'application associée est injective.
 ]
 
 #definition(coeur: true)[Taille d'une instance][
@@ -67,27 +67,30 @@
 ]
 
 #slide()
-#tableau(
-  columns: (auto, ..(1fr,) * 6),
-  table.header(
-    [*Instance*],
-    [$n ∈ NN$ \ base $b$],
-    [Graphe \ $G = (S, A)$],
-    [Arbre \ $T = (S, A)$],
-    [Formule \ $φ$],
-    [Automate \ $(Σ, Q, I, F, T)$],
-    [Grammaire \ $(Σ, V, R, S)$],
-  ),
-  [*Taille*],
-  ..(
-    [Unaire : $Θ(n)$ \ Base $b ≥ 2$ : $Θ(log(n + 1))$ \ ($floor(log_b (n)) + 1$ chiffres)],
-    [Listes : $cal(O)((|S| + |A|) log |S|)$ \ Matrice : $Θ(|S|^2)$],
-    [$Θ(|S|)$],
-    [Taille de son arbre syntaxique],
-    [$cal(O)(|Q| + |T|)$ \ (ADC : $Θ(|Q| |Σ|)$)],
-    [$∑_(X ⟶ α ∈ R) (1 + |α|)$],
-  ).map(reponse => if est-corrige() { reponse } else if not est-presentation() [#completer() \ #completer()]),
-)
+#taille-presentation(15pt)[
+  #set par(justify: false)
+  #tableau(
+    columns: (auto, 1.05fr, 1.05fr, 0.75fr, 0.8fr, 1.2fr, 1.15fr),
+    table.header(
+      [*Instance*],
+      [$n ∈ NN$ \ base $b$],
+      [Graphe \ $G = (S, A)$],
+      [Arbre \ $T = (S, A)$],
+      [Formule \ $φ$],
+      [Automate \ $(Σ, Q, I, F, T)$],
+      [Grammaire \ $(Σ, V, R, S)$],
+    ),
+    [*Taille*],
+    ..(
+      [Unaire : $Θ(n)$ \ Base $b ≥ 2$ : $Θ(log(n + 1))$ \ ($floor(log_b (n)) + 1$ chiffres, $n ≥ 1$)],
+      [Listes : $cal(O)((|S| + |A|) log |S|)$ \ Matrice : $Θ(|S|^2)$],
+      [$Θ(|S|)$],
+      [Taille de son arbre syntaxique],
+      [$cal(O)(|Q| + |T|)$ \ (ADC : $Θ(|Q| |Σ|)$)],
+      [$∑_(X ⟶ α ∈ R) (1 + |α|)$],
+    ).map(reponse => if est-corrige() { reponse } else if not est-presentation() [#completer() \ #completer()]),
+  )
+]
 
 On utilisera des encodages raisonnables : les entiers sont codés en binaire (ou en base $b ≥ 2$), jamais en unaire. \
 Comme $log_b (a) = ln(a) / ln(b)$, les complexités sont alors les mêmes à une constante multiplicative près, et les classes de complexité sont indépendantes du codage choisi.
@@ -146,7 +149,7 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 ][
   Si $n < 2$, on répond « non ». Sinon, on teste si un entier $d$ compris entre $2$ et $floor(sqrt(n))$ divise $n$, ce qui effectue $cal(O)(sqrt(n))$ divisions.
 
-  En écriture binaire, la taille de l'instance est $b = Θ(log_2(n))$ et $sqrt(n) = 2^((log_2(n)) / 2)$ est exponentiel en $b$ : cet algorithme place donc @pb-premier dans EXP. En réalité, l'algorithme AKS (2002) montre que @pb-premier appartient à P.
+  En écriture binaire, la taille de l'instance est $b = Θ(log_2(n + 1))$ et $sqrt(n) = 2^((log_2(n)) / 2)$ est exponentiel en $b$ (pour $n ≥ 2$), chaque division coûtant un temps polynomial en $b$ : cet algorithme place donc @pb-premier dans EXP. En réalité, l'algorithme AKS (2002) montre que @pb-premier appartient à P.
 ]
 
 
@@ -184,16 +187,16 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 
 #definition(coeur: true)[Classe NP][
   Un problème de décision $(I, I^+)$ appartient à NP s'il existe un polynôme $Q$ et un algorithme $V$ tels que :
-  - $V$ prend en entrée $x ∈ I$ et $c ∈ {0, 1}^*$ et s'exécute en temps polynomial en $|x| + |c|$.
+  - Pour $x ∈ I$ et $c ∈ {0, 1}^*$, $V(x, c)$ s'exécute en temps polynomial en $|x| + |c|$.
   - Pour toute instance $x ∈ I$ :
   #v(-0.5em)
   $ x ∈ I^+ <==> lr((∃ c ∈ {0, 1}^*, thick |c| ≤ Q(|x|) " et " V(x, c) = sans("true")), size: #150%). $
 ]
 
 #slide()
-On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartient donc à NP s'il est possible de vérifier en temps polynomial qu'un certificat polynomial d'instance positive est correct.
+On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartient donc à NP s'il est possible de vérifier en temps polynomial qu'un certificat de taille polynomiale d'instance positive est correct.
 
-#underline[Attention] : NP ne signifie pas #strike[non polynomial] mais _nondeterministic polynomial_, justifié par @thm-np, où un problème $Π = {⟨x⟩ | x ∈ I^+}$ est vu comme le langage de ses instances positives encodées.
+#underline[Attention] : NP ne signifie pas #strike[non polynomial] mais _nondeterministic polynomial_, justifié par le théorème suivant, où un problème $Π = {⟨x⟩ mid(|) x ∈ I^+}$ est vu comme le langage de ses instances positives encodées.
 
 #theoreme(hp: true)[NP et machine de Turing non déterministe (MTND)][
   #if est-presentation() [
@@ -205,7 +208,7 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
     $ Π ∈ "NP" <==> ∃ M "MTND s'exécutant en temps polynomial," med Π = cal(L)(M) $
   ]
 ]<thm-np>
-#solution(cours: true)[
+#solution(cours: false)[
   #double-implication[
     Si $Π ∈ "NP"$ avec un vérificateur $V$ et une borne polynomiale $Q$, une MTND peut tester en parallèle tous les certificats $c ∈ {0, 1}^*$ de longueur au plus $Q(|x|)$ puis vérifier si $V(x, c) = sans("true")$. Chaque branche s'exécute en temps polynomial en $|x|$ et il existe une branche acceptante si et seulement si $x ∈ I^+$.
   ][
@@ -223,27 +226,34 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
   columns: (auto, ..(1fr,) * 4),
   table.header(
     [*Problème*],
-    [Automate fini],
-    [Grammaire non-contextuelle],
+    [#pb("RECONNU")],
+    [@pb-clique],
     [@pb-sat],
-    [Déduction naturelle],
+    [#pb("PREUVE")],
   ),
   [*Instance*],
   [Automate $A$ et mot $m$],
-  [Grammaire $G$ et mot $m$],
+  [Graphe $G$ et entier $k$],
   [Formule $φ$],
   [Séquent $Γ ⊢ φ$],
   [*Question*],
   [$m ∈ cal(L)(A)$ ?],
-  [$m ∈ cal(L)(G)$ ?],
+  [$G$ contient-il une clique de taille $k$ ?],
   [$φ$ satisfiable ?],
   [$Γ ⊢ φ$ dérivable ?],
   [*Certificat*],
   ..(
     [Chemin acceptant ($|m| + 1$ états, sans $ε$-transition).],
-    [Arbre de dérivation (Chomsky, $2|m| - 1$ règles pour $m ≠ ε$).],
-    [Valuation satisfaisant $φ$ (un bit par variable, évaluation linéaire en $|φ|$).],
-    [Arbre de preuve (vérification polynomiale en sa taille, mais taille non bornée polynomialement en $|Γ ⊢ φ|$).],
+    [Ensemble de $k$ sommets distincts ($k ≤ |S|$).],
+    [Valuation des variables de $φ$ (un bit par variable).],
+    [Arbre de preuve (taille non bornée polynomialement en $|Γ ⊢ φ|$).],
+  ).map(reponse => if est-corrige() { reponse } else if not est-presentation() [#completer() \ #completer()]),
+  [*Vérification*],
+  ..(
+    [État initial, transitions étiquetées par $m$ et état final (polynomial en $|A| + |m|$).],
+    [Adjacence des $k(k - 1) / 2$ paires de sommets (polynomial en $|G|$).],
+    [Évaluation de $φ$ sous la valuation (linéaire en $|φ|$).],
+    [Contrôle de chaque règle d'inférence (polynomial en la taille de l'arbre).],
   ).map(reponse => if est-corrige() { reponse } else if not est-presentation() [#completer() \ #completer()]),
 )
 
@@ -274,6 +284,22 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
     La boucle effectue au plus $|V|$ tours (chaque tour ajoute au moins un non-terminal) et chaque tour parcourt l'ensemble des règles, ce qui prend un temps polynomial en la taille de $G$. Par récurrence sur le nombre d'étapes de marquage et sur la hauteur d'un arbre de dérivation, un non-terminal est marqué à la fin si et seulement s'il engendre au moins un mot de $Σ^*$. On a donc $cal(L)(G) ≠ ∅$ si et seulement si l'axiome $S$ est marqué.
 ]
 
+#slide()
+#taille-presentation(17.5pt)[
+  #exercice[Appartenance à une grammaire non-contextuelle][
+    On considère le problème de décision $Π$ qui, étant donné une grammaire non-contextuelle $G = (Σ, V, R, S)$ et un mot $m ∈ Σ^*$, demande si $m ∈ cal(L)(G)$. On rappelle qu'une grammaire est en _forme normale de Chomsky_ si toutes ses règles sont de la forme $X ⟶ Y Z$, $X ⟶ a$ ou $S ⟶ ε$ (avec $X, Y, Z ∈ V$, $Y ≠ S$, $Z ≠ S$ et $a ∈ Σ$).
+    + Expliquer pourquoi un arbre de dérivation de $m$ dans $G$ ne suffit pas comme certificat pour montrer $Π ∈ "NP"$.
+    + Montrer que, restreint aux grammaires en forme normale de Chomsky, le problème appartient à NP.
+    + Comment convertir toute grammaire non-contextuelle $G$ en une grammaire équivalente $G'$ en forme normale de Chomsky en temps polynomial en $|G|$ ? En déduire $Π ∈ "NP"$.
+    + À l'aide de l'algorithme CYK, montrer que $Π ∈ "P"$.
+  ][
+    + Dans une grammaire générale, les cycles de règles unitaires ($A ⟶ B$, $B ⟶ A$) ou les $ε$-règles permettent des arbres de dérivation arbitrairement grands. Même un arbre de dérivation de taille minimale peut être exponentiel en $|G| + |m|$ : la grammaire de règles $A_0 ⟶ ε$ et $A_i ⟶ A_(i - 1) A_(i - 1)$ pour $1 ≤ i ≤ n$ (d'axiome $A_n$) a une taille $Θ(n)$, mais l'unique arbre de dérivation de $m = ε$ est un arbre binaire complet à $2^(n + 1) - 1$ nœuds. Un arbre de dérivation n'a donc pas toujours une taille polynomiale en celle de l'instance.
+    + Pour $G$ en forme normale de Chomsky et $m = ε$, on a $ε ∈ cal(L)(G) <==> (S ⟶ ε) ∈ R$, ce qui se vérifie en temps polynomial avec un certificat vide. Pour $m ≠ ε$, partant de $S$, chaque règle $X ⟶ Y Z$ augmente de $1$ le nombre de symboles et chaque règle $X ⟶ a$ remplace un non-terminal par un terminal : tout arbre de dérivation de $m$ applique donc exactement $|m| - 1$ règles binaires et $|m|$ règles terminales, soit $2|m| - 1$ règles au total. Sa taille est polynomiale en $|G| + |m|$ et le vérificateur contrôle en temps polynomial que la racine est $S$, que chaque nœud interne correspond à une règle de $R$ et que les feuilles forment $m$.
+    + On reprend l'algorithme du #lien("forme-normale-chomsky")[TD sur la forme normale de Chomsky] (isolement de l'axiome, binarisation, élimination des $ε$-règles, élimination des règles unitaires, isolement des terminaux) en veillant à effectuer la binarisation _avant_ l'élimination des $ε$-règles. Ainsi, chaque règle a un membre droit de taille au plus $2$ lors de la suppression des variables dérivant $ε$ (au plus $3$ règles non vides créées par règle, au lieu de $2^k$ sinon). Chaque étape s'exécute alors en temps polynomial en $|G|$ et produit une grammaire équivalente $G'$ de taille $cal(O)(|G|^2)$. Pour montrer $Π ∈ "NP"$, on prend comme certificat un arbre de dérivation de $m$ dans $G'$ (de taille polynomiale en $|G'| + |m|$, donc en $|G| + |m|$) : le vérificateur calcule $G'$ en temps polynomial puis applique le vérificateur de la question précédente.
+    + On convertit d'abord $G$ en une grammaire équivalente $G' = (Σ, V', R', S')$ en forme normale de Chomsky en temps polynomial (avec $|G'| = cal(O)(|G|^2)$), puis on applique l'algorithme CYK (vu dans le #lien("tp-cyk")[TP sur l'algorithme CYK]). Sa complexité en temps est $cal(O)(|R'| ⋅ |m|^3)$ (et constante pour $m = ε$), soit $cal(O)(|G|^2 ⋅ |m|^3)$, polynomiale en $|G| + |m|$. Donc $Π ∈ "P"$.
+  ]
+]
+
 
 #slide()
 #colonnes-cours(
@@ -284,7 +310,7 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
     ]
   ],
   [
-    #underline[Remarque] : La question « P = NP ? » (résoudre un problème est-il aussi difficile  que le vérifier ?) est ouverte.
+    #underline[Remarque] : La question « P = NP ? » (résoudre un problème est-il aussi difficile que le vérifier ?) est ouverte.
   ],
 )
 
@@ -310,7 +336,7 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
 ]
 
 Une réduction polynomiale $Π_1 ≤_p Π_2$ transforme une instance de $Π_1$ en une instance de $Π_2$ en conservant la positivité.\
-Il s'agit donc d'une reduction many-one comme dans le cours de décidabilité, avec la contrainte supplémentaire polynomiale.
+Il s'agit donc d'une réduction many-one comme dans le cours de décidabilité, avec la contrainte supplémentaire polynomiale.
 
 #slide()
 #exercice[][
@@ -341,11 +367,10 @@ Il s'agit donc d'une reduction many-one comme dans le cours de décidabilité, a
 
 #slide()
 #theoreme[][
-  Si $Π_1 ≤_p Π_2$ alors :
-  #v(-2.25em)
-  #formules-reparties(
-    [$Π_2 ∈ "P" ⟹ Π_1 ∈ "P"$],
-    [$Π_2 ∈ "NP" ⟹ Π_1 ∈ "NP"$],
+  #grid(
+    columns: (auto, 1fr, 1fr),
+    align: (left, center, center),
+    [Si $Π_1 ≤_p Π_2$ alors :], [$Π_2 ∈ "P" ⟹ Π_1 ∈ "P"$], [$Π_2 ∈ "NP" ⟹ Π_1 ∈ "NP"$],
   )
 ][
   Dans le premier cas, on calcule $ρ(x)$ et on applique le décideur de $Π_2$. Le temps est polynomial, car la taille de $ρ(x)$ est polynomiale en celle de $x$.
@@ -389,51 +414,58 @@ Une FND est une disjonction de conjonctions de littéraux, par exemple $(x_1 ∧
 #colonnes-cours(
   [
     #probleme[SAT][
-      - #underline[Entrée] : une formule propositionnelle $φ$.
-      - #underline[Question] : $φ$ est-elle satisfiable ?
+      - Instance : une formule propositionnelle $φ$.
+      - Question : $φ$ est-elle satisfiable ?
     ] <pb-sat>
   ],
   [
     #probleme([$k$-#pb("SAT") ($k$ fixé)])[
-      - #underline[Entrée] : $φ$ FNC avec au plus $k$ littéraux par clause.
-      - #underline[Question] : $φ$ est-elle satisfiable ?
+      - Instance : $φ$ FNC avec au plus $k$ littéraux par clause.
+      - Question : $φ$ est-elle satisfiable ?
     ] <pb-k-sat>
   ],
 )
 
 #slide()
-#colonnes-cours(
-  [
-    #theoreme(coeur: true)[Cook-Levin (admis)][
-      @pb-sat est NP-complet.
-    ]
-  ],
-  [
-    #methode(coeur: true, title: [Montrer qu'un problème $Π$ est NP-complet])[
-      + Montrer que $Π$ appartient à NP.
-      + Montrer $Π' <=_p Π$ pour $Π'$ un problème NP-complet, par exemple @pb-sat.
-    ]
-  ],
-)
+
+#theoreme(coeur: true)[Cook-Levin (admis)][
+  @pb-sat est NP-complet.
+]
+
+#methode(coeur: true, title: [Montrer qu'un problème $Π$ est NP-complet])[
+  + Montrer que $Π$ appartient à NP.
+  + Montrer $Π' <=_p Π$ pour $Π'$ un problème NP-complet, par exemple @pb-sat.
+]
 
 #slides-only[== SAT sur les FND et taille d'une conversion]
 #exercice[
+  + Montrer que $1$-#pb("SAT") appartient à P.
   + Décrire un algorithme polynomial pour décider si une FND est satisfiable.
   + Décrire un algorithme polynomial pour décider si une FNC est une tautologie.
   + On suppose $pb("SAT") ∉ "P"$. Peut-on transformer toute formule en une FND équivalente en temps polynomial ? FNC ?
 ]
 #solution[
+  + Une formule de $1$-#pb("SAT") est satisfiable si et seulement si elle ne contient ni clause vide ni deux clauses réduites à des littéraux opposés. Les comparaisons deux à deux entre clauses donnent un algorithme en $cal(O)(N^2)$ pour une formule de taille $N$.
   + Une FND est satisfiable si et seulement si au moins un terme ne contient pas de littéraux opposés. Les comparaisons deux à deux dans chaque terme donnent un algorithme en $cal(O)(N^2)$ pour une formule de taille $N$.
   + Une FNC est une tautologie si et seulement si chaque clause contient une variable et sa négation. Les comparaisons deux à deux dans chaque clause donnent aussi un algorithme en $cal(O)(N^2)$.
-  + Une conversion polynomiale produirait une formule de taille polynomiale. La conversion en FND, suivie de l'algorithme de la première question, déciderait SAT en temps polynomial.
+  + Une conversion polynomiale produirait une formule de taille polynomiale. La conversion en FND, suivie de l'algorithme de la deuxième question, déciderait SAT en temps polynomial.
 
-    Pour la FNC, convertir $¬ φ$ et appliquer l'algorithme de la deuxième question permettrait de décider si $¬ φ$ est une tautologie, donc si $φ$ est insatisfiable. En inversant la réponse, on déciderait encore SAT en temps polynomial. Les deux conversions sont donc impossibles sous l'hypothèse $pb("SAT") ∉ "P"$.
+    Pour la FNC, convertir $¬ φ$ et appliquer l'algorithme de la troisième question permettrait de décider si $¬ φ$ est une tautologie, donc si $φ$ est insatisfiable. En inversant la réponse, on déciderait encore SAT en temps polynomial. Les deux conversions sont donc impossibles sous l'hypothèse $pb("SAT") ∉ "P"$.
 ]
 
-#slide()
-#theoreme(hp: true)[$3$-#pb("SAT")][
-  Le problème $3$-#pb("SAT") est NP-complet.
-]<thm-3-sat>
+#slides-only[== 3-SAT]
+#colonnes-cours(
+  columns: (1fr, 1.5fr),
+  [
+    #theoreme(hp: true)[$3$-#pb("SAT")][
+      Le problème $3$-#pb("SAT") est NP-complet.
+    ]<thm-3-sat>
+  ],
+  [
+    Pour $k ≥ 3$, $3$-#pb("SAT") $≤_p$ $k$-#pb("SAT") donc $k$-#pb("SAT") est NP-complet. \
+    On montrera avec l'algorithme de Kosaraju que $2$-#pb("SAT") $∈$ P.
+  ],
+)
 #solution[
   Le problème $3$-#pb("SAT") appartient à NP, avec une valuation comme certificat. Pour réduire @pb-sat à $3$-#pb("SAT"), on associe au nœud $j$ de l'arbre syntaxique une nouvelle variable $y_j$ destinée à représenter la valeur de la sous-formule enracinée en $j$. À chaque nœud, on impose une contrainte $ψ_j$ obtenue en traduisant en FNC l'équivalence entre $y_j$ et l'opération du nœud (à l'aide de $A ↔ B ≡ (A → B) ∧ (B → A)$ et $A → B ≡ ¬ A ∨ B$).
 
@@ -455,12 +487,9 @@ Une FND est une disjonction de conjonctions de littéraux, par exemple $(x_1 ∧
   On a donc $#[@pb-sat] ≤_p 3$-#pb("SAT"), d'où la NP-complétude de $3$-#pb("SAT").
 ]
 
-Pour tout $k ≥ 3$, $3$-#pb("SAT") se réduit à $k$-#pb("SAT") par l'identité, d'où la NP-complétude de $k$-#pb("SAT"). \
-En revanche, $1$-#pb("SAT") et $2$-#pb("SAT") appartiennent à P (voir X-ENS 2016 MP).
-
 #slide()
 #exercice[
-  Transformer $φ = (x_1 ∧ x_2) ∨ ¬ x_3$ en une instance de $3$-#pb("SAT") par la transformation de Tseytin de @thm-3-sat.
+  Transformer $φ = (x_1 ∧ x_2) ∨ ¬ x_3$ en une instance de $3$-#pb("SAT") par la transformation de la preuve de @thm-3-sat.
 ]
 #solution[
   On note $r$ la variable de la racine, $a$ celle de la conjonction, $b$ celle de la négation et $u_i$ celle de la feuille $x_i$. On obtient la conjonction des clauses suivantes.
@@ -531,7 +560,7 @@ En revanche, $1$-#pb("SAT") et $2$-#pb("SAT") appartiennent à P (voir X-ENS 201
     }))
   + Les sommets grisés portent, dans l'ordre des clauses, $¬z$, $x$, $x$ et $¬y$. Ils forment un stable et donnent la valuation $x = ⊤$, $y = z = ⊥$. Les deux occurrences de $x$ prescrivent la même valeur.
   + Un stable de taille $p$ choisit exactement une occurrence dans chaque clause, puisque deux occurrences d'une même clause sont adjacentes. Il ne choisit jamais deux littéraux opposés. On fixe donc les variables choisies pour rendre vrais ces littéraux, et on donne une valeur arbitraire aux autres variables. Chaque clause contient alors un littéral vrai.
-  + Pour une valuation qui satisfait $φ$, on choisit un littéral vrai dans chaque clause. Deux littéraux vrais ne peuvent pas être opposés. Les sommets correspondants forment donc un stable de taille $p$. La construction de $G_φ$ est polynomiale, ce qui donne $pb("3-SAT") ≤_p #[@pb-stable]$.
+  + Pour une valuation qui satisfait $φ$, on choisit un littéral vrai dans chaque clause. Deux littéraux vrais ne peuvent pas être opposés. Les sommets correspondants forment donc un stable de taille $p$. La construction de $G_φ$ est polynomiale, ce qui donne $3$-#pb("SAT") $≤_p$ @pb-stable.
   + Pour une instance quelconque $(G, k)$ de @pb-stable, un certificat est une liste de $k$ sommets distincts. On vérifie en temps polynomial la taille de la liste et l'absence d'arête entre deux sommets choisis. Comme $3$-#pb("SAT") est NP-complet, @pb-stable est NP-complet. La réduction de @pb-stable à @pb-clique donne aussi la NP-complétude de @pb-clique, dont on vérifie un certificat en testant l'adjacence de chaque paire de sommets de la clique.
 ]
 
@@ -647,7 +676,7 @@ En revanche, $1$-#pb("SAT") et $2$-#pb("SAT") appartiennent à P (voir X-ENS 201
   ),
   (
     [Algébrique $⊂$ P],
-    [À grammaire fixée en FNC, l'algorithme CYK décide $m ∈ cal(L)(G)$ en temps $cal(O)(|m|^3)$, polynomial en $|m|$.],
+    [À grammaire fixée en forme normale de Chomsky, l'algorithme CYK décide $m ∈ cal(L)(G)$ en temps $cal(O)(|m|^3)$, polynomial en $|m|$.],
     [${a^n b^n c^n mid(|) n ∈ NN}$ : décidable en temps linéaire $cal(O)(|m|)$, non algébrique (lemme d'itération).],
   ),
   (
@@ -682,7 +711,7 @@ En revanche, $1$-#pb("SAT") et $2$-#pb("SAT") appartiennent à P (voir X-ENS 201
   ),
 )
 
-#let tableau-hierarchie(colonnes, lignes-completer: 5, taille-texte: 8.5pt) = {
+#let tableau-hierarchie(colonnes, lignes-completer: 4, taille-texte: 7.7pt) = {
   let vide = if not est-presentation() {
     set par(leading: 1.2em)
     range(lignes-completer).map(_ => completer()).join(linebreak())
