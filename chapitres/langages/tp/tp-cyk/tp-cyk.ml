@@ -1,4 +1,4 @@
-(* TP 4 : Algorithme CYK. Les questions 1 à 5 sont à faire sur papier. *)
+(* TP : Algorithme CYK. Les questions 1 à 5 sont à faire sur papier. *)
 type grammaire = {
   n_variables : int;
   regles1 : (int * char) list;

@@ -35,7 +35,7 @@
 
 #let sujet = exercice(
   meta: (
-    titre: "TP 6 – Inférence de type",
+    titre: "TP – Inférence de type",
     chapitres: ("logique", "deduction-naturelle"),
     structures: ("arbre-binaire-de-recherche", "arbre", "liste"),
     langages: ("OCaml",),
