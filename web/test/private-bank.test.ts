@@ -122,11 +122,9 @@ test('les fichiers non pertinents et chemins hors banque sont exclus ; la décou
   }
 });
 
-test('la recherche conserve les doublons public/privé et filtre le tag privé', () => {
+test('la recherche conserve les doublons public/privé', () => {
   const base: Resource = { id: 'exercice', fichier: entry.path, titre: 'Exercice partagé', kind: 'exercice', type: 'exercice', chapitres: [], algorithmes: [], structures: [], langages: [], niveaux: [], difficulte: 2, duree: null, concours: null, nombreExercices: 1 };
   const privateResource = { ...base, id: privateId(repo.full_name, entry.path) };
   const search = createSearch([base, privateResource]);
   assert.equal(search('partagé', {}).length, 2);
-  assert.deepEqual(search('tag:privé', {}), [privateResource]);
-  assert.deepEqual(search('', { visibilite: ['public'] }), [base]);
 });

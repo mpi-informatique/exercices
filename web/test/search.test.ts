@@ -135,6 +135,20 @@ test('les filtres de chapitres et de compétences se lisent et se sérialisent d
   assert.equal(searchQueryString('enonce', { filters: { competences: ['syntaxe-formule'] }, code: false }), '?competences=syntaxe-formule&code=0');
 });
 
+test('le filtre épreuve distingue écrit et oral parmi les concours', () => {
+  const oraux = resources.filter(resource => Boolean(resource.concours?.oral));
+  const ecrits = resources.filter(resource => Boolean(resource.concours) && !resource.concours?.oral);
+  assert.ok(oraux.length > 0);
+  assert.ok(ecrits.length > 0);
+  assert.deepEqual(search('', { epreuve: ['oral'] }), oraux);
+  assert.deepEqual(search('', { epreuve: ['écrit'] }), ecrits);
+  assert.deepEqual(search('épreuve:oral', {}), oraux);
+  assert.deepEqual(search('epreuve:ecrit', {}), ecrits);
+  assert.deepEqual(search('', { epreuve: ['écrit', 'oral'] }), resources.filter(resource => Boolean(resource.concours)));
+  assert.deepEqual(routeSearch('?epreuve=ecrit,oral'), { query: '', filters: { epreuve: ['ecrit', 'oral'] } });
+  assert.equal(searchQueryString('enonce', { filters: { epreuve: ['oral'] } }), '?epreuve=oral');
+});
+
 test('les cours, les TD et les ressources masquées sont exclus de la banque web', () => {
   for (const type of ['cours', 'cours-presentation', 'presentation', 'competences', 'td']) {
     assert.equal(isWebVisible({ type }), false);

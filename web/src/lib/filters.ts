@@ -1,20 +1,19 @@
 import { facets, labels, normalize, type Resource } from '@mpi-informatique/exercices-core';
-import { isPrivate } from './privateBank.ts';
 
 export const hiddenWebTypes = new Set(['cours', 'cours-presentation', 'presentation', 'competences', 'td']);
 export const isWebVisible = (resource: Pick<Resource, 'type'> & { masque?: boolean }): boolean => !resource.masque && !hiddenWebTypes.has(resource.type);
 
-export const filterFields = ['type', ...facets, 'annee', 'difficulte', 'visibilite'] as const;
+export const filterFields = ['type', ...facets, 'annee', 'difficulte', 'epreuve'] as const;
 export type FilterField = typeof filterFields[number];
 export type YearRange = readonly [number, number];
 export type SearchFilters = Partial<Record<FilterField, string[]>> & { concoursAnnees?: YearRange };
-export const filterLabels: Record<FilterField, string> = { ...labels, type: 'Type', annee: 'Année', difficulte: 'Difficulté', visibilite: 'Visibilité' };
+export const filterLabels: Record<FilterField, string> = { ...labels, type: 'Type', annee: 'Année', difficulte: 'Difficulté', epreuve: 'Épreuve' };
 
 export function fieldValues(resource: Resource, key: FilterField): string[] {
-  if (key === 'visibilite') return [isPrivate(resource) ? 'privé' : 'public'];
   if (key === 'type') return [resource.type];
   if (key === 'concours') return resource.concours?.nom ? [resource.concours.nom] : [];
   if (key === 'annee') return resource.concours?.annee === undefined ? [] : [String(resource.concours.annee)];
+  if (key === 'epreuve') return resource.concours ? [resource.concours.oral ? 'oral' : 'écrit'] : [];
   if (key === 'difficulte') return resource.difficulte === null ? [] : [String(resource.difficulte)];
   return resource[key] ?? [];
 }
@@ -47,12 +46,11 @@ export function fitYearRange(range: YearRange | undefined, bounds: YearRange | u
 }
 
 export const filterAliases: Record<string, FilterField> = {
-  visibilite: 'visibilite', prive: 'visibilite', tag: 'visibilite',
   type: 'type', types: 'type', chapitre: 'chapitres', chapitres: 'chapitres',
   competence: 'competences', competences: 'competences',
   algorithme: 'algorithmes', algorithmes: 'algorithmes', structure: 'structures', structures: 'structures',
   langage: 'langages', langages: 'langages', niveau: 'niveaux', niveaux: 'niveaux',
-  concours: 'concours', annee: 'annee', annees: 'annee', difficulte: 'difficulte', difficultes: 'difficulte',
+  concours: 'concours', annee: 'annee', annees: 'annee', epreuve: 'epreuve', epreuves: 'epreuve', difficulte: 'difficulte', difficultes: 'difficulte',
 };
 
 export function hasActiveSearch(query: string, filters: SearchFilters): boolean {

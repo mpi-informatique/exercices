@@ -10,7 +10,8 @@ export function createSearch(resources: Resource[]) {
     processTerm: normalize,
     extractField: (document, field) => {
       const value = document[field];
-      return field === 'concours' ? Object.values(value ?? {}).join(' ') : Array.isArray(value) ? value.join(' ') : value;
+      if (field === 'concours') return value ? [value.nom, value.annee, value.filiere, value.oral ? 'oral' : 'écrit'].filter(Boolean).join(' ') : '';
+      return Array.isArray(value) ? value.join(' ') : value;
     },
     searchOptions: { prefix: true, fuzzy: 0.2, combineWith: 'AND', boost: { titre: 4, id: 2 } },
   });
