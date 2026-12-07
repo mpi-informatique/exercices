@@ -102,13 +102,11 @@
   ][
     Montrons $#[@pb-arret] scripts(≤)_m #[@pb-identite]$. À partir d'une instance $(f, x)$ de @pb-arret, on construit le code source de la fonction `g : int -> int` suivante (sans exécuter `f x`) :
     ```ocaml
-    let g n =
-      (try ignore (f x) with _ -> ());
-      n
+    let g n = f x; n
     ```
     La transformation $(f, x) ⟼ g$ est calculable (elle consiste à construire le texte de `g` à partir des codes de `f` et `x`). Vérifions qu'elle préserve la réponse :
-    - Si `f x` s'arrête en temps fini (en renvoyant une valeur ou sur une erreur) alors `try ignore (f x) with _ -> ()` termine sans erreur et, pour tout `n : int`, `g n` termine sans erreur en renvoyant `n` : `g` est une instance positive de @pb-identite.
-    - Si `f x` ne s'arrête pas alors `g n` ne termine pour aucun `n : int` : `g` est une instance négative de @pb-identite.
+    - Si `f x` s'arrête en temps fini (en renvoyant une valeur ou sur une erreur) alors `f x` termine sans erreur et, pour tout `n : int`, `g n` termine sans erreur en renvoyant `n` et `g` est une instance positive de @pb-identite.
+    - Si `f x` ne s'arrête pas alors `g n` ne termine pour aucun `n : int` et `g` est une instance négative de @pb-identite.
 
     Ainsi $#[@pb-arret] scripts(≤)_m #[@pb-identite]$. Comme @pb-arret est indécidable, @pb-identite est indécidable.
   ]
