@@ -222,6 +222,7 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
 ]
 
 #slide()
+#underline[Exemples de problèmes dans NP] :
 #tableau(
   columns: (auto, ..(1fr,) * 4),
   table.header(
@@ -229,31 +230,31 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
     [#pb("RECONNU")],
     [@pb-clique],
     [@pb-sat],
-    [#pb("PREUVE")],
+    [#pb("SUBSET-SUM")],
   ),
   [*Instance*],
   [Automate $A$ et mot $m$],
   [Graphe $G$ et entier $k$],
   [Formule $φ$],
-  [Séquent $Γ ⊢ φ$],
+  [Entiers $a_1, …, a_n$ et cible $S$],
   [*Question*],
   [$m ∈ cal(L)(A)$ ?],
   [$G$ contient-il une clique de taille $k$ ?],
   [$φ$ satisfiable ?],
-  [$Γ ⊢ φ$ dérivable ?],
+  [$∃ I ⊆ ⟦1, n⟧,$ \ $∑_(i ∈ I) a_i = S$ ?],
   [*Certificat*],
   ..(
     [Chemin acceptant ($|m| + 1$ états, sans $ε$-transition).],
     [Ensemble de $k$ sommets distincts ($k ≤ |S|$).],
     [Valuation des variables de $φ$ (un bit par variable).],
-    [Arbre de preuve (taille non bornée polynomialement en $|Γ ⊢ φ|$).],
+    [Sous-ensemble $I ⊆ ⟦1, n⟧$ \ (un bit par entier).],
   ).map(reponse => if est-corrige() { reponse } else if not est-presentation() [#completer() \ #completer()]),
   [*Vérification*],
   ..(
     [État initial, transitions étiquetées par $m$ et état final (polynomial en $|A| + |m|$).],
     [Adjacence des $k(k - 1) / 2$ paires de sommets (polynomial en $|G|$).],
     [Évaluation de $φ$ sous la valuation (linéaire en $|φ|$).],
-    [Contrôle de chaque règle d'inférence (polynomial en la taille de l'arbre).],
+    [Somme des $a_i$ ($i ∈ I$) et comparaison à $S$ (linéaire en la taille de l'instance).],
   ).map(reponse => if est-corrige() { reponse } else if not est-presentation() [#completer() \ #completer()]),
 )
 
