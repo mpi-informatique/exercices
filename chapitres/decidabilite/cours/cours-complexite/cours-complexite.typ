@@ -582,7 +582,20 @@ Une FND est une disjonction de conjonctions de littéraux, par exemple $(x_1 ∧
   ][
     + Pour $X ⊂ S$, une arête échappe à $S ∖ X$ exactement lorsque ses deux extrémités appartiennent à $X$. Ainsi $X$ est stable si et seulement si $S ∖ X$ rencontre chaque arête.
     + La réduction envoie $(G, k)$ sur $(G, n - k)$. Pour $k > n$, on renvoie une instance négative fixe, par exemple une arête et le seuil $0$. La transformation est polynomiale. Comme @pb-stable est NP-complet et qu'une couverture est un certificat polynomial, @pb-vertex-cover est NP-complet.
-    + Pour toute feuille $u$ d'un arbre et son unique voisin $p$, toute couverture par sommets contient $u$ ou $p$ afin de couvrir l'arête ${u, p}$. Si une couverture minimale contient $u$, remplacer $u$ par $p$ donne encore une couverture (car $u$ n'est incident qu'à ${u, p}$) de taille au plus égale. Il existe donc toujours une couverture minimale contenant $p$. On choisit ainsi $p$ dans la couverture, on supprime $p$ et ses arêtes incidentes, et on itère sur les composantes restantes tant qu'il existe une arête. Par un parcours en profondeur (traitement en ordre postfixe), l'algorithme s'exécute en temps linéaire $cal(O)(n)$, puis on compare la taille minimale obtenue à $k$.
+    + Pour toute feuille $u$ d'un arbre et son unique voisin $p$, toute couverture par sommets contient $u$ ou $p$ afin de couvrir l'arête ${u, p}$. Si une couverture minimale contient $u$, remplacer $u$ par $p$ donne encore une couverture (car $u$ n'est incident qu'à ${u, p}$) de taille au plus égale. Il existe donc toujours une couverture minimale contenant $p$. On choisit ainsi $p$ dans la couverture, on supprime $p$ et ses arêtes incidentes, et on itère sur les composantes restantes tant qu'il existe une arête. Par un parcours en profondeur (traitement en ordre postfixe), l'algorithme s'exécute en temps linéaire $cal(O)(n)$, puis on compare la taille minimale obtenue à $k$. En représentant l'arbre par ses listes d'adjacence `g` (sommets $0, …, n - 1$) :
+      ```ocaml
+      let vertex_cover_arbre g k =
+        let n = Array.length g in
+        let cpt = ref 0 in
+        let rec aux p u = (* aux p u renvoie true ssi u est pris dans la couverture *)
+          let pris = ref false in
+          List.iter (fun v -> if v <> p && not (aux u v) then pris := true) g.(u);
+          if !pris then incr cpt;
+          !pris
+        in
+        if n > 0 then ignore (aux (-1) 0);
+        !cpt <= k && k <= n
+      ```
   ]
 ]
 
