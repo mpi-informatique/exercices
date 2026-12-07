@@ -74,6 +74,12 @@ let rec subst_terme x s t = match t with
   | E -> E
   | A (a, t') -> A (a, subst_terme x s t')
 
+let axiomes_droite m q a q' b =
+  let g = V "g" and d = V "d" in
+  let bord = P ("g", I (C (q, a, g, E), C (q', m.blanc, A (b, g), E))) in
+  bord :: List.init m.nb_s (fun e ->
+    P ("g", P ("d", I (C (q, a, g, A (e, d)), C (q', e, A (b, g), d)))))
+
 let axiomes m entree =
   let z0 = init m.blanc entree in
   let f0 = C (0, z0.c, E, terme_de_liste z0.d) in
@@ -86,10 +92,7 @@ let axiomes m entree =
       | None ->
         ajout (P ("g", P ("d", I (C (q, a, g, d), H))))
       | Some (q', b, D) ->
-        ajout (P ("g", I (C (q, a, g, E), C (q', m.blanc, A (b, g), E))));
-        for e = 0 to m.nb_s - 1 do
-          ajout (P ("g", P ("d", I (C (q, a, g, A (e, d)), C (q', e, A (b, g), d)))))
-        done
+        res := axiomes_droite m q a q' b @ !res
       | Some (q', b, G) ->
         ajout (P ("d", I (C (q, a, E, d), C (q', m.blanc, E, A (b, d)))));
         for e = 0 to m.nb_s - 1 do

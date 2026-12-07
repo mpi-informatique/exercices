@@ -13,10 +13,8 @@
   type: "devoir",
   titre: sujet.titre,
   niveau: "MPI",
-  auteur: "Q. Fortier",
   duree: (4, 0),
   exercices: sujet.exercices,
   bareme: sujet.bareme,
-  espacement: if corrige { 0.85em } else { 1.15em },
   corrige: corrige,
 )

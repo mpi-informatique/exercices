@@ -317,7 +317,8 @@
 
     #question(bareme: 1.5, label: <q-axiomes-ocaml>)[
       + En notant $t$ le nombre de couples $(q, a) ∈ Q × Γ$ pour lesquels $δ(q, a)$ est définie, exprimer le nombre de formules de $Δ_(M, m)$ en fonction de $|Q|$, $|Γ|$ et $t$.
-      + Écrire en OCaml `axiomes : machine -> int list -> formule list` qui construit une liste des formules de $Δ_(M, m)$. Justifier que l'application $(M, m) ⟼ (cal(S)_M, Δ_(M, m), H)$ est calculable.
+      + Écrire en OCaml `axiomes_droite : machine -> int -> int -> int -> int -> formule list` telle que `axiomes_droite m q a q' b` renvoie la liste des axiomes de transition associés à $δ(q, a) = (q', b, +1)$.
+      + Expliquer brièvement pourquoi l'application $(M, m) ⟼ (cal(S)_M, Δ_(M, m), H)$ est calculable.
     ][
       + On compte :
         - $1$ axiome initial
@@ -326,9 +327,9 @@
 
         Au total, $Δ_(M, m)$ contient $1 + t (|Γ| + 1) + (|Q| |Γ| - t) = 1 + |Q| |Γ| + t |Γ|$ formules.
 
-      + #extrait("axiomes")
+      + #extrait("axiomes_droite")
 
-        La fonction `axiomes` ne comporte que des boucles bornées par `m.nb_q` et `m.nb_s` ainsi qu'un appel à `terme_de_liste` sur la liste finie `z0.d`. Elle termine donc toujours sur toute entrée $(M, m)$ et construit une liste des formules de $Δ_(M, m)$, ce qui montre que $(M, m) ⟼ (cal(S)_M, Δ_(M, m), H)$ est calculable.
+      + La signature $cal(S)_M$ se construit directement à partir des ensembles finis $Q$ et $Γ$. Pour $Δ_(M, m)$, l'axiome initial s'obtient en un parcours fini de $m$ (via `init` et `terme_de_liste`), puis on parcourt tous les couples $(q, a) ∈ Q × Γ$ en ajoutant soit les $|Γ| + 1$ axiomes de transition (par `axiomes_droite` ou son symétrique à gauche), soit l'axiome d'arrêt. Cet algorithme ne comporte que des parcours finis, donc termine toujours : l'application $(M, m) ⟼ (cal(S)_M, Δ_(M, m), H)$ est calculable.
     ]
 
     #question(bareme: 2, label: <q-sens-direct>)[
