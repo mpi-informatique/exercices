@@ -345,40 +345,38 @@
 
 #slides-only[== Plan de la démonstration]
 
-On veut montrer que les problèmes @pb-cho et @pb-ch sont NP-complets par réduction depuis 3#text[-]#pb("SAT") :
-$ 3#text[-]#pb("SAT") quad ≤_p quad #[@pb-cho] quad ≤_p quad #[@pb-ch] $
+On veut montrer que les problèmes #pb("CHO") et #pb("CH") sont NP-complets par réduction depuis 3#text[-]#pb("SAT") :
+$ 3#text[-]#pb("SAT") quad ≤_p quad #pb("CHO") quad ≤_p quad #pb("CH") $
 
 = Cycle eulérien et cycle hamiltonien
 
-Dans un graphe $G = (S, A)$, un _cycle eulérien_ est un cycle passant une et une seule fois par chaque arête (ou arc) de $A$, et un _cycle hamiltonien_ est un cycle passant une et une seule fois par chaque sommet de $S$.
-
-Les deux problèmes de décision associés ont des énoncés très proches, mais des complexités très différentes :
-
 #taille-presentation(18pt)[
+  Dans un graphe $G = (S, A)$, un _cycle eulérien_ est un cycle passant une et une seule fois par chaque arête (ou arc) de $A$, et un _cycle hamiltonien_ est un cycle passant une et une seule fois par chaque sommet de $S$.
+
+  Les problèmes de décision associés ont des énoncés très proches, mais des complexités très différentes :
+
   #colonnes-cours(
     empiler-presentation: false,
     column-gutter: 1em,
     align: left + top,
     [
-      #probleme(pause: false)[CE][
-        - Instance : un graphe non orienté $G = (S, A)$.
+      #probleme(pause: false)[CE / CEO][
+        - Instance : un graphe non orienté (resp. orienté) $G = (S, A)$.
         - Question : $G$ admet-il un cycle eulérien ?
-      ] <pb-ce>
+      ]
     ],
     [
-      #probleme(pause: false)[CH][
-        - Instance : un graphe non orienté $G = (S, A)$.
+      #probleme(pause: false)[CH / CHO][
+        - Instance : un graphe non orienté (resp. orienté) $G = (S, A)$.
         - Question : $G$ admet-il un cycle hamiltonien ?
-      ] <pb-ch>
+      ]
     ],
   )
-]
 
-#pause
-#taille-presentation(18pt)[
+  #pause
   #exercice[][
-    + Donner et démontrer une caractérisation des graphes non orientés admettant un cycle eulérien.
-    + En déduire que le problème @pb-ce appartient à P.
+    + Donner et démontrer une caractérisation simple des graphes non orientés admettant un cycle eulérien, puis en déduire que #pb("CE") appartient à P.
+    + Adapter cette caractérisation aux graphes orientés pour montrer que #pb("CEO") appartient à P.
   ][
     + Un graphe non orienté $G = (S, A)$ admet un cycle eulérien (en convenant qu'un graphe sans arête admet le cycle vide) si et seulement si tout sommet de $G$ est de degré pair et tous les sommets de degré non nul appartiennent à une même composante connexe.
 
@@ -391,23 +389,18 @@ Les deux problèmes de décision associés ont des énoncés très proches, mais
 
           Notons $A_C$ l'ensemble des arêtes de $C$ et $G' = (S, A ∖ A_C)$. Dans $G'$, chaque sommet reste de degré pair (puisque $C$ entre autant de fois dans chaque sommet qu'il en sort). Soient $G_1, …, G_k$ les composantes connexes de $G'$ contenant au moins une arête. Chacune est connexe, a tous ses sommets de degré pair et possède strictement moins de $m$ arêtes : par hypothèse de récurrence, chaque $G_i$ admet un cycle eulérien $C_i$. De plus, $G_i$ partage au moins un sommet $s_i$ avec $C$ : sinon, comme les sommets de degré non nul de $G$ forment une unique composante connexe, un chemin dans $G$ d'un sommet de $G_i$ vers un sommet de $C$ quitterait $G_i$ par une arête de $A_C$, dont l'extrémité dans $G_i$ appartiendrait aussi à $C$, contradiction. En insérant chaque cycle $C_i$ dans $C$ lors d'un passage par $s_i$, on parcourt chaque arête de $A_C$ et de chaque composante $G_i$ une et une seule fois : on obtient ainsi un cycle eulérien de $G$.
       ]
-    + Pour décider @pb-ce sur $G = (S, A)$, on vérifie d'abord que tous les sommets sont de degré pair, puis (s'il existe un sommet $s$ de degré non nul) on lance un parcours depuis $s$ pour vérifier que tous les sommets de degré non nul sont atteints. En listes d'adjacence, chaque étape s'exécute en temps $cal(O)(|S| + |A|)$ (et en $cal(O)(|S|^2)$ en matrice d'adjacence), donc en temps polynomial en la taille de $G$. D'après la question 1, cet algorithme décide @pb-ce, d'où $#[@pb-ce] ∈ "P"$.
+
+      Pour décider #pb("CE") sur $G = (S, A)$, on vérifie d'abord que tous les sommets sont de degré pair, puis (s'il existe un sommet $s$ de degré non nul) on lance un parcours depuis $s$ pour vérifier que tous les sommets de degré non nul sont atteints. En listes d'adjacence, chaque étape s'exécute en temps $cal(O)(|S| + |A|)$ (et en $cal(O)(|S|^2)$ en matrice d'adjacence), donc en temps polynomial en la taille de $G$. Ainsi $#pb("CE") ∈ "P"$.
+    + Un graphe orienté $G = (S, A)$ admet un cycle eulérien si et seulement si tout sommet $v ∈ S$ vérifie $d^+(v) = d^-(v)$ (degrés sortant et entrant égaux) et tous les sommets de degré non nul appartiennent à une même composante connexe du graphe non orienté sous-jacent (ou, de façon équivalente ici, à une même composante fortement connexe). La preuve s'adapte directement : à chaque passage par $v$, un cycle eulérien emprunte un arc entrant et un arc sortant, et dans la réciproque, la promenade orientée ne peut s'arrêter qu'en $v_0$ car en tout sommet $w ≠ v_0$ il reste au moins un arc sortant libre puisque $d^+(w) = d^-(w)$. On teste ces deux conditions (égalité des degrés puis parcours sur le graphe non orienté sous-jacent, ou composantes fortement connexes) en temps $cal(O)(|S| + |A|)$ en listes d'adjacence, d'où $#pb("CEO") ∈ "P"$.
   ]
 ]
 
 #slide()
-Pour démontrer la NP-complétude de @pb-ch, on passe par sa version orientée @pb-cho :
-
-#taille-presentation(18pt)[
-  #probleme(pause: false)[CHO][
-    - Instance : un graphe orienté $G = (S, A)$.
-    - Question : $G$ admet-il un cycle hamiltonien ?
-  ] <pb-cho>
-]
+Pour démontrer la NP-complétude de #pb("CH"), on passe par sa version orientée #pb("CHO").
 
 #pause
 #theoreme[
-  Les problèmes @pb-cho et @pb-ch appartiennent à NP.
+  Les problèmes #pb("CHO") et #pb("CH") appartiennent à NP.
 ]
 #solution(cours: true)[
   Soit $G = (S, A)$ un graphe à $n = |S|$ sommets. On choisit pour certificat une suite $c = (u_1, …, u_n)$ de $n$ sommets. La taille de $c$ est $cal(O)(n log n)$, donc polynomiale en la taille de $G$. Le vérificateur teste en temps polynomial que $n ≥ 2$ (ou $n ≥ 3$ dans le cas non orienté), que les $n$ sommets de $c$ appartiennent à $S$ et sont deux à deux distincts, et que pour tout $1 ≤ k ≤ n$, l'arc $(u_k, u_(k + 1))$ (ou l'arête ${u_k, u_(k + 1)}$) appartient à $A$, avec la convention $u_(n + 1) = u_1$. Un tel certificat existe si et seulement si $G$ admet un cycle hamiltonien.
@@ -662,15 +655,15 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
 
 #slide()
 #theoreme[NP-complétude de CHO][
-  Le problème @pb-cho est NP-complet.
+  Le problème #pb("CHO") est NP-complet.
 ] <thm-cho>
 #slides-only[
   Taille de $G_φ$ :
   - $n(3m + 3) + m$ sommets et au plus $n(6m + 5) + 6m$ arcs, soit $cal(O)(n m)$.
-  - La réduction $3#text[-]#pb("SAT") ≤_p #[@pb-cho]$ s'effectue en temps polynomial.
+  - La réduction $3#text[-]#pb("SAT") ≤_p #pb("CHO")$ s'effectue en temps polynomial.
 ]
 #solution(cours: true)[
-  On sait déjà que $#[@pb-cho] ∈ "NP"$. Chaque gadget $H_i$ compte $3m + 3$ sommets ($s_i$, $t_i$, $g_i$, $d_i$, $2m$ sommets de clauses et $m - 1$ tampons) et $6m + 4$ arcs ($6m$ arcs sur la chaîne bidirectionnelle et $4$ arcs de branchement). En comptant les $n$ liaisons $(t_i, s_(i + 1))$ (et $(t_n, s_1)$), les $m$ sommets $c_j$ et au plus $6m$ arcs vers les clauses, $G_φ$ possède $n(3m + 3) + m$ sommets et au plus $n(6m + 5) + 6m$ arcs : il se construit en temps polynomial $cal(O)(n m)$ en la taille de $φ$. Montrons l'équivalence :
+  On sait déjà que $#pb("CHO") ∈ "NP"$. Chaque gadget $H_i$ compte $3m + 3$ sommets ($s_i$, $t_i$, $g_i$, $d_i$, $2m$ sommets de clauses et $m - 1$ tampons) et $6m + 4$ arcs ($6m$ arcs sur la chaîne bidirectionnelle et $4$ arcs de branchement). En comptant les $n$ liaisons $(t_i, s_(i + 1))$ (et $(t_n, s_1)$), les $m$ sommets $c_j$ et au plus $6m$ arcs vers les clauses, $G_φ$ possède $n(3m + 3) + m$ sommets et au plus $n(6m + 5) + 6m$ arcs : il se construit en temps polynomial $cal(O)(n m)$ en la taille de $φ$. Montrons l'équivalence :
 
   #double-implication[
     Supposons qu'une valuation $ν$ satisfasse $φ$. Pour chaque variable $x_i$, on choisit de parcourir $H_i$ de gauche à droite si $ν(x_i) = ⊤$, et de droite à gauche si $ν(x_i) = ⊥$. Pour chaque clause $C_j$, on sélectionne un de ses littéraux rendu vrai par $ν$, portant sur une variable $x_i$, et l'on remplace dans $H_i$ la traversée directe entre $a_(i, j)$ et $b_(i, j)$ par le détour via $c_j$ (qui est bien orienté dans le sens de parcours de $H_i$). En reliant les gadgets par les arcs $(t_i, s_(i + 1))$ et $(t_n, s_1)$, on obtient un cycle hamiltonien de $G_φ$.
@@ -678,13 +671,13 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
     Réciproquement, soit $Γ$ un cycle hamiltonien de $G_φ$. Par le @lem-pas-de-saut, chaque sommet $c_j$ est visité par un détour local entre $a_(i, j)$ et $b_(i, j)$ au sein d'un même gadget $H_i$. En remplaçant chaque détour par l'arc direct correspondant entre $a_(i, j)$ et $b_(i, j)$, on obtient un cycle hamiltonien du graphe sans clauses $G_0$. Chaque gadget $H_i$ est donc parcouru intégralement de $s_i$ à $t_i$ dans un unique sens. On définit une valuation $ν$ en posant $ν(x_i) = ⊤$ si $H_i$ est parcouru de gauche à droite et $ν(x_i) = ⊥$ sinon. Pour chaque clause $C_j$, le détour par $c_j$ s'effectue dans le sens de parcours d'un gadget $H_i$, ce qui assure que le littéral correspondant de $C_j$ est vrai sous $ν$. La valuation $ν$ satisfait donc $φ$.
   ]
 
-  On a ainsi $3#text[-]#pb("SAT") ≤_p #[@pb-cho]$. Comme $3$-#pb("SAT") est NP-complet, le problème @pb-cho est NP-complet.
+  On a ainsi $3#text[-]#pb("SAT") ≤_p #pb("CHO")$. Comme $3$-#pb("SAT") est NP-complet, le problème #pb("CHO") est NP-complet.
 ]
 
 = Passage au cas non orienté
 
 #taille-presentation(18pt)[
-  Il reste à supprimer l'orientation des arcs pour obtenir $#[@pb-cho] ≤_p #[@pb-ch]$. L'idée est d'éclater chaque sommet en un petit chemin de trois sommets dont le sommet central, de degré $2$, force une traversée en bloc.
+  Il reste à supprimer l'orientation des arcs pour obtenir $#pb("CHO") ≤_p #pb("CH")$. L'idée est d'éclater chaque sommet en un petit chemin de trois sommets dont le sommet central, de degré $2$, force une traversée en bloc.
 
   Soit $G = (S, A)$ un graphe orienté simple. On construit le graphe non orienté $G' = (S', A')$ défini par :
   - $S' = union.big_(u ∈ S) {u_"in", u_"mid", u_"out"}$ (chaque sommet $u$ est remplacé par un triplet),
@@ -706,14 +699,14 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
 
 #slide()
 #theoreme[NP-complétude de CH][
-  Le problème @pb-ch est NP-complet.
+  Le problème #pb("CH") est NP-complet.
 ] <thm-ch>
 #slides-only[
   - $G'$ possède $3 |S|$ sommets et $2 |S| + |A|$ arêtes : construction linéaire $cal(O)(|S| + |A|)$.
   - Les sommets `mid` (degré $2$) imposent de traverser chaque triplet d'un bloc, et les liaisons `out`–`in` propagent un même sens à tout le cycle.
 ]
 #solution(cours: true)[
-  On sait déjà que $#[@pb-ch] ∈ "NP"$. Le graphe $G'$ compte $3 |S|$ sommets et $2 |S| + |A|$ arêtes, et se construit en temps linéaire $cal(O)(|S| + |A|)$. Si $|S| ≤ 1$, ni $G$ ni $G'$ n'admet de cycle hamiltonien. Pour $|S| ≥ 2$, montrons que $G$ admet un cycle hamiltonien orienté si et seulement si $G'$ admet un cycle hamiltonien non orienté :
+  On sait déjà que $#pb("CH") ∈ "NP"$. Le graphe $G'$ compte $3 |S|$ sommets et $2 |S| + |A|$ arêtes, et se construit en temps linéaire $cal(O)(|S| + |A|)$. Si $|S| ≤ 1$, ni $G$ ni $G'$ n'admet de cycle hamiltonien. Pour $|S| ≥ 2$, montrons que $G$ admet un cycle hamiltonien orienté si et seulement si $G'$ admet un cycle hamiltonien non orienté :
 
   #double-implication[
     Si $(u_1, …, u_n)$ est un cycle hamiltonien orienté de $G$ alors
@@ -725,12 +718,12 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
     Réciproquement, soit $Γ'$ un cycle hamiltonien de $G'$. Pour tout sommet $u ∈ S$, le sommet $u_"mid"$ est de degré $2$ dans $G'$, avec pour seuls voisins $u_"in"$ et $u_"out"$. Le cycle $Γ'$ doit donc traverser chaque triplet d'un seul bloc, soit dans le sens `in – mid – out`, soit dans le sens `out – mid – in`. Comme les arêtes reliant deux triplets distincts connectent exclusivement un sommet `out` à un sommet `in`, le sens de traversée d'un triplet impose le même sens au triplet suivant, et de proche en proche à tout le cycle. En parcourant le cycle non orienté $Γ'$ dans le sens où les triplets sont lus `in – mid – out`, chaque arête de liaison ${u_"out", v_"in"}$ correspond à un arc $(u, v) ∈ A$ : la suite des sommets $u$ ainsi rencontrés forme un cycle hamiltonien orienté de $G$.
   ]
 
-  On a donc $#[@pb-cho] ≤_p #[@pb-ch]$. Par le @thm-cho, le problème @pb-ch est NP-complet.
+  On a donc $#pb("CHO") ≤_p #pb("CH")$. Par le @thm-cho, le problème #pb("CH") est NP-complet.
 ]
 
 = Deux applications classiques
 
-La NP-complétude de @pb-ch entraîne rapidement celle du _problème du voyageur de commerce_ (PVC, ou _TSP_) et celle du _chemin hamiltonien_ non orienté.
+La NP-complétude de #pb("CH") entraîne rapidement celle du _problème du voyageur de commerce_ (PVC, ou _TSP_) et celle du _chemin hamiltonien_ non orienté.
 
 #taille-presentation(17pt)[
   #colonnes-cours(
@@ -759,8 +752,8 @@ La NP-complétude de @pb-ch entraîne rapidement celle du _problème du voyageur
 #solution(cours: true)[
   L'appartenance à NP est immédiate pour les deux problèmes : un cycle (resp. un chemin) hamiltonien sert de certificat polynomial, vérifiable en temps polynomial (y compris la somme des poids pour @pb-pvc).
 
-  - *Réduction $#[@pb-ch] ≤_p #[@pb-pvc]$* : à $G = (S, A)$, on associe le graphe complet $K$ sur $S$ muni des poids $w(e) = 1$ si $e ∈ A$ et $w(e) = 2$ si $e ∉ A$, avec le seuil $k = |S|$ (construction en $cal(O)(|S|^2)$). Un cycle hamiltonien de $K$ comporte $|S|$ arêtes de poids au moins $1$ : son poids total vaut au plus $|S|$ si et seulement si toutes ses arêtes sont de poids $1$, donc s'il s'agit d'un cycle hamiltonien de $G$. (Les poids $1$ et $2$ vérifient même l'inégalité triangulaire : @pb-pvc reste NP-complet dans le cas métrique.)
-  - *Réduction $#[@pb-ch] ≤_p #[@pb-chemin-ham]$* : si $|S| ≤ 2$, on renvoie deux sommets isolés (instance négative). Sinon ($|S| ≥ 3$), on fixe $s ∈ S$, on le duplique en $s'$ de même voisinage et l'on accroche deux feuilles $u$ (à $s$) et $v$ (à $s'$) :
+  - *Réduction $#pb("CH") ≤_p #[@pb-pvc]$* : à $G = (S, A)$, on associe le graphe complet $K$ sur $S$ muni des poids $w(e) = 1$ si $e ∈ A$ et $w(e) = 2$ si $e ∉ A$, avec le seuil $k = |S|$ (construction en $cal(O)(|S|^2)$). Un cycle hamiltonien de $K$ comporte $|S|$ arêtes de poids au moins $1$ : son poids total vaut au plus $|S|$ si et seulement si toutes ses arêtes sont de poids $1$, donc s'il s'agit d'un cycle hamiltonien de $G$. (Les poids $1$ et $2$ vérifient même l'inégalité triangulaire : @pb-pvc reste NP-complet dans le cas métrique.)
+  - *Réduction $#pb("CH") ≤_p #[@pb-chemin-ham]$* : si $|S| ≤ 2$, on renvoie deux sommets isolés (instance négative). Sinon ($|S| ≥ 3$), on fixe $s ∈ S$, on le duplique en $s'$ de même voisinage et l'on accroche deux feuilles $u$ (à $s$) et $v$ (à $s'$) :
     $ S' = S ∪ {s', u, v}, quad A' = A ∪ {{s', w} mid(|) {s, w} ∈ A} ∪ {{u, s}, {s', v}}. $
     Si $(s_1, …, s_n)$ est un cycle hamiltonien de $G$ avec $s_1 = s$ alors $(u, s, s_2, …, s_n, s', v)$ est un chemin hamiltonien de $G'$. Réciproquement, dans tout chemin hamiltonien de $G'$, les feuilles $u$ et $v$ sont nécessairement les deux extrémités : le chemin s'écrit $(u, s, s_2, …, s_n, s', v)$ (ou son inverse) et, comme $n ≥ 3$ et ${s_n, s} ∈ A$, $(s, s_2, …, s_n)$ est un cycle hamiltonien de $G$.
 
