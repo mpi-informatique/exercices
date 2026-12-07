@@ -338,8 +338,8 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
   $ ∀ x ∈ I_1, quad x ∈ I_1^+ <==> ρ(x) ∈ I_2^+ $
 ]
 
-Une réduction polynomiale $Π_1 ≤_p Π_2$ transforme une instance de $Π_1$ en une instance de $Π_2$ en conservant la positivité.\
-Il s'agit donc d'une réduction many-one comme dans le cours de décidabilité, avec la contrainte supplémentaire polynomiale.
+C'est une réduction many-one (cours de décidabilité) calculable en temps polynomial, qui préserve la positivité des instances.\
+#underline[Remarque] : la taille $|ρ(x)|$ est polynomiale en $|x|$, car le calcul n'écrit qu'un nombre polynomial de symboles.
 
 #slide()
 #exercice[][
