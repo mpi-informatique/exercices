@@ -329,6 +329,8 @@
 
       + #extrait("axiomes_droite")
 
+        Rappel : `List.init n f` construit la liste `[f 0; f 1; ...; f (n - 1)]`, ici un axiome général par symbole `e` de `0` à `m.nb_s - 1` (on peut aussi utiliser une boucle `for` avec une référence ou une fonction récursive).
+
       + La signature $cal(S)_M$ se construit directement à partir des ensembles finis $Q$ et $Γ$. Pour $Δ_(M, m)$, l'axiome initial s'obtient en un parcours fini de $m$ (via `init` et `terme_de_liste`), puis on parcourt tous les couples $(q, a) ∈ Q × Γ$ en ajoutant soit les $|Γ| + 1$ axiomes de transition (par `axiomes_droite` ou son symétrique à gauche), soit l'axiome d'arrêt. Cet algorithme ne comporte que des parcours finis, donc termine toujours : l'application $(M, m) ⟼ (cal(S)_M, Δ_(M, m), H)$ est calculable.
     ]
 
