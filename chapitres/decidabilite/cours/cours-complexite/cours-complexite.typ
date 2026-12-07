@@ -3,7 +3,7 @@
   est-corrige, est-presentation, extrait-programme, lien, liste-cours, pb, slide, slides-only, solution, tableau,
   taille-presentation, theoremes,
 )
-#import theoremes: definition, exercice, methode, probleme, theoreme
+#import theoremes: algorithme, commentaire, definition, exercice, methode, probleme, theoreme
 #import "@preview/cetz:0.4.2" as cetz
 
 #let competences = competences-cours(
@@ -194,7 +194,9 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 ]
 
 #slide()
-On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartient donc à NP s'il est possible de vérifier en temps polynomial qu'un certificat de taille polynomiale d'instance positive est correct.
+- $c$ un _certificat_ qui représente l'encodage d'une preuve que $x ∈ I^+$.
+- $V$ est un _vérificateur_ de la validité du certificat. $V$ doit d'abord décoder $c$ mais on ne détaille en général pas cette étape.
+- Un problème appartient donc à NP si chaque instance positive possède une preuve courte et vérifiable efficacement.
 
 #underline[Attention] : NP ne signifie pas #strike[non polynomial] mais _nondeterministic polynomial_, justifié par le théorème ci-dessous. La seule différence entre P et NP est donc le non-déterminisme.
 
@@ -271,7 +273,7 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
     ],
   )
 ][
-  Pour $n = 1$, on fournit un certificat vide. Pour $n ≥ 2$, on fournit la décomposition de $n$ en facteurs premiers, triée par ordre strictement croissant $p_1 < p_2 < … < p_r$. Il y a au plus $log_2(n)$ facteurs, chacun d'au plus $floor(log_2(n)) + 1$ bits, donc la taille du certificat est polynomiale en la taille binaire de $n$. On vérifie que $p_1 < p_2 < … < p_r$, que chaque $p_i$ est premier (par AKS) et que $p_1 × … × p_r = n$. En effet, un entier $n ≥ 2$ est sans facteur carré si et seulement si tous ses facteurs premiers ont une multiplicité égale à $1$. Tous ces tests s'effectuent en temps polynomial en la taille binaire de $n$.
+  Pour $n = 1$, on fournit un certificat vide. Pour $n ≥ 2$, on fournit la décomposition de $n$ en facteurs premiers, triée par ordre strictement croissant $p_1 < p_2 < … < p_r$. Il y a au plus $log_2(n)$ facteurs (car chaque $p_i ≥ 2$, donc $n = p_1 × … × p_r ≥ 2^r$, d'où $r ≤ log_2(n)$), chacun d'au plus $floor(log_2(n)) + 1$ bits, donc la taille du certificat est polynomiale en la taille binaire de $n$. On vérifie que $p_1 < p_2 < … < p_r$, que chaque $p_i$ est premier (par AKS) et que $p_1 × … × p_r = n$. En effet, un entier $n ≥ 2$ est sans facteur carré si et seulement si tous ses facteurs premiers ont une multiplicité égale à $1$. Tous ces tests s'effectuent en temps polynomial en la taille binaire de $n$.
 ]
 #slide()
 #exercice[Vacuité d'un langage][
@@ -283,9 +285,15 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
 
     *Expression régulière* $e$ : on décide si $cal(L)(e) = ∅$ par induction structurelle sur $e$ : $cal(L)(∅) = ∅$, $cal(L)(ε) = {ε} ≠ ∅$, $cal(L)(a) = {a} ≠ ∅$ pour $a ∈ Σ$, $cal(L)(e_1^*) ≠ ∅$ (car $ε ∈ cal(L)(e_1^*)$), $cal(L)(e_1 | e_2) = ∅$ si et seulement si $cal(L)(e_1) = ∅$ et $cal(L)(e_2) = ∅$, et $cal(L)(e_1 e_2) = ∅$ si et seulement si $cal(L)(e_1) = ∅$ ou $cal(L)(e_2) = ∅$. Chaque nœud de l'arbre syntaxique de $e$ est évalué en temps constant lors d'un parcours récursif, d'où une complexité linéaire $cal(O)(|e|)$.
   + Le plus court mot engendré par $G$ peut être de longueur exponentielle en la taille de $G$ (contrairement à un automate, où un plus court mot reconnu est de taille $< |Q|$ en supprimant les cycles d'un chemin acceptant). Par exemple, la grammaire de règles $A_0 ⟶ a$ et $A_i ⟶ A_(i - 1) A_(i - 1)$ pour $1 ≤ i ≤ n$ (d'axiome $A_n$) a une taille $cal(O)(n)$ et n'engendre que l'unique mot $a^(2^n)$, de longueur $2^n$. La taille du certificat ne serait donc pas polynomiale en $|G|$.
-  + On marque progressivement les non-terminaux _productifs_, c'est-à-dire ceux qui dérivent au moins un mot de $Σ^*$. On marque d'abord les non-terminaux $A$ ayant une règle $A ⟶ w$ avec $w ∈ Σ^*$. Puis, tant qu'il existe une règle $A ⟶ α$ dont chaque symbole de $α$ est soit un terminal soit un non-terminal déjà marqué, on marque $A$.
-
-    La boucle effectue au plus $|V|$ tours (chaque tour ajoute au moins un non-terminal) et chaque tour parcourt l'ensemble des règles, ce qui prend un temps polynomial en la taille de $G$. Par récurrence sur le nombre d'étapes de marquage et sur la hauteur d'un arbre de dérivation, un non-terminal est marqué à la fin si et seulement s'il engendre au moins un mot de $Σ^*$. On a donc $cal(L)(G) ≠ ∅$ si et seulement si l'axiome $S$ est marqué.
+  + On calcule l'ensemble $P$ des non-terminaux _productifs_ (dérivant au moins un mot de $Σ^*$) :
+    #algorithme[
+      - $P ← ∅$ #commentaire[Invariant : $P ⊆ {A ∈ V mid(|) ∃ w ∈ Σ^*, thick A ⇒^* w}$]
+      - *Tant que* $P$ croît : #commentaire[au plus $|V| + 1$ tours ($|P| ≤ |V|$)]
+        - *Pour* $(A ⟶ α) ∈ R$ : #commentaire[chaque tour coûte $cal(O)(|G|)$]
+          - *Si* $α ∈ (Σ ∪ P)^*$ : $P ← P ∪ {A}$
+      - *Renvoyer* $S ∈ P$ #commentaire[total $cal(O)(|V| · |G|)$, polynomial en $|G|$]
+    ]
+    Par récurrence sur la hauteur d'un arbre de dérivation, tout non-terminal productif est ajouté à $P$, donc $S ∈ P <==> cal(L)(G) ≠ ∅$.
 ]
 
 #slide()
@@ -377,9 +385,27 @@ C'est une réduction many-one (cours de décidabilité) calculable en temps poly
     [Si $Π_1 ≤_p Π_2$ alors :], [$Π_2 ∈ "P" ⟹ Π_1 ∈ "P"$], [$Π_2 ∈ "NP" ⟹ Π_1 ∈ "NP"$],
   )
 ][
-  Dans le premier cas, on calcule $ρ(x)$ et on applique le décideur de $Π_2$. Le temps est polynomial, car la taille de $ρ(x)$ est polynomiale en celle de $x$.
+  Soit $ρ : I_1 → I_2$ une réduction polynomiale de $Π_1$ vers $Π_2$. Son temps de calcul est majoré par un polynôme $R(|x|)$, donc $|ρ(x)| ≤ R(|x|)$.
 
-  Dans le second cas, on prend pour certificat de $x$ un certificat de $ρ(x)$. Sa taille est bornée par un polynôme en $|ρ(x)|$, donc aussi en $|x|$. Le vérificateur calcule $ρ(x)$ puis applique celui de $Π_2$ au couple $(ρ(x), c)$. La réduction assure l'équivalence des réponses.
+  - *$Π_2 ∈ "P" ⟹ Π_1 ∈ "P"$* : soit $A_2$ un algorithme décidant $Π_2$ en temps polynomial. On définit un décideur $A_1$ de $Π_1$ :
+    #algorithme[
+      - *Entrée* : $x ∈ I_1$
+      - $y ← ρ(x)$ #commentaire[temps $≤ R(|x|)$, donc $|y| ≤ R(|x|)$]
+      - *Renvoyer* $A_2(y)$ #commentaire[temps polynomial en $|y|$, donc en $|x|$]
+    ]
+    Comme $x ∈ I_1^+ <==> ρ(x) ∈ I_2^+$, $A_1$ décide $Π_1$ en temps polynomial, donc $Π_1 ∈ "P"$.
+
+  - *$Π_2 ∈ "NP" ⟹ Π_1 ∈ "NP"$* : soient $V_2$ un vérificateur polynomial de $Π_2$ et $Q_2$ un polynôme croissant bornant la taille des certificats. On définit un vérificateur $V_1$ de $Π_1$ :
+    #algorithme[
+      - *Entrée* : $x ∈ I_1$, $c ∈ {0, 1}^*$
+      - $y ← ρ(x)$ #commentaire[temps $≤ R(|x|)$, donc $|y| ≤ R(|x|)$]
+      - *Renvoyer* $|c| ≤ Q_2(|y|)$ et $V_2(y, c)$ #commentaire[temps polynomial en $|y| + |c|$, donc en $|x| + |c|$]
+    ]
+    On pose le polynôme $Q_1(n) = Q_2(R(n))$. Pour tout $x ∈ I_1$, comme $|ρ(x)| ≤ R(|x|)$ implique $Q_2(|ρ(x)|) ≤ Q_1(|x|)$, on a :
+    $
+      x ∈ I_1^+ <==> ρ(x) ∈ I_2^+ <==> lr((∃ c ∈ {0, 1}^*, thick |c| ≤ Q_1(|x|) " et " V_1(x, c) = sans("true")), size: #150%)
+    $
+    Ainsi $Π_1 ∈ "NP"$.
 ]
 
 #underline[Intuitivement] : $Π_1 <=_p Π_2$ signifie que $Π_2$ est au moins aussi difficile que $Π_1$.
