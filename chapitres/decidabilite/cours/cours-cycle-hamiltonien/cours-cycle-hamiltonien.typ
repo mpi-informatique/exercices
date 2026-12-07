@@ -361,13 +361,13 @@ $ 3#text[-]#pb("SAT") quad ≤_p quad #pb("CHO") quad ≤_p quad #pb("CH") $
     align: left + top,
     [
       #probleme(pause: false)[CE / CEO][
-        - Instance : un graphe non orienté (resp. orienté) $G = (S, A)$.
+        - Instance : graphe non orienté (resp. orienté) $G = (S, A)$.
         - Question : $G$ admet-il un cycle eulérien ?
       ]
     ],
     [
       #probleme(pause: false)[CH / CHO][
-        - Instance : un graphe non orienté (resp. orienté) $G = (S, A)$.
+        - Instance : graphe non orienté (resp. orienté) $G = (S, A)$.
         - Question : $G$ admet-il un cycle hamiltonien ?
       ]
     ],
@@ -551,7 +551,7 @@ On assemble ensuite les $n$ gadgets $H_1, …, H_n$ en boucle par les arcs $(t_i
   Chaque $H_i$ est traversé intégralement dans un seul sens ($g_i ⟶ ⋯ ⟶ d_i$ ou $d_i ⟶ ⋯ ⟶ g_i$) : $G_0$ possède exactement *$2^n$ cycles hamiltoniens*, en bijection avec les $2^n$ valuations de ${x_1, …, x_n}$.
 ]
 
-== Encoder les clauses : les détours
+== Encodage des clauses
 
 #taille-presentation(18pt)[
   Pour obtenir $G_φ$ à partir de $G_0$, on ajoute un sommet $c_j$ par clause $C_j$ ($1 ≤ j ≤ m$). Puis, pour chaque variable $x_i$ apparaissant dans $C_j$ :
@@ -829,4 +829,11 @@ La NP-complétude de #pb("CH") entraîne rapidement celle du _problème du voyag
       content((1.5, -1.25), text(size: 0.80em)[$G'$ pour un triangle $(s, b, c)$ (#pb("CHEMIN-HAM"))])
     }),
   ))
+]
+
+#slide()
+#taille-presentation(18pt)[
+  #remarque[Centrale-Supélec MPI 2023][
+    La partie I du #link("https://www.concours-centrale-supelec.fr/sites/default/files/documents/I012.pdf")[sujet Centrale-Supélec MPI 2023] propose une autre réduction de $3$-#pb("SAT") vers #pb("CH") et @pb-pvc, en passant par le chemin hamiltonien orienté à extrémités fixées et un gadget de clause à $6$ sommets (de taille linéaire en celle de la formule). Elle prolonge ensuite la réduction vers @pb-pvc pour montrer qu'il n'existe pas d'approximation de facteur $1 + ε$ (si $"P" ≠ "NP"$) sans inégalité triangulaire, puis étudie dans le cas métrique l'_algorithme de Christofides_ ($3 / 2$-approximation reposant sur un arbre couvrant minimal, un couplage parfait minimal et un cycle eulérien).
+  ]
 ]
