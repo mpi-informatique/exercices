@@ -402,7 +402,7 @@ Pour démontrer la NP-complétude de #pb("CH"), on passe par sa version orienté
 #theoreme[
   Les problèmes #pb("CHO") et #pb("CH") appartiennent à NP.
 ]
-#solution(cours: true)[
+#solution(cours: false)[
   Soit $G = (S, A)$ un graphe à $n = |S|$ sommets. On choisit pour certificat une suite $c = (u_1, …, u_n)$ de $n$ sommets. La taille de $c$ est $cal(O)(n log n)$, donc polynomiale en la taille de $G$. Le vérificateur teste en temps polynomial que $n ≥ 2$ (ou $n ≥ 3$ dans le cas non orienté), que les $n$ sommets de $c$ appartiennent à $S$ et sont deux à deux distincts, et que pour tout $1 ≤ k ≤ n$, l'arc $(u_k, u_(k + 1))$ (ou l'arête ${u_k, u_(k + 1)}$) appartient à $A$, avec la convention $u_(n + 1) = u_1$. Un tel certificat existe si et seulement si $G$ admet un cycle hamiltonien.
 ]
 
@@ -412,10 +412,10 @@ Soit $φ = C_1 ∧ ⋯ ∧ C_m$ une formule en $3$-FNC portant sur $n$ variables
 Quitte à les retirer, on suppose qu'aucune clause ne contient simultanément une variable $x_i$ et sa négation $¬ x_i$. \
 On construit en temps polynomial un graphe orienté $G_φ$ qui admet un cycle hamiltonien si et seulement si $φ$ est satisfiable.
 
-== Encoder une valuation : les gadgets de variables
+== Encodage des valuations
 
 #taille-presentation(19pt)[
-  Pour chaque variable $x_i$, on construit un sous-graphe $H_i$ en forme de losange, composé de :
+  Pour chaque variable $x_i$, on construit un sous-graphe $H_i$ (un _gadget_), composé de :
   - un sommet d'entrée $s_i$ et un sommet de sortie $t_i$,
   - une chaîne horizontale bidirectionnelle (deux arcs opposés entre chaque paire de sommets voisins) reliant $g_i$ à $d_i$ :
     $ g_i ⇄ a_(i, 1) ⇄ b_(i, 1) ⇄ z_(i, 1) ⇄ a_(i, 2) ⇄ b_(i, 2) ⇄ ⋯ ⇄ z_(i, m - 1) ⇄ a_(i, m) ⇄ b_(i, m) ⇄ d_i, $
