@@ -2,7 +2,7 @@
   article-only, colonnes-cours, cours-et-presentation, double-implication, est-presentation, only, pause, pb, slide,
   slides-only, solution, taille-presentation, theoremes,
 )
-#import theoremes: corollaire, lemme, probleme, proposition, remarque, theoreme
+#import theoremes: corollaire, exercice, lemme, probleme, proposition, remarque, theoreme
 #import "@preview/cetz:0.4.2" as cetz
 
 #show: cours-et-presentation.with(titre: "Complexité : cycle hamiltonien (bonus)", niveau: "MPI")
@@ -348,10 +348,11 @@
 On veut montrer que les problèmes @pb-cho et @pb-ch sont NP-complets par réduction depuis 3#text[-]#pb("SAT") :
 $ 3#text[-]#pb("SAT") quad ≤_p quad #[@pb-cho] quad ≤_p quad #[@pb-ch] $
 
-= Problèmes et appartenance à NP
+= Cycle eulérien et cycle hamiltonien
 
-Dans un graphe $G = (S, A)$, un _cycle hamiltonien_ est un cycle passant une et une seule fois par chaque sommet de $S$.\
-On considère le problème du _cycle hamiltonien orienté_ (@pb-cho) et sa version non orientée (@pb-ch) :
+Dans un graphe $G = (S, A)$, un _cycle eulérien_ est un cycle passant une et une seule fois par chaque arête (ou arc) de $A$, et un _cycle hamiltonien_ est un cycle passant une et une seule fois par chaque sommet de $S$.
+
+Les deux problèmes de décision associés ont des énoncés très proches, mais des complexités très différentes :
 
 #taille-presentation(18pt)[
   #colonnes-cours(
@@ -359,10 +360,10 @@ On considère le problème du _cycle hamiltonien orienté_ (@pb-cho) et sa versi
     column-gutter: 1em,
     align: left + top,
     [
-      #probleme(pause: false)[CHO][
-        - Instance : un graphe orienté $G = (S, A)$.
-        - Question : $G$ admet-il un cycle hamiltonien ?
-      ] <pb-cho>
+      #probleme(pause: false)[CE][
+        - Instance : un graphe non orienté $G = (S, A)$.
+        - Question : $G$ admet-il un cycle eulérien ?
+      ] <pb-ce>
     ],
     [
       #probleme(pause: false)[CH][
@@ -371,6 +372,37 @@ On considère le problème du _cycle hamiltonien orienté_ (@pb-cho) et sa versi
       ] <pb-ch>
     ],
   )
+]
+
+#pause
+#taille-presentation(18pt)[
+  #exercice[][
+    + Donner et démontrer une caractérisation des graphes non orientés admettant un cycle eulérien.
+    + En déduire que le problème @pb-ce appartient à P.
+  ][
+    + Un graphe non orienté $G = (S, A)$ admet un cycle eulérien (en convenant qu'un graphe sans arête admet le cycle vide) si et seulement si tout sommet de $G$ est de degré pair et tous les sommets de degré non nul appartiennent à une même composante connexe.
+
+      #double-implication[
+        Supposons que $G$ admette un cycle eulérien $C$. Si $A = ∅$, la propriété est immédiate. Sinon, chaque arête de $G$ est parcourue une et une seule fois par $C$. À chaque passage par un sommet $v ∈ S$, le cycle $C$ emprunte deux arêtes distinctes incidentes à $v$ (une en entrant et une en sortant, y compris au sommet de départ). Comme toutes les arêtes incidentes à $v$ figurent dans $C$, le degré de $v$ est pair. De plus, tout sommet de degré non nul est extrémité d'au moins une arête de $C$, donc visité par $C$ : tous les sommets de degré non nul appartiennent à une même composante connexe.
+      ][
+        Montrons par récurrence forte sur $m = |A|$ que tout graphe non orienté $G = (S, A)$ vérifiant les deux conditions admet un cycle eulérien.
+        - _Cas de base ($m = 0$)_ : le cycle vide est un cycle eulérien de $G$.
+        - _Hérédité_ : soit $m ≥ 1$ et supposons la propriété vraie pour tout graphe ayant strictement moins de $m$ arêtes. Soit $G = (S, A)$ vérifiant les deux conditions avec $|A| = m$. On construit une promenade sans répétition d'arête depuis un sommet $v_0$ de degré non nul, en empruntant une arête libre tant que c'est possible. La promenade s'arrête en un sommet $w$ dont toutes les arêtes incidentes ont été empruntées. Si $w ≠ v_0$ alors $w$ a un nombre impair d'arêtes incidentes empruntées, ce qui contredit la parité de son degré. Ainsi $w = v_0$ et la promenade forme un cycle $C$ sans répétition d'arête comportant au moins une arête.
+
+          Notons $A_C$ l'ensemble des arêtes de $C$ et $G' = (S, A ∖ A_C)$. Dans $G'$, chaque sommet reste de degré pair (puisque $C$ entre autant de fois dans chaque sommet qu'il en sort). Soient $G_1, …, G_k$ les composantes connexes de $G'$ contenant au moins une arête. Chacune est connexe, a tous ses sommets de degré pair et possède strictement moins de $m$ arêtes : par hypothèse de récurrence, chaque $G_i$ admet un cycle eulérien $C_i$. De plus, $G_i$ partage au moins un sommet $s_i$ avec $C$ : sinon, comme les sommets de degré non nul de $G$ forment une unique composante connexe, un chemin dans $G$ d'un sommet de $G_i$ vers un sommet de $C$ quitterait $G_i$ par une arête de $A_C$, dont l'extrémité dans $G_i$ appartiendrait aussi à $C$, contradiction. En insérant chaque cycle $C_i$ dans $C$ lors d'un passage par $s_i$, on parcourt chaque arête de $A_C$ et de chaque composante $G_i$ une et une seule fois : on obtient ainsi un cycle eulérien de $G$.
+      ]
+    + Pour décider @pb-ce sur $G = (S, A)$, on vérifie d'abord que tous les sommets sont de degré pair, puis (s'il existe un sommet $s$ de degré non nul) on lance un parcours depuis $s$ pour vérifier que tous les sommets de degré non nul sont atteints. En listes d'adjacence, chaque étape s'exécute en temps $cal(O)(|S| + |A|)$ (et en $cal(O)(|S|^2)$ en matrice d'adjacence), donc en temps polynomial en la taille de $G$. D'après la question 1, cet algorithme décide @pb-ce, d'où $#[@pb-ce] ∈ "P"$.
+  ]
+]
+
+#slide()
+Pour démontrer la NP-complétude de @pb-ch, on passe par sa version orientée @pb-cho :
+
+#taille-presentation(18pt)[
+  #probleme(pause: false)[CHO][
+    - Instance : un graphe orienté $G = (S, A)$.
+    - Question : $G$ admet-il un cycle hamiltonien ?
+  ] <pb-cho>
 ]
 
 #pause
