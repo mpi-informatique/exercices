@@ -196,16 +196,16 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 #slide()
 On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartient donc à NP s'il est possible de vérifier en temps polynomial qu'un certificat de taille polynomiale d'instance positive est correct.
 
-#underline[Attention] : NP ne signifie pas #strike[non polynomial] mais _nondeterministic polynomial_, justifié par le théorème suivant, où un problème $Π = {⟨x⟩ mid(|) x ∈ I^+}$ est vu comme le langage de ses instances positives encodées.
+#underline[Attention] : NP ne signifie pas #strike[non polynomial] mais _nondeterministic polynomial_, justifié par le théorème ci-dessous. La seule différence entre P et NP est donc le non-déterminisme.
 
 #theoreme(hp: true)[NP et machine de Turing non déterministe (MTND)][
   #if est-presentation() [
     $
       Π ∈ "NP" <==> \
-      ∃ M "MTND s'exécutant en temps polynomial", Π = cal(L)(M)
+      Π " est reconnu par une MTND s'exécutant en temps polynomial"
     $
   ] else [
-    $ Π ∈ "NP" <==> ∃ M "MTND s'exécutant en temps polynomial," med Π = cal(L)(M) $
+    $ Π ∈ "NP" <==> Π "est reconnu par une MTND s'exécutant en temps polynomial" $
   ]
 ]<thm-np>
 #solution(cours: false)[
@@ -236,7 +236,7 @@ On appelle $c$ un _certificat_ et $V$ un _vérificateur_. Un problème appartien
   [Automate $A$ et mot $m$],
   [Graphe $G$ et entier $k$],
   [Formule $φ$],
-  [Entiers $a_1, …, a_n$ et cible $S$],
+  [Entiers $a_1, …, a_n$, $S$],
   [*Question*],
   [$m ∈ cal(L)(A)$ ?],
   [$G$ contient-il une clique de taille $k$ ?],
@@ -577,7 +577,7 @@ Une FND est une disjonction de conjonctions de littéraux, par exemple $(x_1 ∧
     + Montrer que, restreint aux arbres, @pb-vertex-cover appartient à P.
     #probleme(pause: false)[VERTEX-COVER][
       - Instance : graphe non orienté $G = (S, A)$, entier $k ∈ NN$.
-      - Question : $G$ a-t-il une couverture par sommets $C$ de taille $k$ ($forall a ∈ A, thin a ∩ C ≠ emptyset$) ?
+      - Question : $G$ a-t-il une couverture par sommets $C$ de taille $k$ ?
     ] <pb-vertex-cover>
   ][
     + Pour $X ⊂ S$, une arête échappe à $S ∖ X$ exactement lorsque ses deux extrémités appartiennent à $X$. Ainsi $X$ est stable si et seulement si $S ∖ X$ rencontre chaque arête.
