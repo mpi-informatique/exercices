@@ -259,6 +259,7 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 
   Dans les deux cas, `arret d d` renvoie une réponse fausse. L'algorithme `arret` ne peut donc pas exister.
 ]
+#underline[Remarque] : il s'agit d'un argument diagonal similaire à la preuve que $ℝ$ n'est pas dénombrable.
 
 #slide()
 #exercice[Semi-décidabilité de l'arrêt et de son complémentaire][
