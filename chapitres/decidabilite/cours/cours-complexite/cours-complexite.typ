@@ -200,16 +200,18 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 
 #underline[Attention] : NP ne signifie pas #strike[non polynomial] mais _nondeterministic polynomial_, justifié par le théorème ci-dessous. La seule différence entre P et NP est donc le non-déterminisme.
 
-#theoreme(hp: true)[NP, P et machine de Turing (MT)][
+#theoreme(hp: true)[P, NP et machine de Turing (MT)][
   #taille-presentation(17.5pt)[
-    #grid(
-      columns: (auto, 1fr),
-      column-gutter: 0.4em,
-      row-gutter: 0.5em,
-      align: (right, left),
-      [$Π ∈ "P" <==>$], [$Π$ est reconnu par une MT déterministe s'exécutant en temps polynomial.],
-      [$Π ∈ "NP" <==>$], [$Π$ est reconnu par une MT non-déterministe s'exécutant en temps polynomial.],
-    )
+    #align(center)[
+      #grid(
+        columns: (auto, auto),
+        column-gutter: 0.4em,
+        row-gutter: 0.5em,
+        align: (right, left),
+        [$Π ∈ "P" <==>$], [$Π$ est reconnu par une MT déterministe s'exécutant en temps polynomial.],
+        [$Π ∈ "NP" <==>$], [$Π$ est reconnu par une MT non-déterministe s'exécutant en temps polynomial.],
+      )
+    ]
   ]
 ]<thm-np>
 #solution(cours: false)[
