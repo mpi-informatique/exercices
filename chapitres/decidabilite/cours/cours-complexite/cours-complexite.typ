@@ -200,21 +200,24 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 
 #underline[Attention] : NP ne signifie pas #strike[non polynomial] mais _nondeterministic polynomial_, justifié par le théorème ci-dessous. La seule différence entre P et NP est donc le non-déterminisme.
 
-#theoreme(hp: true)[NP et machine de Turing non déterministe (MTND)][
-  #if est-presentation() [
-    $
-      Π ∈ "NP" <==> \
-      Π " est reconnu par une MTND s'exécutant en temps polynomial"
-    $
-  ] else [
-    $ Π ∈ "NP" <==> Π "est reconnu par une MTND s'exécutant en temps polynomial" $
+#theoreme(hp: true)[NP, P et machine de Turing (MT)][
+  #taille-presentation(17.5pt)[
+    #grid(
+      columns: (auto, 1fr),
+      column-gutter: 0.4em,
+      row-gutter: 0.5em,
+      align: (right, left),
+      [$Π ∈ "P" <==>$], [$Π$ est reconnu par une MT déterministe s'exécutant en temps polynomial.],
+      [$Π ∈ "NP" <==>$], [$Π$ est reconnu par une MT non-déterministe s'exécutant en temps polynomial.],
+    )
   ]
 ]<thm-np>
 #solution(cours: false)[
+  L'équivalence pour P découle de la simulation en temps polynomial entre un algorithme usuel et une MT déterministe. Pour NP :
   #double-implication[
-    Si $Π ∈ "NP"$ avec un vérificateur $V$ et une borne polynomiale $Q$, une MTND peut tester en parallèle tous les certificats $c ∈ {0, 1}^*$ de longueur au plus $Q(|x|)$ puis vérifier si $V(x, c) = sans("true")$. Chaque branche s'exécute en temps polynomial en $|x|$ et il existe une branche acceptante si et seulement si $x ∈ I^+$.
+    Si $Π ∈ "NP"$ avec un vérificateur $V$ et une borne polynomiale $Q$, une MT non-déterministe peut tester en parallèle tous les certificats $c ∈ {0, 1}^*$ de longueur au plus $Q(|x|)$ puis vérifier si $V(x, c) = sans("true")$. Chaque branche s'exécute en temps polynomial en $|x|$ et il existe une branche acceptante si et seulement si $x ∈ I^+$.
   ][
-    Réciproquement, si une MTND $M$ décide $Π$ en temps au plus $Q(|x|)$, on choisit pour certificat $c$ la suite des transitions parcourues le long d'une branche acceptante. Le nombre de transitions possibles à chaque étape étant borné par une constante, la taille de $c$ est $cal(O)(Q(|x|))$, donc polynomiale en $|x|$. Le vérificateur déterministe $V(x, c)$ simule $M$ sur $x$ en suivant les choix dictés par $c$, ce qui s'exécute en temps polynomial en $|x|$.
+    Réciproquement, si une MT non-déterministe $M$ décide $Π$ en temps au plus $Q(|x|)$, on choisit pour certificat $c$ la suite des transitions parcourues le long d'une branche acceptante. Le nombre de transitions possibles à chaque étape étant borné par une constante, la taille de $c$ est $cal(O)(Q(|x|))$, donc polynomiale en $|x|$. Le vérificateur déterministe $V(x, c)$ simule $M$ sur $x$ en suivant les choix dictés par $c$, ce qui s'exécute en temps polynomial en $|x|$.
   ]
 ]
 
