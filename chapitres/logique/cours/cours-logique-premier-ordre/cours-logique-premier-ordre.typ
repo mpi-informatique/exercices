@@ -14,8 +14,14 @@
   programme: extrait-programme(
     reference: "§ 6.1 et § 6.3",
     lignes: (
-      ([Quantificateurs universel et existentiel. Variables liées, variables libres, portée. Substitution d'une variable.], [On ne soulève aucune difficulté technique sur la substitution. L'unification est hors programme.]),
-      ([Règles d'introduction et d'élimination pour les quantificateurs universels et existentiels.], [On motive ces règles par une approche sémantique intuitive.]),
+      (
+        [Quantificateurs universel et existentiel. Variables liées, variables libres, portée. Substitution d'une variable.],
+        [On ne soulève aucune difficulté technique sur la substitution. L'unification est hors programme.],
+      ),
+      (
+        [Règles d'introduction et d'élimination pour les quantificateurs universels et existentiels.],
+        [On motive ces règles par une approche sémantique intuitive.],
+      ),
     ),
   ),
   competence("syntaxe-premier-ordre", [Identifier variables libres/liées et effectuer une substitution sans capture])[
@@ -234,7 +240,7 @@ ZFC s'obtient en ajoutant à ZF l'_axiome du choix_ : pour toute famille $(A_i)_
       columns: 6,
       inset: (x: 0.3em, y: 0.4em),
       table.header([$A$], [$⊤$], [$⊥$], [$R(t_1, …, t_n)$], [$∀ x B$], [$∃ x B$]),
-      [$⟦A⟧_(cal(M), ρ) = 1$],
+      [$⟦A⟧_(cal(M), ρ) = 1$ ?],
       [Toujours],
       [Jamais],
       [$(⟦t_1⟧_(cal(M), ρ), …, ⟦t_n⟧_(cal(M), ρ)) ∈ R^cal(M)$],

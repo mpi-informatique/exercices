@@ -164,7 +164,7 @@
       Dans `deplacer`, un filtrage sur la direction puis sur la tête d'une liste (`g` ou `d`) effectue un nombre constant d'opérations élémentaires (construction d'une paire `::` et d'un enregistrement), donc un temps $cal(O)(1)$. Dans `etape`, un appel à `m.delta`, un filtrage, la création d'un enregistrement et un appel à `deplacer` s'exécutent aussi en temps $cal(O)(1)$.
     ]
 
-    #question(bareme: 2)[
+    #question(bareme: 1.5)[
       Écrire en OCaml une fonction `exec : machine -> int -> int list -> bool` telle que `exec m k entree` renvoie `true` si `m` s'arrête sur `entree` en au plus `k` pas de calcul, et `false` sinon. Justifier que `exec m k entree` s'exécute en temps $cal(O)(k)$, indépendamment de la taille de `entree`.\
       En déduire que le problème @pb-arret-borne est décidable. Expliquer pourquoi cela ne suffit pas à décider le problème @pb-arret-mt (où aucune borne $k$ n'est donnée).
 
@@ -272,7 +272,7 @@
       La règle $∀_i$ est valide car $A$ et $B$ sont des formules closes : $x$ n'apparaît libre dans aucune formule de $Δ$.
     ]
 
-    #question(bareme: 1.5, label: <q-un-pas-preuve>)[
+    #question(bareme: 1, label: <q-un-pas-preuve>)[
       Soient $q, q' ∈ Q$, $a, b, e ∈ Γ$ et $u, v ∈ Γ^*$. On note
       $φ = ∀ g ∀ d (C_(q, a)(g, e(d)) → C_(q', e)(b(g), d)).$\
       Construire un arbre de preuve en déduction naturelle du séquent :
@@ -315,7 +315,7 @@
       - s'il est vide ($ε$), la case à droite contient implicitement le blanc $□$, d'où $C_(q, a)(g, ε) → C_(q', □)(b(g), ε)$
     ]
 
-    #question(bareme: 1.5, label: <q-axiomes-ocaml>)[
+    #question(bareme: 2, label: <q-axiomes-ocaml>)[
       + En notant $t$ le nombre de couples $(q, a) ∈ Q × Γ$ pour lesquels $δ(q, a)$ est définie, exprimer le nombre de formules de $Δ_(M, m)$ en fonction de $|Q|$, $|Γ|$ et $t$.
       + Écrire en OCaml `axiomes_droite : machine -> int -> int -> int -> int -> formule list` telle que `axiomes_droite m q a q' b` renvoie la liste des axiomes de transition associés à $δ(q, a) = (q', b, +1)$.
       + Expliquer brièvement pourquoi l'application $(M, m) ⟼ (cal(S)_M, Δ_(M, m), H)$ est calculable.
