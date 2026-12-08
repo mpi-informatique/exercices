@@ -173,6 +173,32 @@ ref 0 == ref 0       (* false : deux références distinctes *)
 nan = nan            (* false : norme IEEE 754 *)
 ```
 
+== Valeurs _boxed_ et _unboxed_
+
+Pour le polymorphisme paramétrique, toute valeur OCaml occupe un mot machine (64 bits). Le bit de poids faible distingue les valeurs immédiates des pointeurs pour le ramasse-miettes.
+
+#propriete(coeur: true)[Représentation _unboxed_ vs _boxed_][
+  - *Valeurs immédiates (_unboxed_)* : bit de poids faible à `1`, stockées directement dans le mot sans allocation (`int` sur 63 bits d'où `max_int` $= 2^62 - 1$, `bool`, `char`, `unit`, constructeurs sans argument comme `[]`, `None`).
+  - *Valeurs sur le tas (_boxed_)* : bit de poids faible à `0`, pointeur vers un bloc alloué sur le tas (`float`, `string`, `int64`, tuples, enregistrements, tableaux, références, fonctions, constructeurs avec arguments).
+]
+
+#slide()
+
+```ocaml
+max_int               (* 2^62 - 1 : int sur 63 bits *)
+1 == 1                (* true  : int est unboxed *)
+None == None          (* true  : constructeur sans argument *)
+Some 1 == Some 1      (* false : deux blocs sur le tas *)
+float_of_int 1 == 1.0 (* false : float est boxed *)
+```
+
+#slide()
+
+#remarque[Cas particuliers : `float array` et `[@@unboxed]`][
+  - Bien que `float` soit _boxed_ en général (un flottant IEEE 754 utilise 64 bits complets), les tableaux `float array` et les enregistrements composés uniquement de `float` stockent leurs flottants de façon contiguë sans indirection.
+  - L'attribut `[@@unboxed]` sur un type somme à un seul constructeur d'un argument (ou un enregistrement à un seul champ), comme `type id = Id of int [@@unboxed]`, supprime le bloc d'indirection à l'exécution tout en préservant le typage fort (`Id 1 == Id 1` vaut alors `true`).
+]
+
 == Restriction de valeur (_value restriction_)
 
 Pour préserver la sûreté du typage en présence d'état mutable, OCaml ne généralise le type d'une déclaration `let x = e` que si `e` est syntaxiquement une _valeur_ (constante, variable, fonction `fun ... -> ...`, constructeur appliqué à des valeurs) et non un appel de fonction.
