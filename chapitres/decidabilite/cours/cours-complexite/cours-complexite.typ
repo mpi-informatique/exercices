@@ -424,7 +424,7 @@ $ρ$ est donc une réduction many-one (comme dans le cours de décidabilité) ca
       x ∈ I_1^+ <==> ρ(x) ∈ I_2^+ <==> lr((∃ c ∈ {0, 1}^*, thick |c| ≤ Q_1(|x|) " et " V_1(x, c) = sans("true")), size: #150%)
     $
     Ainsi $Π_1 ∈ "NP"$.
-]
+]<thm-reduction>
 
 #underline[Intuitivement] : $Π_1 <=_p Π_2$ signifie que $Π_2$ est au moins aussi difficile que $Π_1$.
 
@@ -484,7 +484,8 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
   + Montrer $Π ∈$ NP.
   + Montrer $Π' <=_p Π$ pour $Π'$ un problème NP-complet, par exemple @pb-sat.
 ]
-
+#underline[Attention] : $Π' <=_p Π$ ne suffit pas à montrer $Π ∈$ NP (@thm-reduction est dans l'autre sens).
+#v(0.5em)
 #slides-only[== 3-SAT]
 #colonnes-cours(
   columns: (1fr, 1.5fr),
