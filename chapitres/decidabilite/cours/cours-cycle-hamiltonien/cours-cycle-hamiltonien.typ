@@ -372,15 +372,15 @@
 
   #pause
   #exercice[][
-    + Donner et démontrer une caractérisation simple des graphes non orientés admettant un cycle eulérien, puis en déduire que #pb("CE") appartient à P.
-    + Adapter cette caractérisation aux graphes orientés pour montrer que #pb("CEO") appartient à P.
+    + Donner et démontrer une caractérisation simple des graphes eulériens et en déduire #pb("CE") $∈$ P.
+    + Adapter cette caractérisation aux graphes orientés pour montrer #pb("CEO") $∈$ P.
   ][
-    + Un graphe non orienté $G = (S, A)$ admet un cycle eulérien (en convenant qu'un graphe sans arête admet le cycle vide) si et seulement si tout sommet de $G$ est de degré pair et tous les sommets de degré non nul appartiennent à une même composante connexe.
+    + Un graphe non orienté $G = (S, A)$ est eulérien (en convenant qu'un graphe sans arête admet le cycle vide) si et seulement si tout sommet de $G$ est de degré pair et tous les sommets de degré non nul appartiennent à une même composante connexe.
 
       #double-implication[
         Supposons que $G$ admette un cycle eulérien $C$. Si $A = ∅$, la propriété est immédiate. Sinon, chaque arête de $G$ est parcourue une et une seule fois par $C$. À chaque passage par un sommet $v ∈ S$, le cycle $C$ emprunte deux arêtes distinctes incidentes à $v$ (une en entrant et une en sortant, y compris au sommet de départ). Comme toutes les arêtes incidentes à $v$ figurent dans $C$, le degré de $v$ est pair. De plus, tout sommet de degré non nul est extrémité d'au moins une arête de $C$, donc visité par $C$ : tous les sommets de degré non nul appartiennent à une même composante connexe.
       ][
-        Montrons par récurrence forte sur $m = |A|$ que tout graphe non orienté $G = (S, A)$ vérifiant les deux conditions admet un cycle eulérien.
+        Montrons par récurrence forte sur $m = |A|$ que tout graphe non orienté $G = (S, A)$ vérifiant les deux conditions est eulérien.
         - _Cas de base ($m = 0$)_ : le cycle vide est un cycle eulérien de $G$.
         - _Hérédité_ : soit $m ≥ 1$ et supposons la propriété vraie pour tout graphe ayant strictement moins de $m$ arêtes. Soit $G = (S, A)$ vérifiant les deux conditions avec $|A| = m$. On construit une promenade sans répétition d'arête depuis un sommet $v_0$ de degré non nul, en empruntant une arête libre tant que c'est possible. La promenade s'arrête en un sommet $w$ dont toutes les arêtes incidentes ont été empruntées. Si $w ≠ v_0$ alors $w$ a un nombre impair d'arêtes incidentes empruntées, ce qui contredit la parité de son degré. Ainsi $w = v_0$ et la promenade forme un cycle $C$ sans répétition d'arête comportant au moins une arête.
 
@@ -388,7 +388,7 @@
       ]
 
       Pour décider #pb("CE") sur $G = (S, A)$, on vérifie d'abord que tous les sommets sont de degré pair, puis (s'il existe un sommet $s$ de degré non nul) on lance un parcours depuis $s$ pour vérifier que tous les sommets de degré non nul sont atteints. En listes d'adjacence, chaque étape s'exécute en temps $cal(O)(|S| + |A|)$ (et en $cal(O)(|S|^2)$ en matrice d'adjacence), donc en temps polynomial en la taille de $G$. Ainsi $#pb("CE") ∈ "P"$.
-    + Un graphe orienté $G = (S, A)$ admet un cycle eulérien si et seulement si tout sommet $v ∈ S$ vérifie $d^+(v) = d^-(v)$ (degrés sortant et entrant égaux) et tous les sommets de degré non nul appartiennent à une même composante connexe du graphe non orienté sous-jacent (ou, de façon équivalente ici, à une même composante fortement connexe). La preuve s'adapte directement : à chaque passage par $v$, un cycle eulérien emprunte un arc entrant et un arc sortant, et dans la réciproque, la promenade orientée ne peut s'arrêter qu'en $v_0$ car en tout sommet $w ≠ v_0$ il reste au moins un arc sortant libre puisque $d^+(w) = d^-(w)$. On teste ces deux conditions (égalité des degrés puis parcours sur le graphe non orienté sous-jacent, ou composantes fortement connexes) en temps $cal(O)(|S| + |A|)$ en listes d'adjacence, d'où $#pb("CEO") ∈ "P"$.
+    + Un graphe orienté $G = (S, A)$ est eulérien si et seulement si tout sommet $v ∈ S$ vérifie $d^+(v) = d^-(v)$ (degrés sortant et entrant égaux) et tous les sommets de degré non nul appartiennent à une même composante connexe du graphe non orienté sous-jacent (ou, de façon équivalente ici, à une même composante fortement connexe). La preuve s'adapte directement : à chaque passage par $v$, un cycle eulérien emprunte un arc entrant et un arc sortant, et dans la réciproque, la promenade orientée ne peut s'arrêter qu'en $v_0$ car en tout sommet $w ≠ v_0$ il reste au moins un arc sortant libre puisque $d^+(w) = d^-(w)$. On teste ces deux conditions (égalité des degrés puis parcours sur le graphe non orienté sous-jacent, ou composantes fortement connexes) en temps $cal(O)(|S| + |A|)$ en listes d'adjacence, d'où $#pb("CEO") ∈ "P"$.
   ]
 ]
 
@@ -404,14 +404,14 @@ $ 3#text[-]#pb("SAT") quad ≤_p quad #pb("CHO") quad ≤_p quad #pb("CH") $
   Les problèmes #pb("CHO") et #pb("CH") appartiennent à NP.
 ]
 #solution(cours: false)[
-  Soit $G = (S, A)$ un graphe à $n = |S|$ sommets. On choisit pour certificat une suite $c = (u_1, …, u_n)$ de $n$ sommets. La taille de $c$ est $cal(O)(n log n)$, donc polynomiale en la taille de $G$. Le vérificateur teste en temps polynomial que $n ≥ 2$ (ou $n ≥ 3$ dans le cas non orienté), que les $n$ sommets de $c$ appartiennent à $S$ et sont deux à deux distincts, et que pour tout $1 ≤ k ≤ n$, l'arc $(u_k, u_(k + 1))$ (ou l'arête ${u_k, u_(k + 1)}$) appartient à $A$, avec la convention $u_(n + 1) = u_1$. Un tel certificat existe si et seulement si $G$ admet un cycle hamiltonien.
+  Soit $G = (S, A)$ un graphe à $n = |S|$ sommets. On choisit pour certificat une suite $c = (u_1, …, u_n)$ de $n$ sommets. La taille de $c$ est $cal(O)(n log n)$, donc polynomiale en la taille de $G$. Le vérificateur teste en temps polynomial que $n ≥ 2$ (ou $n ≥ 3$ dans le cas non orienté), que les $n$ sommets de $c$ appartiennent à $S$ et sont deux à deux distincts, et que pour tout $1 ≤ k ≤ n$, l'arc $(u_k, u_(k + 1))$ (ou l'arête ${u_k, u_(k + 1)}$) appartient à $A$, avec la convention $u_(n + 1) = u_1$. Un tel certificat existe si et seulement si $G$ est hamiltonien.
 ]
 
 = Réduction de $3$-SAT vers CHO
 
 Soit $φ = C_1 ∧ ⋯ ∧ C_m$ une formule en $3$-FNC portant sur $n$ variables $x_1, …, x_n$. \
 Quitte à les retirer, on suppose qu'aucune clause ne contient simultanément une variable $x_i$ et sa négation $¬ x_i$. \
-On construit en temps polynomial un graphe orienté $G_φ$ qui admet un cycle hamiltonien si et seulement si $φ$ est satisfiable.
+On va construire un graphe orienté $G_φ$ qui est hamiltonien si et seulement si $φ$ est satisfiable.
 
 == Encodage des valuations
 
@@ -688,7 +688,7 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
 #article-only[
   #figure(
     dessin-non-oriente(montrer-cycle: true),
-    caption: [Transformation d'un graphe orienté $G$ en un graphe non orienté $G'$ préservant l'existence d'un cycle hamiltonien.],
+    caption: [Transformation d'un graphe orienté $G$ en un graphe non orienté $G'$ préservant le caractère hamiltonien.],
   ) <fig-non-oriente>
 ]
 
@@ -707,7 +707,7 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
   - Les sommets `mid` (degré $2$) imposent de traverser chaque triplet d'un bloc, et les liaisons `out`–`in` propagent un même sens à tout le cycle.
 ]
 #solution(cours: true)[
-  On sait déjà que $#pb("CH") ∈ "NP"$. Le graphe $G'$ compte $3 |S|$ sommets et $2 |S| + |A|$ arêtes, et se construit en temps linéaire $cal(O)(|S| + |A|)$. Si $|S| ≤ 1$, ni $G$ ni $G'$ n'admet de cycle hamiltonien. Pour $|S| ≥ 2$, montrons que $G$ admet un cycle hamiltonien orienté si et seulement si $G'$ admet un cycle hamiltonien non orienté :
+  On sait déjà que $#pb("CH") ∈ "NP"$. Le graphe $G'$ compte $3 |S|$ sommets et $2 |S| + |A|$ arêtes, et se construit en temps linéaire $cal(O)(|S| + |A|)$. Si $|S| ≤ 1$, ni $G$ ni $G'$ n'est hamiltonien. Pour $|S| ≥ 2$, montrons que $G$ est hamiltonien si et seulement si $G'$ l'est :
 
   #double-implication[
     Si $(u_1, …, u_n)$ est un cycle hamiltonien orienté de $G$ alors
