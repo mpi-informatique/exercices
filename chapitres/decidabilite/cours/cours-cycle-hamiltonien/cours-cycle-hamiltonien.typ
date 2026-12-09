@@ -642,8 +642,6 @@ Les sommets séparateurs $z_(i, j)$ servent à empêcher un cycle hamiltonien d'
 #slides-only[
   #slide()
   #dessin-blocage(facteur: 1.55)
-  #v(0.5em)
-  #pause
 ]
 
 // #taille-presentation(18pt)[

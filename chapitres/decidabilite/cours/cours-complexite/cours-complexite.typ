@@ -234,7 +234,7 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 #slide()
 #underline[Exemples de problèmes dans NP] :
 #tableau(
-  columns: (auto, ..(1fr,) * 4),
+  columns: if est-presentation() { (auto, 0.95fr, 1.05fr, 0.8fr, 1.2fr) } else { (auto, ..(1fr,) * 4) },
   table.header(
     [*Problème*],
     [#pb("RECONNU")],
@@ -786,10 +786,22 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
 == Hiérarchie des classes de langages
 
 Voici la hiérarchie des classes de langages vus en cours :
-$
-  "Linéaire" ⊊ "Local" ⊊ "Régulier" = "Reconnaissable" ⊊ "Algébrique" ⊊ "P" &⊂ "NP" ⊂ "EXP" ⊊ "Décidable" ⊊ "Semi-décidable" ⊊ "Langage" \
-  "NP-complet" &⊊
-$
+#article-only[
+  $
+    "Linéaire" ⊊ "Local" ⊊ "Régulier" = "Reconnaissable" ⊊ "Algébrique" ⊊ "P" &⊂ "NP" ⊂ "EXP" ⊊ "Décidable" ⊊ "Semi-décidable" ⊊ "Langage" \
+    "NP-complet" &⊊
+  $
+]
+#slides-only[
+  #taille-presentation(17pt)[
+    $ "Linéaire" ⊊ "Local" ⊊ "Régulier" = "Reconnaissable" ⊊ "Algébrique" $
+    #v(-0.4em)
+    $
+      ⊊ "P" &⊂ "NP" ⊂ "EXP" ⊊ "Décidable" ⊊ "Semi-décidable" ⊊ "Langage" \
+      "NP-complet" &⊊
+    $
+  ]
+]
 #exercice[][
   Justifier chaque inclusion et, lorsque c'est connu, montrer qu'elle est stricte.
 ][
