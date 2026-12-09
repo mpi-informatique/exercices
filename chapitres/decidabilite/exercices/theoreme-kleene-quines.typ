@@ -16,7 +16,7 @@
 
   Deux programmes $p$ et $q$ (à un argument) sont _sémantiquement équivalents_, ce que l'on note $p ≡ q$, si pour toute entrée $x$, soit $p(x)$ et $q(x)$ terminent tous deux (sans erreur) en renvoyant la même valeur, soit aucun des deux ne termine.
 
-  On rappelle qu'en OCaml, dans `Printf.printf` ou `Printf.sprintf`, le spécificateur `%s` affiche une chaîne telle quelle tandis que `%S` l'affiche entre guillemets en échappant les caractères spéciaux (guillemets, antislashs…). Par exemple, ```ocaml Printf.sprintf "%S" "a\"b"``` renvoie `"\"a\\\"b\""`.
+  On rappelle qu'en OCaml, dans `Printf.printf` ou `Printf.sprintf`, le spécificateur `%s` affiche une chaîne telle quelle tandis que `%S` l'affiche entre guillemets en échappant les caractères spéciaux (guillemets, antislashs…). Par exemple, ```ocaml Printf.printf "%S" "a\"b"``` affiche `"a\"b"`.
 
   #question(label: <q-kleene-quine>)[
     Un _quine_ est un programme qui, sans lire aucun fichier ni aucune entrée, affiche exactement son propre code source.
