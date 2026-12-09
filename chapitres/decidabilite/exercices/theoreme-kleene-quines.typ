@@ -21,16 +21,16 @@
   #question(label: <q-kleene-quine>)[
     Un _quine_ est un programme qui, sans lire aucun fichier ni aucune entrée, affiche exactement son propre code source.
     + Expliquer brièvement pourquoi l'approche naïve consistant à écrire ```ocaml print_string "..."``` ne permet pas d'obtenir un quine.
-    + Écrire un quine en OCaml.
-
-      _Indication._ Définir une fonction ```ocaml f s``` qui affiche ```ocaml s``` suivi de sa représentation échappée, puis l'appliquer à une chaîne contenant son propre code.
+    + Qu'affiche ```ocaml let f s = Printf.printf "%s %S" s s in f "bonjour"``` ?
+    + En déduire un quine en OCaml de la forme ```ocaml let f s = Printf.printf "%s %S" s s in f "..."```.
   ][
     + Pour que ```ocaml print_string "..."``` affiche son propre code, la chaîne littérale entre guillemets devrait contenir tout le programme, donc être strictement plus longue qu'elle-même, ce qui est impossible.
-    + Le programme d'une ligne suivant affiche exactement son propre code source :
+    + Ce programme affiche `bonjour "bonjour"` : `%s` affiche `s` telle quelle, suivi d'une espace, puis `%S` affiche le littéral chaîne représentant `s` (avec ses guillemets et échappements).
+    + Il suffit de choisir pour `s` le préfixe précédant le littéral chaîne, ce qui donne le quine d'une ligne suivant :
       ```ocaml
       let f s = Printf.printf "%s %S" s s in f "let f s = Printf.printf \"%s %S\" s s in f"
       ```
-      En effet, `%s` affiche le préfixe ```ocaml let f s = Printf.printf "%s %S" s s in f```, suivi d'une espace, puis `%S` affiche exactement le littéral chaîne représentant `s` avec ses guillemets et échappements.
+      En effet, `%s` affiche ```ocaml let f s = Printf.printf "%s %S" s s in f```, suivi d'une espace, puis `%S` affiche exactement le littéral `"let f s = Printf.printf \"%s %S\" s s in f"`.
   ]
 
   #question(label: <q-kleene-specialise>)[
