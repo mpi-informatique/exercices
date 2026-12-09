@@ -75,6 +75,8 @@
 
       Comme $Γ ⊢ x$ est prouvable et $v ⊨ Γ$, le théorème de correction de la déduction naturelle propositionnelle entraîne $v ⊨ x$, c'est-à-dire $v(x) = 1$, d'où $cal(L)(A) ≠ ∅$.
     ]
+
+    _Remarque._ Comme @pb-non-vide est décidable et @pb-preuve est non trivial ($∅ ⊢ ⊤$ est prouvable et $∅ ⊢ ⊥$ ne l'est pas), la fonction $A ⟼ (∅, ⊤)$ si $cal(L)(A) ≠ ∅$ et $(∅, ⊥)$ sinon réalise déjà formellement $#[@pb-non-vide] ≤_m #[@pb-preuve]$ (de même que tout problème décidable se réduit à tout problème non trivial). L'encodage direct ci-dessus présente l'intérêt de traduire la structure de l'automate en formules logiques sans décider @pb-non-vide au préalable.
   ]
 
   #question[
@@ -91,43 +93,44 @@
     ] <pb-automate>
     Montrer que $#[@pb-automate] ≤_m #[@pb-preuve]$.
   ][
-    Soit $(A, m)$ une instance de @pb-automate, où $A = (Σ, Q, I, F, δ)$ est un automate fini et $m = a_1 … a_n ∈ Σ^*$ est un mot de taille $n ≥ 0$ (avec $m = ε$ si $n = 0$).
+    // Soit $(A, m)$ une instance de @pb-automate, où $A = (Σ, Q, I, F, δ)$ est un automate fini et $m = a_1 … a_n ∈ Σ^*$ est un mot de taille $n ≥ 0$ (avec $m = ε$ si $n = 0$).
 
-    On introduit l'ensemble fini de variables $V = {x_(q, i) mid(|) q ∈ Q, thick i ∈ ⟦0, n⟧} ∪ {x}$, où $x_(q, i)$ représente le fait qu'après lecture du préfixe $a_1 … a_i$ de $m$, l'automate peut se trouver dans l'état $q$, et $x$ le fait que $m$ est reconnu par $A$.
+    // On introduit l'ensemble fini de variables $V = {x_(q, i) mid(|) q ∈ Q, thick i ∈ ⟦0, n⟧} ∪ {x}$, où $x_(q, i)$ représente le fait qu'après lecture du préfixe $a_1 … a_i$ de $m$, l'automate peut se trouver dans l'état $q$, et $x$ le fait que $m$ est reconnu par $A$.
 
-    On construit l'ensemble fini $Γ$ de formules sur $V$ formé :
-    - des _axiomes initiaux_ : $x_(q, 0)$ pour chaque $q ∈ I$
-    - des _axiomes de transition_ : $x_(q, i) → x_(q', i + 1)$ pour chaque $i ∈ ⟦0, n - 1⟧$, chaque $q ∈ Q$ et chaque $q' ∈ δ(q, a_(i + 1))$
-    - des _axiomes d'acceptation_ : $x_(q, n) → x$ pour chaque $q ∈ F$
+    // On construit l'ensemble fini $Γ$ de formules sur $V$ formé :
+    // - des _axiomes initiaux_ : $x_(q, 0)$ pour chaque $q ∈ I$
+    // - des _axiomes de transition_ : $x_(q, i) → x_(q', i + 1)$ pour chaque $i ∈ ⟦0, n - 1⟧$, chaque $q ∈ Q$ et chaque $q' ∈ δ(q, a_(i + 1))$
+    // - des _axiomes d'acceptation_ : $x_(q, n) → x$ pour chaque $q ∈ F$
 
-    La fonction $(A, m) ⟼ (Γ, x)$ construit au plus $|I| + n |Q|^2 + |F|$ formules en un nombre fini de parcours (en temps polynomial en la taille de $(A, m)$) : elle est calculable. Montrons que $m ∈ cal(L)(A)$ si et seulement si $Γ ⊢ x$ est prouvable :
-    #double-implication[
-      Supposons $m ∈ cal(L)(A)$. Il existe un calcul acceptant
-      $ q_0 limits(⟶)^(a_1) q_1 limits(⟶)^(a_2) … limits(⟶)^(a_n) q_n $
-      dans $A$, avec $q_0 ∈ I$, $q_n ∈ F$ et $q_(i + 1) ∈ δ(q_i, a_(i + 1))$ pour tout $i ∈ ⟦0, n - 1⟧$.
+    // La fonction $(A, m) ⟼ (Γ, x)$ construit au plus $|I| + n |Q|^2 + |F|$ formules en un nombre fini de parcours (en temps polynomial en la taille de $(A, m)$) : elle est calculable. Montrons que $m ∈ cal(L)(A)$ si et seulement si $Γ ⊢ x$ est prouvable :
+    // #double-implication[
+    //   Supposons $m ∈ cal(L)(A)$. Il existe un calcul acceptant
+    //   $ q_0 limits(⟶)^(a_1) q_1 limits(⟶)^(a_2) … limits(⟶)^(a_n) q_n $
+    //   dans $A$, avec $q_0 ∈ I$, $q_n ∈ F$ et $q_(i + 1) ∈ δ(q_i, a_(i + 1))$ pour tout $i ∈ ⟦0, n - 1⟧$.
 
-      Par récurrence sur $i ∈ ⟦0, n⟧$, le séquent $Γ ⊢ x_(q_i, i)$ est prouvable : pour $i = 0$, $x_(q_0, 0) ∈ Γ$ donne la preuve par `ax`, et le passage de $i$ à $i + 1$ s'obtient par $scripts(→)_e$ avec l'axiome $x_(q_i, i) → x_(q_(i + 1), i + 1) ∈ Γ$ :
-      #arbre[#prooftree(rule(
-        name: [$scripts(→)_e$],
-        rule(name: [ax], [$Γ ⊢ x_(q_i, i) → x_(q_(i + 1), i + 1)$]),
-        rule(name: [HR], [$Γ ⊢ x_(q_i, i)$]),
-        [$Γ ⊢ x_(q_(i + 1), i + 1)$],
-      ))]
-      Enfin, comme $q_n ∈ F$, l'axiome $x_(q_n, n) → x ∈ Γ$ et la règle $scripts(→)_e$ prouvent $Γ ⊢ x$.
-    ][
-      Supposons que $Γ ⊢ x$ soit prouvable. Définissons la valuation $v : V ⟶ {0, 1}$ par :
-      - pour tous $q ∈ Q$ et $i ∈ ⟦0, n⟧$, $v(x_(q, i)) = 1$ si et seulement s'il existe un chemin de $I$ à $q$ étiqueté par $a_1 … a_i$ dans $A$ (pour $i = 0$, cela équivaut à $q ∈ I$)
-      - $v(x) = 1$ si et seulement si $m ∈ cal(L)(A)$
+    //   Par récurrence sur $i ∈ ⟦0, n⟧$, le séquent $Γ ⊢ x_(q_i, i)$ est prouvable : pour $i = 0$, $x_(q_0, 0) ∈ Γ$ donne la preuve par `ax`, et le passage de $i$ à $i + 1$ s'obtient par $scripts(→)_e$ avec l'axiome $x_(q_i, i) → x_(q_(i + 1), i + 1) ∈ Γ$ :
+    //   #arbre[#prooftree(rule(
+    //     name: [$scripts(→)_e$],
+    //     rule(name: [ax], [$Γ ⊢ x_(q_i, i) → x_(q_(i + 1), i + 1)$]),
+    //     rule(name: [HR], [$Γ ⊢ x_(q_i, i)$]),
+    //     [$Γ ⊢ x_(q_(i + 1), i + 1)$],
+    //   ))]
+    //   Enfin, comme $q_n ∈ F$, l'axiome $x_(q_n, n) → x ∈ Γ$ et la règle $scripts(→)_e$ prouvent $Γ ⊢ x$.
+    // ][
+    //   Supposons que $Γ ⊢ x$ soit prouvable. Définissons la valuation $v : V ⟶ {0, 1}$ par :
+    //   - pour tous $q ∈ Q$ et $i ∈ ⟦0, n⟧$, $v(x_(q, i)) = 1$ si et seulement s'il existe un chemin de $I$ à $q$ étiqueté par $a_1 … a_i$ dans $A$ (pour $i = 0$, cela équivaut à $q ∈ I$)
+    //   - $v(x) = 1$ si et seulement si $m ∈ cal(L)(A)$
 
-      Vérifions que $v ⊨ Γ$ :
-      - pour tout $q ∈ I$, le chemin vide mène de $q$ à $q$ en lisant $ε$, donc $v(x_(q, 0)) = 1$
-      - pour $i ∈ ⟦0, n - 1⟧$, $q ∈ Q$ et $q' ∈ δ(q, a_(i + 1))$, si $v(x_(q, i)) = 1$ alors prolonger un chemin de $I$ à $q$ étiqueté par $a_1 … a_i$ par la transition de $q$ vers $q'$ étiquetée par $a_(i + 1)$ montre $v(x_(q', i + 1)) = 1$, d'où $v(x_(q, i) → x_(q', i + 1)) = 1$
-      - pour tout $q ∈ F$, si $v(x_(q, n)) = 1$ alors il existe un chemin de $I$ à $q ∈ F$ étiqueté par $m$, donc $m ∈ cal(L)(A)$ et $v(x) = 1$, d'où $v(x_(q, n) → x) = 1$
+    //   Vérifions que $v ⊨ Γ$ :
+    //   - pour tout $q ∈ I$, le chemin vide mène de $q$ à $q$ en lisant $ε$, donc $v(x_(q, 0)) = 1$
+    //   - pour $i ∈ ⟦0, n - 1⟧$, $q ∈ Q$ et $q' ∈ δ(q, a_(i + 1))$, si $v(x_(q, i)) = 1$ alors prolonger un chemin de $I$ à $q$ étiqueté par $a_1 … a_i$ par la transition de $q$ vers $q'$ étiquetée par $a_(i + 1)$ montre $v(x_(q', i + 1)) = 1$, d'où $v(x_(q, i) → x_(q', i + 1)) = 1$
+    //   - pour tout $q ∈ F$, si $v(x_(q, n)) = 1$ alors il existe un chemin de $I$ à $q ∈ F$ étiqueté par $m$, donc $m ∈ cal(L)(A)$ et $v(x) = 1$, d'où $v(x_(q, n) → x) = 1$
 
-      Par le théorème de correction, $Γ ⊢ x$ entraîne $v(x) = 1$, c'est-à-dire $m ∈ cal(L)(A)$.
-    ]
+    //   Par le théorème de correction, $Γ ⊢ x$ entraîne $v(x) = 1$, c'est-à-dire $m ∈ cal(L)(A)$.
+    // ]
 
-    _Autre preuve._ On peut aussi réduire @pb-automate à @pb-non-vide en construisant l'automate produit $A × A_m$, où $A_m$ est l'automate déterministe à $n + 1$ états reconnaissant ${m}$ : on a $cal(L)(A × A_m) = cal(L)(A) ∩ {m} ≠ ∅ <==> m ∈ cal(L)(A)$. La transitivité de $≤_m$ avec la @q-reduc-non-vide donne alors exactement la construction ci-dessus (avec pour états les couples $(q, i)$).
+    // _Autre preuve._
+    On peut aussi réduire @pb-automate à @pb-non-vide en construisant l'automate produit $A × A_m$, où $A_m$ est l'automate déterministe à $n + 1$ états reconnaissant ${m}$ : on a $cal(L)(A × A_m) = cal(L)(A) ∩ {m} ≠ ∅ <==> m ∈ cal(L)(A)$. La transitivité de $≤_m$ avec la @q-reduc-non-vide donne alors exactement la construction ci-dessus (avec pour états les couples $(q, i)$).
 
     _Remarque._ Dans les deux réductions, le sens direct n'utilise que `ax` et $scripts(→)_e$ et la réciproque repose uniquement sur la correction en logique classique : elles valent donc aussi bien en logique minimale, intuitionniste ou classique, et s'effectuent en temps polynomial.
   ]

@@ -10,6 +10,7 @@ Appliquer ce skill en complément de [AGENTS.md](../../../AGENTS.md) et du skill
 ## Organisation et circuit de relecture
 
 - **Vérifier les doublons** dans `exercices` et `exercices-prive/todo/` avant toute création.
+- **Sources** : avant de créer un exercice, consulter les dossiers `cours-src` et `rc` (dont `rc/ups/`) déclarés dans le workspace en suivant la [règle commune sur les sources](../../../AGENTS.md#règles-transversales).
 - **Brouillons à relire** : préparer les nouveaux contenus dans `exercices-prive/todo/`, directement sur `main` du dépôt privé (sans branche ni worktree sauf demande explicite). Regrouper les fichiers d'un exercice ou lot avec ses variantes de TD. La présence dans `todo/` ne vaut pas autorisation de publication.
 - **Intégration publique** (après validation explicite du professeur) :
   - exercices : `chapitres/<chapitre>/exercices/` (maths : sous-dossiers et feuilles sous `chapitres/maths/`)

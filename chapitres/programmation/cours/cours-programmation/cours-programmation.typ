@@ -78,6 +78,30 @@ Dans presque toutes les expressions, un tableau `t` de type `int[n]` se dégrade
   ```
 ]
 
+== Booléens et idiome `!!x`
+
+En C, dans une condition (`if`, `while`, `&&`, `||`, `!`), la valeur `0` (ou `NULL`) représente *faux* et _toute autre valeur_ représente *vrai*. Les opérateurs logiques et de comparaison (`!`, `&&`, `||`, `==`, `<`...) renvoient toujours un `int` égal à `0` ou `1`.
+
+#propriete(coeur: true)[Normalisation en `0` ou `1`][
+  - Le type `bool` (`_Bool` depuis C99, via `<stdbool.h>`, mot-clé en C23) ne peut contenir que `0` (`false`) ou `1` (`true`) : toute valeur non nulle convertie en `bool` vaut `1`.
+  - L'idiome `!!x` (double négation logique) normalise n'importe quelle valeur scalaire `x` (entier, pointeur, flottant) en `int` valant `0` si `x == 0`, et `1` sinon.
+]
+
+#slide()
+
+```c
+#include <stdbool.h>
+
+bool b = 42;        // vaut 1 (true), pas 42
+int n = !!42;       // vaut 1 (!42 vaut 0, donc !!42 vaut 1)
+int z = !!0;        // vaut 0
+
+// Piège : comparer des valeurs de vérité non normalisées
+int x = 2, y = 5;
+x == true;          // faux (2 != 1), alors que if (x) est vrai
+x == y;             // faux (2 != 5), mais !!x == !!y est vrai
+```
+
 = OCaml
 
 == Le type `'a -> 'b`

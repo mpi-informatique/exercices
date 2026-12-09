@@ -231,7 +231,7 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 
 #let probleme-arret = probleme[ARRET][
   - Instance : le code source $f$ d'un programme et une entrée $x$ pour ce programme.
-  - Question : l'exécution de $f$ sur $x$ s'arrête-t-elle en temps fini ?
+  - Question : l'exécution de $f$ sur $x$ se termine-t-elle (sans erreur) ?
 ]
 
 #probleme-arret <pb-arret>
@@ -252,8 +252,8 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
     ],
     [
       Soit $d$ le code de `paradoxe`. Exécutons `paradoxe` sur $d$.
-      - Si `arret d d` renvoie `true`, l'exécution boucle et ne s'arrête pas.
-      - Si `arret d d` renvoie `false`, l'exécution s'arrête immédiatement.
+      - Si `arret d d` renvoie `true`, l'exécution boucle et ne se termine pas.
+      - Si `arret d d` renvoie `false`, l'exécution se termine immédiatement.
     ],
   )
 
@@ -265,11 +265,11 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 #exercice[Semi-décidabilité de l'arrêt et de son complémentaire][
   Le problème @pb-arret et son complémentaire $overline(#[@pb-arret])$ sont-ils semi-décidables ?
 ][
-  - @pb-arret est semi-décidable : à l'aide d'une machine universelle $U$, on simule l'exécution de $f$ sur $x$ et on renvoie `true` dès que la simulation s'arrête (en OCaml : ```ocaml let semi_arret f x = try ignore (f x); true with _ -> true```, une erreur étant aussi un arrêt).
+  - @pb-arret est semi-décidable : à l'aide d'une machine universelle $U$, on simule l'exécution de $f$ sur $x$ et on renvoie `true` dès que la simulation se termine sans erreur (en OCaml : ```ocaml let semi_arret f x = try ignore (f x); true with _ -> false```).
   - $overline(#[@pb-arret])$ n'est pas semi-décidable : sinon, @pb-arret et $overline(#[@pb-arret])$ seraient tous deux semi-décidables, donc @pb-arret serait décidable d'après @ex-complementaire, ce qui contredit le théorème précédent.
 ]
 
-_Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en entrée, on décide si $f(x)$ s'arrête en au plus $t$ étapes en simulant ces étapes. Il ne peut donc exister de fonction calculable $B(f, x)$ qui majore le temps d'arrêt de toute exécution qui termine. Une telle borne permettrait de décider @pb-arret en simulant $f(x)$ pendant $B(f, x)$ étapes.
+_Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en entrée, on décide si $f(x)$ termine en au plus $t$ étapes en simulant ces étapes. Il ne peut donc exister de fonction calculable $B(f, x)$ qui majore le temps d'exécution de tout calcul qui termine. Une telle borne permettrait de décider @pb-arret en simulant $f(x)$ pendant $B(f, x)$ étapes.
 
 = Réductions
 
@@ -364,7 +364,7 @@ _Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en ent
     [
       #probleme(pause: false)[ARRET-VIDE][
         - Instance : le code source de ```ocaml g : unit -> 'a```.
-        - Question : `g ()` s'arrête-t-il en temps fini ?
+        - Question : `g ()` termine-t-il ?
       ] <pb-arret-vide>
     ],
     [
@@ -382,7 +382,7 @@ _Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en ent
       let g () = f x in
       arret_vide g
     ```
-    La fonction `g` n'est pas exécutée lors de sa définition : on construit son code (via @def-machine-universelle) et on le passe à `arret_vide`. Comme `g ()` s'arrête si et seulement si `f x` s'arrête, on obtient $#[@pb-arret] ≤_m #[@pb-arret-vide]$, donc @pb-arret-vide est indécidable.
+    La fonction `g` n'est pas exécutée lors de sa définition : on construit son code (via @def-machine-universelle) et on le passe à `arret_vide`. Comme `g ()` termine si et seulement si `f x` termine, on obtient $#[@pb-arret] ≤_m #[@pb-arret-vide]$, donc @pb-arret-vide est indécidable.
   + Supposons disposer d'une fonction `equiv` décidant @pb-equivalence. On définit :
     ```ocaml
     let arret f x =

@@ -343,15 +343,12 @@
   content((8.75, -3.15), text(size: 0.85em)[Graphe non orienté $G'$ (les sommets `mid` sont de degré $2$)])
 })
 
-#slides-only[== Plan de la démonstration]
-
-On veut montrer que les problèmes #pb("CHO") et #pb("CH") sont NP-complets par réduction depuis 3#text[-]#pb("SAT") :
-$ 3#text[-]#pb("SAT") quad ≤_p quad #pb("CHO") quad ≤_p quad #pb("CH") $
 
 = Cycle eulérien et cycle hamiltonien
 
 #taille-presentation(18pt)[
-  Dans un graphe $G = (S, A)$, un _cycle eulérien_ est un cycle passant une et une seule fois par chaque arête (ou arc) de $A$, et un _cycle hamiltonien_ est un cycle passant une et une seule fois par chaque sommet de $S$.
+  Un cycle est _eulérien_ (resp. _hamiltonien_) s'il passe exactement une fois par chaque arête (resp. chaque sommet) du graphe.\
+  Un graphe est dit _eulérien_ (resp. _hamiltonien_) s'il admet un cycle eulérien (resp. hamiltonien).
 
   Les problèmes de décision associés ont des énoncés très proches, mais des complexités très différentes :
 
@@ -362,13 +359,13 @@ $ 3#text[-]#pb("SAT") quad ≤_p quad #pb("CHO") quad ≤_p quad #pb("CH") $
     [
       #probleme(pause: false)[CE / CEO][
         - Instance : graphe non orienté (resp. orienté) $G = (S, A)$.
-        - Question : $G$ admet-il un cycle eulérien ?
+        - Question : $G$ est-il eulérien ?
       ]
     ],
     [
       #probleme(pause: false)[CH / CHO][
         - Instance : graphe non orienté (resp. orienté) $G = (S, A)$.
-        - Question : $G$ admet-il un cycle hamiltonien ?
+        - Question : $G$ est-il hamiltonien ?
       ]
     ],
   )
@@ -395,8 +392,12 @@ $ 3#text[-]#pb("SAT") quad ≤_p quad #pb("CHO") quad ≤_p quad #pb("CH") $
   ]
 ]
 
-#slide()
-Pour démontrer la NP-complétude de #pb("CH"), on passe par sa version orientée #pb("CHO").
+#slides-only[== Plan de la démonstration]
+
+On veut montrer que les problèmes #pb("CHO") et #pb("CH") sont NP-complets par réduction depuis 3#text[-]#pb("SAT") :
+
+$ 3#text[-]#pb("SAT") quad ≤_p quad #pb("CHO") quad ≤_p quad #pb("CH") $
+#v(-0.25cm)
 
 #pause
 #theoreme[

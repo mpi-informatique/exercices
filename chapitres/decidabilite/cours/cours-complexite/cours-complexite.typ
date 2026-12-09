@@ -88,7 +88,9 @@
       [Taille de son arbre syntaxique],
       [$cal(O)(|Q| + |T|)$ \ (ADC : $Θ(|Q| |Σ|)$)],
       [$∑_(X ⟶ α ∈ R) (1 + |α|)$],
-    ).map(reponse => if est-corrige() { reponse } else if not est-presentation() [#completer() \ #completer()]),
+    ).map(reponse => if est-corrige() {
+      reponse
+    } else if not est-presentation() [#completer() \ #completer() \ #completer()]),
   )
 ]
 
@@ -194,7 +196,7 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 ]
 
 #slide()
-- $c$ un _certificat_ qui représente l'encodage d'une preuve que $x ∈ I^+$.
+- $c$ un _certificat_ représentant l'encodage d'une preuve que $x ∈ I^+$.
 - $V$ est un _vérificateur_ de la validité du certificat. $V$ doit d'abord décoder $c$ mais on ne détaille en général pas cette étape.
 - Un problème appartient donc à NP si chaque instance positive possède une preuve courte et vérifiable efficacement.
 
@@ -309,7 +311,7 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
     + Expliquer pourquoi un arbre de dérivation de $m$ dans $G$ ne suffit pas comme certificat pour montrer $Π ∈ "NP"$.
     + Montrer que, restreint aux grammaires en forme normale de Chomsky, le problème appartient à NP.
     + Comment convertir toute grammaire non-contextuelle $G$ en une grammaire équivalente $G'$ en forme normale de Chomsky en temps polynomial en $|G|$ ? En déduire $Π ∈ "NP"$.
-    + À l'aide de l'algorithme CYK, montrer que $Π ∈ "P"$.
+    + À l'aide du #lien("tp-cyk")[TP sur l'algorithme CYK], montrer que $Π ∈ "P"$.
   ][
     + Dans une grammaire générale, les cycles de règles unitaires ($A ⟶ B$, $B ⟶ A$) ou les $ε$-règles permettent des arbres de dérivation arbitrairement grands. Même un arbre de dérivation de taille minimale peut être exponentiel en $|G| + |m|$ : la grammaire de règles $A_0 ⟶ ε$ et $A_i ⟶ A_(i - 1) A_(i - 1)$ pour $1 ≤ i ≤ n$ (d'axiome $A_n$) a une taille $Θ(n)$, mais l'unique arbre de dérivation de $m = ε$ est un arbre binaire complet à $2^(n + 1) - 1$ nœuds. Un arbre de dérivation n'a donc pas toujours une taille polynomiale en celle de l'instance.
     + Pour $G$ en forme normale de Chomsky et $m = ε$, on a $ε ∈ cal(L)(G) <==> (S ⟶ ε) ∈ R$, ce qui se vérifie en temps polynomial avec un certificat vide. Pour $m ≠ ε$, partant de $S$, chaque règle $X ⟶ Y Z$ augmente de $1$ le nombre de symboles et chaque règle $X ⟶ a$ remplace un non-terminal par un terminal : tout arbre de dérivation de $m$ applique donc exactement $|m| - 1$ règles binaires et $|m|$ règles terminales, soit $2|m| - 1$ règles au total. Sa taille est polynomiale en $|G| + |m|$ et le vérificateur contrôle en temps polynomial que la racine est $S$, que chaque nœud interne correspond à une règle de $R$ et que les feuilles forment $m$.
@@ -350,7 +352,7 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 #exercice[Pourquoi une réduction polynomiale ?][
   Montrer que si $Π_1 = (I_1, I_1^+)$ est décidable et si $Π_2 = (I_2, I_2^+)$ est _non trivial_ ($I_2^+ ≠ ∅$ et $I_2^+ ≠ I_2$) alors $Π_1 ≤_m Π_2$.
 ][
-  Soit $A_1$ un algorithme qui décide $Π_1$, et choisissons deux instances fixées $y_+ ∈ I_2^+$ et $y_- ∈ I_2 ∖ I_2^+$. On définit $ρ : I_1 ⟶ I_2$ par :
+  Soit $A_1$ un algorithme qui décide $Π_1$, et soit $y_+ ∈ I_2^+$ et $y_- ∈ I_2 ∖ I_2^+$. On définit $ρ : I_1 ⟶ I_2$ par :
   $ ρ(x) = cases(y_+ &"si" A_1(x) = sans("true"), y_- &"sinon.") $
   Comme $A_1$ termine sur toute entrée, $ρ$ est calculable et vérifie $x ∈ I_1^+ <==> ρ(x) ∈ I_2^+$, d'où $Π_1 ≤_m Π_2$.
 ]
@@ -363,8 +365,8 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
   $ ∀ x ∈ I_1, quad x ∈ I_1^+ <==> ρ(x) ∈ I_2^+ $
 ]
 
-C'est une réduction many-one (cours de décidabilité) calculable en temps polynomial, qui préserve la positivité des instances.\
-#underline[Remarque] : la taille $|ρ(x)|$ est polynomiale en $|x|$, car le calcul n'écrit qu'un nombre polynomial de symboles.
+$ρ$ est donc une réduction many-one (comme dans le cours de décidabilité) calculable en temps polynomial.\
+#underline[Remarque] : $|ρ(x)|$ est polynomiale en $|x|$, car $ρ$ ne peut écrire qu'un nombre polynomial de symboles en un temps polynomial.
 
 #slide()
 #exercice[][
@@ -430,7 +432,7 @@ C'est une réduction many-one (cours de décidabilité) calculable en temps poly
 
 #definition(coeur: true)[NP-difficile, NP-complet][
   - Un problème $Π$ est NP-difficile si, pour tout $Π' ∈ "NP"$, on a $Π' ≤_p Π$.
-  - Il est NP-complet s'il est NP-difficile et appartient à NP.
+  - Un problème est NP-complet s'il est NP-difficile et appartient à NP.
 ]
 
 #underline[Intuitivement] : les problèmes NP-complets sont les plus difficiles de NP.
@@ -454,8 +456,8 @@ Sous l'hypothèse $"P" ≠ "NP"$, aucun problème NP-difficile ne peut se résou
 
 = Théorème de Cook-Levin
 
-On rappelle qu'une FNC est une conjonction de clauses, par exemple $(x_1 ∨ ¬ x_2) ∧ (x_2 ∨ x_3)$. \
-Une FND est une disjonction de conjonctions de littéraux, par exemple $(x_1 ∧ ¬ x_2) ∨ (¬ x_1 ∧ x_3)$.
+On rappelle qu'une FNC est une conjonction de clauses disjonctives, par exemple $(x_1 ∨ ¬ x_2) ∧ (x_2 ∨ x_3)$. \
+Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_2) ∨ (¬ x_1 ∧ x_3)$.
 
 #colonnes-cours(
   [
@@ -479,24 +481,8 @@ Une FND est une disjonction de conjonctions de littéraux, par exemple $(x_1 ∧
 ]
 
 #methode(coeur: true, title: [Montrer qu'un problème $Π$ est NP-complet])[
-  + Montrer que $Π$ appartient à NP.
+  + Montrer $Π ∈$ NP.
   + Montrer $Π' <=_p Π$ pour $Π'$ un problème NP-complet, par exemple @pb-sat.
-]
-
-#slides-only[== SAT sur les FND et taille d'une conversion]
-#exercice[
-  + Montrer que $1$-#pb("SAT") appartient à P.
-  + Décrire un algorithme polynomial pour décider si une FND est satisfiable.
-  + Décrire un algorithme polynomial pour décider si une FNC est une tautologie.
-  + On suppose $pb("SAT") ∉ "P"$. Peut-on transformer toute formule en une FND équivalente en temps polynomial ? FNC ?
-]
-#solution[
-  + Une formule de $1$-#pb("SAT") est satisfiable si et seulement si elle ne contient ni clause vide ni deux clauses réduites à des littéraux opposés. Les comparaisons deux à deux entre clauses donnent un algorithme en $cal(O)(N^2)$ pour une formule de taille $N$.
-  + Une FND est satisfiable si et seulement si au moins une clause ne contient pas de littéraux opposés. Les comparaisons deux à deux dans chaque clause donnent un algorithme en $cal(O)(N^2)$ pour une formule de taille $N$.
-  + Une FNC est une tautologie si et seulement si chaque clause contient une variable et sa négation. Les comparaisons deux à deux dans chaque clause donnent aussi un algorithme en $cal(O)(N^2)$.
-  + Une conversion polynomiale produirait une formule de taille polynomiale. La conversion en FND, suivie de l'algorithme de la deuxième question, déciderait SAT en temps polynomial.
-
-    Pour la FNC, convertir $¬ φ$ et appliquer l'algorithme de la troisième question permettrait de décider si $¬ φ$ est une tautologie, donc si $φ$ est insatisfiable. En inversant la réponse, on déciderait encore SAT en temps polynomial. Les deux conversions sont donc impossibles sous l'hypothèse $pb("SAT") ∉ "P"$.
 ]
 
 #slides-only[== 3-SAT]
@@ -532,28 +518,28 @@ Une FND est une disjonction de conjonctions de littéraux, par exemple $(x_1 ∧
 ]
 
 #slide()
-#exercice[
-  Transformer $φ = (x_1 ∧ x_2) ∨ ¬ x_3$ en une instance de $3$-#pb("SAT") par la transformation de la preuve de @thm-3-sat.
-]
-#solution[
-  On note $r$ la variable de la racine, $a$ celle de la conjonction et $b$ celle de la négation. On obtient la conjonction des clauses suivantes :
-  - pour la conjonction, $(a ∨ ¬ x_1 ∨ ¬ x_2)$, $(¬ a ∨ x_1)$ et $(¬ a ∨ x_2)$
-  - pour la négation, $(b ∨ x_3)$ et $(¬ b ∨ ¬ x_3)$
-  - pour la disjonction, $(¬ r ∨ a ∨ b)$, $(r ∨ ¬ a)$ et $(r ∨ ¬ b)$
-  - pour imposer la valeur à la racine, la clause $r$
-]
-
-#exercice[Réduction plus simple depuis #pb("FNC-SAT")][
-  On note #pb("FNC-SAT") la restriction de @pb-sat aux formules déjà sous forme normale conjonctive. En découpant chaque clause de taille $m ≥ 4$ à l'aide de nouvelles variables, montrer directement que $#pb("FNC-SAT") ≤_p 3$-#pb("SAT").
+#slides-only[== Formes normales et réduction vers 3-SAT]
+#exercice[Formes normales][
+  + Montrer que $1$-#pb("SAT") appartient à P.
+  + Décrire un algorithme polynomial pour décider si une FND est satisfiable, puis si une FNC est une tautologie.
+  + On suppose $pb("SAT") ∉ "P"$. Peut-on transformer toute formule en une FND équivalente en temps polynomial ? En une FNC équivalente ?
+  + On note #pb("FNC-SAT") la restriction de @pb-sat aux formules déjà sous forme normale conjonctive. En découpant chaque clause de taille $m ≥ 4$ à l'aide de nouvelles variables, montrer directement que $#pb("FNC-SAT") ≤_p 3$-#pb("SAT").
 ][
-  On conserve les clauses de taille au plus $3$. Pour chaque clause $C = ℓ_1 ∨ ℓ_2 ∨ … ∨ ℓ_m$ avec $m ≥ 4$, on introduit $m - 3$ nouvelles variables $z_1, …, z_(m - 3)$ (propres à cette clause) et on remplace $C$ par la conjonction de $m - 2$ clauses de taille $3$ :
-  $ (ℓ_1 ∨ ℓ_2 ∨ z_1) ∧ (¬ z_1 ∨ ℓ_3 ∨ z_2) ∧ … ∧ (¬ z_(m - 4) ∨ ℓ_(m - 2) ∨ z_(m - 3)) ∧ (¬ z_(m - 3) ∨ ℓ_(m - 1) ∨ ℓ_m). $
-  La transformation est linéaire en la taille de la formule. Vérifions qu'elle préserve la satisfiabilité de chaque clause $C$ :
-  #double-implication[
-    Si une valuation $v$ satisfait $C$, il existe $j ∈ ⟦1, m⟧$ tel que $v(ℓ_j) = 1$. On prolonge $v$ en posant $v(z_i) = 1$ pour $i ≤ j - 2$ et $v(z_i) = 0$ pour $i ≥ j - 1$ : chaque clause obtenue contient alors au moins un littéral vrai ($z_i$ avant la clause contenant $ℓ_j$, $ℓ_j$ dans sa clause, et $¬ z_(i - 1)$ après).
-  ][
-    Réciproquement, si une valuation $v$ falsifie tous les littéraux $ℓ_1, …, ℓ_m$ et satisfait les $m - 2$ clauses, la première clause impose $v(z_1) = 1$, puis de proche en proche $v(z_2) = 1, …, v(z_(m - 3)) = 1$, ce qui falsifie la dernière clause $(¬ z_(m - 3) ∨ ℓ_(m - 1) ∨ ℓ_m)$ : c'est absurde. Ainsi $v$ satisfait $C$.
-  ]
+  + Une formule de $1$-#pb("SAT") est satisfiable si et seulement si elle ne contient ni clause vide ni deux clauses réduites à des littéraux opposés. Les comparaisons deux à deux entre clauses donnent un algorithme en $cal(O)(N^2)$ pour une formule de taille $N$.
+  + Une FND est satisfiable si et seulement si au moins une clause ne contient pas de littéraux opposés. Symétriquement, une FNC est une tautologie si et seulement si chaque clause contient une variable et sa négation. Dans les deux cas, les comparaisons deux à deux dans chaque clause donnent un algorithme en $cal(O)(N^2)$ pour une formule de taille $N$.
+  + Une conversion polynomiale produirait une formule de taille polynomiale. La conversion en FND, suivie de l'algorithme de la deuxième question, déciderait @pb-sat en temps polynomial.
+
+    Pour la FNC, convertir $¬ φ$ et tester si le résultat est une tautologie permettrait de décider si $φ$ est insatisfiable. En inversant la réponse, on déciderait encore @pb-sat en temps polynomial. Les deux conversions équivalentes sont donc impossibles sous l'hypothèse $pb("SAT") ∉ "P"$.
+  + On conserve les clauses de taille au plus $3$. Pour chaque clause $C = ℓ_1 ∨ ℓ_2 ∨ … ∨ ℓ_m$ avec $m ≥ 4$, on introduit $m - 3$ nouvelles variables $z_1, …, z_(m - 3)$ (propres à cette clause) et on remplace $C$ par la conjonction de $m - 2$ clauses de taille $3$ :
+    $
+      (ℓ_1 ∨ ℓ_2 ∨ z_1) ∧ (¬ z_1 ∨ ℓ_3 ∨ z_2) ∧ … ∧ (¬ z_(m - 4) ∨ ℓ_(m - 2) ∨ z_(m - 3)) ∧ (¬ z_(m - 3) ∨ ℓ_(m - 1) ∨ ℓ_m).
+    $
+    La transformation est linéaire en la taille de la formule. Vérifions qu'elle préserve la satisfiabilité de chaque clause $C$ :
+    #double-implication[
+      Si une valuation $v$ satisfait $C$, il existe $j ∈ ⟦1, m⟧$ tel que $v(ℓ_j) = 1$. On prolonge $v$ en posant $v(z_i) = 1$ pour $i ≤ j - 2$ et $v(z_i) = 0$ pour $i ≥ j - 1$ : chaque clause obtenue contient alors au moins un littéral vrai ($z_i$ avant la clause contenant $ℓ_j$, $ℓ_j$ dans sa clause, et $¬ z_(i - 1)$ après).
+    ][
+      Réciproquement, si une valuation $v$ falsifie tous les littéraux $ℓ_1, …, ℓ_m$ et satisfait les $m - 2$ clauses, la première clause impose $v(z_1) = 1$, puis de proche en proche $v(z_2) = 1, …, v(z_(m - 3)) = 1$, ce qui falsifie la dernière clause $(¬ z_(m - 3) ∨ ℓ_(m - 1) ∨ ℓ_m)$ : c'est absurde. Ainsi $v$ satisfait $C$.
+    ]
 ]
 
 = Exemples de problèmes NP-complets
@@ -563,7 +549,7 @@ Une FND est une disjonction de conjonctions de littéraux, par exemple $(x_1 ∧
     Pour $φ$ une instance de $3$-#pb("SAT") à $p$ clauses, on construit le graphe $G_φ$ avec :
     - Un sommet par occurrence de littéral dans $φ$.
     - Une arête entre deux sommets si leurs occurrences appartiennent à la même clause ou si leurs littéraux sont opposés.
-
+    #v(-0.25em)
     + Dessiner $G_φ$ pour $φ = (¬ x ∨ y ∨ ¬ z) ∧ (x ∨ ¬ y ∨ z) ∧ (x ∨ y ∨ z) ∧ (¬ x ∨ ¬ y)$.
     + Sur le dessin, choisir un stable à quatre sommets et en déduire une valuation qui satisfait $φ$.
     + Montrer que si $G_φ$ contient un stable de taille $p$, alors $φ$ est satisfiable.
@@ -627,10 +613,12 @@ Une FND est une disjonction de conjonctions de littéraux, par exemple $(x_1 ∧
     + Montrer que $G$ possède un stable de taille $k$ si et seulement s'il possède une couverture par sommets de taille $n - k$.
     + En déduire que @pb-vertex-cover est NP-complet.
     + Montrer que, restreint aux arbres, @pb-vertex-cover appartient à P.
+    #v(-0.25em)
     #probleme(pause: false)[VERTEX-COVER][
       - Instance : graphe non orienté $G = (S, A)$, entier $k ∈ NN$.
       - Question : $G$ a-t-il une couverture par sommets $C$ de taille $k$ ?
     ] <pb-vertex-cover>
+    #v(0.5em)
   ][
     + Pour $X ⊂ S$, une arête échappe à $S ∖ X$ exactement lorsque ses deux extrémités appartiennent à $X$. Ainsi $X$ est stable si et seulement si $S ∖ X$ rencontre chaque arête.
     + La réduction envoie $(G, k)$ sur $(G, n - k)$. Pour $k > n$, on renvoie une instance négative fixe, par exemple une arête et le seuil $0$. La transformation est polynomiale. Comme @pb-stable est NP-complet et qu'une couverture est un certificat polynomial, @pb-vertex-cover est NP-complet.
@@ -780,44 +768,31 @@ Une FND est une disjonction de conjonctions de littéraux, par exemple $(x_1 ∧
   ),
 )
 
-#let tableau-hierarchie(colonnes, lignes-completer: 4, taille-texte: 7.7pt) = {
-  let vide = if not est-presentation() {
-    set par(leading: 1.2em)
-    range(lignes-completer).map(_ => completer()).join(linebreak())
-  }
-  let cellule(contenu) = if est-corrige() { align(left + top, contenu) } else { vide }
+#let tableau-hierarchie(colonnes, taille-texte: 7.7pt) = {
   set par(justify: false)
   set text(size: taille-texte)
   tableau(
     columns: (auto, ..(1fr,) * colonnes.len()),
     table.header([*Inclusion*], ..colonnes.map(c => [*#c.at(0)*])),
     [*Preuve \ d'inclusion*],
-    ..colonnes.map(c => cellule(c.at(1))),
+    ..colonnes.map(c => align(left + top, c.at(1))),
     [*Inclusion \ stricte*],
-    ..colonnes.map(c => cellule(c.at(2))),
+    ..colonnes.map(c => align(left + top, c.at(2))),
   )
 }
 
-#article-only[
-  == Hiérarchie des classes de langages
+#slide()
+== Hiérarchie des classes de langages
 
-  $
-    "Linéaire" ⊊ "Local" ⊊ "Régulier" = "Reconnaissable" ⊊ "Algébrique" ⊊ "P" &⊂ "NP" ⊂ "EXP" ⊊ "Décidable" ⊊ "Semi-décidable" ⊊ "Langage" \
-    "NP-complet" &⊊
-  $
-
-  #v(0.4em)
+Voici la hiérarchie des classes de langages vus en cours :
+$
+  "Linéaire" ⊊ "Local" ⊊ "Régulier" = "Reconnaissable" ⊊ "Algébrique" ⊊ "P" &⊂ "NP" ⊂ "EXP" ⊊ "Décidable" ⊊ "Semi-décidable" ⊊ "Langage" \
+  "NP-complet" &⊊
+$
+#exercice[][
+  Justifier chaque inclusion et, lorsque c'est connu, montrer qu'elle est stricte.
+][
   #tableau-hierarchie(inclusions-classes.slice(0, 5))
   #v(0.8em)
   #tableau-hierarchie(inclusions-classes.slice(5))
-]
-
-#slides-only[
-  #slide()
-  == Hiérarchie des classes de langages (1/2)
-  #tableau-hierarchie(inclusions-classes.slice(0, 5), taille-texte: 10pt)
-
-  #slide()
-  == Hiérarchie des classes de langages (2/2)
-  #tableau-hierarchie(inclusions-classes.slice(5), taille-texte: 10pt)
 ]
