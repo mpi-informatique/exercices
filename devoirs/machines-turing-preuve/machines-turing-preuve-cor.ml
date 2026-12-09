@@ -24,11 +24,11 @@ let init b = function
 
 let deplacer b dir z = match dir with
   | D -> (match z.d with
-    | x :: r -> { g = z.c :: z.g; c = x; d = r }
-    | [] -> { g = z.c :: z.g; c = b; d = [] })
+    | [] -> { g = z.c :: z.g; c = b; d = [] }
+    | x :: r -> { g = z.c :: z.g; c = x; d = r })
   | G -> (match z.g with
-    | x :: l -> { g = l; c = x; d = z.c :: z.d }
-    | [] -> { g = []; c = b; d = z.c :: z.d })
+    | [] -> { g = []; c = b; d = z.c :: z.d }
+    | x :: l -> { g = l; c = x; d = z.c :: z.d })
 
 let etape m c = match m.delta c.etat c.ruban.c with
   | None -> None

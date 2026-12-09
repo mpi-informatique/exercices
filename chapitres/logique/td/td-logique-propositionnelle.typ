@@ -4,14 +4,13 @@
 #import "/chapitres/logique/exercices/systemes-connecteurs.typ": ex as connecteurs
 #import "/chapitres/logique/exercices/formes-normales-tseitin.typ": ex as formes
 #import "/chapitres/logique/exercices/automates-valuations.typ": ex as automates
-#import "/chapitres/logique/exercices/clauses-satisfaites.typ": ex as clauses
 
 #show: feuille.with(
   type: "td",
   titre: "TD – Logique propositionnelle",
   niveau: "MPI",
   auteur: "Q. Fortier",
-  exercices: (calcul, decision, connecteurs, formes, automates, clauses),
+  exercices: (calcul, decision, connecteurs, formes, automates),
   corrige: est-corrige(),
   nouvelle-page: false,
 )

@@ -386,9 +386,9 @@
     On admet le _théorème de correction_ de la déduction naturelle du premier ordre : pour toute théorie $Δ$ et toute formule $φ$, si $Δ ⊢ φ$ est prouvable alors toute structure $cal(M)$ modèle de $Δ$ ($cal(M) ⊨ Δ$) vérifie $cal(M) ⊨ φ$.
 
     Pour $M$ et $m$ fixés, on construit la structure $cal(M)$ de domaine $D = Γ^*$ telle que :
-    - $ε^cal(M) = ε$ et $a^cal(M)(u) = a u$ pour tout $a ∈ Γ$ et tout $u ∈ Γ^*$
-    - pour tous $q ∈ Q$ et $a ∈ Γ$, $(g, d) ∈ C_(q, a)^cal(M)$ si et seulement si la configuration $(q, g, a, d)$ est atteinte par $M$ à partir de la configuration initiale $κ_0$ en un nombre fini de pas
-    - la relation $H$ d'arité $0$ est interprétée par un booléen $H^cal(M) ∈ {0, 1}$ (avec $⟦H⟧_(cal(M), ρ) = H^cal(M)$) valant $1$ si $M$ s'arrête sur $m$, et $0$ sinon
+    - $ε^cal(M) = ε$ et $a^cal(M)(u) = a u$ pour tout $a ∈ Γ$ et tout $u ∈ Γ^*$.
+    - pour tous $q ∈ Q$ et $a ∈ Γ$, $(g, d) ∈ C_(q, a)^cal(M)$ si et seulement si la configuration $(q, g, a, d)$ est atteinte par $M$ à partir de la configuration initiale $κ_0$ en un nombre fini de pas.
+    - la relation $H$ d'arité $0$ est interprétée par un booléen $H^cal(M) ∈ {0, 1}$ (avec $⟦H⟧_(cal(M), ρ) = H^cal(M)$) valant $1$ si $M$ s'arrête sur $m$, et $0$ sinon.
 
     #question(bareme: 2.5, label: <q-sens-reciproque>)[
       + Montrer que pour tout mot $u ∈ Γ^*$ et toute affectation $ρ$, on a $⟦overline(u)⟧_(cal(M), ρ) = u$.

@@ -5,7 +5,17 @@
       "titre": "Arbres de décision et fonctions booléennes"
     }
   ],
+  "certificat-classe-np": [
+    {
+      "id": "max-sat",
+      "titre": "Problème MAX-SAT et approximation"
+    }
+  ],
   "correction-deduction": [
+    {
+      "id": "clauses-horn-modele-minimal",
+      "titre": "Clauses de Horn et plus petit modèle"
+    },
     {
       "id": "completude",
       "titre": "Complétude de la logique classique"
@@ -23,17 +33,29 @@
       "titre": "Modèles de Kripke"
     },
     {
+      "id": "reduction-automate-preuve",
+      "titre": "Réductions d'automates à PREUVE"
+    },
+    {
       "id": "semantique-ouverts",
       "titre": "Sémantique des ouverts et incomplétude de la logique intuitionniste"
     }
   ],
   "derivation-premier-ordre": [
     {
+      "id": "clauses-horn-modele-minimal",
+      "titre": "Clauses de Horn et plus petit modèle"
+    },
+    {
       "id": "quantificateurs",
       "titre": "Quantificateurs"
     }
   ],
   "derivation-sequent": [
+    {
+      "id": "clauses-horn-modele-minimal",
+      "titre": "Clauses de Horn et plus petit modèle"
+    },
     {
       "id": "completude",
       "titre": "Complétude de la logique classique"
@@ -53,6 +75,10 @@
     {
       "id": "lois-de-morgan",
       "titre": "Lois de De Morgan"
+    },
+    {
+      "id": "reduction-automate-preuve",
+      "titre": "Réductions d'automates à PREUVE"
     },
     {
       "id": "typage-ocaml",
@@ -77,14 +103,34 @@
       "titre": "Formules propositionnelles croissantes"
     },
     {
-      "id": "clauses-satisfaites",
-      "titre": "Satisfaire beaucoup de clauses"
+      "id": "max-sat",
+      "titre": "Problème MAX-SAT et approximation"
     }
   ],
   "np-completude": [
     {
       "id": "formes-normales-tseitin",
       "titre": "Formes normales et variables auxiliaires"
+    },
+    {
+      "id": "max-sat",
+      "titre": "Problème MAX-SAT et approximation"
+    }
+  ],
+  "probleme-decision-decidabilite": [
+    {
+      "id": "clauses-horn-modele-minimal",
+      "titre": "Clauses de Horn et plus petit modèle"
+    },
+    {
+      "id": "reduction-automate-preuve",
+      "titre": "Réductions d'automates à PREUVE"
+    }
+  ],
+  "reduction-polynomiale": [
+    {
+      "id": "max-sat",
+      "titre": "Problème MAX-SAT et approximation"
     }
   ],
   "syntaxe-formule": [
@@ -129,6 +175,12 @@
       "titre": "Élimination des coupures en déduction naturelle"
     }
   ],
+  "taille-instance-classe-p": [
+    {
+      "id": "max-sat",
+      "titre": "Problème MAX-SAT et approximation"
+    }
+  ],
   "valuations-modeles": [
     {
       "id": "automates-valuations",
@@ -139,12 +191,20 @@
       "titre": "Calcul propositionnel"
     },
     {
+      "id": "clauses-horn-modele-minimal",
+      "titre": "Clauses de Horn et plus petit modèle"
+    },
+    {
       "id": "formules-propositionnelles-croissantes",
       "titre": "Formules propositionnelles croissantes"
     },
     {
-      "id": "clauses-satisfaites",
-      "titre": "Satisfaire beaucoup de clauses"
+      "id": "max-sat",
+      "titre": "Problème MAX-SAT et approximation"
+    },
+    {
+      "id": "reduction-automate-preuve",
+      "titre": "Réductions d'automates à PREUVE"
     },
     {
       "id": "systemes-connecteurs",

@@ -8,9 +8,9 @@
     $ φ ≡ (¬ y ∨ y) ∧ (¬ y ∨ ¬ x) ≡ ⊤ ∧ (¬ x ∨ ¬ y) ≡ ¬ x ∨ ¬ y ≡ ¬ (x ∧ y). $
     En remplaçant chaque implication $a → b$ par $¬ a ∨ b$, on obtient directement une FNC de $ψ$ :
     $ ψ ≡ (¬ x ∨ y) ∧ (¬ y ∨ z). $
-    En distribuant et en éliminant le terme $y ∧ ¬ y ≡ ⊥$, on obtient une FND :
+    En distribuant et en éliminant la clause $y ∧ ¬ y ≡ ⊥$, on obtient une FND :
     $ ψ ≡ (¬ x ∧ ¬ y) ∨ (¬ x ∧ z) ∨ (y ∧ z). $
-    On peut même supprimer le terme $¬ x ∧ z$ (qui implique $¬ x ∧ ¬ y$ si $y$ est fausse et $y ∧ z$ si $y$ est vraie), d'où la FND simplifiée $(¬ x ∧ ¬ y) ∨ (y ∧ z)$.
+    On peut même supprimer la clause $¬ x ∧ z$ (qui implique $¬ x ∧ ¬ y$ si $y$ est fausse et $y ∧ z$ si $y$ est vraie), d'où la FND simplifiée $(¬ x ∧ ¬ y) ∨ (y ∧ z)$.
   ]
 
   #question[

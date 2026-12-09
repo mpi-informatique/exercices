@@ -347,6 +347,16 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 
 = Réduction polynomiale
 
+#exercice[Pourquoi une réduction polynomiale ?][
+  Montrer que si $Π_1 = (I_1, I_1^+)$ est décidable et si $Π_2 = (I_2, I_2^+)$ est _non trivial_ ($I_2^+ ≠ ∅$ et $I_2^+ ≠ I_2$) alors $Π_1 ≤_m Π_2$.
+][
+  Soit $A_1$ un algorithme qui décide $Π_1$, et choisissons deux instances fixées $y_+ ∈ I_2^+$ et $y_- ∈ I_2 ∖ I_2^+$. On définit $ρ : I_1 ⟶ I_2$ par :
+  $ ρ(x) = cases(y_+ &"si" A_1(x) = sans("true"), y_- &"sinon.") $
+  Comme $A_1$ termine sur toute entrée, $ρ$ est calculable et vérifie $x ∈ I_1^+ <==> ρ(x) ∈ I_2^+$, d'où $Π_1 ≤_m Π_2$.
+]
+#underline[Remarque] : sans borne de complexité sur $ρ$, la réduction $≤_m$ peut résoudre elle-même $Π_1$ (même en temps exponentiel) et ne distingue donc pas la difficulté relative des problèmes décidables. On restreint alors la réduction au temps polynomial.
+
+#slide()
 #definition(coeur: true)[Réduction polynomiale][
   $Π_1 = (I_1, I_1^+)$ se réduit polynomialement à $Π_2 = (I_2, I_2^+)$, noté $Π_1 ≤_p Π_2$, s'il existe une fonction $ρ : I_1 → I_2$ calculable en temps polynomial telle que :
   #v(-0.5em)
@@ -482,7 +492,7 @@ Une FND est une disjonction de conjonctions de littéraux, par exemple $(x_1 ∧
 ]
 #solution[
   + Une formule de $1$-#pb("SAT") est satisfiable si et seulement si elle ne contient ni clause vide ni deux clauses réduites à des littéraux opposés. Les comparaisons deux à deux entre clauses donnent un algorithme en $cal(O)(N^2)$ pour une formule de taille $N$.
-  + Une FND est satisfiable si et seulement si au moins un terme ne contient pas de littéraux opposés. Les comparaisons deux à deux dans chaque terme donnent un algorithme en $cal(O)(N^2)$ pour une formule de taille $N$.
+  + Une FND est satisfiable si et seulement si au moins une clause ne contient pas de littéraux opposés. Les comparaisons deux à deux dans chaque clause donnent un algorithme en $cal(O)(N^2)$ pour une formule de taille $N$.
   + Une FNC est une tautologie si et seulement si chaque clause contient une variable et sa négation. Les comparaisons deux à deux dans chaque clause donnent aussi un algorithme en $cal(O)(N^2)$.
   + Une conversion polynomiale produirait une formule de taille polynomiale. La conversion en FND, suivie de l'algorithme de la deuxième question, déciderait SAT en temps polynomial.
 
@@ -503,10 +513,8 @@ Une FND est une disjonction de conjonctions de littéraux, par exemple $(x_1 ∧
   ],
 )
 #solution[
-  Le problème $3$-#pb("SAT") appartient à NP, avec une valuation comme certificat. Pour réduire @pb-sat à $3$-#pb("SAT"), on associe au nœud $j$ de l'arbre syntaxique une nouvelle variable $y_j$ destinée à représenter la valeur de la sous-formule enracinée en $j$. À chaque nœud, on impose une contrainte $ψ_j$ obtenue en traduisant en FNC l'équivalence entre $y_j$ et l'opération du nœud (à l'aide de $A ↔ B ≡ (A → B) ∧ (B → A)$ et $A → B ≡ ¬ A ∨ B$).
+  Le problème $3$-#pb("SAT") appartient à NP, avec une valuation comme certificat. Pour réduire @pb-sat à $3$-#pb("SAT"), on associe à chaque nœud $j$ de l'arbre syntaxique une variable $y_j$ destinée à représenter la valeur de la sous-formule enracinée en $j$. Si $j$ est une feuille étiquetée par une variable $x_i$, on pose directement $y_j = x_i$. Sinon (nœud interne ou constante), on introduit une nouvelle variable $y_j$ et on impose une contrainte $ψ_j$ traduisant en FNC l'équivalence entre $y_j$ et l'opération du nœud (à l'aide de $A ↔ B ≡ (A → B) ∧ (B → A)$ et $A → B ≡ ¬ A ∨ B$).
 
-  - Feuille $x_i$, équivalence $y_j ↔ x_i$ :
-    $ ψ_j = (¬ x_i ∨ y_j) ∧ (x_i ∨ ¬ y_j). $
   - Négation de fils $k$, équivalence $y_j ↔ ¬ y_k$ :
     $ ψ_j = (y_j ∨ y_k) ∧ (¬ y_j ∨ ¬ y_k). $
   - Conjonction de fils $k$ et $l$, équivalence $y_j ↔ (y_k ∧ y_l)$ (soit $(y_k ∧ y_l → y_j) ∧ (y_j → y_k) ∧ (y_j → y_l)$) :
@@ -516,7 +524,7 @@ Une FND est une disjonction de conjonctions de littéraux, par exemple $(x_1 ∧
 
   Pour une constante $⊤$ ou $⊥$, on impose respectivement $y_j$ ou $¬ y_j$. Pour tout autre connecteur d'arité au plus deux, on écrit une clause par ligne interdite de sa table de vérité, en incluant la variable résultat $y_j$. Chaque clause exclut exactement une affectation dans laquelle $y_j$ diffère du résultat attendu, et contient au plus trois littéraux.
 
-  Si $r$ est la racine, la formule produite est $ψ = y_r ∧ and.big_j ψ_j$. Elle se construit en temps polynomial, car chaque nœud donne un nombre borné de clauses. Toute valuation qui satisfait $φ$ _se prolonge_ en un modèle de $ψ$ en donnant à chaque $y_j$ la valeur de sa sous-formule. Réciproquement, dans un modèle de $ψ$, les contraintes imposent ces valeurs de proche en proche. Comme $y_r$ est vraie, la valuation restreinte aux variables de $φ$ satisfait $φ$.
+  Si $r$ est la racine, la formule produite est $ψ = y_r ∧ and.big_j ψ_j$ (la conjonction portant sur les nœuds internes et les constantes). Elle se construit en temps polynomial, car chaque nœud donne un nombre borné de clauses. Toute valuation qui satisfait $φ$ _se prolonge_ en un modèle de $ψ$ en donnant à chaque nouvelle variable $y_j$ la valeur de sa sous-formule. Réciproquement, dans un modèle de $ψ$, les contraintes imposent ces valeurs de proche en proche. Comme $y_r$ est vraie, la valuation restreinte aux variables de $φ$ satisfait $φ$.
 
   #underline[Attention] : cette transformation de Tseytin ne préserve pas l'équivalence entre la formule originale et la formule obtenue, mais elle préserve la satisfiabilité.
 
@@ -528,12 +536,24 @@ Une FND est une disjonction de conjonctions de littéraux, par exemple $(x_1 ∧
   Transformer $φ = (x_1 ∧ x_2) ∨ ¬ x_3$ en une instance de $3$-#pb("SAT") par la transformation de la preuve de @thm-3-sat.
 ]
 #solution[
-  On note $r$ la variable de la racine, $a$ celle de la conjonction, $b$ celle de la négation et $u_i$ celle de la feuille $x_i$. On obtient la conjonction des clauses suivantes.
-  - Pour les feuilles, $(¬ x_i ∨ u_i)$ et $(x_i ∨ ¬ u_i)$ pour chaque $i ∈ {1, 2, 3}$.
-  - Pour la conjonction, $(a ∨ ¬ u_1 ∨ ¬ u_2)$, $(¬ a ∨ u_1)$ et $(¬ a ∨ u_2)$.
-  - Pour la négation, $(b ∨ u_3)$ et $(¬ b ∨ ¬ u_3)$.
-  - Pour la disjonction, $(¬ r ∨ a ∨ b)$, $(r ∨ ¬ a)$ et $(r ∨ ¬ b)$.
-  - Pour imposer la valeur à la racine, la clause $r$.
+  On note $r$ la variable de la racine, $a$ celle de la conjonction et $b$ celle de la négation. On obtient la conjonction des clauses suivantes :
+  - pour la conjonction, $(a ∨ ¬ x_1 ∨ ¬ x_2)$, $(¬ a ∨ x_1)$ et $(¬ a ∨ x_2)$
+  - pour la négation, $(b ∨ x_3)$ et $(¬ b ∨ ¬ x_3)$
+  - pour la disjonction, $(¬ r ∨ a ∨ b)$, $(r ∨ ¬ a)$ et $(r ∨ ¬ b)$
+  - pour imposer la valeur à la racine, la clause $r$
+]
+
+#exercice[Réduction plus simple depuis #pb("FNC-SAT")][
+  On note #pb("FNC-SAT") la restriction de @pb-sat aux formules déjà sous forme normale conjonctive. En découpant chaque clause de taille $m ≥ 4$ à l'aide de nouvelles variables, montrer directement que $#pb("FNC-SAT") ≤_p 3$-#pb("SAT").
+][
+  On conserve les clauses de taille au plus $3$. Pour chaque clause $C = ℓ_1 ∨ ℓ_2 ∨ … ∨ ℓ_m$ avec $m ≥ 4$, on introduit $m - 3$ nouvelles variables $z_1, …, z_(m - 3)$ (propres à cette clause) et on remplace $C$ par la conjonction de $m - 2$ clauses de taille $3$ :
+  $ (ℓ_1 ∨ ℓ_2 ∨ z_1) ∧ (¬ z_1 ∨ ℓ_3 ∨ z_2) ∧ … ∧ (¬ z_(m - 4) ∨ ℓ_(m - 2) ∨ z_(m - 3)) ∧ (¬ z_(m - 3) ∨ ℓ_(m - 1) ∨ ℓ_m). $
+  La transformation est linéaire en la taille de la formule. Vérifions qu'elle préserve la satisfiabilité de chaque clause $C$ :
+  #double-implication[
+    Si une valuation $v$ satisfait $C$, il existe $j ∈ ⟦1, m⟧$ tel que $v(ℓ_j) = 1$. On prolonge $v$ en posant $v(z_i) = 1$ pour $i ≤ j - 2$ et $v(z_i) = 0$ pour $i ≥ j - 1$ : chaque clause obtenue contient alors au moins un littéral vrai ($z_i$ avant la clause contenant $ℓ_j$, $ℓ_j$ dans sa clause, et $¬ z_(i - 1)$ après).
+  ][
+    Réciproquement, si une valuation $v$ falsifie tous les littéraux $ℓ_1, …, ℓ_m$ et satisfait les $m - 2$ clauses, la première clause impose $v(z_1) = 1$, puis de proche en proche $v(z_2) = 1, …, v(z_(m - 3)) = 1$, ce qui falsifie la dernière clause $(¬ z_(m - 3) ∨ ℓ_(m - 1) ∨ ℓ_m)$ : c'est absurde. Ainsi $v$ satisfait $C$.
+  ]
 ]
 
 = Exemples de problèmes NP-complets

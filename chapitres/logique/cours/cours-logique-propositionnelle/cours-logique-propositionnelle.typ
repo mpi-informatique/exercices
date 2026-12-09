@@ -474,9 +474,9 @@ On peut alors faire l'analogie entre formules et réels : $a(b + c) = a b + a c$
 
 #definition[Formes normales][
   - Un _littéral_ est une variable ou sa négation : $x$ ou $¬ x$.
-  - Une _clause_ est une disjonction $∨$ de littéraux, un _terme_ est une conjonction $∧$ de littéraux.
-  - Une _forme normale conjonctive_ (FNC) est une conjonction de clauses : #box[$(x ∨ z) ∧ (¬ y ∨ z)$].
-  - Une _forme normale disjonctive_ (FND) est une disjonction de termes : #box[$(x ∧ ¬ y) ∨ z$].
+  - Une _clause disjonctive_ est une disjonction $∨$ de littéraux, une _clause conjonctive_ est une conjonction $∧$ de littéraux.
+  - Une _forme normale conjonctive_ (FNC) est une conjonction de clauses disjonctives : #box[$(x ∨ z) ∧ (¬ y ∨ z)$].
+  - Une _forme normale disjonctive_ (FND) est une disjonction de clauses conjonctives : #box[$(x ∧ ¬ y) ∨ z$].
   #v(-0.4em)
 ]
 
@@ -486,10 +486,10 @@ On peut alors faire l'analogie entre formules et réels : $a(b + c) = a b + a c$
 
 #solution[
   Soit $V = {x_1, …, x_n}$. Pour chaque valuation $v$, posons :
-  $ T_v = and.big_(i=1)^n ℓ_i, quad ℓ_i = cases(x_i & "si " v(x_i) = 1, ¬ x_i & "si " v(x_i) = 0). $
-  $T_v$ est vrai exactement pour la valuation $v$. La disjonction des $T_v$ tels que $v(φ) = 1$ est une FND de $φ$. Pour la FNC, prendre la conjonction des clauses $¬ ℓ_1 ∨ … ∨ ¬ ℓ_n$ associées aux lignes où $φ$ est fausse, en supprimant les doubles négations.
+  $ C_v = and.big_(i=1)^n ℓ_i, quad ℓ_i = cases(x_i & "si " v(x_i) = 1, ¬ x_i & "si " v(x_i) = 0). $
+  $C_v$ est vraie exactement pour la valuation $v$. La disjonction des $C_v$ tels que $v(φ) = 1$ est une FND de $φ$. Pour la FNC, prendre la conjonction des clauses $¬ ℓ_1 ∨ … ∨ ¬ ℓ_n$ associées aux lignes où $φ$ est fausse, en supprimant les doubles négations.
 
-  On peut aussi déduire l'existence d'une FNC de celle d'une FND : écrire $¬ φ ≡ T_1 ∨ … ∨ T_k$, où chaque $T_i$ est une conjonction de littéraux. Alors $φ ≡ ¬ T_1 ∧ … ∧ ¬ T_k$. Par De Morgan, chaque $¬ T_i$ est équivalente à une clause.
+  On peut aussi déduire l'existence d'une FNC de celle d'une FND : écrire $¬ φ ≡ C_1 ∨ … ∨ C_k$, où chaque $C_i$ est une conjonction de littéraux. Alors $φ ≡ ¬ C_1 ∧ … ∧ ¬ C_k$. Par De Morgan, chaque $¬ C_i$ est équivalente à une clause disjonctive.
 ]
 
 #slides-only[== Conversion en FNC]
@@ -529,7 +529,7 @@ On peut alors faire l'analogie entre formules et réels : $a(b + c) = a b + a c$
     #code-extrait(ocaml, "ou")
   + Après passage en FNN, on procède par induction sur la formule : les littéraux et constantes conviennent déjà, une conjonction réunit deux FNC, et `ou` traite une disjonction en préservant l'équivalence.
     #code-extrait(ocaml, "fnc")
-  + Si $¬ φ ≡ C_1 ∧ … ∧ C_k$ est en FNC alors $φ ≡ ¬ C_1 ∨ … ∨ ¬ C_k$. Le passage en FNN transforme chaque négation de clause en un terme.
+  + Si $¬ φ ≡ C_1 ∧ … ∧ C_k$ est en FNC alors $φ ≡ ¬ C_1 ∨ … ∨ ¬ C_k$. Le passage en FNN transforme chaque négation de clause disjonctive en une clause conjonctive.
     #code-extrait(ocaml, "fnd")
 ]
 

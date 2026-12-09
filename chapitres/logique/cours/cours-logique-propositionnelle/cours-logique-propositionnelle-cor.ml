@@ -46,25 +46,25 @@ module Tests = struct
     | Et (p, q) | Ou (p, q) -> est_fnn p && est_fnn q
     | _ -> false
 
-  let rec clause = function
+  let rec clause_disj = function
     | Bot | Var _ | Non (Var _) -> true
-    | Ou (p, q) -> clause p && clause q
+    | Ou (p, q) -> clause_disj p && clause_disj q
     | _ -> false
 
   let rec est_fnc = function
     | Top -> true
     | Et (p, q) -> est_fnc p && est_fnc q
-    | p -> clause p
+    | p -> clause_disj p
 
-  let rec terme = function
+  let rec clause_conj = function
     | Top | Var _ | Non (Var _) -> true
-    | Et (p, q) -> terme p && terme q
+    | Et (p, q) -> clause_conj p && clause_conj q
     | _ -> false
 
   let rec est_fnd = function
     | Bot -> true
     | Ou (p, q) -> est_fnd p && est_fnd q
-    | p -> terme p
+    | p -> clause_conj p
 
   let () =
     let x = Var 0 and y = Var 1 in

@@ -12,19 +12,19 @@
   ][
     Par distributivité généralisée, on obtient la FND
     $ φ_k ≡ or.big_(a_1 ∈ {x_1, y_1}, …, a_k ∈ {x_k, y_k}) (a_1 ∧ … ∧ a_k), $
-    composée de $2^k$ termes de $k$ littéraux chacun. En comptant le nombre de nœuds de l'arbre d'une formule, cette FND a pour taille $Θ(k 2^k)$, tandis que $abs(φ_k) = 4k - 1$.
+    composée de $2^k$ clauses de $k$ littéraux chacune. En comptant le nombre de nœuds de l'arbre d'une formule, cette FND a pour taille $Θ(k 2^k)$, tandis que $abs(φ_k) = 4k - 1$.
   ]
 
   #question[
-    Montrer que toute FND équivalente à $φ_k$ possède au moins $2^k$ termes. En déduire qu'une mise en FNC peut elle aussi produire une formule de taille exponentielle.
+    Montrer que toute FND équivalente à $φ_k$ possède au moins $2^k$ clauses. En déduire qu'une mise en FNC peut elle aussi produire une formule de taille exponentielle.
 
     _Indication._ Considérer les valuations où exactement une variable de chaque paire ${x_i, y_i}$ est vraie.
   ][
-    Il existe $2^k$ telles valuations, qui satisfont toutes $φ_k$. Un terme insatisfiable ne couvre aucune valuation. Un terme satisfiable $T$ d'une FND de $φ_k$ doit contenir le littéral positif $x_i$ ou le littéral positif $y_i$ pour chaque $i ∈ {1, …, k}$ : sinon, en modifiant un modèle de $T$ pour mettre $x_i$ et $y_i$ à $0$, on conserverait $T$ vrai (donc la FND vraie) tout en rendant $φ_k$ fausse.
+    Il existe $2^k$ telles valuations, qui satisfont toutes $φ_k$. Une clause insatisfiable ne couvre aucune valuation. Une clause satisfiable $C$ d'une FND de $φ_k$ doit contenir le littéral positif $x_i$ ou le littéral positif $y_i$ pour chaque $i ∈ {1, …, k}$ : sinon, en modifiant un modèle de $C$ pour mettre $x_i$ et $y_i$ à $0$, on conserverait $C$ vraie (donc la FND vraie) tout en rendant $φ_k$ fausse.
 
-    Si $T$ satisfait l'une des $2^k$ valuations choisies, ce littéral positif dans chaque paire impose la variable qui vaut $1$, donc aussi celle qui vaut $0$. Ainsi $T$ couvre au plus une de ces $2^k$ valuations. Il faut donc au moins $2^k$ termes dans toute FND équivalente à $φ_k$.
+    Si $C$ satisfait l'une des $2^k$ valuations choisies, ce littéral positif dans chaque paire impose la variable qui vaut $1$, donc aussi celle qui vaut $0$. Ainsi $C$ couvre au plus une de ces $2^k$ valuations. Il faut donc au moins $2^k$ clauses dans toute FND équivalente à $φ_k$.
 
-    Enfin, une FNC équivalente à $¬ φ_k$ donne, par négation et lois de De Morgan, une FND équivalente à $φ_k$ ayant autant de termes que de clauses. Toute FNC équivalente à $¬ φ_k$ possède donc au moins $2^k$ clauses.
+    Enfin, une FNC équivalente à $¬ φ_k$ donne, par négation et lois de De Morgan, une FND équivalente à $φ_k$ ayant le même nombre de clauses. Toute FNC équivalente à $¬ φ_k$ possède donc au moins $2^k$ clauses.
   ]
 
   On cherche maintenant à éviter un tel développement pour obtenir une FNC. Soit $φ$ une formule construite avec des variables et les connecteurs $¬$, $∧$, $∨$, sans constante. À chaque nœud interne $t$ de son arbre, on associe une nouvelle variable $z_t$, distincte des variables initiales et des autres nouvelles variables. On pose $a_t = x$ si $t$ est une feuille étiquetée par $x$, et $a_t = z_t$ si $t$ est un nœud interne.
@@ -57,6 +57,6 @@
 
     Les formules ne sont pas équivalentes sur l'ensemble des variables élargi : pour $φ = x ∧ y$, la valuation $v(x) = v(y) = 1$, $v(z_(t_0)) = 0$ satisfait $φ$ mais pas $C_φ$. La transformation préserve uniquement la satisfiabilité, en autorisant un choix convenable des variables auxiliaires.
 
-    _Remarque._ Comme toutes les clauses ont au plus trois littéraux, la transformation de Tseitin est au cœur de la réduction polynomiale de SAT vers 3-SAT.
+    #underline[Remarque] : la transformation de Tseitin permet de montrer SAT $<=_p$ 3-SAT.
   ]
 ]
