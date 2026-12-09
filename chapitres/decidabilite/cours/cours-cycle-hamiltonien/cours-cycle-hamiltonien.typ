@@ -2,7 +2,7 @@
   article-only, colonnes-cours, cours-et-presentation, double-implication, est-presentation, only, pause, pb, slide,
   slides-only, solution, taille-presentation, theoremes,
 )
-#import theoremes: corollaire, exercice, lemme, probleme, proposition, remarque, theoreme
+#import theoremes: corollaire, exercice, lemme, probleme, proposition, theoreme
 #import "@preview/cetz:0.4.2" as cetz
 
 #show: cours-et-presentation.with(titre: "Complexité : cycle hamiltonien (bonus)", niveau: "MPI")
@@ -11,8 +11,8 @@
 #let c-bleu = rgb("#1d4ed8")
 #let c-rouge = rgb("#b91c1c")
 #let c-vert = rgb("#15803d")
-#let c-tampon = rgb("#fef3c7")
-#let c-tampon-bord = rgb("#b45309")
+#let c-sep = rgb("#fef3c7")
+#let c-sep-bord = rgb("#b45309")
 #let c-clause = rgb("#dcfce7")
 #let c-gris = luma(55%)
 
@@ -165,18 +165,18 @@
         noms1.at(k),
         r: r,
         taille: 0.70em,
-        fill: c-tampon,
-        stroke: 0.8pt + c-tampon-bord,
-        texte: c-tampon-bord,
+        fill: c-sep,
+        stroke: 0.8pt + c-sep-bord,
+        texte: c-sep-bord,
       )
       sommet(
         p2.at(k),
         noms2.at(k),
         r: r,
         taille: 0.70em,
-        fill: c-tampon,
-        stroke: 0.8pt + c-tampon-bord,
-        texte: c-tampon-bord,
+        fill: c-sep,
+        stroke: 0.8pt + c-sep-bord,
+        texte: c-sep-bord,
       )
     } else {
       sommet(p1.at(k), noms1.at(k), r: r, taille: 0.70em)
@@ -226,10 +226,10 @@
       m-haut: c-gris,
       m-bas: c-gris,
     )
-    sommet(z0, $z_(i,j-1)$, r: r, taille: 0.65em, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
+    sommet(z0, $z_(i,j-1)$, r: r, taille: 0.65em, fill: c-sep, stroke: 0.8pt + c-sep-bord, texte: c-sep-bord)
     sommet(a, $a_(i,j)$, r: r, taille: 0.75em)
     sommet(b, $b_(i,j)$, r: r, taille: 0.75em, fill: rgb("#fee2e2"), stroke: 1pt + c-rouge, texte: c-rouge)
-    sommet(z1, $z_(i,j)$, r: r, taille: 0.75em, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
+    sommet(z1, $z_(i,j)$, r: r, taille: 0.75em, fill: c-sep, stroke: 0.8pt + c-sep-bord, texte: c-sep-bord)
     sommet(c, $c_j$, r: r, taille: 0.80em, fill: c-clause, stroke: 0.8pt + c-vert, texte: c-vert)
     content((4.55, 1.65), text(size: 0.85em, fill: c-bleu)[$w$])
     content((2.475, -0.82), text(size: 0.85em)[*Cas 1* : $b_(i, j)$ est piégé (un seul voisin libre)])
@@ -263,7 +263,7 @@
     sommet(b, $b_(i,j)$, r: r, taille: 0.75em)
     sommet(c, $c_j$, r: r, taille: 0.80em, fill: c-clause, stroke: 0.8pt + c-vert, texte: c-vert)
     content((5.95, 1.65), text(size: 0.85em, fill: c-rouge)[$w$])
-    content((2.6, -0.82), text(size: 0.85em)[*Cas 2* : le tampon $z_(i, j - 1)$ est piégé])
+    content((2.6, -0.82), text(size: 0.85em)[*Cas 2* : le séparateur $z_(i, j - 1)$ est piégé])
   }),
 ))
 
@@ -314,9 +314,9 @@
       $#nom _"mid"$,
       r: r2,
       taille: 0.62em,
-      fill: c-tampon,
-      stroke: 0.8pt + c-tampon-bord,
-      texte: c-tampon-bord,
+      fill: c-sep,
+      stroke: 0.8pt + c-sep-bord,
+      texte: c-sep-bord,
     )
     sommet(p-out, $#nom _"out"$, r: r2, taille: 0.62em)
   }
@@ -340,7 +340,7 @@
   triplet(cx2, 0, $v$)
   triplet(cx1, -1.50, $w$)
 
-  content((8.75, -3.15), text(size: 0.85em)[Graphe non orienté $G'$ (les sommets `mid` sont de degré $2$)])
+  content((8.75, -3.15), text(size: 0.85em)[Graphe non orienté $G'$])
 })
 
 
@@ -409,7 +409,7 @@ $ 3#text[-]#pb("SAT") quad ≤_p quad #pb("CHO") quad ≤_p quad #pb("CH") $
 
 = Réduction de $3$-SAT vers CHO
 
-Soit $φ = C_1 ∧ ⋯ ∧ C_m$ une formule en $3$-FNC portant sur $n$ variables $x_1, …, x_n$. \
+Soit $φ = C_1 ∧ ⋯ ∧ C_m$ une formule en $3$-FNC portant sur $n$ variables $V = {x_1, …, x_n}$. \
 Quitte à les retirer, on suppose qu'aucune clause ne contient simultanément une variable $x_i$ et sa négation $¬ x_i$. \
 On va construire un graphe orienté $G_φ$ qui est hamiltonien si et seulement si $φ$ est satisfiable.
 
@@ -418,11 +418,11 @@ On va construire un graphe orienté $G_φ$ qui est hamiltonien si et seulement s
 #taille-presentation(19pt)[
   Pour chaque variable $x_i$, on construit un sous-graphe $H_i$ (un _gadget_), composé de :
   - un sommet d'entrée $s_i$ et un sommet de sortie $t_i$,
-  - une chaîne horizontale bidirectionnelle (deux arcs opposés entre chaque paire de sommets voisins) reliant $g_i$ à $d_i$ :
-    $ g_i ⇄ a_(i, 1) ⇄ b_(i, 1) ⇄ z_(i, 1) ⇄ a_(i, 2) ⇄ b_(i, 2) ⇄ ⋯ ⇄ z_(i, m - 1) ⇄ a_(i, m) ⇄ b_(i, m) ⇄ d_i, $
+  - un chemin dans les deux sens reliant $g_i$ à $d_i$ :
+  $ g_i ⇄ a_(i, 1) ⇄ b_(i, 1) ⇄ z_(i, 1) ⇄ a_(i, 2) ⇄ b_(i, 2) ⇄ ⋯ ⇄ z_(i, m - 1) ⇄ a_(i, m) ⇄ b_(i, m) ⇄ d_i, $
   - quatre arcs de branchement : $(s_i, g_i)$, $(s_i, d_i)$, $(g_i, t_i)$ et $(d_i, t_i)$.
 
-  Chaque clause $C_j$ dispose sur cette chaîne de sa propre paire $(a_(i, j), b_(i, j))$. Entre deux paires consécutives $(a_(i, j), b_(i, j))$ et $(a_(i, j + 1), b_(i, j + 1))$, on intercale un _sommet tampon_ $z_(i, j)$ dont le rôle sera d'empêcher tout « saut » illégal d'une variable à une autre.
+  Chaque clause $C_j$ dispose sur cette chaîne de sa propre paire $(a_(i, j), b_(i, j))$. Entre deux paires consécutives $(a_(i, j), b_(i, j))$ et $(a_(i, j + 1), b_(i, j + 1))$, on intercale un _sommet séparateur_ $z_(i, j)$ dont le rôle sera d'empêcher tout « saut » illégal d'une variable à une autre.
 ]
 
 #slide()
@@ -455,7 +455,7 @@ On va construire un graphe orienté $G_φ$ qui est hamiltonien si et seulement s
     let noms = ($g_i$, $a_(i,1)$, $b_(i,1)$, $z_(i,1)$, $a_(i,2)$, $b_(i,2)$, $d_i$)
     for (k, p) in pts.enumerate() {
       if k == 3 {
-        sommet(p, noms.at(k), r: r, fill: c-tampon, stroke: 0.9pt + c-tampon-bord, texte: c-tampon-bord)
+        sommet(p, noms.at(k), r: r, fill: c-sep, stroke: 0.9pt + c-sep-bord, texte: c-sep-bord)
       } else {
         sommet(p, noms.at(k), r: r)
       }
@@ -468,14 +468,14 @@ On va construire un graphe orienté $G_φ$ qui est hamiltonien si et seulement s
       #h(1.8em)
       #text(fill: c-rouge)[$⟵$ droite vers gauche ($x_i = ⊥$)]
       #h(1.8em)
-      #text(fill: c-tampon-bord)[tampon $z_(i, 1)$]
+      #text(fill: c-sep-bord)[séparateur $z_(i, 1)$]
     ]))
   }),
   caption: legende([Gadget $H_i$ associé à la variable $x_i$ pour $m = 2$ clauses.]),
 ) <fig-gadget>
 
 #slide()
-On assemble ensuite les $n$ gadgets $H_1, …, H_n$ en boucle par les arcs $(t_i, s_(i + 1))$ ($1 ≤ i < n$) et $(t_n, s_1)$ pour former $G_0$.
+On assemble ensuite les $n$ gadgets $H_1, …, H_n$ pour former $G_0$ :
 
 #figure(
   schema(0.78cm, facteur: 1.85, {
@@ -540,24 +540,24 @@ On assemble ensuite les $n$ gadgets $H_1, …, H_n$ en boucle par les arcs $(t_i
       scale: 0.55,
     ))
   }),
-  caption: legende([Graphe intermédiaire $G_0$ : enchaînement en boucle des $n$ gadgets $H_1, …, H_n$.]),
+  caption: none,
 ) <fig-boucle>
 
 #article-only[
-  Dans $G_0$, un cycle hamiltonien entrant dans $H_i$ par $s_i$ part vers $g_i$ ou vers $d_i$. S'il suit $(s_i, g_i)$, il ne peut pas enchaîner immédiatement par $(g_i, t_i)$, sinon $d_i$ n'aurait plus que $b_(i, m)$ comme voisin disponible et ne pourrait pas être traversé. Il s'engage donc sur la chaîne vers la droite, et chaque sommet interne n'ayant que deux voisins, le parcours se poursuit de proche en proche jusqu'à $d_i$ puis $t_i$ (codant $x_i = ⊤$). Symétriquement, depuis $(s_i, d_i)$, il parcourt la chaîne de droite à gauche jusqu'à $g_i$ puis $t_i$ (codant $x_i = ⊥$). Le graphe $G_0$ possède ainsi exactement $2^n$ cycles hamiltoniens, en bijection avec les $2^n$ valuations de ${x_1, …, x_n}$.
+  Un cycle hamiltonien de $G_0$ doit passer par $H_i$ de gauche à droite (encodant $x_i = ⊤$) ou de droite à gauche (encodant $x_i = ⊥$). Le graphe $G_0$ possède ainsi exactement $2^n$ cycles hamiltoniens, en bijection avec les valuations de $V$.
 ]
 
 #slides-only[
   #pause
-  Chaque $H_i$ est traversé intégralement dans un seul sens ($g_i ⟶ ⋯ ⟶ d_i$ ou $d_i ⟶ ⋯ ⟶ g_i$) : $G_0$ possède exactement *$2^n$ cycles hamiltoniens*, en bijection avec les $2^n$ valuations de ${x_1, …, x_n}$.
+  Chaque $H_i$ est traversé intégralement dans un seul sens ($g_i ⟶ ⋯ ⟶ d_i$ ou $d_i ⟶ ⋯ ⟶ g_i$) : $G_0$ possède exactement *$2^n$ cycles hamiltoniens*, en bijection avec les $2^n$ valuations de $V$.
 ]
 
 == Encodage des clauses
 
 #taille-presentation(18pt)[
-  Pour obtenir $G_φ$ à partir de $G_0$, on ajoute un sommet $c_j$ par clause $C_j$ ($1 ≤ j ≤ m$). Puis, pour chaque variable $x_i$ apparaissant dans $C_j$ :
-  - si $x_i$ figure _positivement_ dans $C_j$, on ajoute les arcs $(a_(i, j), c_j)$ et $(c_j, b_(i, j))$ (détour permis dans le sens gauche vers droite, soit $x_i = ⊤$),
-  - si $¬ x_i$ figure dans $C_j$, on ajoute les arcs $(b_(i, j), c_j)$ et $(c_j, a_(i, j))$ (détour permis dans le sens droite vers gauche, soit $x_i = ⊥$).
+  Pour obtenir $G_φ$ à partir de $G_0$, on ajoute un sommet $c_j$ par clause $C_j$ et, pour chaque variable $x_i$ :
+  - si $x_i$ apparaît dans $C_j$, on ajoute les arcs $(a_(i, j), c_j)$ et $(c_j, b_(i, j))$ (détour permis dans le sens gauche vers droite, soit $x_i = ⊤$),
+  - si $¬ x_i$ apparaît dans $C_j$, on ajoute les arcs $(b_(i, j), c_j)$ et $(c_j, a_(i, j))$ (détour permis dans le sens droite vers gauche, soit $x_i = ⊥$).
 ]
 
 #figure(
@@ -598,15 +598,13 @@ On assemble ensuite les $n$ gadgets $H_1, …, H_n$ en boucle par les arcs $(t_i
       content((1.05, -0.72), text(size: 0.85em)[Si $¬ x_i ∈ C_j$ : détour permis quand $x_i = ⊥$])
     }),
   ),
-  caption: legende(
-    [Connexion du sommet de clause $c_j$ à la paire $(a_(i, j), b_(i, j))$ selon la polarité du littéral.],
-  ),
+  caption: none,
 ) <fig-clause>
 
 == Exemple complet
 
 #article-only[
-  Considérons la formule $φ = underbrace((x_1 ∨ x_2), C_1) ∧ underbrace((¬ x_1 ∨ ¬ x_2), C_2)$, satisfaite par la valuation $x_1 = ⊤$ et $x_2 = ⊥$. Le graphe $G_φ$ complet est dessiné ci-dessous : en trait épais figure le cycle hamiltonien correspondant, qui parcourt $H_1$ de gauche à droite en faisant le détour par $c_1$ (car $x_1 ∈ C_1$), puis $H_2$ de droite à gauche en faisant le détour par $c_2$ (car $¬ x_2 ∈ C_2$).
+  // Considérons la formule $φ = underbrace((x_1 ∨ x_2), C_1) ∧ underbrace((¬ x_1 ∨ ¬ x_2), C_2)$, satisfaite par la valuation $x_1 = ⊤$ et $x_2 = ⊥$. Le graphe $G_φ$ complet est dessiné ci-dessous : en trait épais figure le cycle hamiltonien correspondant, qui parcourt $H_1$ de gauche à droite en faisant le détour par $c_1$ (car $x_1 ∈ C_1$), puis $H_2$ de droite à gauche en faisant le détour par $c_2$ (car $¬ x_2 ∈ C_2$).
 
   #figure(
     dessin-exemple(montrer-cycle: true),
@@ -625,19 +623,19 @@ On assemble ensuite les $n$ gadgets $H_1, …, H_n$ en boucle par les arcs $(t_i
 
 == Correction et complexité de la réduction
 
-Avant de démontrer l'équivalence, un point subtil mérite toute notre attention : qu'est-ce qui empêche un cycle hamiltonien d'entrer dans un sommet de clause $c_j$ depuis un gadget $H_i$ et d'en ressortir vers un _autre_ gadget $H_(i')$ ? C'est précisément le rôle des sommets tampons $z_(i, j)$.
+Les sommets séparateurs $z_(i, j)$ servent à empêcher un cycle hamiltonien d'entrer dans un sommet de clause $c_j$ depuis un gadget $H_i$ et d'en ressortir vers un autre gadget $H_(i')$ (un chemin comme $a_(1, 1) ⟶ c_1 ⟶ b_(2, 1)$ sur le graphe précédent) :
 
 #lemme[Impossibilité de sauter d'une variable à une autre][
   Dans tout cycle hamiltonien de $G_φ$, si le cycle entre dans un sommet $c_j$ depuis une paire $(a_(i, j), b_(i, j))$ de $H_i$ alors il ressort immédiatement de $c_j$ vers l'autre sommet de cette même paire.
 ] <lem-pas-de-saut>
-#solution(cours: true)[
+#solution(cours: false)[
   Traitons le cas où $x_i ∈ C_j$ et où le cycle emprunte $(a_(i, j), c_j)$ (le cas $¬ x_i ∈ C_j$ avec $(b_(i, j), c_j)$ est symétrique). Supposons par l'absurde que le cycle sorte de $c_j$ vers un sommet $w ≠ b_(i, j)$. Posons $z_(i, 0) = g_i$ et $z_(i, m) = d_i$. Le cycle ne peut être entré dans $a_(i, j)$ que par l'un de ses deux voisins sur la chaîne :
 
   #dessin-blocage()
 
   - *Cas 1 : entrée depuis $z_(i, j - 1)$* ($z_(i, j - 1) ⟶ a_(i, j) ⟶ c_j$). Les sommets $a_(i, j)$ et $c_j$ sont déjà traversés. Or les seuls voisins de $b_(i, j)$ dans $G_φ$ sont $a_(i, j)$, $c_j$ et $z_(i, j)$. Il ne reste donc qu'un seul voisin disponible pour $b_(i, j)$, ce qui empêche le cycle de le traverser.
   - *Cas 2 : entrée depuis $b_(i, j)$* ($b_(i, j) ⟶ a_(i, j) ⟶ c_j$). Le sommet $a_(i, j)$ est déjà traversé.
-    - Si $j ≥ 2$, le sommet tampon $z_(i, j - 1)$ n'a pour voisins que $b_(i, j - 1)$ et $a_(i, j)$ : privé de $a_(i, j)$, il ne lui reste qu'un seul voisin disponible, ce qui est impossible.
+    - Si $j ≥ 2$, le sommet séparateur $z_(i, j - 1)$ n'a pour voisins que $b_(i, j - 1)$ et $a_(i, j)$ : privé de $a_(i, j)$, il ne lui reste qu'un seul voisin disponible, ce qui est impossible.
     - Si $j = 1$, les seuls arcs entrants dans $g_i$ sont $(s_i, g_i)$ et $(a_(i, 1), g_i)$, et ses seuls arcs sortants sont $(g_i, t_i)$ et $(g_i, a_(i, 1))$. Comme $a_(i, 1)$ est déjà traversé, le cycle doit suivre $s_i ⟶ g_i ⟶ t_i$. Les sommets $s_i$ et $t_i$ sont alors occupés, si bien que $d_i$ n'a plus que $b_(i, m)$ comme voisin disponible, ce qui est encore impossible.
 ]
 
@@ -648,11 +646,9 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
   #pause
 ]
 
-#taille-presentation(18pt)[
-  #remarque[
-    Sans les sommets tampons $z_(i, j)$, le cas 2 ne bloquerait plus localement : $a_(i, j)$ serait directement voisin de $b_(i, j - 1)$, qui pourrait malgré tout être traversé en entrant depuis $c_(j - 1)$ (si $x_i ∈ C_(j - 1)$) puis en poursuivant vers $a_(i, j - 1)$. L'ajout d'un tampon de degré $2$ entre deux paires consécutives verrouille localement tout contournement.
-  ]
-]
+// #taille-presentation(18pt)[
+//   #underline[Remarque] : sans les sommets séparateurs $z_(i, j)$, le cas 2 ne bloquerait plus localement : $a_(i, j)$ serait directement voisin de $b_(i, j - 1)$, qui pourrait malgré tout être traversé en entrant depuis $c_(j - 1)$ (si $x_i ∈ C_(j - 1)$) puis en poursuivant vers $a_(i, j - 1)$. L'ajout d'un séparateur de degré $2$ entre deux paires consécutives verrouille localement tout contournement.
+// ]
 
 #slide()
 #theoreme[NP-complétude de CHO][
@@ -663,8 +659,8 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
   - $n(3m + 3) + m$ sommets et au plus $n(6m + 5) + 6m$ arcs, soit $cal(O)(n m)$.
   - La réduction $3#text[-]#pb("SAT") ≤_p #pb("CHO")$ s'effectue en temps polynomial.
 ]
-#solution(cours: true)[
-  On sait déjà que $#pb("CHO") ∈ "NP"$. Chaque gadget $H_i$ compte $3m + 3$ sommets ($s_i$, $t_i$, $g_i$, $d_i$, $2m$ sommets de clauses et $m - 1$ tampons) et $6m + 4$ arcs ($6m$ arcs sur la chaîne bidirectionnelle et $4$ arcs de branchement). En comptant les $n$ liaisons $(t_i, s_(i + 1))$ (et $(t_n, s_1)$), les $m$ sommets $c_j$ et au plus $6m$ arcs vers les clauses, $G_φ$ possède $n(3m + 3) + m$ sommets et au plus $n(6m + 5) + 6m$ arcs : il se construit en temps polynomial $cal(O)(n m)$ en la taille de $φ$. Montrons l'équivalence :
+#solution(cours: false)[
+  On sait déjà que $#pb("CHO") ∈ "NP"$. Chaque gadget $H_i$ compte $3m + 3$ sommets ($s_i$, $t_i$, $g_i$, $d_i$, $2m$ sommets de clauses et $m - 1$ séparateurs) et $6m + 4$ arcs ($6m$ arcs sur la chaîne bidirectionnelle et $4$ arcs de branchement). En comptant les $n$ liaisons $(t_i, s_(i + 1))$ (et $(t_n, s_1)$), les $m$ sommets $c_j$ et au plus $6m$ arcs vers les clauses, $G_φ$ possède $n(3m + 3) + m$ sommets et au plus $n(6m + 5) + 6m$ arcs : il se construit en temps polynomial $cal(O)(n m)$ en la taille de $φ$. Montrons l'équivalence :
 
   #double-implication[
     Supposons qu'une valuation $ν$ satisfasse $φ$. Pour chaque variable $x_i$, on choisit de parcourir $H_i$ de gauche à droite si $ν(x_i) = ⊤$, et de droite à gauche si $ν(x_i) = ⊥$. Pour chaque clause $C_j$, on sélectionne un de ses littéraux rendu vrai par $ν$, portant sur une variable $x_i$, et l'on remplace dans $H_i$ la traversée directe entre $a_(i, j)$ et $b_(i, j)$ par le détour via $c_j$ (qui est bien orienté dans le sens de parcours de $H_i$). En reliant les gadgets par les arcs $(t_i, s_(i + 1))$ et $(t_n, s_1)$, on obtient un cycle hamiltonien de $G_φ$.
@@ -678,7 +674,7 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
 = Passage au cas non orienté
 
 #taille-presentation(18pt)[
-  Il reste à supprimer l'orientation des arcs pour obtenir $#pb("CHO") ≤_p #pb("CH")$. L'idée est d'éclater chaque sommet en un petit chemin de trois sommets dont le sommet central, de degré $2$, force une traversée en bloc.
+  Pour réduire $#pb("CHO")$ à #pb("CH"), on remplace chaque sommet en un chemin de trois sommets dont le sommet central, de degré $2$, force une traversée en bloc.
 
   Soit $G = (S, A)$ un graphe orienté simple. On construit le graphe non orienté $G' = (S', A')$ défini par :
   - $S' = union.big_(u ∈ S) {u_"in", u_"mid", u_"out"}$ (chaque sommet $u$ est remplacé par un triplet),
@@ -706,7 +702,7 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
   - $G'$ possède $3 |S|$ sommets et $2 |S| + |A|$ arêtes : construction linéaire $cal(O)(|S| + |A|)$.
   - Les sommets `mid` (degré $2$) imposent de traverser chaque triplet d'un bloc, et les liaisons `out`–`in` propagent un même sens à tout le cycle.
 ]
-#solution(cours: true)[
+#solution(cours: false)[
   On sait déjà que $#pb("CH") ∈ "NP"$. Le graphe $G'$ compte $3 |S|$ sommets et $2 |S| + |A|$ arêtes, et se construit en temps linéaire $cal(O)(|S| + |A|)$. Si $|S| ≤ 1$, ni $G$ ni $G'$ n'est hamiltonien. Pour $|S| ≥ 2$, montrons que $G$ est hamiltonien si et seulement si $G'$ l'est :
 
   #double-implication[
@@ -722,9 +718,9 @@ Avant de démontrer l'équivalence, un point subtil mérite toute notre attentio
   On a donc $#pb("CHO") ≤_p #pb("CH")$. Par le @thm-cho, le problème #pb("CH") est NP-complet.
 ]
 
-= Deux applications classiques
+= Applications classiques
 
-La NP-complétude de #pb("CH") entraîne rapidement celle du _problème du voyageur de commerce_ (PVC, ou _TSP_) et celle du _chemin hamiltonien_ non orienté.
+La NP-complétude de #pb("CH") entraîne celle du _problème du voyageur de commerce_ (_PVC_, ou _TSP_) et celle du _chemin hamiltonien_.
 
 #taille-presentation(17pt)[
   #colonnes-cours(
@@ -733,8 +729,8 @@ La NP-complétude de #pb("CH") entraîne rapidement celle du _problème du voyag
     align: left + top,
     [
       #probleme(pause: false)[PVC][
-        - Instance : un graphe complet non orienté $K = (S, A)$ muni de poids $w : A ⟶ NN$, et un seuil $k ∈ NN$.
-        - Question : $K$ admet-il un cycle hamiltonien de poids total au plus $k$ ?
+        - Instance : un graphe complet non orienté $G = (S, A)$ muni de poids $w : A ⟶ NN$, et un seuil $k ∈ NN$.
+        - Question : $G$ admet-il un cycle hamiltonien de poids total au plus $k$ ?
       ] <pb-pvc>
     ],
     [
@@ -750,10 +746,10 @@ La NP-complétude de #pb("CH") entraîne rapidement celle du _problème du voyag
 #corollaire[
   Les problèmes @pb-pvc et @pb-chemin-ham sont NP-complets.
 ]
-#solution(cours: true)[
+#solution(cours: false)[
   L'appartenance à NP est immédiate pour les deux problèmes : un cycle (resp. un chemin) hamiltonien sert de certificat polynomial, vérifiable en temps polynomial (y compris la somme des poids pour @pb-pvc).
 
-  - *Réduction $#pb("CH") ≤_p #[@pb-pvc]$* : à $G = (S, A)$, on associe le graphe complet $K$ sur $S$ muni des poids $w(e) = 1$ si $e ∈ A$ et $w(e) = 2$ si $e ∉ A$, avec le seuil $k = |S|$ (construction en $cal(O)(|S|^2)$). Un cycle hamiltonien de $K$ comporte $|S|$ arêtes de poids au moins $1$ : son poids total vaut au plus $|S|$ si et seulement si toutes ses arêtes sont de poids $1$, donc s'il s'agit d'un cycle hamiltonien de $G$. (Les poids $1$ et $2$ vérifient même l'inégalité triangulaire : @pb-pvc reste NP-complet dans le cas métrique.)
+  - *Réduction $#pb("CH") ≤_p #[@pb-pvc]$* : à $G = (S, A)$, on associe le graphe complet $G'$ sur $S$ muni des poids $w(e) = 1$ si $e ∈ A$ et $w(e) = 2$ si $e ∉ A$, avec le seuil $k = |S|$ (construction en $cal(O)(|S|^2)$). Un cycle hamiltonien de $G'$ comporte $|S|$ arêtes de poids au moins $1$ : son poids total vaut au plus $|S|$ si et seulement si toutes ses arêtes sont de poids $1$, donc s'il s'agit d'un cycle hamiltonien de $G$. (Les poids $1$ et $2$ vérifient même l'inégalité triangulaire : @pb-pvc reste NP-complet dans le cas métrique.)
   - *Réduction $#pb("CH") ≤_p #[@pb-chemin-ham]$* : si $|S| ≤ 2$, on renvoie deux sommets isolés (instance négative). Sinon ($|S| ≥ 3$), on fixe $s ∈ S$, on le duplique en $s'$ de même voisinage et l'on accroche deux feuilles $u$ (à $s$) et $v$ (à $s'$) :
     $ S' = S ∪ {s', u, v}, quad A' = A ∪ {{s', w} mid(|) {s, w} ∈ A} ∪ {{u, s}, {s', v}}. $
     Si $(s_1, …, s_n)$ est un cycle hamiltonien de $G$ avec $s_1 = s$ alors $(u, s, s_2, …, s_n, s', v)$ est un chemin hamiltonien de $G'$. Réciproquement, dans tout chemin hamiltonien de $G'$, les feuilles $u$ et $v$ sont nécessairement les deux extrémités : le chemin s'écrit $(u, s, s_2, …, s_n, s', v)$ (ou son inverse) et, comme $n ≥ 3$ et ${s_n, s} ∈ A$, $(s, s_2, …, s_n)$ est un cycle hamiltonien de $G$.
@@ -801,7 +797,7 @@ La NP-complétude de #pb("CH") entraîne rapidement celle du _problème du voyag
       content((4.90, 0.58), box(fill: white, inset: 1pt, text(size: 0.70em, fill: c-gris)[$1$]))
       content((5.90, 0.58), box(fill: white, inset: 1pt, text(size: 0.70em, fill: c-rouge)[$2$]))
       for (i, n) in ($a$, $b$, $c$, $d$).enumerate() { sommet(k.at(i), n, r: r, taille: 0.75em) }
-      content((5.4, -1.25), text(size: 0.80em)[$K$ ($k = 4$, #pb("PVC"))])
+      content((5.4, -1.25), text(size: 0.80em)[$G'$ ($k = 4$, #pb("PVC"))])
     }),
     schema(0.74cm, {
       import cetz.draw: content
@@ -821,12 +817,12 @@ La NP-complétude de #pb("CH") entraîne rapidement celle du _problème du voyag
       arc(s, c, r1: r, r2: r, stroke: 0.7pt + c-gris, fleche: false)
       arc(sp, b, r1: r, r2: r, stroke: 0.7pt + c-gris, fleche: false)
 
-      sommet(u, $u$, r: r, taille: 0.75em, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
+      sommet(u, $u$, r: r, taille: 0.75em, fill: c-sep, stroke: 0.8pt + c-sep-bord, texte: c-sep-bord)
       sommet(s, $s$, r: r, taille: 0.75em)
       sommet(b, $b$, r: r, taille: 0.75em)
       sommet(c, $c$, r: r, taille: 0.75em)
       sommet(sp, $s'$, r: r, taille: 0.75em, fill: c-clause, stroke: 0.8pt + c-vert, texte: c-vert)
-      sommet(v, $v$, r: r, taille: 0.75em, fill: c-tampon, stroke: 0.8pt + c-tampon-bord, texte: c-tampon-bord)
+      sommet(v, $v$, r: r, taille: 0.75em, fill: c-sep, stroke: 0.8pt + c-sep-bord, texte: c-sep-bord)
       content((1.5, -1.25), text(size: 0.80em)[$G'$ pour un triangle $(s, b, c)$ (#pb("CHEMIN-HAM"))])
     }),
   ))
@@ -834,7 +830,5 @@ La NP-complétude de #pb("CH") entraîne rapidement celle du _problème du voyag
 
 #slide()
 #taille-presentation(18pt)[
-  #remarque[Centrale-Supélec MPI 2023][
-    La partie I du #link("https://www.concours-centrale-supelec.fr/sites/default/files/documents/I012.pdf")[sujet Centrale-Supélec MPI 2023] propose une autre réduction de $3$-#pb("SAT") vers #pb("CH") et @pb-pvc, en passant par le chemin hamiltonien orienté à extrémités fixées et un gadget de clause à $6$ sommets (de taille linéaire en celle de la formule). Elle prolonge ensuite la réduction vers @pb-pvc pour montrer qu'il n'existe pas d'approximation de facteur $1 + ε$ (si $"P" ≠ "NP"$) sans inégalité triangulaire, puis étudie dans le cas métrique l'_algorithme de Christofides_ ($3 / 2$-approximation reposant sur un arbre couvrant minimal, un couplage parfait minimal et un cycle eulérien).
-  ]
+  #underline[Remarque] : la partie I du #link("https://www.concours-centrale-supelec.fr/sites/default/files/documents/I012.pdf")[sujet Centrale-Supélec MPI 2023] propose une autre réduction de $3$-#pb("SAT") vers #pb("CH") et @pb-pvc, en passant par le chemin hamiltonien orienté à extrémités fixées et un gadget de clause à $6$ sommets (de taille linéaire en celle de la formule). Elle prolonge ensuite la réduction vers @pb-pvc pour montrer qu'il n'existe pas d'approximation de facteur $1 + ε$ (si $"P" ≠ "NP"$) sans inégalité triangulaire, puis étudie dans le cas métrique l'_algorithme de Christofides_ ($3 / 2$-approximation reposant sur un arbre couvrant minimal, un couplage parfait minimal et un cycle eulérien).
 ]

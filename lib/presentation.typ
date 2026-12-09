@@ -81,7 +81,6 @@
   algorithm: rgb("#16716b"),
   conjecture: rgb("#65509a"),
   example: rgb("#47733d"),
-  remark: rgb("#586475"),
   note: rgb("#586475"),
 )
 

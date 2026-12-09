@@ -1,5 +1,5 @@
 #import "/load.typ": cours-et-presentation, slide, theoremes
-#import theoremes: propriete, remarque
+#import theoremes: propriete
 
 #show: cours-et-presentation.with(titre: "Programmation", niveau: "MPI")
 
@@ -66,17 +66,16 @@ int r = f() + g(); // ordre d'appel de f et g non spécifié
 
 Dans presque toutes les expressions, un tableau `t` de type `int[n]` se dégrade en un pointeur `int *` vers son premier élément. L'opérateur `sizeof` fait exception, mais uniquement dans la portée où `t` est déclaré comme tableau.
 
-#remarque[`sizeof` sur un paramètre tableau][
-  En paramètre de fonction, `int t[]` est strictement équivalent à `int *t` :
-  ```c
-  void f(int t[]) {
-    size_t s = sizeof(t); // taille d'un int *, pas du tableau
-  }
+#underline[Remarque] : en paramètre de fonction, `int t[]` est strictement équivalent à `int *t` :
 
-  int a[10];
-  size_t n = sizeof(a) / sizeof(a[0]); // vaut 10 ici
-  ```
-]
+```c
+void f(int t[]) {
+  size_t s = sizeof(t); // taille d'un int *, pas du tableau
+}
+
+int a[10];
+size_t n = sizeof(a) / sizeof(a[0]); // vaut 10 ici
+```
 
 == Booléens et idiome `!!x`
 
@@ -128,14 +127,14 @@ Quant à `while true do () done`, le typeur d'OCaml le traite comme un cas parti
 
 #slide()
 
-#remarque[La réciproque est fausse][
-  Une fonction qui ne termine jamais n'a pas nécessairement le type `'a -> 'b`. En particulier, le cas ci-dessus ne vaut que pour la constante littérale `true` :
-  ```ocaml
-  let f x = while 1 = 1 do () done             (* 'a -> unit *)
-  let g x = let b = true in while b do () done (* 'a -> unit *)
-  ```
-  Déterminer si une condition reste toujours vraie étant indécidable, le typeur attribue par défaut `unit` à `while`. De même, `let rec r x = 1 + r x` a pour type `'a -> int` et `let rec s n = s (n + 1)` a pour type `int -> 'a`.
-]
+#underline[Remarque] : la réciproque est fausse — une fonction qui ne termine jamais n'a pas nécessairement le type `'a -> 'b`. En particulier, le cas ci-dessus ne vaut que pour la constante littérale `true` :
+
+```ocaml
+let f x = while 1 = 1 do () done             (* 'a -> unit *)
+let g x = let b = true in while b do () done (* 'a -> unit *)
+```
+
+Déterminer si une condition reste toujours vraie étant indécidable, le typeur attribue par défaut `unit` à `while`. De même, `let rec r x = 1 + r x` a pour type `'a -> int` et `let rec s n = s (n + 1)` a pour type `int -> 'a`.
 
 == Comparaison polymorphe : `<`
 
@@ -158,11 +157,10 @@ type t = A of int | B | C of int
 (* A 1 < A 2 -> true (comparaison des arguments) *)
 ```
 
-#remarque[Échec, non-terminaison et redéfinition][
-  - *Échec à l'exécution* : comparer deux fonctions lève `Invalid_argument "compare: functional value"`, par exemple `(fun x -> x) < (fun x -> x)`.
-  - *Non-terminaison* : sur des valeurs cycliques (`let rec l = 1 :: l in l < l`), la comparaison boucle indéfiniment.
-  - *Redéfinition* : `<` est un identifiant ordinaire que l'on peut redéfinir (`let (<) a b = ...`), mais cela masque la comparaison polymorphe dans la suite de la portée (y compris pour `int`, `float`, etc.).
-]
+#underline[Remarque] :
+- *Échec à l'exécution* : comparer deux fonctions lève `Invalid_argument "compare: functional value"`, par exemple `(fun x -> x) < (fun x -> x)`.
+- *Non-terminaison* : sur des valeurs cycliques (`let rec l = 1 :: l in l < l`), la comparaison boucle indéfiniment.
+- *Redéfinition* : `<` est un identifiant ordinaire que l'on peut redéfinir (`let (<) a b = ...`), mais cela masque la comparaison polymorphe dans la suite de la portée (y compris pour `int`, `float`, etc.).
 
 == Types cycliques
 
@@ -176,11 +174,10 @@ let rec l = [l]    (* rejeté : 'a apparaît dans 'a list *)
 
 #slide()
 
-#remarque[Option `-rectypes`, types algébriques et valeurs cycliques][
-  - L'option `-rectypes` autorise ces types (notés avec `as`, ex. `('a -> 'b as 'a) -> 'b` pour `f`), mais elle est désactivée par défaut car elle masque de nombreuses erreurs (argument oublié, liste mal formée).
-  - Un type récursif standard doit passer par un constructeur nommé (type somme ou enregistrement) : `type 'a liste = V | C of 'a * 'a liste`.
-  - Un type fini peut en revanche contenir des _valeurs_ cycliques : `let rec ones = 1 :: ones` est valide et de type `int list`.
-]
+#underline[Remarque] :
+- L'option `-rectypes` autorise ces types (notés avec `as`, ex. `('a -> 'b as 'a) -> 'b` pour `f`), mais elle est désactivée par défaut car elle masque de nombreuses erreurs (argument oublié, liste mal formée).
+- Un type récursif standard doit passer par un constructeur nommé (type somme ou enregistrement) : `type 'a liste = V | C of 'a * 'a liste`.
+- Un type fini peut en revanche contenir des _valeurs_ cycliques : `let rec ones = 1 :: ones` est valide et de type `int list`.
 
 == Égalité structurelle `=` et physique `==`
 
@@ -218,10 +215,9 @@ float_of_int 1 == 1.0 (* false : float est boxed *)
 
 #slide()
 
-#remarque[Cas particuliers : `float array` et `[@@unboxed]`][
-  - Bien que `float` soit _boxed_ en général (un flottant IEEE 754 utilise 64 bits complets), les tableaux `float array` et les enregistrements composés uniquement de `float` stockent leurs flottants de façon contiguë sans indirection.
-  - L'attribut `[@@unboxed]` sur un type somme à un seul constructeur d'un argument (ou un enregistrement à un seul champ), comme `type id = Id of int [@@unboxed]`, supprime le bloc d'indirection à l'exécution tout en préservant le typage fort (`Id 1 == Id 1` vaut alors `true`).
-]
+#underline[Remarque] :
+- Bien que `float` soit _boxed_ en général (un flottant IEEE 754 utilise 64 bits complets), les tableaux `float array` et les enregistrements composés uniquement de `float` stockent leurs flottants de façon contiguë sans indirection.
+- L'attribut `[@@unboxed]` sur un type somme à un seul constructeur d'un argument (ou un enregistrement à un seul champ), comme `type id = Id of int [@@unboxed]`, supprime le bloc d'indirection à l'exécution tout en préservant le typage fort (`Id 1 == Id 1` vaut alors `true`).
 
 == Restriction de valeur (_value restriction_)
 
@@ -239,9 +235,7 @@ let g l = List.map id l (* 'a list -> 'a list : η-expansion *)
 
 #slide()
 
-#remarque[Pourquoi cette restriction ?][
-  Si `r` avait le type polymorphe `'a list ref`, on pourrait écrire `r := [1]` (en instanciant `'a = int`) puis lire `!r` comme une `string list`, ce qui briserait la sûreté du typage. Pour une fonction obtenue par application partielle (`f`), l'η-expansion (`fun l -> ... l`) rétablit le polymorphisme.
-]
+#underline[Remarque] : si `r` avait le type polymorphe `'a list ref`, on pourrait écrire `r := [1]` (en instanciant `'a = int`) puis lire `!r` comme une `string list`, ce qui briserait la sûreté du typage. Pour une fonction obtenue par application partielle (`f`), l'η-expansion (`fun l -> ... l`) rétablit le polymorphisme.
 
 == Partage involontaire avec `Array.make`
 
@@ -276,16 +270,15 @@ let b = !x in
 
 En Python, `in` est un opérateur de comparaison au même titre que `==`, `<` ou `is`. Or les opérateurs de comparaison sont _chaînés_ : `a op1 b op2 c` s'évalue comme `(a op1 b) and (b op2 c)` (en n'évaluant `b` qu'une fois).
 
-#remarque[Piège de `1 in L == True`][
-  L'expression `1 in L == True` est interprétée comme `(1 in L) and (L == True)`, et non comme `(1 in L) == True`.
-  ```python
-  L = [1, 2]
-  if 1 in L == True:   # False, car L == True est False
-      ...
-  if 1 in L:           # True (forme à privilégier)
-      ...
-  ```
-]
+#underline[Remarque] : l'expression `1 in L == True` est interprétée comme `(1 in L) and (L == True)`, et non comme `(1 in L) == True`.
+
+```python
+L = [1, 2]
+if 1 in L == True:   # False, car L == True est False
+    ...
+if 1 in L:           # True (forme à privilégier)
+    ...
+```
 
 = SQL
 
@@ -335,21 +328,20 @@ HAVING COUNT(*) >= 5;
 
 Lors d'une jointure externe `A LEFT JOIN B ON ...`, une ligne de `A` sans correspondance dans `B` est conservée avec des `NULL` pour les colonnes de `B`.
 
-#remarque[Piège du filtre dans `WHERE`][
-  Une condition sur `B` placée dans `WHERE` s'applique _après_ la jointure : elle rejette les lignes où `B` vaut `NULL` et transforme silencieusement le `LEFT JOIN` en `INNER JOIN`.
-  ```sql
-  -- Conserve tous les clients (même sans commande en 2026)
-  SELECT c.nom, k.id
-  FROM clients c
-  LEFT JOIN commandes k ON k.client_id = c.id AND k.annee = 2026;
+#underline[Remarque] : une condition sur `B` placée dans `WHERE` s'applique _après_ la jointure : elle rejette les lignes où `B` vaut `NULL` et transforme silencieusement le `LEFT JOIN` en `INNER JOIN`.
 
-  -- Élimine les clients sans commande en 2026 (devient un INNER JOIN)
-  SELECT c.nom, k.id
-  FROM clients c
-  LEFT JOIN commandes k ON k.client_id = c.id
-  WHERE k.annee = 2026;
-  ```
-]
+```sql
+-- Conserve tous les clients (même sans commande en 2026)
+SELECT c.nom, k.id
+FROM clients c
+LEFT JOIN commandes k ON k.client_id = c.id AND k.annee = 2026;
+
+-- Élimine les clients sans commande en 2026 (devient un INNER JOIN)
+SELECT c.nom, k.id
+FROM clients c
+LEFT JOIN commandes k ON k.client_id = c.id
+WHERE k.annee = 2026;
+```
 
 == `COUNT(*)` et `COUNT(col)`
 

@@ -1,5 +1,5 @@
 /// Cadres disponibles : `theoreme`, `lemme`, `corollaire`, `axiome`, `postulat`,
-/// `definition`, `proposition`, `hypothese`, `propriete`, `conjecture`, `remarque`,
+/// `definition`, `proposition`, `hypothese`, `propriete`, `conjecture`,
 /// `note`, `exemple`, `exercice`, `probleme` et `algorithme`.
 /// Le bloc `methode` met en valeur une démarche sans numérotation, avec une double barre latérale.
 ///
@@ -345,7 +345,6 @@
     "assumption",
     "property",
     "conjecture",
-    "remark",
     "note",
     "example",
     "exercise",
@@ -480,7 +479,6 @@
 #let (compteur-hypothese, hypothese, hypothese-sans-numero, afficher-hypothese) = creer-environnement("assumption")
 #let (compteur-propriete, propriete, propriete-sans-numero, afficher-propriete) = creer-environnement("property")
 #let (compteur-conjecture, conjecture, conjecture-sans-numero, afficher-conjecture) = creer-environnement("conjecture")
-#let (compteur-remarque, remarque, remarque-sans-numero, afficher-remarque) = creer-environnement("remark")
 #let (compteur-note, note, note-sans-numero, afficher-note) = creer-environnement("note")
 #let (compteur-exemple, exemple, exemple-sans-numero, afficher-exemple) = creer-environnement("example")
 #let (compteur-exercice, exercice, exercice-sans-numero, afficher-exercice) = creer-environnement("exercise")
@@ -521,7 +519,6 @@
   show: afficher-hypothese
   show: afficher-propriete
   show: afficher-conjecture
-  show: afficher-remarque
   show: afficher-note
   show: afficher-exemple
   show: afficher-exercice
