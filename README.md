@@ -37,4 +37,4 @@ nix develop .
 - `web/`, `shared/`, `worker/` : site, socle commun avec VS Code et connexion GitHub.
 - `build/` : sorties générées, exclues de Git.
 
-Le dépôt fournit `@mpi-informatique/exercices:0.1.0`. L'extension [Exercices MPI](https://github.com/mpi-informatique/vscode-mpi-exercices) et Tinymist permettent de travailler dans VS Code. [Codespaces](.devcontainer/devcontainer.json) prépare l'environnement.
+Le dépôt fournit `@mpi-informatique/exercices:0.1.0`. L'extension [Exercices MPI](https://github.com/mpi-informatique/vscode-mpi-exercices) et Tinymist permettent de travailler dans VS Code.
