@@ -1,4 +1,4 @@
-#import "/load.typ": code, double-implication, est-corrige, exercice, feuille, partie, pb, question, theoremes
+#import "/load.typ": code, double-implication, est-corrige, exercice, feuille, partie, pb, question, telecharger, theoremes
 #import code: code-extrait
 #import theoremes: probleme
 #import "@preview/cetz:0.4.2" as cetz
@@ -96,7 +96,7 @@
 
   #dessin-graphe-reductions
 
-  Le fichier `tp-reductions-np.c` fournit les structures de données, leurs constructeurs/destructeurs et deux solveurs exacts (`resoudre_vc` et `resoudre_dom`) pour les tests. Compiler et lancer un jeu de tests ciblé (ou tous les tests avec `make`) :
+  Les fichiers fournis sont #telecharger("https://mpi-informatique.github.io/exercices/banque/chapitres/complexite/tp/tp-reductions-np/tp-reductions-np.c")[`tp-reductions-np.c`] (structures de données, constructeurs/destructeurs et deux solveurs exacts `resoudre_vc` et `resoudre_dom` pour les tests) et #telecharger("https://mpi-informatique.github.io/exercices/banque/chapitres/complexite/tp/tp-reductions-np/Makefile")[`Makefile`]. Compiler et lancer un jeu de tests ciblé (ou tous les tests avec `make`) :
   ```sh
   make verif_sat    # puis verif_graphes, verif_dom, fnc_3sat, 3sat_stable, stable_vc, chaine_vc, vc_dom
   ```
