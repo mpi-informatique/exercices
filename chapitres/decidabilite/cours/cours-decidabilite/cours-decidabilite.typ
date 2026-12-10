@@ -347,9 +347,11 @@ _Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en ent
 #exercice[Réductions et semi-décidabilité][
   + Montrer que si $Π_1 ≤_m Π_2$ et si $Π_2$ est semi-décidable alors $Π_1$ est semi-décidable (en déduire que si $Π_1$ n'est pas semi-décidable alors $Π_2$ ne l'est pas non plus).
   + Ce résultat reste-t-il vrai si l'on remplace $≤_m$ par $≤_T$ ?
+  + En déduire un exemple de problèmes $Π_1$ et $Π_2$ tels que $Π_1 ≤_T Π_2$ mais $Π_1 ≰_m Π_2$.
 ][
   + Soient $ρ : I_1 ⟶ I_2$ réalisant $Π_1 ≤_m Π_2$ et $A_2$ un semi-décideur de $Π_2$. Sur $x ∈ I_1$, on calcule $ρ(x)$ (qui termine toujours) puis on exécute $A_2(ρ(x))$. Si $x ∈ I_1^+$ alors $ρ(x) ∈ I_2^+$ et $A_2(ρ(x))$ termine en renvoyant `true`. Sinon $ρ(x) ∉ I_2^+$ et $A_2(ρ(x))$ renvoie `false` ou ne termine pas. Le second énoncé est la contraposée.
   + Non. En effet, `let non_arret f x = not (arret f x)` montre $overline(#[@pb-arret]) ≤_T #[@pb-arret]$, alors que @pb-arret est semi-décidable et $overline(#[@pb-arret])$ ne l'est pas.
+  + D'après la question précédente, $overline(#[@pb-arret]) ≤_T #[@pb-arret]$. Si l'on avait $overline(#[@pb-arret]) ≤_m #[@pb-arret]$, la première question impliquerait que $overline(#[@pb-arret])$ est semi-décidable (puisque @pb-arret l'est), ce qui est faux. Ainsi $overline(#[@pb-arret]) ≰_m #[@pb-arret]$.
 ]
 
 #slides-only[== Exemples de problèmes indécidables]
