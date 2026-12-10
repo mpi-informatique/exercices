@@ -358,13 +358,13 @@
     align: left + top,
     [
       #probleme(pause: false)[CE / CEO][
-        - Instance : graphe non orienté (resp. orienté) $G = (S, A)$.
+        - Instance : graphe non orienté / orienté $G = (S, A)$.
         - Question : $G$ est-il eulérien ?
       ]
     ],
     [
       #probleme(pause: false)[CH / CHO][
-        - Instance : graphe non orienté (resp. orienté) $G = (S, A)$.
+        - Instance : graphe non orienté / orienté $G = (S, A)$.
         - Question : $G$ est-il hamiltonien ?
       ]
     ],
