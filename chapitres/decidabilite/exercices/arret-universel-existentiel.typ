@@ -71,14 +71,14 @@
     Montrer que $overline(pb("ARRET")_∀)$ n'est pas semi-décidable.
   ][
     La même fonction calculable $ρ$ réalise $overline(pb("ARRET")) ≤_m overline(pb("ARRET")_∀)$ : pour toute instance $(f, x)$, on a par passage à la négation :
-    $ (f, x) ∈ overline(pb("ARRET"))^+ <==> (f, x) ∉ pb("ARRET")^+ <==> ρ(f, x) ∉ (pb("ARRET")_∀)^+ <==> ρ(f, x) ∈ overline(pb("ARRET")_∀)^+ $
+    $
+      (f, x) ∈ overline(pb("ARRET"))^+ <==> (f, x) ∉ pb("ARRET")^+ <==> ρ(f, x) ∉ (pb("ARRET")_∀)^+ <==> ρ(f, x) ∈ overline(pb("ARRET")_∀)^+
+    $
     Comme $overline(pb("ARRET"))$ n'est pas semi-décidable, le transfert de semi-décidabilité par $≤_m$ montre que $overline(pb("ARRET")_∀)$ ne l'est pas non plus.
   ]
 
   #question[
     Montrer que $pb("ARRET")_∀$ n'est pas semi-décidable. Que peut-on en conclure ?
-
-    _Indication._ Réduire $overline(pb("ARRET"))$ à $pb("ARRET")_∀$ en remarquant que $f(x)$ ne termine pas si et seulement si, pour tout $t ∈ NN$, $f(x)$ ne termine pas en au plus $t$ étapes (et faire jouer à la taille de l'entrée $y$ le rôle de $t$).
   ][
     Montrons que $overline(pb("ARRET")) ≤_m pb("ARRET")_∀$. On définit la fonction $ρ'$ qui, à une instance $(f, x)$ de $overline(pb("ARRET"))$, associe le code du programme `g` qui prend en entrée une chaîne $y$ et :
     - simule les $|y|$ premières étapes du calcul de $f(x)$ à l'aide d'une machine universelle
