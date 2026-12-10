@@ -615,7 +615,7 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
     + En déduire que @pb-vertex-cover est NP-complet.
     + Montrer que, restreint aux arbres, @pb-vertex-cover appartient à P.
     #v(-0.25em)
-    #probleme(pause: false)[VERTEX-COVER][
+    #probleme(pause: false)[COUVERTURE][
       - Instance : graphe non orienté $G = (S, A)$, entier $k ∈ NN$.
       - Question : $G$ a-t-il une couverture par sommets $C$ de taille $k$ ?
     ] <pb-vertex-cover>
@@ -646,7 +646,7 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
 //   columns: (auto, 1fr, 1fr),
 //   table.header([*Couvrir \ Par*], [*Sommets*], [*Arêtes*]),
 //   [*Sommets*],
-//   [#pb("DOMINATING-SET") _(ensemble dominant)_ \ Tout sommet hors de $D$ est voisin d'un sommet de $D$. \ *NP-complet*],
+//   [#pb("DOMINANT") _(ensemble dominant)_ \ Tout sommet hors de $D$ est voisin d'un sommet de $D$. \ *NP-complet*],
 //   [#pb("EDGE-COVER") _(couverture par arêtes)_ \ Tout sommet est extrémité d'au moins une arête choisie. \ *P* (via un couplage maximum)],
 //   [*Arêtes*],
 //   [@pb-vertex-cover _(couverture par sommets)_ \ Toute arête a au moins une extrémité choisie. \ *NP-complet*],

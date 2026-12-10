@@ -24,8 +24,8 @@
 
     boite((6.1, 0.5), 2.0, 0.72, pb("STABLE"))
     boite((9.4, 1.05), 2.0, 0.72, pb("CLIQUE"))
-    boite((9.4, 0.0), 2.9, 0.72, pb("VERTEX-COVER"))
-    boite((13.4, 0.0), 3.1, 0.72, pb("DOMINATING-SET"))
+    boite((9.4, 0.0), 2.9, 0.72, pb("COUVERTURE"))
+    boite((13.4, 0.0), 3.1, 0.72, pb("DOMINANT"))
 
     fleche((1.08, 0.5), (2.06, 0.5))
     fleche((3.93, 0.5), (5.06, 0.5))
@@ -79,9 +79,9 @@
       "NP-complet",
       "3-SAT",
       "STABLE",
-      "VERTEX-COVER",
+      "COUVERTURE",
       "CLIQUE",
-      "DOMINATING-SET",
+      "DOMINANT",
     ),
   ),
 )[
@@ -186,7 +186,7 @@
           ] <pb-clique>
         ],
         [
-          #probleme[VERTEX-COVER][
+          #probleme[COUVERTURE][
             - Instance : $G = (S, A)$, $k ∈ ZZ$.
             - Question : existe-t-il une couverture par sommets de taille au plus $k$ ?
           ] <pb-vc>
@@ -204,7 +204,7 @@
 
     Un _ensemble dominant_ de $G = (S, A)$ est un ensemble $D ⊆ S$ tel que tout sommet de $S ∖ D$ possède au moins un voisin dans $D$.
 
-    #probleme[DOMINATING-SET][
+    #probleme[DOMINANT][
       - Instance : graphe non orienté $G = (S, A)$, $k ∈ ZZ$.
       - Question : existe-t-il un ensemble dominant de taille au plus $k$ ?
     ] <pb-dom>
@@ -218,7 +218,7 @@
     ]
   ]
 
-  #partie("Chaîne classique : FNC-SAT, 3-SAT, STABLE, VERTEX-COVER et CLIQUE")[
+  #partie("Chaîne classique : FNC-SAT, 3-SAT, STABLE, COUVERTURE et CLIQUE")[
     Pour construire et libérer une formule `fnc`, le squelette fournit les trois fonctions suivantes :
     ```c
     fnc fnc_creer(int nb_var, int nb_clauses);
@@ -280,7 +280,7 @@
     ]
   ]
 
-  #partie("Réduction par gadget : VERTEX-COVER à DOMINATING-SET")[
+  #partie("Réduction par gadget : COUVERTURE à DOMINANT")[
     On établit la réduction #[@pb-vc] $≤_p$ #[@pb-dom] par construction d'un _gadget_ sur chaque arête.
 
     Soit $(G = (S, A), k)$ une instance de @pb-vc avec $k ≥ 0$ et $A ≠ ∅$. On note $G_0 = (S_0, A)$ le sous-graphe obtenu en retirant de $G$ tous les sommets isolés (de degré $0$). On construit un graphe $G'$ à partir de $G_0$ en ajoutant, pour chaque arête $e = {u, v} ∈ A$, un nouveau sommet $w_e$ relié uniquement à $u$ et à $v$.

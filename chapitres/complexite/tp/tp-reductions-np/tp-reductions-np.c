@@ -184,7 +184,7 @@ void test_verif_dom(void) {
 }
 
 /* ========================================================================== */
-/* Partie 2 : Chaîne FNC-SAT <=p 3-SAT <=p STABLE <=p VERTEX-COVER / CLIQUE   */
+/* Partie 2 : Chaîne FNC-SAT <=p 3-SAT <=p STABLE <=p COUVERTURE / CLIQUE   */
 /* ========================================================================== */
 
 fnc reduire_fnc_vers_3sat(const fnc *f) {
@@ -287,7 +287,7 @@ void test_chaine_fnc_vc(void) {
 }
 
 /* ========================================================================== */
-/* Partie 3 : Réduction par gadget : VERTEX-COVER <=p DOMINATING-SET          */
+/* Partie 3 : Réduction par gadget : COUVERTURE <=p DOMINANT          */
 /* ========================================================================== */
 
 graphe reduire_vc_vers_dom(const graphe *g, int k, int *k_out) {

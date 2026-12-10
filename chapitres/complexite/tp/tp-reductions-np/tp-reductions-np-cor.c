@@ -195,7 +195,7 @@ bool verif_dom(const graphe *g, int k, const bool *c) {
 }
 
 /* ========================================================================== */
-/* Partie 2 : Chaîne FNC-SAT <=p 3-SAT <=p STABLE <=p VERTEX-COVER / CLIQUE   */
+/* Partie 2 : Chaîne FNC-SAT <=p 3-SAT <=p STABLE <=p COUVERTURE / CLIQUE   */
 /* ========================================================================== */
 
 fnc reduire_fnc_vers_3sat(const fnc *f) {
@@ -329,7 +329,7 @@ bool resoudre_fnc_par_vc(const fnc *f, bool *val) {
 }
 
 /* ========================================================================== */
-/* Partie 3 : Réduction par gadget : VERTEX-COVER <=p DOMINATING-SET          */
+/* Partie 3 : Réduction par gadget : COUVERTURE <=p DOMINANT          */
 /* ========================================================================== */
 
 graphe reduire_vc_vers_dom(const graphe *g, int k, int *k_out) {
