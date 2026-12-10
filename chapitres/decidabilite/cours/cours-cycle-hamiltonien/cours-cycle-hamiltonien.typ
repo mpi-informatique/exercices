@@ -2,7 +2,7 @@
   article-only, colonnes-cours, cours-et-presentation, double-implication, est-presentation, only, pause, pb, slide,
   slides-only, solution, taille-presentation, theoremes,
 )
-#import theoremes: corollaire, exercice, lemme, probleme, proposition, theoreme
+#import theoremes: corollaire, definition, exercice, lemme, probleme, proposition, theoreme
 #import "@preview/cetz:0.4.2" as cetz
 
 #show: cours-et-presentation.with(titre: "Complexité : cycle hamiltonien (bonus)", niveau: "MPI")
@@ -347,8 +347,10 @@
 = Cycle eulérien et cycle hamiltonien
 
 #taille-presentation(18pt)[
-  Un cycle est _eulérien_ (resp. _hamiltonien_) s'il passe exactement une fois par chaque arête (resp. chaque sommet) du graphe.\
-  Un graphe est dit _eulérien_ (resp. _hamiltonien_) s'il admet un cycle eulérien (resp. hamiltonien).
+  #definition[Graphe eulérien, graphe hamiltonien][
+    Un cycle est _eulérien_ (resp. _hamiltonien_) s'il passe exactement une fois par chaque arête (resp. chaque sommet) du graphe.\
+    Un graphe est dit _eulérien_ (resp. _hamiltonien_) s'il admet un cycle eulérien (resp. hamiltonien).
+  ]
 
   Les problèmes de décision associés ont des énoncés très proches, mais des complexités très différentes :
 
