@@ -1,8 +1,8 @@
 all: tp
 	./tp
 
-tp: tp-reductions-np.c
-	gcc -std=c11 -Wall -Wextra -Wno-unused-parameter -O2 $< -o $@
+tp: tp-reductions-np.c tests.c outils.h
+	gcc -std=c11 -Wall -Wextra -Wno-unused-parameter -O2 tp-reductions-np.c tests.c -o $@
 
 %: tp
 	./tp $@

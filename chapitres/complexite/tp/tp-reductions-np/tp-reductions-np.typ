@@ -1,14 +1,16 @@
-#import "/load.typ": code, double-implication, est-corrige, exercice, feuille, partie, pb, question, telecharger, theoremes
+#import "/load.typ": (
+  code, double-implication, est-corrige, exercice, feuille, partie, pb, question, telecharger, theoremes,
+)
 #import code: code-extrait
 #import theoremes: probleme
 #import "@preview/cetz:0.4.2" as cetz
 
-#let squelette = read("tp-reductions-np.c")
+#let outils = read("outils.h")
 #let corrige = read("tp-reductions-np-cor.c")
 
 #let dessin-graphe-reductions = align(
   center,
-  cetz.canvas(length: 0.92cm, {
+  cetz.canvas(length: 0.85cm, {
     import cetz.draw: content, line, rect
     let boite(pos, w, h, lbl, fill: luma(97%), stroke: 0.75pt + luma(35%)) = {
       let (x, y) = pos
@@ -38,7 +40,7 @@
 
 #let dessin-gadget-dom = align(
   center,
-  cetz.canvas(length: 0.88cm, {
+  cetz.canvas(length: 0.75cm, {
     import cetz.draw: circle, content, line
     let pt(pos, lbl, fill: white, stroke: 0.75pt + black) = {
       circle(pos, radius: 0.30, fill: fill, stroke: stroke)
@@ -85,21 +87,20 @@
     ),
   ),
 )[
-  Dans ce TP, on implémente en C des vérificateurs polynomiaux prouvant l'appartenance à la classe NP, puis une famille de réductions polynomiales entre problèmes de logique et de graphes.
-
-  En cours, un problème de décision demande seulement si une instance est positive. En pratique, on souhaite souvent obtenir en plus un _certificat_ lorsque l'instance est positive. Pour résoudre une instance $x$ d'un problème $Π_1$ à l'aide d'un solveur d'un problème $Π_2$ qui renvoie un certificat, on procède en trois temps : la réduction $ρ$ transforme $x$ en une instance $ρ(x)$ de $Π_2$, le solveur trouve un certificat $c_2$ de $ρ(x)$ pour $Π_2$, puis une _fonction de traduction_ reconstruit à partir de $c_2$ un certificat $c_1$ de $x$ pour $Π_1$ (par exemple, déduire une valuation satisfaisant une formule $3$-SAT à partir d'un stable du graphe réduit). Cette étape explicite le sens $⇐$ de la réduction et permet de vérifier automatiquement les certificats produits.
+  En cours, un problème de décision demande seulement si une instance est positive. En pratique, on souhaite souvent obtenir en plus un _certificat_ lorsque l'instance est positive. \
+  On va résoudre une instance $x$ d'un problème $Π_1$ à l'aide d'un solveur d'un problème $Π_2$ :
+  - Transformer une instance $x$ de $Π_1$ en une instance $ρ(x)$ de $Π_2$.
+  - Trouver un certificat $c_2$ de $ρ(x)$ avec un solveur de $Π_2$.
+  - Reconstruire un certificat $c_1$ de $x$ pour $Π_1$ à partir de $c_2$ avec une _fonction de traduction_.
 
   Les fonctions à implémenter dans `tp-reductions-np.c` suivent toutes la même convention :
-  - `verif_<pb>` : vérificateur polynomial du problème `<pb>`, qui teste si un certificat (représenté partout par un tableau de `bool`) est valide pour une instance donnée
+  - `verif_<pb>` : vérificateur polynomial du problème `<pb>`, qui teste si un certificat (représenté dans ce TP par un tableau de booléens) est valide pour une instance donnée
   - `reduire_<pb1>_vers_<pb2>` : réduction polynomiale transformant une instance de `<pb1>` en une instance de `<pb2>`
   - `traduire_<pb2>_vers_<pb1>` : reconstruit un certificat de `<pb1>` à partir d'un certificat de `<pb2>`
 
   #dessin-graphe-reductions
 
-  Les fichiers fournis sont #telecharger("https://mpi-informatique.github.io/exercices/banque/chapitres/complexite/tp/tp-reductions-np/tp-reductions-np.c")[`tp-reductions-np.c`] (structures de données, constructeurs/destructeurs et deux solveurs exacts `resoudre_vc` et `resoudre_dom` pour les tests) et #telecharger("https://mpi-informatique.github.io/exercices/banque/chapitres/complexite/tp/tp-reductions-np/Makefile")[`Makefile`]. Compiler et lancer un jeu de tests ciblé (ou tous les tests avec `make`) :
-  ```sh
-  make verif_sat    # puis verif_graphes, verif_dom, fnc_3sat, 3sat_stable, stable_vc, chaine_vc, vc_dom
-  ```
+  Les fichiers fournis sont #telecharger("https://mpi-informatique.github.io/exercices/banque/chapitres/complexite/tp/tp-reductions-np/tp-reductions-np.c")[`tp-reductions-np.c`] (à compléter), #telecharger("https://mpi-informatique.github.io/exercices/banque/chapitres/complexite/tp/tp-reductions-np/outils.h")[`outils.h`], #telecharger("https://mpi-informatique.github.io/exercices/banque/chapitres/complexite/tp/tp-reductions-np/tests.c")[`tests.c`] (utilitaires, solveurs `resoudre_couverture` / `resoudre_dominant` et tests) et #telecharger("https://mpi-informatique.github.io/exercices/banque/chapitres/complexite/tp/tp-reductions-np/Makefile")[`Makefile`]. Il faut tous les mettre dans le même dossier. Pour tester une fonction `f`, lancer `make f` (par exemple `make verif_fnc` pour @q-verif-sat) dans ce dossier, ou `make` pour exécuter tous les tests.
 
   #partie("Appartenance à NP et vérificateurs polynomiaux")[
     #block(
@@ -128,10 +129,10 @@
     #block(
       breakable: false,
       grid(
-        columns: (1.15fr, 1fr),
+        columns: (1fr, 1.1fr),
         column-gutter: 1.2em,
         align: left + top,
-        code-extrait(squelette, "clause", language: "c"), code-extrait(squelette, "fnc", language: "c"),
+        code-extrait(outils, "clause", language: "c"), code-extrait(outils, "fnc", language: "c"),
       ),
     )
 
@@ -152,7 +153,7 @@
         columns: (1fr, 1.35fr),
         column-gutter: 1.2em,
         align: left + top,
-        code-extrait(squelette, "graphe", language: "c"),
+        code-extrait(outils, "graphe", language: "c"),
         ```c
         graphe graphe_creer(int n);
         void graphe_detruire(graphe *g);
@@ -195,11 +196,11 @@
     )
 
     #question(label: <q-verif-graphes>)[
-      Implémenter ```c bool verif_stable(const graphe *g, int k, const bool *c)```, ```c bool verif_clique(const graphe *g, int k, const bool *c)``` et ```c bool verif_vc(const graphe *g, int k, const bool *c)```. Donner leur complexité en fonction de $n = |S|$ et conclure quant à l'appartenance à NP.
+      Implémenter ```c bool verif_stable(const graphe *g, int k, const bool *c)```, ```c bool verif_clique(const graphe *g, int k, const bool *c)``` et ```c bool verif_couverture(const graphe *g, int k, const bool *c)```. Donner leur complexité en fonction de $n = |S|$ et conclure quant à l'appartenance à NP.
     ][
       Un certificat est un tableau de $n$ booléens ($n$ bits), de taille polynomiale en $|G|$. On compte les sommets sélectionnés en $cal(O)(n)$ pour vérifier la contrainte sur $k$, puis on parcourt les $n(n - 1) / 2$ paires de sommets en $cal(O)(n^2)$, ce qui est linéaire en la taille de la matrice d'adjacence. Ces trois problèmes appartiennent donc à NP.
 
-      #code-extrait(corrige, ("compter", "verif_stable", "verif_clique", "verif_vc"), language: "c")
+      #code-extrait(corrige, ("compter", "verif_stable", "verif_clique", "verif_couverture"), language: "c")
     ]
 
     Un _ensemble dominant_ de $G = (S, A)$ est un ensemble $D ⊆ S$ tel que tout sommet de $S ∖ D$ possède au moins un voisin dans $D$.
@@ -210,11 +211,11 @@
     ] <pb-dom>
 
     #question(label: <q-verif-dom>)[
-      Montrer que @pb-dom appartient à NP et implémenter ```c bool verif_dom(const graphe *g, int k, const bool *c)```.
+      Montrer que @pb-dom appartient à NP et implémenter ```c bool verif_dominant(const graphe *g, int k, const bool *c)```.
     ][
       Un certificat est un tableau de $n$ booléens. On vérifie que le nombre de sommets sélectionnés est au plus $k$ (et $k ≥ 0$) en $cal(O)(n)$, puis pour chaque sommet $u$ tel que `c[u]` est faux on cherche un voisin $v$ tel que `c[v]` est vrai en $cal(O)(n)$, soit $cal(O)(n^2)$ au total. Le vérificateur est polynomial, donc @pb-dom appartient à NP.
 
-      #code-extrait(corrige, "verif_dom", language: "c")
+      #code-extrait(corrige, "verif_dominant", language: "c")
     ]
   ]
 
@@ -256,41 +257,39 @@
     #question(label: <q-stable-vc>)[
       Rappeler pourquoi un ensemble $X ⊆ S$ est un stable de $G = (S, A)$ de taille au moins $k$ si et seulement si $S ∖ X$ est une couverture par sommets de taille au plus $n - k$, et si et seulement si $X$ est une clique de taille au moins $k$ dans le graphe complémentaire $overline(G)$.
       Implémenter :
-      - ```c graphe reduire_stable_vers_vc(const graphe *g, int k, int *k_out)``` (en traitant les cas $k > n$ et $k < 0$),
-      - ```c void traduire_vc_vers_stable(int n, const bool *vc, bool *stab)```,
+      - ```c graphe reduire_stable_vers_couverture(const graphe *g, int k, int *k_out)``` (en traitant les cas $k > n$ et $k < 0$),
+      - ```c void traduire_couverture_vers_stable(int n, const bool *couv, bool *stab)```,
       - ```c graphe reduire_stable_vers_clique(const graphe *g, int k, int *k_out)```.
     ][
       Une arête ${u, v} ∈ A$ n'est pas couverte par $S ∖ X$ si et seulement si $u ∈ X$ et $v ∈ X$. Ainsi $S ∖ X$ couvre toutes les arêtes si et seulement si $X$ est un stable, et $|X| ≥ k <==> |S ∖ X| ≤ n - k$. Par ailleurs, deux sommets distincts sont adjacents dans $overline(G)$ exactement lorsqu'ils ne le sont pas dans $G$, donc les stables de $G$ sont les cliques de $overline(G)$.
 
-      Dans `reduire_stable_vers_vc`, si $k > n$, on renvoie une instance négative fixe (une arête et seuil $0$). Si $k < 0$, l'instance est toujours positive et on renvoie `(G, n)`. Chaque construction coûte $cal(O)(n^2)$ et `traduire_vc_vers_stable` prend simplement le complémentaire booléen.
+      Dans `reduire_stable_vers_couverture`, si $k > n$, on renvoie une instance négative fixe (une arête et seuil $0$). Si $k < 0$, l'instance est toujours positive et on renvoie `(G, n)`. Chaque construction coûte $cal(O)(n^2)$ et `traduire_couverture_vers_stable` prend simplement le complémentaire booléen.
 
       #code-extrait(
         corrige,
-        ("reduire_stable_vers_vc", "traduire_vc_vers_stable", "reduire_stable_vers_clique"),
+        ("reduire_stable_vers_couverture", "traduire_couverture_vers_stable", "reduire_stable_vers_clique"),
         language: "c",
       )
     ]
 
     #question(label: <q-chaine-vc>)[
-      En composant les trois réductions précédentes et en appelant le solveur `resoudre_vc` fourni, implémenter ```c bool resoudre_fnc_par_vc(const fnc *f, bool *val)``` qui décide si `f` est satisfiable et, le cas échéant, remplit `val` avec un modèle de `f`. Veiller à libérer toute mémoire allouée dynamiquement.
+      En composant les trois réductions précédentes et `resoudre_couverture`, implémenter ```c bool resoudre_fnc_par_couverture(const fnc *f, bool *val)``` qui décide si `f` est satisfiable et remplit `val` le cas échéant, en libérant la mémoire allouée.
     ][
-      On applique successivement `reduire_fnc_vers_3sat`, `reduire_3sat_vers_stable` et `reduire_stable_vers_vc`, puis on lance `resoudre_vc`. En cas de succès, on remonte le certificat en sens inverse avant de libérer tous les objets intermédiaires.
+      On applique successivement `reduire_fnc_vers_3sat`, `reduire_3sat_vers_stable` et `reduire_stable_vers_couverture`, puis on lance `resoudre_couverture`. En cas de succès, on remonte le certificat en sens inverse avant de libérer tous les objets intermédiaires.
 
-      #code-extrait(corrige, "resoudre_fnc_par_vc", language: "c")
+      #code-extrait(corrige, "resoudre_fnc_par_couverture", language: "c")
     ]
   ]
 
   #partie("Réduction par gadget : COUVERTURE à DOMINANT")[
-    On établit la réduction #[@pb-vc] $≤_p$ #[@pb-dom] par construction d'un _gadget_ sur chaque arête.
-
-    Soit $(G = (S, A), k)$ une instance de @pb-vc avec $k ≥ 0$ et $A ≠ ∅$. On note $G_0 = (S_0, A)$ le sous-graphe obtenu en retirant de $G$ tous les sommets isolés (de degré $0$). On construit un graphe $G'$ à partir de $G_0$ en ajoutant, pour chaque arête $e = {u, v} ∈ A$, un nouveau sommet $w_e$ relié uniquement à $u$ et à $v$.
+    Soit $(G = (S, A), k)$ une instance de @pb-vc avec $k ≥ 0$ et $A ≠ ∅$, et $G_0 = (S_0, A)$ le sous-graphe obtenu en retirant les sommets isolés de $G$. On construit $G'$ depuis $G_0$ en ajoutant, pour chaque arête $e = {u, v} ∈ A$, un sommet $w_e$ relié uniquement à $u$ et à $v$.
 
     #dessin-gadget-dom
 
     #question(label: <q-vc-dom>)[
       + Expliquer pourquoi il faut retirer les sommets isolés avant d'appliquer cette construction.
       + Démontrer que $G$ possède une couverture par sommets de taille au plus $k$ si et seulement si $G'$ possède un ensemble dominant de taille au plus $k$. En déduire que @pb-dom est NP-complet.
-      + Implémenter ```c graphe reduire_vc_vers_dom(const graphe *g, int k, int *k_out)``` (en gérant les cas $k < 0$ et $A = ∅$) et ```c void traduire_dom_vers_vc(const graphe *g, const bool *dom, bool *vc)```.
+      + Implémenter ```c graphe reduire_couverture_vers_dominant(const graphe *g, int k, int *k_out)``` (en gérant les cas $k < 0$ et $A = ∅$) et ```c void traduire_dominant_vers_couverture(const graphe *g, const bool *dom, bool *couv)```.
 
         _Indication._ Numéroter les sommets de $S_0$ de $0$ à $n_0 - 1$ dans l'ordre croissant de leurs indices dans $G$, puis les sommets $w_e$ de $n_0$ à $n_0 + |A| - 1$ dans l'ordre lexicographique des paires $(u, v)$ ($u < v$).
     ][
@@ -301,9 +300,9 @@
           Soit $D$ un ensemble dominant de $G'$ de taille au plus $k$. Si $D$ contient un sommet auxiliaire $w_e$ (pour $e = {u, v}$), on remplace $w_e$ par $u$ : le voisinage fermé de $w_e$ vaut ${u, v, w_e}$ qui est inclus dans le voisinage fermé de $u$ (puisque $u$ est voisin de $v$ et de $w_e$). En répétant cette opération pour chaque $w_e ∈ D$, on obtient un ensemble dominant $D' ⊆ S_0$ de taille $|D'| ≤ |D| ≤ k$. Pour toute arête $e = {u, v} ∈ A$, le sommet $w_e ∉ D'$ doit posséder un voisin dans $D'$, donc $u ∈ D'$ ou $v ∈ D'$. Ainsi $D'$ est une couverture par sommets de $G_0$ (et de $G$) de taille au plus $k$.
         ]
         Le graphe $G'$ a $n_0 + |A| ≤ n + n(n - 1) / 2$ sommets et se construit en temps $cal(O)(|S'|^2) = cal(O)(n^4)$, polynomial en $|G|$. Comme @pb-vc est NP-complet et @pb-dom $∈$ NP (@q-verif-dom), @pb-dom est NP-complet.
-      + Si $k < 0$, on renvoie une instance négative fixe ($1$ sommet, $k' = 0$). Si $A = ∅$ et $k ≥ 0$, la couverture vide convient et on renvoie une instance positive fixe ($1$ sommet, $k' = 1$). Sinon, on construit $G'$ selon l'indexation indiquée et `traduire_dom_vers_vc` sélectionne dans `vc` chaque sommet original présent dans `dom` ainsi qu'une extrémité $u$ pour chaque sommet auxiliaire $w_e$ présent dans `dom`.
+      + Si $k < 0$, on renvoie une instance négative fixe ($1$ sommet, $k' = 0$). Si $A = ∅$ et $k ≥ 0$, la couverture vide convient et on renvoie une instance positive fixe ($1$ sommet, $k' = 1$). Sinon, on construit $G'$ selon l'indexation indiquée et `traduire_dominant_vers_couverture` sélectionne dans `couv` chaque sommet original présent dans `dom` ainsi qu'une extrémité $u$ pour chaque sommet auxiliaire $w_e$ présent dans `dom`.
 
-      #code-extrait(corrige, ("reduire_vc_vers_dom", "traduire_dom_vers_vc"), language: "c")
+      #code-extrait(corrige, ("reduire_couverture_vers_dominant", "traduire_dominant_vers_couverture"), language: "c")
     ]
   ]
 ]
@@ -316,8 +315,8 @@
   exercices: (sujet,),
   tp: (
     ouvrir: "tp-reductions-np.c",
-    squelette: ((source: "tp-reductions-np.c"), (source: "Makefile")),
-    corrige: ((source: "tp-reductions-np-cor.c"), (source: "Makefile")),
+    squelette: ((source: "tp-reductions-np.c"), (source: "outils.h"), (source: "tests.c"), (source: "Makefile")),
+    corrige: ((source: "tp-reductions-np-cor.c"), (source: "outils.h"), (source: "tests.c"), (source: "Makefile")),
   ),
   corrige: est-corrige(),
 )

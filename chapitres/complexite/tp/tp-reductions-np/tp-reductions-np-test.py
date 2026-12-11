@@ -14,14 +14,18 @@ with tempfile.TemporaryDirectory() as tmp:
     tmp_path = Path(tmp)
     squelette = DOSSIER / "tp-reductions-np.c"
     corrige = DOSSIER / "tp-reductions-np-cor.c"
+    tests = DOSSIER / "tests.c"
 
     subprocess.run(
-        [CC, "-std=c11", "-Wall", "-Wextra", "-Wno-unused-parameter", "-Werror", "-O2", str(squelette), "-o", str(tmp_path / "squelette")],
+        [
+            CC, "-std=c11", "-Wall", "-Wextra", "-Wno-unused-parameter", "-Werror", "-O2",
+            str(squelette), str(tests), "-o", str(tmp_path / "squelette"),
+        ],
         check=True,
     )
     bin_cor = tmp_path / "corrige"
     subprocess.run(
-        [CC, "-std=c11", "-Wall", "-Wextra", "-Werror", "-O2", str(corrige), "-o", str(bin_cor)],
+        [CC, "-std=c11", "-Wall", "-Wextra", "-Werror", "-O2", str(corrige), str(tests), "-o", str(bin_cor)],
         check=True,
     )
     subprocess.run([str(bin_cor)], check=True)
