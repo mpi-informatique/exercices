@@ -13,21 +13,20 @@
     duree: (0, 35),
   ),
 )[
-  On considère les deux problèmes de décision suivants :
   #grid(
-    columns: (1fr, 1fr),
+    columns: (1fr, 1.5fr),
     column-gutter: 1em,
     align: top,
     [
       #probleme[NON-VIDE][
-        - Instance : un automate fini $A = (Σ, Q, I, F, δ)$.
+        - Instance : automate fini $A = (Σ, Q, I, F, δ)$.
         - Question : $cal(L)(A) ≠ ∅$ ?
       ] <pb-non-vide>
     ],
     [
       #probleme[PREUVE][
-        - Instance : un ensemble fini $Γ$ de formules propositionnelles et une formule propositionnelle $φ$.
-        - Question : le séquent $Γ ⊢ φ$ est-il prouvable en déduction naturelle propositionnelle ?
+        - Instance : ensemble fini $Γ$ de formules et formule $φ$.
+        - Question : $Γ ⊢ φ$ prouvable en déduction naturelle classique ?
       ] <pb-preuve>
     ],
   )
@@ -88,18 +87,17 @@
   ]
 
   #question[
-    La réduction $#[@pb-non-vide] ≤_m #[@pb-preuve]$ permet-elle de conclure que @pb-preuve est décidable ? Indécidable ?
+    La réduction de #[@pb-non-vide] à #[@pb-preuve] permet-elle de conclure que @pb-preuve est décidable ? Indécidable ?
   ][
     Non dans les deux cas. Par le théorème de transfert de la décidabilité, $#[@pb-non-vide] ≤_m #[@pb-preuve]$ permet seulement de déduire la décidabilité de @pb-non-vide à partir de celle de @pb-preuve, ou l'indécidabilité de @pb-preuve à partir de celle de @pb-non-vide. Or @pb-non-vide est décidable (par un parcours depuis $I$ dans le graphe sous-jacent de $A$ pour tester si un état de $F$ est accessible) : la réduction ne dit donc rien sur la décidabilité de @pb-preuve.
   ]
 
   #question[
-    On définit le problème suivant :
+    Montrer que $#[@pb-automate] ≤_m #[@pb-preuve]$.
     #probleme[ACCEPTE][
-      - Instance : un automate fini $A = (Σ, Q, I, F, δ)$ et un mot $m ∈ Σ^*$.
+      - Instance : automate fini $A = (Σ, Q, I, F, δ)$ et mot $m ∈ Σ^*$.
       - Question : $m ∈ cal(L)(A)$ ?
     ] <pb-automate>
-    Montrer que $#[@pb-automate] ≤_m #[@pb-preuve]$.
   ][
     // Soit $(A, m)$ une instance de @pb-automate, où $A = (Σ, Q, I, F, δ)$ est un automate fini et $m = a_1 … a_n ∈ Σ^*$ est un mot de taille $n ≥ 0$ (avec $m = ε$ si $n = 0$).
 

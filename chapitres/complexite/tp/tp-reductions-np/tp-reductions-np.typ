@@ -172,31 +172,32 @@
   #block(
     breakable: false,
     grid(
-      columns: (1fr, 1fr),
+      columns: (1.2fr, 1fr),
       column-gutter: 0.9em,
       align: left + top,
       [
         #probleme[STABLE][
-          - Instance : $G = (S, A)$, $k ∈ ZZ$.
-          - Question : existe-t-il un stable de taille au moins $k$ ?
+          - Instance : $G = (S, A)$, $k ∈ NN$.
+          - Question : $G$ a-t-il un stable de taille $>=$ $k$ ?
         ] <pb-stable>
       ],
       [
         #probleme[CLIQUE][
-          - Instance : $G = (S, A)$, $k ∈ ZZ$.
-          - Question : existe-t-il une clique de taille au moins $k$ ?
+          - Instance : $G = (S, A)$, $k ∈ NN$.
+          - Question : $G$ a-t-il une clique de taille $>=$ $k$ ?
         ] <pb-clique>
       ],
-      [
+
+      [#v(0.5em)
         #probleme[COUVERTURE][
-          - Instance : $G = (S, A)$, $k ∈ ZZ$.
-          - Question : existe-t-il une couverture par sommets de taille au plus $k$ ?
+          - Instance : $G = (S, A)$, $k ∈ NN$.
+          - Question : $G$ a-t-il une couverture par sommets de taille $<=$ $k$ ?
         ] <pb-vc>
       ],
-      [
+      [#v(0.5em)
         #probleme[DOMINANT][
-          - Instance : $G = (S, A)$, $k ∈ ZZ$.
-          - Question : existe-t-il un ensemble dominant de taille au plus $k$ ?
+          - Instance : $G = (S, A)$, $k ∈ NN$.
+          - Question : $G$ a-t-il un dominant de taille $<=$ $k$ ?
         ] <pb-dom>
       ],
     ),
@@ -207,7 +208,11 @@
   ][
     Un certificat est un tableau de $n$ booléens ($n$ bits), de taille polynomiale en $|G|$. On compte les sommets sélectionnés en $cal(O)(n)$ pour vérifier la contrainte sur $k$. Pour les trois premiers problèmes, on parcourt les $n(n - 1) / 2$ paires de sommets en $cal(O)(n^2)$. Pour @pb-dom, on cherche pour chaque sommet non sélectionné un voisin sélectionné, également en $cal(O)(n^2)$. Ces quatre problèmes appartiennent donc à NP.
 
-    #code-extrait(corrige, ("compter", "verif_stable", "verif_clique", "verif_couverture", "verif_dominant"), language: "c")
+    #code-extrait(
+      corrige,
+      ("compter", "verif_stable", "verif_clique", "verif_couverture", "verif_dominant"),
+      language: "c",
+    )
   ]
 
   = Chaîne classique : FNC-SAT $<=_p$ 3-SAT $<=_p$ STABLE $<=_p$ COUVERTURE et STABLE $<=_p$ CLIQUE

@@ -454,6 +454,12 @@ $ρ$ est donc une réduction many-one (comme dans le cours de décidabilité) ca
 
 Sous l'hypothèse $"P" ≠ "NP"$, aucun problème NP-difficile ne peut se résoudre en temps polynomial.
 
+#slides-only[== NP-difficulté et indécidabilité]
+#exercice[Donner un exemple de problème NP-difficile qui n'appartient pas à NP, en le démontrant.]
+#solution[
+  Le problème #pb("ARRET") convient. À partir d'une formule $φ$, on produit le code d'un programme qui énumère ses valuations sur l'entrée vide. Il s'arrête s'il en trouve une qui satisfait $φ$, et boucle indéfiniment si l'énumération se termine sans succès. Produire le code consiste à incorporer $φ$ à un programme de simulation fixe, ce qui prend un temps polynomial. On a donc $#[@pb-sat] ≤_p pb("ARRET")$. Comme #pb("ARRET") est indécidable et que tous les problèmes de NP sont décidables, il n'appartient pas à NP.
+]
+
 = Théorème de Cook-Levin
 
 On rappelle qu'une FNC est une conjonction de clauses disjonctives, par exemple $(x_1 ∨ ¬ x_2) ∧ (x_2 ∨ x_3)$. \
@@ -621,7 +627,7 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
     #v(-0.25em)
     #probleme(pause: false)[COUVERTURE][
       - Instance : graphe non orienté $G = (S, A)$, entier $k ∈ NN$.
-      - Question : $G$ a-t-il une couverture par sommets $C$ de taille $k$ ?
+      - Question : $G$ a-t-il une couverture par sommets de taille $k$ ?
     ] <pb-vertex-cover>
     #v(0.5em)
   ][
@@ -656,12 +662,6 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
 //   [@pb-vertex-cover _(couverture par sommets)_ \ Toute arête a au moins une extrémité choisie. \ *NP-complet*],
 //   [#pb("EDGE-DOMINATING-SET") _(dominant d'arêtes)_ \ Toute arête non choisie partage une extrémité avec une arête choisie. \ *NP-complet*],
 // )
-
-#slides-only[== NP-difficulté et indécidabilité]
-#exercice[Donner un exemple de problème NP-difficile qui n'appartient pas à NP, en le démontrant.]
-#solution[
-  Le problème #pb("ARRET") convient. À partir d'une formule $φ$, on produit le code d'un programme qui énumère ses valuations sur l'entrée vide. Il s'arrête s'il en trouve une qui satisfait $φ$, et boucle indéfiniment si l'énumération se termine sans succès. Produire le code consiste à incorporer $φ$ à un programme de simulation fixe, ce qui prend un temps polynomial. On a donc $#[@pb-sat] ≤_p pb("ARRET")$. Comme #pb("ARRET") est indécidable et que tous les problèmes de NP sont décidables, il n'appartient pas à NP.
-]
 
 // = co-NP et déduction naturelle
 
