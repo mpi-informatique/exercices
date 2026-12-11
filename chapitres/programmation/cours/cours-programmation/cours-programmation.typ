@@ -1,9 +1,102 @@
-#import "/load.typ": cours-et-presentation, slide, theoremes
+#import "/load.typ": colonnes-cours, cours-et-presentation, slide, theoremes
 #import theoremes: propriete
 
 #show: cours-et-presentation.with(titre: "Programmation", niveau: "MPI")
 
+= Commun
+
+== Passage par valeur et par référence
+
+#propriete(coeur: true)[Passage des arguments][
+  - Dans un *passage par valeur*, le paramètre reçoit la valeur de l'argument. Modifier le paramètre ne modifie pas la variable de l'appelant.
+  - Dans un *passage par référence*, le paramètre désigne directement la variable de l'appelant. Modifier le paramètre modifie alors cette variable.
+]
+
+Un passage par valeur peut néanmoins permettre de modifier un objet partagé.
+
+#slide()
+
+*C* : les arguments sont passés par valeur, y compris les pointeurs. Copier un pointeur ne copie pas l'objet pointé.
+
+#colonnes-cours(align: left + top, saut-slide: true)[
+  ```c
+  #include <stddef.h>
+
+  void f(int x, int *p) {
+    x = x + 1;
+    *p = x;
+    p = NULL;
+  }
+  ```
+][
+  ```c
+  int main(void) {
+    int n = 1, a = 0;
+    int *p = &a;
+    f(n, p); // n = 1, a = 2, p = &a
+  }
+  ```
+]
+
+Le passage de `&a` permet de modifier `a`, mais ce n'est pas un passage par référence : le pointeur lui-même est copié.
+
+#slide()
+
+*OCaml* : les arguments sont passés par valeur. Un tableau ou une référence peut être partagé sans être recopié.
+
+```ocaml
+let f x t =
+  let x = x + 1 in
+  t.(0) <- x
+
+let n = 1
+let t = [|0|]
+let () = f n t  (* n vaut 1 et t vaut [|2|] *)
+```
+
+La liaison locale `x` masque le paramètre sans modifier `n`, tandis que `t.(0) <- x` modifie le tableau partagé. De même, `r := 2` modifie le contenu d'une référence `r` partagée.
+
+#slide()
+
+*Python* : le paramètre est lié au même objet que l'argument, sans copie de cet objet. On parle de *passage par partage d'objet*.
+
+```python
+def f(x, t):
+    x = x + 1
+    t[0] = x
+    t = [9]
+
+n = 1
+t = [0]
+f(n, t)  # n vaut 1 et t vaut [2]
+```
+
+La réaffectation locale de `x` ou `t` ne change pas les variables de l'appelant, mais `t[0] = x` modifie la liste partagée.
+
 = C
+
+== Pointeurs et `const`
+
+#propriete(coeur: true)[Pointeurs et `const`][
+  On distingue la modification du pointeur `p` de celle de l'objet pointé `*p` :
+  - `int *p` : `p` et `*p` peuvent être modifiés
+  - `const int *p` (ou `int const *p`) : `p` peut être modifié, mais pas `*p` par ce pointeur
+  - `int *const p` : `p` ne peut pas être modifié, mais `*p` peut l'être
+  - `const int *const p` : `p` ne peut pas être modifié et `*p` ne peut pas l'être par ce pointeur
+]
+
+#slide()
+
+```c
+int a = 1, b = 2;
+const int *p = &a; // *p = 3 est interdit
+int *const q = &a; // q = &b est interdit
+
+*q = 3;            // a vaut 3, donc *p aussi
+p = &b;            // autorisé
+```
+
+Un pointeur vers `const` interdit la modification *par ce pointeur*, mais un autre accès peut modifier l'objet si celui-ci n'a pas été déclaré `const`. Modifier un objet lui-même déclaré `const`, même par transtypage, provoque un comportement indéfini.
 
 == Pointeur _one past the end_
 
