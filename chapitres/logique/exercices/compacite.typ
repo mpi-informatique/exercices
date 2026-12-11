@@ -85,4 +85,18 @@
 
     D'après le théorème de compacité, $Γ$ est satisfiable par une valuation $v$. Pour tout sommet $s ∈ S$, les deux premières familles de formules assurent l'existence d'une unique couleur $c ∈ {1, …, k}$ telle que $v(x_(s, c)) = 1$. On pose $f(s) = c$. Pour toute arête ${s, t} ∈ A$, on ne peut avoir $f(s) = f(t) = c$ car $v$ satisfait $¬ (x_(s, c) ∧ x_(t, c))$. Ainsi $f$ est une $k$-coloration de $G$.
   ]
+
+  #question(marge: [math])[
+    _Preuve topologique._ On munit l'espace vectoriel $E$ des suites réelles bornées de la norme $norm(u) = sum_(n = 0)^(+∞) abs(u_n) / 2^n$. Dans le cas $V = {x_0, x_1, …}$, on identifie chaque valuation $v : V ⟶ {0, 1}$ à la suite $(v(x_n))_(n ∈ ℕ) ∈ K = {0, 1}^ℕ$, et l'on admet que $K$ est une partie compacte de $(E, norm(·))$. Montrer que pour toute formule $A$, l'ensemble $cal(M)(A) ⊆ K$ des modèles de $A$ est fermé dans $E$, puis redémontrer le théorème de compacité.
+  ][
+    Fixons une formule $A$ et soit $(v^((k)))_(k ∈ ℕ)$ une suite d'éléments de $cal(M)(A)$ qui converge dans $(E, norm(·))$ vers $u ∈ E$. Pour tout $n ∈ ℕ$, on a
+    $ abs(v^((k))(x_n) - u_n) ≤ 2^n norm(v^((k)) - u) ⟶ 0 $
+    lorsque $k → +∞$. Comme $v^((k))(x_n) ∈ {0, 1}$ pour tout $k$, on en déduit $u_n ∈ {0, 1}$, et même $v^((k))(x_n) = u_n$ à partir d'un certain rang (dès que l'écart est strictement inférieur à $1 / 2$). La suite $u$ s'identifie donc à une valuation $v ∈ K$. De plus, $A$ ne contient qu'un nombre fini de variables : il existe un rang $k_0$ tel que $v^((k_0))$ et $v$ coïncident sur toutes les variables de $A$. Puisque $v^((k_0))$ satisfait $A$, la valuation $v$ satisfait aussi $A$, d'où $v ∈ cal(M)(A)$. Ainsi $cal(M)(A)$ est fermé dans $E$.
+
+    Pour redémontrer le théorème de compacité, on énumère $Γ = {A_0, A_1, …}$. Pour chaque $n ∈ ℕ$, la partie finie ${A_0, …, A_n} ⊆ Γ$ est satisfiable par hypothèse : on choisit une valuation $v^((n)) ∈ K$ satisfaisant $A_0, …, A_n$. Comme $K$ est compact dans $(E, norm(·))$, la suite $(v^((n)))_(n ∈ ℕ)$ admet une suite extraite $(v^((φ(n))))_(n ∈ ℕ)$ qui converge vers une valuation $v ∈ K$.
+
+    Fixons $j ∈ ℕ$. Comme $φ : ℕ ⟶ ℕ$ est strictement croissante, on a $φ(n) ≥ n ≥ j$ pour tout $n ≥ j$, donc $v^((φ(n))) ∈ cal(M)(A_j)$ à partir du rang $j$. L'ensemble $cal(M)(A_j)$ étant fermé, la limite $v$ appartient à $cal(M)(A_j)$. Cela vaut pour tout $j ∈ ℕ$, donc $v$ satisfait $Γ$.
+
+    _Remarque._ La compacité de $K$ se démontre par extraction diagonale, de façon analogue à la construction de $(ε_n)$ aux questions précédentes (la convergence dans $(K, norm(·))$ équivaut à la convergence coordonnée par coordonnée car $sum_(n > N) 2^(-n) = 2^(-N)$). Lorsque $V$ est quelconque (non nécessairement dénombrable), le théorème de Tychonov (hors programme) assure encore que ${0, 1}^V$ est compact pour la topologie produit, et la caractérisation des compacts par les recouvrements ouverts permet de conclure de la même manière.
+  ]
 ]

@@ -53,7 +53,7 @@ with TemporaryDirectory() as dossier:
 
   #heading(numbering: none)[Introduction sans numéro] <titre-libre-test>
 
-  #question(label: <premiere>, bareme: 2)[Première question.][#metadata(none) <solution-test> Réponse.]
+  #question(label: <premiere>, bareme: 2, marge: [math])[Première question.][#metadata(none) <solution-test> Réponse.]
 
   #question[Voir @premiere et #lien(<premiere>)[la première question].]
 

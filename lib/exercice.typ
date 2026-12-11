@@ -1,4 +1,4 @@
-#import "blocs.typ": bloc-solution
+#import "blocs.typ": bloc-solution, marge
 #import "meta.typ": (
   algorithmes-programme, chapitres-programme, competences-programme, concours-possibles, filieres-possibles,
   langages-possibles, niveaux-par-chapitre, structures-programme,
@@ -67,8 +67,9 @@
 /// - bareme (float, int, none): Points attribués, parmi les valeurs validées par l'API.
 /// - notation (content, none): Critères de correction conservés sans affichage.
 /// - label (label, none): Étiquette unique dans le document.
+/// - marge (content, str, none): Repère affiché dans la marge gauche de l'énoncé.
 /// -> content
-#let question(enonce, jury: none, bareme: none, notation: none, label: none, ..suite) = {
+#let question(enonce, jury: none, bareme: none, notation: none, label: none, marge: none, ..suite) = {
   assert(suite.named().len() == 0, message: "La solution s'écrit dans le second bloc : question[Énoncé][Solution]")
   assert(suite.pos().len() <= 1, message: "Une question reçoit un énoncé et une solution facultative")
   let solution = suite.pos().at(0, default: none)
@@ -81,6 +82,10 @@
   assert(jury == none or type(jury) == content, message: "jury doit être un contenu Typst ou none")
   assert(notation == none or type(notation) == content, message: "notation doit être un contenu Typst ou none")
   assert(
+    marge == none or type(marge) in (content, str),
+    message: "marge doit être un contenu, une chaîne ou none",
+  )
+  assert(
     bareme == none or bareme in (0.25, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4),
     message: "Points autorisés : 0.25, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4 ou none",
   )
@@ -92,6 +97,7 @@
     bareme: bareme,
     notation: notation,
     label: label,
+    marge: marge,
   ))
 }
 
@@ -483,7 +489,7 @@
       continue
     }
     // Chaque énoncé est un paragraphe distinct ; les longues questions restent sécables.
-    let enonce = cible-question(q, i, block(width: 100%, above: espacement, below: espacement, {
+    let corps-enonce = {
       set enum(numbering: "a)")
       let points = if bareme == none { q.at("bareme", default: none) } else { bareme.at(i - 1) }
       if corrige and points != none {
@@ -496,7 +502,14 @@
       if nombre == 1 { q.enonce } else {
         enum(start: i, numbering: "1.", indent: 0pt, body-indent: 0.5em, q.enonce)
       }
-    }))
+    }
+    let note = q.at("marge", default: none)
+    let enonce = cible-question(q, i, block(
+      width: 100%,
+      above: espacement,
+      below: espacement,
+      if note != none { marge(note, corps-enonce) } else { corps-enonce },
+    ))
     if colonnes == 1 { enonce } else { questions.push(enonce) }
     if corrige {
       if q.jury != none {
