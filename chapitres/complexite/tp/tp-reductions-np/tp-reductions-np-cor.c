@@ -7,7 +7,7 @@
 /* Partie 1 : Appartenance à NP et vérificateurs polynomiaux                  */
 /* ========================================================================== */
 
-static bool lit_vrai(int lit, const bool *val) {
+bool lit_vrai(int lit, const bool *val) {
   return (lit > 0) ? val[lit] : !val[-lit];
 }
 
@@ -25,7 +25,7 @@ bool verif_fnc(const fnc *f, const bool *val) {
   return true;
 }
 
-static int compter(const bool *c, int n) {
+int compter(const bool *c, int n) {
   int nb = 0;
   for (int u = 0; u < n; u++) nb += c[u];
   return nb;
