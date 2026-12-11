@@ -167,11 +167,12 @@
     - un _stable_ si ses sommets sont deux à deux non adjacents
     - une _clique_ si ses sommets sont deux à deux adjacents
     - une _couverture par sommets_ si toute arête ${u, v} ∈ A$ a au moins une extrémité dans $X$
+    - un _ensemble dominant_ si tout sommet de $S ∖ X$ possède au moins un voisin dans $X$
 
     #block(
       breakable: false,
       grid(
-        columns: (1fr, 1fr, 1fr),
+        columns: (1fr, 1fr),
         column-gutter: 0.9em,
         align: left + top,
         [
@@ -192,30 +193,21 @@
             - Question : existe-t-il une couverture par sommets de taille au plus $k$ ?
           ] <pb-vc>
         ],
+        [
+          #probleme[DOMINANT][
+            - Instance : $G = (S, A)$, $k ∈ ZZ$.
+            - Question : existe-t-il un ensemble dominant de taille au plus $k$ ?
+          ] <pb-dom>
+        ],
       ),
     )
 
     #question(label: <q-verif-graphes>)[
-      Implémenter ```c bool verif_stable(const graphe *g, int k, const bool *c)```, ```c bool verif_clique(const graphe *g, int k, const bool *c)``` et ```c bool verif_couverture(const graphe *g, int k, const bool *c)```. Donner leur complexité en fonction de $n = |S|$ et conclure quant à l'appartenance à NP.
+      Implémenter ```c bool verif_stable(const graphe *g, int k, const bool *c)```, ```c bool verif_clique(const graphe *g, int k, const bool *c)```, ```c bool verif_couverture(const graphe *g, int k, const bool *c)``` et ```c bool verif_dominant(const graphe *g, int k, const bool *c)```. Donner leur complexité en fonction de $n = |S|$ et conclure quant à l'appartenance à NP.
     ][
-      Un certificat est un tableau de $n$ booléens ($n$ bits), de taille polynomiale en $|G|$. On compte les sommets sélectionnés en $cal(O)(n)$ pour vérifier la contrainte sur $k$, puis on parcourt les $n(n - 1) / 2$ paires de sommets en $cal(O)(n^2)$, ce qui est linéaire en la taille de la matrice d'adjacence. Ces trois problèmes appartiennent donc à NP.
+      Un certificat est un tableau de $n$ booléens ($n$ bits), de taille polynomiale en $|G|$. On compte les sommets sélectionnés en $cal(O)(n)$ pour vérifier la contrainte sur $k$. Pour les trois premiers problèmes, on parcourt les $n(n - 1) / 2$ paires de sommets en $cal(O)(n^2)$. Pour @pb-dom, on cherche pour chaque sommet non sélectionné un voisin sélectionné, également en $cal(O)(n^2)$. Ces quatre problèmes appartiennent donc à NP.
 
-      #code-extrait(corrige, ("compter", "verif_stable", "verif_clique", "verif_couverture"), language: "c")
-    ]
-
-    Un _ensemble dominant_ de $G = (S, A)$ est un ensemble $D ⊆ S$ tel que tout sommet de $S ∖ D$ possède au moins un voisin dans $D$.
-
-    #probleme[DOMINANT][
-      - Instance : graphe non orienté $G = (S, A)$, $k ∈ ZZ$.
-      - Question : existe-t-il un ensemble dominant de taille au plus $k$ ?
-    ] <pb-dom>
-
-    #question(label: <q-verif-dom>)[
-      Montrer que @pb-dom appartient à NP et implémenter ```c bool verif_dominant(const graphe *g, int k, const bool *c)```.
-    ][
-      Un certificat est un tableau de $n$ booléens. On vérifie que le nombre de sommets sélectionnés est au plus $k$ (et $k ≥ 0$) en $cal(O)(n)$, puis pour chaque sommet $u$ tel que `c[u]` est faux on cherche un voisin $v$ tel que `c[v]` est vrai en $cal(O)(n)$, soit $cal(O)(n^2)$ au total. Le vérificateur est polynomial, donc @pb-dom appartient à NP.
-
-      #code-extrait(corrige, "verif_dominant", language: "c")
+      #code-extrait(corrige, ("compter", "verif_stable", "verif_clique", "verif_couverture", "verif_dominant"), language: "c")
     ]
   ]
 
@@ -299,7 +291,7 @@
         ][
           Soit $D$ un ensemble dominant de $G'$ de taille au plus $k$. Si $D$ contient un sommet auxiliaire $w_e$ (pour $e = {u, v}$), on remplace $w_e$ par $u$ : le voisinage fermé de $w_e$ vaut ${u, v, w_e}$ qui est inclus dans le voisinage fermé de $u$ (puisque $u$ est voisin de $v$ et de $w_e$). En répétant cette opération pour chaque $w_e ∈ D$, on obtient un ensemble dominant $D' ⊆ S_0$ de taille $|D'| ≤ |D| ≤ k$. Pour toute arête $e = {u, v} ∈ A$, le sommet $w_e ∉ D'$ doit posséder un voisin dans $D'$, donc $u ∈ D'$ ou $v ∈ D'$. Ainsi $D'$ est une couverture par sommets de $G_0$ (et de $G$) de taille au plus $k$.
         ]
-        Le graphe $G'$ a $n_0 + |A| ≤ n + n(n - 1) / 2$ sommets et se construit en temps $cal(O)(|S'|^2) = cal(O)(n^4)$, polynomial en $|G|$. Comme @pb-vc est NP-complet et @pb-dom $∈$ NP (@q-verif-dom), @pb-dom est NP-complet.
+        Le graphe $G'$ a $n_0 + |A| ≤ n + n(n - 1) / 2$ sommets et se construit en temps $cal(O)(|S'|^2) = cal(O)(n^4)$, polynomial en $|G|$. Comme @pb-vc est NP-complet et @pb-dom $∈$ NP (@q-verif-graphes), @pb-dom est NP-complet.
       + Si $k < 0$, on renvoie une instance négative fixe ($1$ sommet, $k' = 0$). Si $A = ∅$ et $k ≥ 0$, la couverture vide convient et on renvoie une instance positive fixe ($1$ sommet, $k' = 1$). Sinon, on construit $G'$ selon l'indexation indiquée et `traduire_dominant_vers_couverture` sélectionne dans `couv` chaque sommet original présent dans `dom` ainsi qu'une extrémité $u$ pour chaque sommet auxiliaire $w_e$ présent dans `dom`.
 
       #code-extrait(corrige, ("reduire_couverture_vers_dominant", "traduire_dominant_vers_couverture"), language: "c")
