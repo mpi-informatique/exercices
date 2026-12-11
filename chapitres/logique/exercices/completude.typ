@@ -1,4 +1,4 @@
-#import "/load.typ": exercice, logique, question
+#import "/load.typ": exercice, formules-reparties, logique, question
 #import logique: arbre
 #import "@preview/curryst:0.6.0": prooftree, rule
 
@@ -13,13 +13,13 @@
   On souhaite démontrer que la déduction naturelle classique est complète. Soit $V = {x_1, …, x_n}$ l'ensemble des variables propositionnelles. Pour une formule $A$ et une valuation $v$, on pose :
   $ A^v = cases(A & "si" v(A) = 1, ¬ A & "sinon"). $
 
-  On pourra utiliser la règle admissible d'affaiblissement (vue en cours) :
+  En plus des règles de la logique classique, on pourra utiliser la règle d'affaiblissement :
   #arbre[#prooftree(rule(name: [aff], [$Γ ⊢ A$], [$Γ, B ⊢ A$]))]
 
   #question[
-    Soit $A$ une formule et $v$ une valuation. On pose $Γ^v = {x_1^v, x_2^v, …, x_n^v}$. Montrer par induction sur la structure de $A$ que $Γ^v scripts(⊢)_i A^v$.
+    Soit $A$ une formule et $v$ une valuation. On pose $Γ^v = {x_1^v, x_2^v, …, x_n^v}$. Montrer par induction sur $A$ que $Γ^v scripts(⊢)_i A^v$.
   ][
-    Fixons une valuation $v$. Montrons par induction structurelle sur $A$ la propriété $P(A)$ : « $Γ^v scripts(⊢)_i A^v$ ». Dans les arbres, les feuilles notées HI abrègent les preuves fournies par l'hypothèse d'induction.
+    Fixons une valuation $v$ et montrons $P(A)$ : « $Γ^v scripts(⊢)_i A^v$ ».
 
     - Si $A = ⊤$, alors $A^v = ⊤$ et $⊤_i$ donne $Γ^v ⊢ ⊤$.
     - Si $A = ⊥$, alors $A^v = ¬ ⊥$ et :
@@ -30,7 +30,7 @@
         name: [$¬_i$],
         rule(
           name: [$¬_e$],
-          rule(name: [aff], rule(name: [HI], [$Γ^v ⊢ B$]), [$Γ^v, ¬ B ⊢ B$]),
+          rule(name: [aff], rule(name: [$P(B)$], [$Γ^v ⊢ B$]), [$Γ^v, ¬ B ⊢ B$]),
           rule(name: [ax], [$Γ^v, ¬ B ⊢ ¬ B$]),
           [$Γ^v, ¬ B ⊢ ⊥$],
         ),
@@ -45,53 +45,55 @@
           rule(
             name: [$scripts(→)_e$],
             rule(name: [ax], [$Γ^v, B → C ⊢ B → C$]),
-            rule(name: [aff], rule(name: [HI], [$Γ^v ⊢ B$]), [$Γ^v, B → C ⊢ B$]),
+            rule(name: [aff], rule(name: [$P(B)$], [$Γ^v ⊢ B$]), [$Γ^v, B → C ⊢ B$]),
             [$Γ^v, B → C ⊢ C$],
           ),
-          rule(name: [aff], rule(name: [HI], [$Γ^v ⊢ ¬ C$]), [$Γ^v, B → C ⊢ ¬ C$]),
+          rule(name: [aff], rule(name: [$P(C)$], [$Γ^v ⊢ ¬ C$]), [$Γ^v, B → C ⊢ ¬ C$]),
           [$Γ^v, B → C ⊢ ⊥$],
         ),
         [$Γ^v ⊢ ¬ (B → C)$],
       ))]
-      Sinon, $v(B) = 0$ ou $v(C) = 1$. Dans le premier cas :
-      #arbre[#prooftree(rule(
-        name: [$scripts(→)_i$],
-        rule(
-          name: [$⊥_e$],
+      Sinon, $v(B) = 0$ ou $v(C) = 1$, d'où respectivement :
+      #arbre[#formules-reparties(
+        prooftree(rule(
+          name: [$scripts(→)_i$],
+          rule(
+            name: [$⊥_e$],
+            rule(
+              name: [$¬_e$],
+              rule(name: [ax], [$Γ^v, B ⊢ B$]),
+              rule(name: [aff], rule(name: [$P(B)$], [$Γ^v ⊢ ¬ B$]), [$Γ^v, B ⊢ ¬ B$]),
+              [$Γ^v, B ⊢ ⊥$],
+            ),
+            [$Γ^v, B ⊢ C$],
+          ),
+          [$Γ^v ⊢ B → C$],
+        )),
+        prooftree(rule(
+          name: [$scripts(→)_i$],
+          rule(name: [aff], rule(name: [$P(C)$], [$Γ^v ⊢ C$]), [$Γ^v, B ⊢ C$]),
+          [$Γ^v ⊢ B → C$],
+        )),
+      )]
+    - Si $A = B ∧ C$, on suppose $P(B)$ et $P(C)$ vraies. Si $v(A) = 1$, alors $v(B) = v(C) = 1$. Sinon, $v(B) = 0$ ou $v(C) = 0$ : on traite le premier cas, l'autre étant symétrique. D'où respectivement :
+      #arbre[#formules-reparties(
+        prooftree(rule(
+          name: [$∧_i$],
+          rule(name: [$P(B)$], [$Γ^v ⊢ B$]),
+          rule(name: [$P(C)$], [$Γ^v ⊢ C$]),
+          [$Γ^v ⊢ B ∧ C$],
+        )),
+        prooftree(rule(
+          name: [$¬_i$],
           rule(
             name: [$¬_e$],
-            rule(name: [ax], [$Γ^v, B ⊢ B$]),
-            rule(name: [aff], rule(name: [HI], [$Γ^v ⊢ ¬ B$]), [$Γ^v, B ⊢ ¬ B$]),
-            [$Γ^v, B ⊢ ⊥$],
+            rule(name: [$∧_e^g$], rule(name: [ax], [$Γ^v, B ∧ C ⊢ B ∧ C$]), [$Γ^v, B ∧ C ⊢ B$]),
+            rule(name: [aff], rule(name: [$P(B)$], [$Γ^v ⊢ ¬ B$]), [$Γ^v, B ∧ C ⊢ ¬ B$]),
+            [$Γ^v, B ∧ C ⊢ ⊥$],
           ),
-          [$Γ^v, B ⊢ C$],
-        ),
-        [$Γ^v ⊢ B → C$],
-      ))]
-      Dans le second cas :
-      #arbre[#prooftree(rule(
-        name: [$scripts(→)_i$],
-        rule(name: [aff], rule(name: [HI], [$Γ^v ⊢ C$]), [$Γ^v, B ⊢ C$]),
-        [$Γ^v ⊢ B → C$],
-      ))]
-    - Si $A = B ∧ C$, on suppose $P(B)$ et $P(C)$ vraies. Si $v(A) = 1$, alors $v(B) = v(C) = 1$ et :
-      #arbre[#prooftree(rule(
-        name: [$∧_i$],
-        rule(name: [HI], [$Γ^v ⊢ B$]),
-        rule(name: [HI], [$Γ^v ⊢ C$]),
-        [$Γ^v ⊢ B ∧ C$],
-      ))]
-      Sinon, $v(B) = 0$ ou $v(C) = 0$. On traite le premier cas, l'autre étant symétrique :
-      #arbre[#prooftree(rule(
-        name: [$¬_i$],
-        rule(
-          name: [$¬_e$],
-          rule(name: [$∧_e^g$], rule(name: [ax], [$Γ^v, B ∧ C ⊢ B ∧ C$]), [$Γ^v, B ∧ C ⊢ B$]),
-          rule(name: [aff], rule(name: [HI], [$Γ^v ⊢ ¬ B$]), [$Γ^v, B ∧ C ⊢ ¬ B$]),
-          [$Γ^v, B ∧ C ⊢ ⊥$],
-        ),
-        [$Γ^v ⊢ ¬ (B ∧ C)$],
-      ))]
+          [$Γ^v ⊢ ¬ (B ∧ C)$],
+        )),
+      )]
     - Si $A = B ∨ C$, on suppose $P(B)$ et $P(C)$ vraies. Si $v(A) = 0$, alors $v(B) = v(C) = 0$. Posons $Δ = Γ^v ∪ {B ∨ C}$ :
       #arbre[#prooftree(rule(
         name: [$¬_i$],
@@ -100,13 +102,13 @@
           rule(
             name: [$¬_e$],
             rule(name: [ax], [$Δ, B ⊢ B$]),
-            rule(name: [aff], rule(name: [HI], [$Γ^v ⊢ ¬ B$]), [$Δ, B ⊢ ¬ B$]),
+            rule(name: [aff], rule(name: [$P(B)$], [$Γ^v ⊢ ¬ B$]), [$Δ, B ⊢ ¬ B$]),
             [$Δ, B ⊢ ⊥$],
           ),
           rule(
             name: [$¬_e$],
             rule(name: [ax], [$Δ, C ⊢ C$]),
-            rule(name: [aff], rule(name: [HI], [$Γ^v ⊢ ¬ C$]), [$Δ, C ⊢ ¬ C$]),
+            rule(name: [aff], rule(name: [$P(C)$], [$Γ^v ⊢ ¬ C$]), [$Δ, C ⊢ ¬ C$]),
             [$Δ, C ⊢ ⊥$],
           ),
           rule(name: [ax], [$Δ ⊢ B ∨ C$]),
@@ -114,9 +116,8 @@
         ),
         [$Γ^v ⊢ ¬ (B ∨ C)$],
       ))]
-      Si $v(A) = 1$, alors $v(B) = 1$ ou $v(C) = 1$. Le premier cas donne $Γ^v ⊢ B ∨ C$ par $∨_i^g$ sur HI ($Γ^v ⊢ B$), et le second est symétrique.
+      Si $v(A) = 1$, alors $v(B) = 1$ ou $v(C) = 1$. Le premier cas donne $Γ^v ⊢ B ∨ C$ par $∨_i^g$ sur $P(B)$ ($Γ^v ⊢ B$), et le second est symétrique.
 
-    On conclut par induction structurelle. On remarque que cette première étape n'utilise aucune règle classique : le tiers exclu n'intervient qu'à la question suivante.
   ]
 
   #question[
@@ -152,6 +153,6 @@
     $ ψ = A_1 → (A_2 → … → (A_k → A)…). $
     Comme $Γ ⊨ A$, la formule $ψ$ est une tautologie. La question précédente donne $Γ scripts(⊢)_c ψ$. En appliquant $k$ fois la règle $scripts(→)_e$ avec les axiomes $Γ ⊢ A_1$, …, $Γ ⊢ A_k$, on obtient successivement $Γ scripts(⊢)_c A_2 → … → A$, …, jusqu'à $Γ scripts(⊢)_c A$.
 
-    Si $Γ$ est infini, rappelons que toutes les formules portent sur l'ensemble fini $V$. Pour chaque valuation $v$ qui ne satisfait pas $Γ$, on choisit une formule $B_v ∈ Γ$ telle que $v(B_v) = 0$. L'ensemble $Γ_0$ de ces formules est fini, car il n'y a que $2^n$ valuations. Toute valuation satisfaisant $Γ_0$ satisfait $Γ$, donc $Γ_0 ⊨ A$. Le cas fini donne $Γ_0 scripts(⊢)_c A$, puis l'affaiblissement donne $Γ scripts(⊢)_c A$.
+    Si $Γ$ est infini, le raisonnement précédent ne s'applique pas car on ne peut pas appliquer une infinité de règles dans un arbre de preuve. Cependant, le nombre de variables $n$ est fini donc le nombre de formules sur $V$ à équivalence près est fini (en bijection avec les tables de vérités au nombre de $2^(2^n)$). Pour chaque valuation $v$ qui ne satisfait pas $Γ$, on choisit une formule $B_v ∈ Γ$ telle que $v(B_v) = 0$. L'ensemble $Γ_0$ de ces formules est fini, car il n'y a que $2^n$ valuations. Toute valuation satisfaisant $Γ_0$ satisfait $Γ$, donc $Γ_0 ⊨ A$. Le cas fini donne $Γ_0 scripts(⊢)_c A$, puis l'affaiblissement donne $Γ scripts(⊢)_c A$.
   ]
 ]

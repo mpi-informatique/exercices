@@ -360,7 +360,7 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 
 #slide()
 #definition(coeur: true)[Réduction polynomiale][
-  $Π_1 = (I_1, I_1^+)$ se réduit polynomialement à $Π_2 = (I_2, I_2^+)$, noté $Π_1 ≤_p Π_2$, s'il existe une fonction $ρ : I_1 → I_2$ calculable en temps polynomial telle que :
+  $Π_1 = (I_1, I_1^+)$ _se réduit polynomialement_ à $Π_2 = (I_2, I_2^+)$, noté $Π_1 ≤_p Π_2$, s'il existe une fonction $ρ : I_1 → I_2$ calculable en temps polynomial telle que :
   #v(-0.5em)
   $ ∀ x ∈ I_1, quad x ∈ I_1^+ <==> ρ(x) ∈ I_2^+ $
 ]
@@ -552,9 +552,8 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
     - Une arête entre deux sommets si leurs occurrences appartiennent à la même clause ou si leurs littéraux sont opposés.
     #v(-0.25em)
     + Dessiner $G_φ$ pour $φ = (¬ x ∨ y ∨ ¬ z) ∧ (x ∨ ¬ y ∨ z) ∧ (x ∨ y ∨ z) ∧ (¬ x ∨ ¬ y)$.
-    + Sur le dessin, choisir un stable à quatre sommets et en déduire une valuation qui satisfait $φ$.
-    + Montrer que si $G_φ$ contient un stable de taille $p$, alors $φ$ est satisfiable.
-    + Montrer que si $φ$ est satisfiable, alors $G_φ$ contient un stable de taille $p$. Conclure.
+    + Donner un stable à quatre sommets de $G_φ$ et en déduire une valuation qui satisfait $φ$.
+    + Montrer que $3$-#pb("SAT") se réduit polynomialement à @pb-stable.
     + Montrer que @pb-stable et @pb-clique sont NP-complets.
   ]
 ]
@@ -602,9 +601,14 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
       }
     }))
   + Les sommets grisés portent, dans l'ordre des clauses, $¬z$, $x$, $x$ et $¬y$. Ils forment un stable et donnent la valuation $x = ⊤$, $y = z = ⊥$. Les deux occurrences de $x$ prescrivent la même valeur.
-  + Un stable de taille $p$ choisit exactement une occurrence dans chaque clause, puisque deux occurrences d'une même clause sont adjacentes. Il ne choisit jamais deux littéraux opposés. On fixe donc les variables choisies pour rendre vrais ces littéraux, et on donne une valeur arbitraire aux autres variables. Chaque clause contient alors un littéral vrai.
-  + Pour une valuation qui satisfait $φ$, on choisit un littéral vrai dans chaque clause. Deux littéraux vrais ne peuvent pas être opposés. Les sommets correspondants forment donc un stable de taille $p$. La construction de $G_φ$ est polynomiale, ce qui donne $3$-#pb("SAT") $≤_p$ @pb-stable.
-  + Pour une instance quelconque $(G, k)$ de @pb-stable, un certificat est une liste de $k$ sommets distincts. On vérifie en temps polynomial la taille de la liste et l'absence d'arête entre deux sommets choisis. Comme $3$-#pb("SAT") est NP-complet, @pb-stable est NP-complet. La réduction de @pb-stable à @pb-clique donne aussi la NP-complétude de @pb-clique, dont on vérifie un certificat en testant l'adjacence de chaque paire de sommets de la clique.
+  + On associe à $φ$ l'instance $(G_φ, p)$ de @pb-stable, construite en temps polynomial. Montrons que $φ$ est satisfiable si et seulement si $G_φ$ possède un stable de taille $p$.
+    #double-implication[
+      Si une valuation satisfait $φ$, on choisit un littéral vrai dans chaque clause. Deux littéraux vrais ne peuvent pas être opposés et deux sommets choisis sont dans des clauses différentes : les $p$ sommets correspondants forment un stable.
+    ][
+      Dans un stable de taille $p$, deux occurrences d'une même clause sont adjacentes, donc il y a exactement une occurrence choisie par clause. Elles ne contiennent jamais de littéraux opposés. On rend vrais ces littéraux et on donne une valeur arbitraire aux autres variables : chaque clause contient alors un littéral vrai.
+    ]
+    Ainsi $3$-#pb("SAT") $≤_p$ @pb-stable.
+  + Un certificat pour @pb-stable est une liste de $k$ sommets. On vérifie en temps polynomial leur nombre et l'absence d'arête entre deux d'entre eux : @pb-stable est dans NP. Il est NP-difficile par la question précédente, car $3$-#pb("SAT") est NP-complet. Un stable de $G$ est une clique du graphe complémentaire, d'où @pb-stable $≤_p$ @pb-clique. De plus, @pb-clique est dans NP, car on vérifie un certificat en testant l'adjacence de chaque paire de sommets. Donc @pb-clique est NP-complet.
 ]
 
 #slide()
@@ -797,8 +801,8 @@ Voici la hiérarchie des classes de langages vus en cours :
     $ "Linéaire" ⊊ "Local" ⊊ "Régulier" = "Reconnaissable" ⊊ "Algébrique" $
     #v(-0.4em)
     $
-      ⊊ "P" &⊂ "NP" ⊂ "EXP" ⊊ "Décidable" ⊊ "Semi-décidable" ⊊ "Langage" \
-      "NP-complet" &⊊
+             ⊊ "P" & ⊂ "NP" ⊂ "EXP" ⊊ "Décidable" ⊊ "Semi-décidable" ⊊ "Langage" \
+      "NP-complet" & ⊊
     $
   ]
 ]

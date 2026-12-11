@@ -26,7 +26,7 @@
   ))
 
   #partie("Cas propositionnel et HORNSAT", numero: "A")[
-    Soit $V$ un ensemble fini de variables propositionnelles. On appelle _clause de Horn positive_ une formule $(x_1 ∧ … ∧ x_k) → y$ ($k ≥ 0$, $x_i, y ∈ V$) et _clause de Horn négative_ une formule $(x_1 ∧ … ∧ x_k) → ⊥$ ($k ≥ 0$, $x_i ∈ V$, soit $⊥$ si $k = 0$).
+    Soit $V$ un ensemble fini de variables propositionnelles. On appelle _clause de Horn positive_ une formule $(x_1 ∧ … ∧ x_k) → y$ ($y$ si $k = 0$) et _clause de Horn négative_ une formule $(x_1 ∧ … ∧ x_k) → ⊥$ ($⊥$ si $k = 0$).
 
     On munit l'ensemble des valuations $v : V ⟶ {0, 1}$ de l'ordre partiel $v ≤ w <==> ∀ x ∈ V, thick v(x) ≤ w(x)$, et l'on note $v ∧ w$ la valuation définie par $(v ∧ w)(x) = min(v(x), w(x))$ pour tout $x ∈ V$.
 
