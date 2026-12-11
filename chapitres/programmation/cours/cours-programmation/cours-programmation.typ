@@ -75,6 +75,35 @@ La réaffectation locale de `x` ou `t` ne change pas les variables de l'appelant
 
 = C
 
+== Types et tailles
+
+En C, `sizeof` donne une taille en *octets C*. Un octet C contient `CHAR_BIT` bits, au moins $8$ et généralement $8$. Les tailles ci-dessous sont usuelles lorsque l'octet vaut $8$ bits, mais dépendent de l'implémentation.
+
+#table(
+  columns: (1fr, 0.9fr, 1.5fr),
+  [*Type*], [*Taille usuelle*], [*Garantie*],
+  [`char`], [1 octet], [`sizeof(char) = 1`],
+  [`short`], [2 octets], [au moins 16 bits],
+  [`int`], [4 octets], [au moins 16 bits],
+  [`long`], [4 ou 8 octets], [au moins 32 bits],
+  [`long long`], [8 octets], [au moins 64 bits],
+)
+
+Les variantes `unsigned` ont la même taille que les types signés correspondants.
+
+#slide()
+
+#table(
+  columns: (1fr, 0.9fr, 1.5fr),
+  [*Type*], [*Taille usuelle*], [*Rôle*],
+  [`bool`], [1 octet], [booléen, via `stdbool.h`],
+  [`float`], [4 octets], [flottant],
+  [`double`], [8 octets], [flottant de précision au moins égale à `float`],
+  [pointeur], [4 ou 8 octets], [adresse, taille dépendant de l'implémentation],
+)
+
+Les tailles des flottants et des pointeurs ne sont pas fixées par la norme. Dans `stdint.h`, les types `int8_t`, `int16_t`, `int32_t` et `int64_t` ont exactement $8$, $16$, $32$ et $64$ bits, mais ne sont définis que si l'implémentation les fournit. Il existe aussi leurs variantes non signées `uint8_t`, etc.
+
 == Pointeurs et `const`
 
 #propriete(coeur: true)[Pointeurs et `const`][
@@ -195,6 +224,23 @@ x == y;             // faux (2 != 5), mais !!x == !!y est vrai
 ```
 
 = OCaml
+
+== Types et tailles
+
+Les tailles de valeurs ci-dessous ne comprennent pas nécessairement le coût de leur représentation en mémoire.
+
+#table(
+  columns: (1fr, 2.3fr),
+  [*Type*], [*Taille ou valeurs*],
+  [`int`], [31 bits sur une plateforme 32 bits, 63 bits sur une plateforme 64 bits],
+  [`int32`, `int64`], [entiers signés de 32 et 64 bits],
+  [`float`], [flottant IEEE 754 double précision sur 64 bits],
+  [`bool`], [`true` ou `false`],
+  [`char`], [un octet, soit 8 bits],
+  [`string`], [suite d'octets de taille variable],
+)
+
+`Sys.int_size` donne la taille des entiers en bits. Certaines implémentations autres que l'environnement d'exécution OCaml habituel peuvent utiliser une taille différente.
 
 == Le type `'a -> 'b`
 
@@ -359,6 +405,23 @@ let b = !x in
 
 = Python
 
+== Types et tailles
+
+Python ne fixe pas de taille mémoire commune à toutes les implémentations pour ses objets.
+
+#table(
+  columns: (1fr, 2.3fr),
+  [*Type*], [*Taille ou valeurs*],
+  [`int`], [entier de précision arbitraire, limité par la mémoire disponible],
+  [`float`], [flottant, généralement représenté en double précision sur 64 bits],
+  [`bool`], [`True` ou `False`],
+  [`str`], [suite de caractères Unicode de taille variable],
+  [`bytes`], [suite d'octets de taille variable],
+  [`list`], [liste de taille variable],
+)
+
+`sys.getsizeof(x)` donne une taille en octets propre à l'implémentation, sans inclure récursivement la taille des objets référencés par `x`.
+
 == Comparaisons chaînées : `if 1 in L == True`
 
 En Python, `in` est un opérateur de comparaison au même titre que `==`, `<` ou `is`. Or les opérateurs de comparaison sont _chaînés_ : `a op1 b op2 c` s'évalue comme `(a op1 b) and (b op2 c)` (en n'évaluant `b` qu'une fois).
@@ -374,6 +437,22 @@ if 1 in L:           # True (forme à privilégier)
 ```
 
 = SQL
+
+== Types et tailles
+
+Les types SQL décrivent les valeurs d'une colonne. Leur taille de stockage et parfois leur comportement dépendent du système de gestion de base de données.
+
+#table(
+  columns: (1.2fr, 2.1fr),
+  [*Type*], [*Taille ou valeurs*],
+  [`SMALLINT`, `INTEGER`, `BIGINT`], [entiers, souvent sur 2, 4 et 8 octets respectivement],
+  [`NUMERIC(p, s)`], [nombre exact d'au plus $p$ chiffres, dont $s$ après la virgule],
+  [`REAL`, `DOUBLE PRECISION`], [flottants de précision dépendant du système],
+  [`CHAR(n)`, `VARCHAR(n)`], [texte de $n$ caractères ou d'au plus $n$ caractères],
+  [`BOOLEAN`], [valeur booléenne],
+)
+
+Par exemple, SQLite utilise un typage flexible : hors tables `STRICT`, une colonne `INTEGER` peut aussi contenir du texte, et `VARCHAR(n)` n'impose pas la limite $n$.
 
 == Logique trivaluée et `NULL`
 
