@@ -16,7 +16,7 @@ typedef struct {
 
 typedef struct {
   int n;     /* sommets 0 .. n - 1 */
-  bool *adj; /* matrice d'adjacence n*n */
+  bool *adj; /* matrice d'adjacence n*n linéarisée */
 } graphe;
 
 /* Utilitaires fournis (définis dans tests.c) */

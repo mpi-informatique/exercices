@@ -145,7 +145,7 @@
       #code-extrait(corrige, ("lit_vrai", "verif_fnc"), language: "c")
     ]
 
-    On représente désormais un graphe non orienté simple $G = (S, A)$ avec $S = ⟦0, n - 1⟧$ par sa matrice d'adjacence (`graphe`). Un certificat d'ensemble de sommets est un tableau `bool c[n]` où `c[u]` vaut `true` si et seulement si $u$ est sélectionné.
+    On représente désormais un graphe non orienté simple $G = (S, A)$ avec $S = ⟦0, n - 1⟧$ par sa matrice d'adjacence (`graphe`). Cette matrice est linéarisée dans le tableau `adj` : son élément à la ligne `i` et à la colonne `j` est ```c adj[i + j * n]```. Un certificat d'ensemble de sommets est un tableau `bool c[n]` où `c[u]` vaut `true` si et seulement si $u$ est sélectionné.
 
     #block(
       breakable: false,

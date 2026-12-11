@@ -41,12 +41,12 @@ void graphe_detruire(graphe *g) {
 
 void graphe_ajouter_arete(graphe *g, int u, int v) {
   if (u == v || u < 0 || u >= g->n || v < 0 || v >= g->n) return;
-  g->adj[u * g->n + v] = true;
-  g->adj[v * g->n + u] = true;
+  g->adj[u + v * g->n] = true;
+  g->adj[v + u * g->n] = true;
 }
 
 bool graphe_arete(const graphe *g, int u, int v) {
-  return g->adj[u * g->n + v];
+  return g->adj[u + v * g->n];
 }
 
 /* ========================================================================== */
