@@ -5,6 +5,25 @@
 
 = Commun
 
+== Opérateurs de comparaison et connecteurs logiques
+
+#table(
+  columns: (1.3fr, 1fr, 1fr, 1fr, 1fr),
+  [*Opération*], [*OCaml*], [*C*], [*Python*], [*SQL*],
+  [Égalité], [```ocaml =```], [```c ==```], [```python ==```], [```sql =```],
+  [Différence], [```ocaml <>```], [```c !=```], [```python !=```], [```sql <>```],
+  [Comparaisons], [```ocaml < <= > >=```], [```c < <= > >=```], [```python < <= > >=```], [```sql < <= > >=```],
+  [Et], [```ocaml &&```], [```c &&```], [```python and```], [```sql AND```],
+  [Ou], [```ocaml ||```], [```c ||```], [```python or```], [```sql OR```],
+  [Non], [```ocaml not```], [```c !```], [```python not```], [```sql NOT```],
+  [Vrai / faux], [```ocaml true``` / ```ocaml false```], [```c 1``` / ```c 0```], [```python True``` / ```python False```], [```sql TRUE``` / ```sql FALSE```],
+)
+
+#slide()
+
+- En OCaml, ```ocaml =``` et ```ocaml <>``` comparent les valeurs structurellement. Attention, ```ocaml ==``` et ```ocaml !=``` testent l'égalité et la différence *physiques*.
+- En SQL, ```sql <>``` est l'opérateur standard de différence. Les comparaisons avec ```sql NULL``` donnent ```sql UNKNOWN``` : utiliser ```sql IS NULL``` ou ```sql IS NOT NULL``` pour tester l'absence de valeur.
+
 == Passage par valeur et par référence
 
 #propriete(coeur: true)[Passage des arguments][
