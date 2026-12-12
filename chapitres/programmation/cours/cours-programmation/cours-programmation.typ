@@ -261,6 +261,59 @@ Les tailles de valeurs ci-dessous ne comprennent pas nécessairement le coût de
 
 `Sys.int_size` donne la taille des entiers en bits. Certaines implémentations autres que l'environnement d'exécution OCaml habituel peuvent utiliser une taille différente.
 
+== Filtrage avec `match`
+
+Le filtrage décompose une valeur selon des motifs. Un motif peut reconnaître un constructeur ou une constante, comme ```ocaml []```, ```ocaml Some x``` ou ```ocaml 0```. En revanche, un identifiant dans un motif lie une nouvelle variable : il ne teste pas l'égalité avec une variable déjà définie, qu'il masque.
+
+Pour tester une condition sur les valeurs, on utilise ```ocaml if``` ou une *garde* ```ocaml when``` :
+
+```ocaml
+let commence_par x l = match l with
+  | y :: _ when y = x -> true
+  | _ -> false
+```
+
+Ici, ```ocaml y``` est lié à la tête de la liste, puis la garde compare ```ocaml y``` à ```ocaml x```. Une garde fausse conduit à examiner le motif suivant.
+
+#slide()
+
+On parenthèse un ```ocaml match``` imbriqué pour délimiter ses branches. Sans ces parenthèses, les branches suivantes peuvent être interprétées comme appartenant au ```ocaml match``` intérieur :
+
+```ocaml
+let tete_ou x a = match a with
+  | Some l -> (match l with
+      | [] -> x
+      | y :: _ -> y)
+  | None -> x
+```
+
+== Mise à jour d'un enregistrement avec `with`
+
+La syntaxe ```ocaml { p with x = v }``` crée un nouvel enregistrement en recopiant les champs de ```ocaml p```, sauf ```ocaml x``` qui prend la valeur ```ocaml v```. L'enregistrement initial n'est pas modifié.
+
+```ocaml
+type point = { x : int; y : int }
+
+let p = { x = 1; y = 2 }
+let q = { p with x = 3 }  (* q = { x = 3; y = 2 }, p inchangé *)
+```
+
+La copie est superficielle : si un champ conservé contient un objet mutable, cet objet est partagé entre les deux enregistrements.
+
+== Curryfication
+
+Une fonction à plusieurs arguments est une fonction qui prend son premier argument et renvoie une fonction attendant les suivants. C'est la *curryfication* :
+
+```ocaml
+let ajoute x y = x + y
+(* équivalent à : let ajoute = fun x -> fun y -> x + y *)
+
+let ajoute_deux = ajoute 2
+let cinq = ajoute_deux 3  (* 5, comme ajoute 2 3 *)
+```
+
+Le type de ```ocaml ajoute``` est ```ocaml int -> int -> int```, lu ```ocaml int -> (int -> int)```. L'*application partielle* ```ocaml ajoute 2``` est une fonction de type ```ocaml int -> int```. À distinguer d'une fonction prenant un couple, comme ```ocaml fun (x, y) -> x + y```, de type ```ocaml int * int -> int```.
+
 == Le type `'a -> 'b`
 
 En OCaml, une fonction polymorphe de type `'a -> 'b` doit pouvoir produire une valeur de _n'importe quel_ type `'b` à partir d'un argument de type quelconque `'a`, sans rien connaître de `'b`. Si `'b` est instancié par un type vide ou inconnu de la fonction, aucune valeur de ce type ne peut être construite.

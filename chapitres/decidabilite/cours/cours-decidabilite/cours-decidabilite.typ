@@ -156,10 +156,11 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 ] <ex-complementaire>
 
 #slide()
-#exercice[Union et intersection][
+#exercice[Stabilité par opérations][
   Soient $Π_1 = (I, I_1^+)$ et $Π_2 = (I, I_2^+)$ deux problèmes de décision.
   + Montrer que si $Π_1$ et $Π_2$ sont décidables alors $(I, I_1^+ ∩ I_2^+)$ et $(I, I_1^+ ∪ I_2^+)$ sont décidables.
   + Montrer que si $Π_1$ et $Π_2$ sont semi-décidables alors $(I, I_1^+ ∩ I_2^+)$ et $(I, I_1^+ ∪ I_2^+)$ sont semi-décidables.
+  + Montrer que l'ensemble des problèmes décidables n'est pas stable par inclusion.
 ][
   + Soient $A_1$ et $A_2$ des décideurs respectifs de $Π_1$ et $Π_2$. Sur $x ∈ I$, on exécute $A_1(x)$ puis $A_2(x)$ et on renvoie `A_1(x) && A_2(x)` pour l'intersection, ou `A_1(x) || A_2(x)` pour l'union.
   + Soient $A_1$ et $A_2$ des semi-décideurs respectifs de $Π_1$ et $Π_2$.
@@ -184,7 +185,7 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 - Un problème est donc semi-décidable s'il est possible de vérifier qu'une instance est positive à l'aide d'un certificat.
 
 #let probleme-preuve(contexte: $Γ$, pause: false) = probleme(pause: pause)[PREUVE][
-  - Instance : un ensemble fini $#contexte$ de formules et une formule $φ$.
+  - Instance : ensemble fini $#contexte$ de formules, formule $φ$.
   - Question : $#contexte ⊢ φ$ est-il prouvable ?
 ]
 
@@ -326,7 +327,7 @@ _Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en ent
 
 #slides-only[== Transfert de la décidabilité et de la semi-décidabilité]
 
-#theoreme(coeur: true)[Transfert de la décidabilité][
+#theoreme(coeur: true)[][
   Si $Π_1 ≤ Π_2$ (réduction Turing ou many-one) alors :
   #liste-cours(
     columns: 2,
@@ -410,7 +411,7 @@ _Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en ent
 #exercice()[Théorèmes de Church–Turing et d'incomplétude de Gödel][
   #taille-presentation(18pt)[
     On admet qu'à toute MT $M$ et toute entrée $x$, on peut associer algorithmiquement une formule close $φ_(M, x)$ du premier ordre exprimant que $M(x)$ termine (en codant l'état initial, les transitions et l'atteinte d'un état d'arrêt), de sorte que $M(x)$ termine si et seulement si $⊢ φ_(M, x)$.
-    + _Théorème de Church–Turing_. Montrer qu'en logique du premier ordre, @pb-preuve et @pb-consequence sont indécidables, et que $overline(#[@pb-preuve])$ n'est pas semi-décidable.
+    + _Théorème de Church_. Montrer qu'en logique du premier ordre, @pb-preuve et @pb-consequence sont indécidables, et que $overline(#[@pb-preuve])$ n'est pas semi-décidable.
     + _Premier théorème d'incomplétude de Gödel_. Soit $T$ une théorie cohérente contenant l'arithmétique de Peano et dont l'ensemble des axiomes est décidable, dans laquelle on peut construire $φ_(M, x)$. \
       Montrer qu'il existe une formule close $A$ telle que $⊬_T A$ et $⊬_T ¬ A$.
   ]
@@ -434,12 +435,11 @@ _Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en ent
 ]
 
 #underline[Exemples] :
-- « $f$ renvoie-t-il $0$ sur $0$ ? » est une propriété sémantique non triviale (`fun _ -> 0` la vérifie, `fun _ -> 1` non), donc indécidable par le théorème de Rice.
+- « $f(0)$ renvoie $0$ ? » est une propriété sémantique non triviale (`fun _ -> 0` la vérifie, `fun _ -> 1` non), donc indécidable par le théorème de Rice.
 - « $f$ termine-t-il en au plus $100$ étapes sur $0$ ? » n'est pas sémantique (deux programmes calculant la même fonction peuvent prendre un nombre différent d'étapes) : ce problème est décidable en simulant $f(0)$ pendant au plus $100$ étapes.
 
 #slide()
-#underline[Autres problèmes indécidables] (qui ne portent pas sur des programmes) :
-- Problème de correspondance de Post (#pb("PCP")) : déterminer s'il existe une suite non vide d'indices telle que les concaténations de deux familles de mots coïncident.
+#underline[Autres problèmes indécidables] :
 - 10#super[e] problème de Hilbert (Matiyasevich) : déterminer si une équation polynomiale à coefficients entiers (équation diophantienne) admet une solution entière.
 - Grammaires non contextuelles : déterminer si une grammaire est ambiguë, si $cal(L)(G_1) ∩ cal(L)(G_2) = ∅$, si $cal(L)(G) = Σ^*$ (universalité) ou si $cal(L)(G_1) = cal(L)(G_2)$ (équivalence).
 - Matrices mortelles : déterminer s'il existe un produit fini (avec répétitions) de matrices carrées d'un ensemble fini donné égal à la matrice nulle.

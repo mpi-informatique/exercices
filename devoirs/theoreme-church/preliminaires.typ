@@ -27,7 +27,7 @@
       φ & ≡ (x ∨ z) ∧ (x ∨ ¬ x) ∧ (¬ y ∨ z) ∧ (¬ y ∨ ¬ x) \
         & ≡ (x ∨ z) ∧ (¬ y ∨ z) ∧ (¬ x ∨ ¬ y).
     $
-    On obtient ainsi une FNC équivalente à $φ$ (la clause $¬ y ∨ z$ est même redondante et la FNC $(x ∨ z) ∧ (¬ x ∨ ¬ y)$ convient également).
+    On obtient ainsi une FNC équivalente à $φ$. La clause $¬ y ∨ z$ est même redondante et la FNC $(x ∨ z) ∧ (¬ x ∨ ¬ y)$ convient aussi. On peut aussi utiliser une table de vérité/
   ]
 
   On rappelle les règles de la logique intuitionniste :
@@ -82,6 +82,8 @@
     La valuation $v$ est un modèle de l'hypothèse $(x ∧ y) → z$ et un contre-modèle de la conclusion $(x → z) ∧ (y → z)$, donc $(x ∧ y) → z ⊭ (x → z) ∧ (y → z)$.
 
     Si l'on avait $(x ∧ y) → z scripts(⊢)_c (x → z) ∧ (y → z)$ alors le théorème de correction de la déduction naturelle classique entraînerait $(x ∧ y) → z ⊨ (x → z) ∧ (y → z)$, ce qui est absurde. Ainsi $(x ∧ y) → z scripts(⊬)_c (x → z) ∧ (y → z)$ (et a fortiori en logique intuitionniste).
+
+    #underline[Remarque] : la valuation $(v(x), v(y), v(z)) = (0, 1, 0)$ convient aussi.
   ]
 
   #question(bareme: 1.5)[

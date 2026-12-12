@@ -431,8 +431,8 @@ $ρ$ est donc une réduction many-one (comme dans le cours de décidabilité) ca
 = Problème NP-complet
 
 #definition(coeur: true)[NP-difficile, NP-complet][
-  - Un problème $Π$ est NP-difficile si, pour tout $Π' ∈ "NP"$, on a $Π' ≤_p Π$.
-  - Un problème est NP-complet s'il est NP-difficile et appartient à NP.
+  - Un problème $Π$ est NP-_difficile_ si, pour tout $Π' ∈ "NP"$, on a $Π' ≤_p Π$.
+  - Un problème est NP-_complet_ s'il est NP-difficile et appartient à NP.
 ]
 
 #underline[Intuitivement] : les problèmes NP-complets sont les plus difficiles de NP.
@@ -493,18 +493,20 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
 #underline[Attention] : $Π' <=_p Π$ ne suffit pas à montrer $Π ∈$ NP (@thm-reduction est dans l'autre sens).
 #v(0.5em)
 #slides-only[== 3-SAT]
-#colonnes-cours(
-  columns: (1fr, 1.5fr),
-  [
-    #theoreme(hp: true)[$3$-#pb("SAT")][
-      Le problème $3$-#pb("SAT") est NP-complet.
-    ]<thm-3-sat>
-  ],
-  [
-    Pour $k ≥ 3$, $3$-#pb("SAT") $≤_p$ $k$-#pb("SAT") donc $k$-#pb("SAT") est NP-complet. \
-    On montrera avec l'algorithme de Kosaraju que $2$-#pb("SAT") $∈$ P.
-  ],
-)
+
+#theoreme(hp: true)[][
+  $3$-#pb("SAT") est NP-complet.
+]<thm-3-sat>
+#solution(cours: true)[
+  #underline[Idée de la réduction (transformation de Tseytin)] :\
+  - Soit $φ$ une formule propositionnelle et $T(φ)$ son arbre.
+  - On crée une variable $y_j$ pour chaque nœud $j$ de $T(φ)$.
+  - On ajoute des 3-clauses $ψ_j$ pour que $y_j <-> T(j)$.
+  - $display(ρ : φ ↦ y_r ∧ and.big_(j∈ T(φ)) ψ_j)$ est une réduction polynomiale de #pb("SAT") vers $3$-#pb("SAT"), où $r$ est la racine de $T(φ)$.
+
+  #underline[Attention] : $φ$ et $ρ(φ)$ sont équisatisfiables (les deux sont satisfiables ou aucune ne l'est), mais pas équivalentes (elles n'ont pas les mêmes variables).
+]
+
 #solution[
   Le problème $3$-#pb("SAT") appartient à NP, avec une valuation comme certificat. Pour réduire @pb-sat à $3$-#pb("SAT"), on associe à chaque nœud $j$ de l'arbre syntaxique une variable $y_j$ destinée à représenter la valeur de la sous-formule enracinée en $j$. Si $j$ est une feuille étiquetée par une variable $x_i$, on pose directement $y_j = x_i$. Sinon (nœud interne ou constante), on introduit une nouvelle variable $y_j$ et on impose une contrainte $ψ_j$ traduisant en FNC l'équivalence entre $y_j$ et l'opération du nœud (à l'aide de $A ↔ B ≡ (A → B) ∧ (B → A)$ et $A → B ≡ ¬ A ∨ B$).
 
@@ -524,13 +526,25 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
   On a donc $#[@pb-sat] ≤_p 3$-#pb("SAT"), d'où la NP-complétude de $3$-#pb("SAT").
 ]
 
+#exercice[][
+  Appliquer la transformation de Tseytin sur : $φ = (x_1 ∧ x_2) ∨ ¬ x_3$.
+][
+  On note $a$ la variable de la conjonction, $b$ celle de la négation et $r$ celle de la racine. On obtient la conjonction des clauses :
+  - $(a ∨ ¬ x_1 ∨ ¬ x_2)$, $(¬ a ∨ x_1)$ et $(¬ a ∨ x_2)$
+  - $(b ∨ x_3)$ et $(¬ b ∨ ¬ x_3)$
+  - $(¬ r ∨ a ∨ b)$, $(r ∨ ¬ a)$ et $(r ∨ ¬ b)$
+  - $r$
+]
+
 #slide()
 #slides-only[== Formes normales et réduction vers 3-SAT]
-#exercice[Formes normales][
-  + Montrer que $1$-#pb("SAT") appartient à P.
+#exercice[][
+  + Montrer que $1$-#pb("SAT") appartient à P. On montrera avec l'algorithme de Kosaraju que $2$-#pb("SAT") $∈$ P.
+  + Montrer que $k$-#pb("SAT") est NP-complet pour $k ≥ 3$
   + Décrire un algorithme polynomial pour décider si une FND est satisfiable, puis si une FNC est une tautologie.
   + On suppose $pb("SAT") ∉ "P"$. Peut-on transformer toute formule en une FND équivalente en temps polynomial ? En une FNC équivalente ?
   + On note #pb("FNC-SAT") la restriction de @pb-sat aux formules déjà sous forme normale conjonctive. En découpant chaque clause de taille $m ≥ 4$ à l'aide de nouvelles variables, montrer directement que $#pb("FNC-SAT") ≤_p 3$-#pb("SAT").
+
 ][
   + Une formule de $1$-#pb("SAT") est satisfiable si et seulement si elle ne contient ni clause vide ni deux clauses réduites à des littéraux opposés. Les comparaisons deux à deux entre clauses donnent un algorithme en $cal(O)(N^2)$ pour une formule de taille $N$.
   + Une FND est satisfiable si et seulement si au moins une clause ne contient pas de littéraux opposés. Symétriquement, une FNC est une tautologie si et seulement si chaque clause contient une variable et sa négation. Dans les deux cas, les comparaisons deux à deux dans chaque clause donnent un algorithme en $cal(O)(N^2)$ pour une formule de taille $N$.
@@ -787,27 +801,27 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
 }
 
 #slide()
-== Hiérarchie des classes de langages
+= Hiérarchie des classes de langages
 
-Voici la hiérarchie des classes de langages vus en cours :
-#article-only[
-  $
-    "Linéaire" ⊊ "Local" ⊊ "Régulier" = "Reconnaissable" ⊊ "Algébrique" ⊊ "P" &⊂ "NP" ⊂ "EXP" ⊊ "Décidable" ⊊ "Semi-décidable" ⊊ "Langage" \
-    "NP-complet" &⊊
-  $
-]
-#slides-only[
-  #taille-presentation(17pt)[
-    $ "Linéaire" ⊊ "Local" ⊊ "Régulier" = "Reconnaissable" ⊊ "Algébrique" $
-    #v(-0.4em)
+#exercice[][
+  Justifier chaque inclusion des classes de langages vus en cours et, lorsque c'est connu, montrer qu'elle est stricte :
+  #article-only[
     $
-             ⊊ "P" & ⊂ "NP" ⊂ "EXP" ⊊ "Décidable" ⊊ "Semi-décidable" ⊊ "Langage" \
-      "NP-complet" & ⊊
+      "Linéaire" ⊊ "Local" ⊊ "Régulier" = "Reconnaissable" ⊊ "Algébrique" ⊊ "P" &⊂ "NP" ⊂ "EXP" ⊊ "Décidable" ⊊ "Semi-décidable" ⊊ "Langage" \
+      "NP-complet" &⊊
     $
   ]
-]
-#exercice[][
-  Justifier chaque inclusion et, lorsque c'est connu, montrer qu'elle est stricte.
+  #slides-only[
+    #taille-presentation(17pt)[
+      $ "Linéaire" ⊊ "Local" ⊊ "Régulier" = "Reconnaissable" ⊊ "Algébrique" $
+      #v(-0.4em)
+      $
+               ⊊ "P" & ⊂ "NP" ⊂ "EXP" ⊊ "Décidable" ⊊ "Semi-décidable" ⊊ "Langage" \
+        "NP-complet" & ⊊
+      $
+    ]
+  ]
+
 ][
   #tableau-hierarchie(inclusions-classes.slice(0, 5))
   #v(0.8em)

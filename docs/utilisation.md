@@ -29,24 +29,24 @@ Pour ajouter un package Typst, fixer sa version dans l'import et enregistrer son
 ## Exercices et parties
 
 ```typst
-#import "/load.typ": exercice, partie, question
+#import "/load.typ": exercice, question
 
 #let ex = exercice(meta: (titre: "Exemple", chapitres: ("automates-finis",), difficulte: 2))[
   Une introduction.
 
-  #partie("Premiers exemples")[
-    #question(bareme: 1, label: <q-exemple>)[
-      Déterminer le langage reconnu.
-    ][
-      Une solution.
-    ]
+  = Premiers exemples
+
+  #question(bareme: 1, label: <q-exemple>)[
+    Déterminer le langage reconnu.
+  ][
+    Une solution.
   ]
 ]
 ```
 
-Le second bloc de `question` est facultatif. Les parties suivent la hiérarchie `I`, `I.A`, `I.A.1` ; `numero: "III.B"` permet de conserver un repère. Les numéros sont fixés à la construction, avant le filtrage des corrections. Les données de l'exercice restent disponibles dans `ex.contenu` pour les outils.
+Le second bloc de `question` est facultatif. Les titres ordinaires sont numérotés `I`, `II`… lorsque le titre de l'exercice sert de titre à la feuille, et `II.A`, `II.B`… lorsqu'il est le deuxième exercice d'une feuille. Les sous-titres suivent la même hiérarchie.
 
-Pour un extrait partagé, `donnees(partie-exportee)` récupère explicitement le dictionnaire de la partie. Un corps calculé peut être fourni comme argument positionnel sous forme de tableau, par exemple `exercice(meta: ..., rappels + partie.contenu)`. La mise en forme générale appartient au modèle du document ; les styles locaux se placent dans le texte de l'énoncé ou de la solution.
+Pour un extrait partagé, `partie("Titre")[...]` permet de regrouper des questions et `donnees(partie-exportee)` récupère explicitement son dictionnaire. Ses numéros, fixés à la construction avant le filtrage des corrections, suivent la hiérarchie `I`, `I.A`, `I.A.1` ; `numero: "III.B"` impose un repère. Un corps calculé peut être fourni comme argument positionnel sous forme de tableau, par exemple `exercice(meta: ..., rappels + partie.contenu)`. Les données restent disponibles dans `ex.contenu`. La mise en forme générale appartient au modèle du document ; les styles locaux se placent dans le texte de l'énoncé ou de la solution.
 
 ## Cours et présentations
 

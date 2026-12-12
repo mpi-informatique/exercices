@@ -48,7 +48,7 @@
     #double-implication[
       Supposons $cal(L)(A) ≠ ∅$. Il existe un chemin $q_0 limits(⟶)^(a_1) q_1 limits(⟶)^(a_2) ⋯ limits(⟶)^(a_k) q_k$ avec $q_0 ∈ I$ et $q_k ∈ F$.
 
-      Comme $q_0 ∈ I$, on a $x_(q_0) ∈ Γ$, et pour tout $i ∈ ⟦0, k - 1⟧$, $(x_(q_i) → x_(q_(i + 1))) ∈ Γ$. En partant de $x_(q_0)$ et en appliquant $k$ fois la règle $scripts(→)_e$ avec ces axiomes, on obtient $Γ ⊢ x_(q_k)$. Comme $q_k ∈ F$, $x_(q_k)$ est une disjonction de $φ$, et des applications de $∨_i$ prouvent $Γ ⊢ φ$ :
+      On construit par induction sur $i = 0, …, k$ une preuve de $Γ ⊢ x_(q_i)$ :
       #arbre[#prooftree(rule(
         name: [$∨_i$],
         rule(
@@ -73,6 +73,8 @@
         ),
         [$Γ ⊢ φ$],
       ))]
+
+      #underline[Remarque] : hors programme, on peut aussi utiliser la complétude de la déduction naturelle propositionnelle classique. Dans toute valuation modèle de $Γ$, l'axiome initial donne $x_(q_0)$ vraie et les axiomes de transition rendent successivement vraies les variables $x_(q_1), …, x_(q_k)$. Comme $q_k ∈ F$, $φ$ est vraie. Ainsi $Γ ⊨ φ$ et la complétude donne $Γ ⊢ φ$.
     ][
       Supposons que $Γ ⊢ φ$ soit prouvable. Soit $v$ la valuation telle que $v(x_q) = 1$ si et seulement s'il existe un chemin de $I$ à $q$ dans $A$.
 

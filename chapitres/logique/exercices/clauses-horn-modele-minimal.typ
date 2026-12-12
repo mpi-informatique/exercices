@@ -148,7 +148,7 @@
 
       + Sur la signature $Σ = {0, s, P}$ ($0$ constante, $s$ fonction unaire, $P$ relation unaire), considérons $Δ = {P(0), thick ∀ x (P(x) → P(s(x)))}$. On obtient par récurrence $S_n = {P(s^j (0)) mid(|) 0 ≤ j < n}$ pour tout $n ≥ 1$ : la suite croît strictement et ne stationne jamais.
 
-        En présence de symboles de fonction d'arité $≥ 1$, le problème reste _semi-décidable_ (il suffit de calculer successivement $S_1, S_2, …$ et de renvoyer `true` dès que $A ∈ S_n$), mais il devient _indécidable_ en général : les axiomes encodant une machine de Turing (voir #lien("machines-turing-preuve")[Théorème de Church–Turing]) sont précisément des clauses de Horn positives du premier ordre, ce qui réduit le problème de l'arrêt à ce problème _(et rend le langage Prolog Turing-complet)_.
+        En présence de symboles de fonction d'arité $≥ 1$, le problème reste _semi-décidable_ (il suffit de calculer successivement $S_1, S_2, …$ et de renvoyer `true` dès que $A ∈ S_n$), mais il devient _indécidable_ en général : les axiomes encodant une machine de Turing (voir #lien("theoreme-church")[Théorème de Church]) sont précisément des clauses de Horn positives du premier ordre, ce qui réduit le problème de l'arrêt à ce problème _(et rend le langage Prolog Turing-complet)_.
     ]
   ]
 ]

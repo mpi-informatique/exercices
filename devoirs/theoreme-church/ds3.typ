@@ -1,10 +1,10 @@
 #import "/load.typ": feuille
 #import "preliminaires.typ": ex as prelim
-#import "machines-turing-preuve.typ": ex as turing
+#import "theoreme-church.typ": ex as church
 
 #let sujet = (
   titre: "Logique et machines de Turing",
-  exercices: (prelim, turing),
+  exercices: (prelim, church),
   bareme: none,
 )
 #let corrige = sys.inputs.at("corrige", default: "false") == "true"

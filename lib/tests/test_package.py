@@ -82,9 +82,9 @@ with TemporaryDirectory() as dossier:
   assert(query(<bareme-question>).map(it => it.value.points) == if est-corrige() { (2,) } else { () })
   let section = query(<section-test>).first()
   let sous-section = query(<sous-section-test>).first()
-  assert(section.numbering == "I.1.1 –")
-  assert(counter(heading).at(section.location()) == (1,))
-  assert(counter(heading).at(sous-section.location()) == (1, 1))
+  assert(section.numbering == "I.A.1 –")
+  assert(counter(heading).at(section.location()) == (1, 1))
+  assert(counter(heading).at(sous-section.location()) == (1, 1, 1))
   assert(query(<titre-libre-test>).first().numbering == none)
   assert(query(<titre-personnalise-test>).first().numbering == "A.1")
   assert(query(heading).filter(it => it.numbering == none).len() == 3)
@@ -92,6 +92,44 @@ with TemporaryDirectory() as dossier:
 ''', encoding='utf-8')
     for corrige in ('false', 'true'):
         compiler('exercice-' + corrige, 'corrige=' + corrige)
+
+    source.write_text('''#import "@mpi-informatique/exercices:0.1.0": est-corrige, exercice, feuille, question
+#let premier = exercice(meta: (titre: "Premier", chapitres: (), difficulte: 1))[
+  = Première section <premiere-section>
+  == Sous-section <sous-section>
+  #question[Voir @premiere-section.][Solution.]
+  = Deuxième section <deuxieme-section>
+]
+#let second = exercice(meta: (titre: "Second", chapitres: (), difficulte: 1))[
+  = Première section <section-a>
+  #question[Énoncé.][Solution.]
+  = Deuxième section <section-b>
+  = Troisième section <section-c>
+]
+#let seul = sys.inputs.at("seul") == "true"
+#show: feuille.with(
+  titre: if seul { "Premier" } else { "Feuille" },
+  exercices: if seul { (premier,) } else { (premier, second) },
+  corrige: est-corrige(),
+)
+#context {
+  let numero(label) = {
+    let titre = query(label).first()
+    numbering(titre.numbering, ..counter(heading).at(titre.location()))
+  }
+  assert(numero(<premiere-section>) == if seul { "I –" } else { "I.A –" })
+  assert(numero(<sous-section>) == if seul { "I.A –" } else { "I.A.1 –" })
+  assert(numero(<deuxieme-section>) == if seul { "II –" } else { "I.B –" })
+  if not seul {
+    assert(numero(<section-a>) == "II.A –")
+    assert(numero(<section-b>) == "II.B –")
+    assert(numero(<section-c>) == "II.C –")
+  }
+}
+''', encoding='utf-8')
+    for seul in ('false', 'true'):
+        for corrige in ('false', 'true'):
+            compiler('titres-' + seul + '-' + corrige, 'seul=' + seul, 'corrige=' + corrige)
 
     source.write_text('''#import "@mpi-informatique/exercices:0.1.0": est-corrige, exercice, feuille, logique, question, sujet-colle
 #let ex = exercice(meta: (titre: "Test colle", chapitres: (), difficulte: 1))[

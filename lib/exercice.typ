@@ -424,8 +424,8 @@
 
 /// Affiche un exercice et publie ses métadonnées sous `<exercice-meta>`.
 /// Le corrigé ajoute solutions, observations du jury et points dans la marge.
-/// Les titres ordinaires héritent de la numérotation du document ; les titres
-/// d'exercice et de `partie` portent leur propre numéro explicite.
+/// Les titres ordinaires sont numérotés à partir de I ou sous le numéro de
+/// l'exercice affiché ; les titres de `partie` gardent leur numéro explicite.
 ///
 /// - ex (dictionary): Données produites par `exercice`.
 /// - numero (int, none): Numéro d'exercice ; `none` utilise le préfixe I.
@@ -460,6 +460,9 @@
       concours: ex.meta.concours,
     )
   }
+  // Le titre d'exercice porte un numéro explicite et ne modifie pas le compteur Typst.
+  counter(heading).update(if afficher-titre { (if numero == none { 1 } else { numero },) } else { (0,) })
+  set heading(offset: if afficher-titre { 1 } else { 0 }, numbering: "I.A.1 –")
   if corrige and ex.jury != none {
     block(width: 100%, above: espacement, below: espacement)[
       #text(style: "italic")[
