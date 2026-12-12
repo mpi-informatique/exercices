@@ -8,7 +8,6 @@
   competences: ("derivation-sequent",),
   difficulte: 2,
   niveaux: ("MPI",),
-  source: "exos-src/exos/proof/proof_ccp_mpi_0/proof_ccp_mpi_0.tex",
 ))[
   Dans tout l'exercice, $A$ et $B$ désignent deux formules propositionnelles quelconques. On rappelle les règles suivantes de la déduction naturelle intuitionniste :
   #rappel-regles(selection: (..regles.constantes.elimination, regles.implication, regles.negation))

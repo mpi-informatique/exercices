@@ -8,7 +8,6 @@
   competences: ("syntaxe-premier-ordre", "derivation-premier-ordre"),
   difficulte: 2,
   niveaux: ("MPI",),
-  source: "cours-src/logique/deduction/td/td_deduction.tex, section Quantificateurs",
 ))[
   Dans cet exercice, $A$ et $B$ désignent des formules du premier ordre, $P$ un symbole de relation binaire, et $x, y$ deux variables distinctes. On rappelle les règles de la déduction naturelle pour les quantificateurs :
   #tableau-regles(compact: true, rempli: true, conditions-dessus: true, progressif: false, (

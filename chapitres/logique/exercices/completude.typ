@@ -8,7 +8,6 @@
   competences: ("derivation-sequent", "correction-deduction"),
   difficulte: 4,
   niveaux: ("MPI",),
-  source: "cours-src/logique/deduction/td/td_deduction.tex, section Complétude de la logique classique",
 ))[
   On souhaite démontrer que la déduction naturelle classique est complète. Soit $V = {x_1, …, x_n}$ l'ensemble des variables propositionnelles. Pour une formule $A$ et une valuation $v$, on pose :
   $ A^v = cases(A & "si" v(A) = 1, ¬ A & "sinon"). $

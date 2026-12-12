@@ -10,7 +10,6 @@
     competences: ("correction-deduction",),
     difficulte: 3,
     niveaux: ("MPI",),
-    source: "ups-mpi/mpi_gluher/Exercices/Semantique_Heyting.tex et Corriges/Semantique_Heyting_corrige.tex",
   ),
 )[
   Soit $cal(F)$ l'ensemble des formules sur les variables $V = {x_1, …, x_n}$, avec $n ≥ 2$, et les connecteurs $⊥$, $⊤$, $¬$, $∧$, $∨$, $→$. On veut montrer qu'il existe des séquents prouvables en logique classique qui ne le sont pas en logique intuitionniste.

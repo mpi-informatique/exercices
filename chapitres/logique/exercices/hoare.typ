@@ -8,7 +8,6 @@
   competences: ("systeme-formel",),
   difficulte: 2,
   niveaux: ("MPI",),
-  source: "Exercice ajouté au TD, inspiré de exos-src/exos/logic/proof/hoare/hoare.tex, questions 1 et 2",
 ))[
   On souhaite prouver formellement la correction de programmes informatiques. Un _triplet de Hoare_ ${P} C {Q}$ est un jugement dont $P$ est la _précondition_, $C$ le programme et $Q$ la _postcondition_. Il est _valide_ si, lorsque $P$ est vraie avant l'exécution de $C$ et que cette exécution termine, $Q$ est vraie après l'exécution.
 

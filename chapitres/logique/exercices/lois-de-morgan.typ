@@ -10,7 +10,6 @@
     competences: ("derivation-sequent",),
     difficulte: 2,
     niveaux: ("MPI",),
-    source: "exos-src/exos/proof/morgan/morgan.tex",
   ),
 )[
   Soient $A$ et $B$ deux formules propositionnelles. Prouver les séquents suivants en déduction naturelle intuitionniste pour les trois premières questions, puis en logique classique pour la quatrième.

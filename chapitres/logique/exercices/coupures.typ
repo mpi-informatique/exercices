@@ -10,7 +10,6 @@
     difficulte: 4,
     niveaux: ("MPI",),
     duree: (1, 15),
-    source: "Inspiré de cmt-jury-info/src/type2/t2_incompletude_logique_min.tex et de cmt-jury-info/sujet0/preparation_sujet_0/xbadin_deduction/ExerciceSujet0.tex",
   ),
 )[
   Dans cet exercice, les formules sont construites à partir de variables propositionnelles avec les seuls connecteurs $∧$ et $→$. Les preuves sont des arbres finis utilisant ax et les règles d'introduction et d'élimination de ces deux connecteurs. Les contextes sont des ensembles de formules et $Γ, Δ$ désigne leur réunion.
