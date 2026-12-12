@@ -1,4 +1,4 @@
-#import "/load.typ": double-implication, exercice, lien, logique, partie, pb, question
+#import "/load.typ": double-implication, exercice, formules-reparties, lien, logique, partie, pb, question
 #import logique: arbre, rappel-regles, regles
 #import "@preview/curryst:0.6.0": prooftree, rule
 
@@ -33,7 +33,7 @@
     #question[
       Donner une formule propositionnelle satisfiable sur ${x, y}$ qui n'admet pas de plus petit modèle pour l'ordre $≤$.
     ][
-      La formule $φ = x ∨ y$ convient. Les valuations $v_1 = (1, 0)$ et $v_2 = (0, 1)$ sont deux modèles de $φ$, mais leur borne inférieure $v_1 ∧ v_2 = (0, 0)$ ne satisfait pas $φ$. Aucun modèle de $φ$ ne peut donc être inférieur à la fois à $v_1$ et à $v_2$, et $φ$ n'admet pas de plus petit modèle.
+      La formule $φ = x ∨ y$ convient : en effet $φ$ a trois modèles : $v_1 = (1, 0)$, $v_2 = (0, 1)$ et $v_3 = (1, 1)$ et aucun n'est minimum (car ni $v_1 ≤ v_2$ ni $v_2 ≤ v_1$).
     ]
 
     Soit $Γ$ un ensemble fini de clauses de Horn positives sur $V$.
@@ -48,7 +48,7 @@
 
       + D'après la question précédente, l'ensemble $cal(E)$ des modèles de $Γ$ est non vide. Comme $V$ est fini, $cal(E)$ est aussi fini (de cardinal au plus $2^(|V|)$) : notons $cal(E) = {w_1, …, w_m}$ ($m ≥ 1$).
 
-        Par stabilité de $cal(E)$ par $∧$ (associative), la valuation $v_min = w_1 ∧ … ∧ w_m$ — définie par $v_min (x) = min_(w ∈ cal(E)) w(x)$ pour tout $x ∈ V$ — appartient encore à $cal(E)$. Par construction, $v_min ≤ w$ pour tout $w ∈ cal(E)$, donc $v_min$ est un plus petit modèle de $Γ$. Si $v'$ est un autre plus petit modèle de $Γ$, on a $v_min ≤ v'$ et $v' ≤ v_min$, d'où $v' = v_min$ par antisymétrie de $≤$.
+        Par stabilité de $cal(E)$ par $∧$ (associative), la valuation $v_min = w_1 ∧ … ∧ w_m$ appartient encore à $cal(E)$. Par construction, $v_min ≤ w$ pour tout $w ∈ cal(E)$, donc $v_min$ est un plus petit modèle de $Γ$. Si $v'$ est un autre plus petit modèle de $Γ$, on a $v_min ≤ v'$ et $v' ≤ v_min$, d'où $v' = v_min$ par antisymétrie de $≤$.
     ]
 
     On définit par récurrence une suite $(S_n)_(n ∈ NN)$ de parties de $V$ par :
@@ -60,7 +60,12 @@
       + Montrer que $(S_n)$ stationne à partir d'un rang $N ≤ |V|$ vers $S^* = S_N$ et que $S^* = {x ∈ V mid(|) v_min (x) = 1}$.
       + En déduire un premier algorithme calculant $v_min$ en temps $cal(O)(|V| · |Γ|)$ (où $|Γ|$ est le nombre total d'occurrences de variables dans $Γ$), puis proposer un algorithme en temps linéaire $cal(O)(|V| + |Γ|)$ (_algorithme de Dowling–Gallier_).
       + Montrer que pour toute variable $x ∈ V$ les quatre affirmations suivantes sont équivalentes :
-        (i) $Γ ⊢ x$ est prouvable, (ii) $Γ ⊨ x$, (iii) $v_min (x) = 1$, (iv) $x ∈ S^*$.
+        #formules-reparties(
+          [(i) $Γ ⊢ x$],
+          [(ii) $Γ ⊨ x$],
+          [(iii) $v_min (x) = 1$],
+          [(iv) $x ∈ S^*$],
+        )
     ][
       + Par définition, $S_n ⊆ S_(n + 1) ⊆ V$ pour tout $n ∈ NN$. Si $S_(n + 1) = S_n$ alors $S_(n + 2) = S_(n + 1)$ et la suite est stationnaire à partir du rang $n$. Tant que la suite croît strictement, $|S_n|$ augmente d'au moins $1$ à chaque étape tout en restant borné par $|V|$, donc il existe un rang $N ≤ |V|$ tel que $S_(N + 1) = S_N = S^*$.
 
@@ -92,7 +97,7 @@
     #question[
       On considère maintenant un ensemble fini $Δ = Γ^+ ∪ Γ^-$ composé de clauses de Horn positives ($Γ^+$) et négatives ($Γ^-$).
       + Montrer que $Δ$ est satisfiable si et seulement si le plus petit modèle $v_min$ de $Γ^+$ satisfait $Γ^-$.
-      + En déduire un algorithme polynomial décidant le problème #pb("HORNSAT") (savoir si un ensemble fini $Δ$ de clauses de Horn est satisfiable).
+      + En déduire un algorithme linéaire décidant le problème #pb("HORNSAT") (savoir si un ensemble fini $Δ$ de clauses de Horn est satisfiable).
     ][
       + #double-implication[
           Si $Δ$ admet un modèle $w$ alors $w ⊨ Γ^+$ et $w ⊨ Γ^-$, donc $v_min ≤ w$. Aucune clause $⊥$ (cas $k = 0$) ne peut appartenir à $Γ^-$ car $w ⊨ Γ^-$. Pour toute clause $((x_1 ∧ … ∧ x_k) → ⊥) ∈ Γ^-$ ($k ≥ 1$), si l'on avait $v_min (x_j) = 1$ pour tout $j ∈ ⟦1, k⟧$, on aurait $w(x_j) ≥ v_min (x_j) = 1$ pour tout $j$, ce qui contredirait $w ⊨ (x_1 ∧ … ∧ x_k) → ⊥$. Au moins un $x_j$ vérifie donc $v_min (x_j) = 0$, d'où $v_min ⊨ Γ^-$.
@@ -100,7 +105,7 @@
           Si $v_min ⊨ Γ^-$, comme $v_min ⊨ Γ^+$, on a $v_min ⊨ Δ$ et $Δ$ est satisfiable.
         ]
 
-      + On calcule $v_min$ (c'est-à-dire $S^*$) pour $Γ^+$ par l'algorithme de la @q-horn-point-fixe en temps $cal(O)(|V| · |Γ^+|)$ (ou $cal(O)(|V| + |Γ^+|)$ avec l'algorithme linéaire), puis on vérifie en temps $cal(O)(|Γ^-|)$ que $⊥ ∉ Γ^-$ et que chaque clause $((x_1 ∧ … ∧ x_k) → ⊥) ∈ Γ^-$ contient au moins une variable hors de $S^*$. Cet algorithme termine toujours, décide #pb("HORNSAT") d'après la question précédente et s'exécute en temps polynomial (et même linéaire) en la taille de $Δ$.
+      + On calcule $v_min$ (c'est-à-dire $S^*$) pour $Γ^+$ par l'algorithme de la @q-horn-point-fixe en temps  $cal(O)(|V| + |Γ^+|)$ avec l'algorithme de Dowling–Gallier, puis on vérifie en temps $cal(O)(|Γ^-|)$ que $⊥ ∉ Γ^-$ et que chaque clause $((x_1 ∧ … ∧ x_k) → ⊥) ∈ Γ^-$ contient au moins une variable hors de $S^*$. Cet algorithme termine toujours, décide #pb("HORNSAT") d'après la question précédente et s'exécute en temps linéaire en la taille de $Δ$.
     ]
   ]
 

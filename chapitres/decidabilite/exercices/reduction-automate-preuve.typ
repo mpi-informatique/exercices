@@ -42,7 +42,7 @@
     - des _axiomes initiaux_ : $x_q$ pour chaque $q ∈ I$
     - des _axiomes de transition_ : $x_q → x_(q')$ pour chaque $q ∈ Q$, chaque $a ∈ Σ$ et chaque $q' ∈ δ(q, a)$
 
-    On pose $φ = ⋁_(q ∈ F) x_q$ (avec $φ = ⊥$ si $F = ∅$) et $ρ(A) = (Γ, φ)$. Comme $Q$, $I$ et $Σ$ sont finis, $Γ$ contient au plus $|I| + |Q|^2$ formules (la lettre $a$ n'apparaît pas dans $x_q → x_(q')$ : une même formule obtenue pour plusieurs lettres n'est comptée qu'une fois), construites par un nombre fini de parcours de $A$ (en temps polynomial en la taille de $A$). La fonction $ρ$ est donc calculable (en temps polynomial, même si ce n'est pas demandé).
+    On pose $φ = ⋁_(q ∈ F) x_q$ (avec $φ = ⊥$ si $F = ∅$) et $ρ(A) = (Γ, φ)$. Comme $Q$, $I$ et $Σ$ sont finis, $Γ$ contient au plus $|I| + |Q|^2$ formules qui peuvent être calculées en parcourant les transitions.
 
     Montrons que $cal(L)(A) ≠ ∅$ si et seulement si $Γ ⊢ φ$ est prouvable :
     #double-implication[
@@ -89,7 +89,7 @@
   #question[
     La réduction de #[@pb-non-vide] à #[@pb-preuve] permet-elle de conclure que @pb-preuve est décidable ? Indécidable ?
   ][
-    Non dans les deux cas. Par le théorème de transfert de la décidabilité, $#[@pb-non-vide] ≤_m #[@pb-preuve]$ permet seulement de déduire la décidabilité de @pb-non-vide à partir de celle de @pb-preuve, ou l'indécidabilité de @pb-preuve à partir de celle de @pb-non-vide. Or @pb-non-vide est décidable (par un parcours depuis $I$ dans le graphe sous-jacent de $A$ pour tester si un état de $F$ est accessible) : la réduction ne dit donc rien sur la décidabilité de @pb-preuve.
+    Non dans les deux cas : $#[@pb-non-vide] ≤_m #[@pb-preuve]$ permet seulement de déduire la décidabilité de @pb-non-vide à partir de celle de @pb-preuve, ou l'indécidabilité de @pb-preuve à partir de celle de @pb-non-vide. Or @pb-non-vide est décidable (par un parcours depuis $I$ dans le graphe sous-jacent de $A$ pour tester si un état de $F$ est accessible) : la réduction ne dit donc rien sur la décidabilité de @pb-preuve.
   ]
 
   #question[
