@@ -153,7 +153,12 @@
   )
   touying.slides-only(titre-madrid(
     [
-      #metadata((type: "presentation", titre: titre, niveau: niveau, competences: ids-competences(competences))) <document-meta>
+      #metadata((
+        type: "presentation",
+        titre: titre,
+        niveau: niveau,
+        competences: ids-competences(competences),
+      )) <document-meta>
       #titre-lie(titre)
     ],
     niveau: niveau,
@@ -171,7 +176,10 @@
 /// - body (content): Source commune.
 /// -> content
 #let cours-et-presentation(format: sys.inputs.at("format", default: "cours"), competences: none, ..args, body) = {
-  assert(format in ("cours", "presentation", "competences"), message: "format doit valoir cours, presentation ou competences")
+  assert(
+    format in ("cours", "presentation", "competences"),
+    message: "format doit valoir cours, presentation ou competences",
+  )
   if format == "competences" {
     let nommes = args.named()
     return cours-competences(
@@ -245,7 +253,7 @@
 /// - encadrer (function): Cadre commun autour de la liste.
 /// - ..items (arguments): Contenus des éléments de la liste.
 /// -> content
-#let liste-cours(columns: 2, column-gutter: 1.5em, start: 1, numerotee: true, encadrer: body => body, ..items) = {
+#let liste-cours(columns: 2, column-gutter: 0em, start: 1, numerotee: true, encadrer: body => body, ..items) = {
   assert(type(columns) == int and columns > 0, message: "columns doit être un entier strictement positif")
   let items = items.pos()
   if est-presentation() {

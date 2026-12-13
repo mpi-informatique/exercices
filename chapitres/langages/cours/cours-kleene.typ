@@ -10,7 +10,8 @@
 
 #slide()
 
-= Régulier ⟹ reconnaissable par algorithme
+= Régulier ⟹ reconnaissable
+
 == Expressions régulières linéaires
 
 #colonnes-cours(
