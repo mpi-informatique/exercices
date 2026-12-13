@@ -3,7 +3,7 @@
 )
 #import code: code-extrait
 #import theoremes: probleme
-#import "@preview/cetz:0.4.2" as cetz
+#import "@preview/cetz:0.5.3" as cetz
 
 #let outils = read("outils.h")
 #let corrige = read("tp-reductions-np-cor.c")

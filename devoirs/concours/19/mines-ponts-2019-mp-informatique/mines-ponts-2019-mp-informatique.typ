@@ -5,7 +5,7 @@
 #import automate: dessiner-automate, dist-lettre, rayon-etat, rayon-grand-etat
 #import "/load.typ": exercice, partie, question
 #import "/load.typ": sep
-#import "@preview/cetz:0.4.2" as cetz
+#import "@preview/cetz:0.5.3" as cetz
 
 #let code = code-extrait.with(read("mines-ponts-2019-mp-informatique-cor.ml"))
 

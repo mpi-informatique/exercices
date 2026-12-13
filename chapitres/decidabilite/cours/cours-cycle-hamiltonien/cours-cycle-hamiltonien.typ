@@ -3,7 +3,7 @@
   slides-only, solution, taille-presentation, theoremes,
 )
 #import theoremes: corollaire, definition, exercice, lemme, probleme, proposition, theoreme
-#import "@preview/cetz:0.4.2" as cetz
+#import "@preview/cetz:0.5.3" as cetz
 
 #show: cours-et-presentation.with(titre: "Complexité : cycle hamiltonien (bonus)", niveau: "MPI")
 

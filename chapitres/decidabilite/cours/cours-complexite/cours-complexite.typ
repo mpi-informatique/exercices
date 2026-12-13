@@ -4,7 +4,7 @@
   taille-presentation, theoremes,
 )
 #import theoremes: algorithme, commentaire, definition, exercice, methode, probleme, theoreme
-#import "@preview/cetz:0.4.2" as cetz
+#import "@preview/cetz:0.5.3" as cetz
 
 #let competences = competences-cours(
   titre: "Complexité",

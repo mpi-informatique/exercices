@@ -2,7 +2,7 @@
 #import automate: rayon-etat, rayon-grand-etat, style-automates, unite-automates
 #import "/load.typ": exercice, question
 #import "@preview/finite:0.5.1" as finite
-#import "@preview/cetz:0.4.2" as cetz
+#import "@preview/cetz:0.5.3" as cetz
 
 #let ex = exercice(
   meta: (

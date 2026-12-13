@@ -1,5 +1,5 @@
 #import "/load.typ": exercice, question, sep
-#import "@preview/cetz:0.4.2" as cetz
+#import "@preview/cetz:0.5.3" as cetz
 
 #let dessiner-arbre(etiquettes, legende) = align(center)[
   #cetz.canvas(length: 0.72cm, {

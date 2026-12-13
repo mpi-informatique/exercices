@@ -16,7 +16,7 @@
   transition: (curve: 0, label: (angle: 0deg, dist: dist-lettre)),
 )
 
-#import "@preview/cetz:0.4.2" as cetz
+#import "@preview/cetz:0.5.3" as cetz
 #import "@preview/finite:0.5.1" as finite
 
 /// Dessine un automate centré avec le style commun CeTZ/finite.
