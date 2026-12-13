@@ -27,7 +27,7 @@
       φ & ≡ (x ∨ z) ∧ (x ∨ ¬ x) ∧ (¬ y ∨ z) ∧ (¬ y ∨ ¬ x) \
         & ≡ (x ∨ z) ∧ (¬ y ∨ z) ∧ (¬ x ∨ ¬ y).
     $
-    On obtient ainsi une FNC équivalente à $φ$. La clause $¬ y ∨ z$ est même redondante et la FNC $(x ∨ z) ∧ (¬ x ∨ ¬ y)$ convient aussi. On peut aussi utiliser une table de vérité/
+    On obtient ainsi une FNC équivalente à $φ$. La clause $¬ y ∨ z$ est même redondante et la FNC $(x ∨ z) ∧ (¬ x ∨ ¬ y)$ convient aussi. On peut aussi utiliser une table de vérité en interdisant les valuations qui rendent $φ$ fausse.
   ]
 
   On rappelle les règles de la logique intuitionniste :
