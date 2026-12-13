@@ -1,8 +1,7 @@
-#import "/load.typ": automate
+#import "/load.typ": cetz, automate
 #import automate: rayon-etat, rayon-grand-etat, style-automates, unite-automates
 #import "/load.typ": exercice, question
 #import "@preview/finite:0.5.1" as finite
-#import "@preview/cetz:0.5.3" as cetz
 
 // Le produit suit simultanément deux compteurs modulo 2 et modulo 3.
 #let produit-modulo(finaux) = align(center, cetz.canvas(length: unite-automates, {

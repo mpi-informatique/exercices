@@ -1,9 +1,8 @@
 #import "/load.typ": (
-  code, double-implication, est-corrige, exercice, feuille, pb, question, telecharger, theoremes,
+  cetz, code, double-implication, est-corrige, exercice, feuille, pb, question, telecharger, theoremes,
 )
 #import code: code-extrait
 #import theoremes: probleme
-#import "@preview/cetz:0.5.3" as cetz
 
 #let outils = read("outils.h")
 #let corrige = read("tp-reductions-np-cor.c")

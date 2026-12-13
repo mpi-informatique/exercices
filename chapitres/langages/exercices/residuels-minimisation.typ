@@ -1,7 +1,6 @@
-#import "/load.typ": automate, exercice, partie, question, sep, widetilde
+#import "/load.typ": cetz, automate, exercice, partie, question, sep, widetilde
 #import automate: style-automates, unite-automates
 #import "@preview/finite:0.5.1" as finite
-#import "@preview/cetz:0.5.3" as cetz
 
 #let introduction = [
   Soit $Σ$ un alphabet fini et $L ⊂ Σ^*$.

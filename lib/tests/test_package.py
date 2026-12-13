@@ -33,7 +33,9 @@ with TemporaryDirectory() as dossier:
                         *[argument for valeur in inputs for argument in ('--input', valeur)],
                         str(source), str(racine / (nom + '.pdf'))], check=True)
 
-    source.write_text('''#import "@mpi-informatique/exercices:0.1.0": feuille, public, exercice, partie, question, donnees, nombre-questions, est-corrige, lien, logique
+    source.write_text('''#import "@mpi-informatique/exercices:0.1.0": automate, cetz, feuille, public, exercice, partie, question, donnees, nombre-questions, est-corrige, lien, logique
+#assert(cetz == automate.cetz)
+#cetz.canvas({ import cetz.draw: circle; circle((0, 0), radius: 0.5) })
 #assert(public("templates/test-package.typ").extrait == "let reponse = 42")
 #assert(lien("test")[Site].dest == "https://mpi-informatique.github.io/exercices/test/")
 #assert(lien(<premiere>)[Question].dest == <premiere>)

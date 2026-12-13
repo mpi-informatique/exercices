@@ -1,9 +1,8 @@
 #import "/load.typ": (
-  article-only, colonnes-cours, cours-et-presentation, double-implication, est-presentation, only, pause, pb, slide,
+  cetz, article-only, colonnes-cours, cours-et-presentation, double-implication, est-presentation, only, pause, pb, slide,
   slides-only, solution, taille-presentation, theoremes,
 )
 #import theoremes: corollaire, definition, exercice, lemme, probleme, proposition, theoreme
-#import "@preview/cetz:0.5.3" as cetz
 
 #show: cours-et-presentation.with(titre: "Complexité : cycle hamiltonien (bonus)", niveau: "MPI")
 

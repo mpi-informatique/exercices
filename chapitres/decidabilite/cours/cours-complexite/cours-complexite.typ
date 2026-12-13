@@ -1,10 +1,9 @@
 #import "/load.typ": (
-  article-only, colonnes-cours, competence, competences-cours, completer, cours-et-presentation, double-implication,
+  cetz, article-only, colonnes-cours, competence, competences-cours, completer, cours-et-presentation, double-implication,
   est-corrige, est-presentation, extrait-programme, lien, liste-cours, pb, slide, slides-only, solution, tableau,
   taille-presentation, theoremes,
 )
 #import theoremes: algorithme, commentaire, definition, exercice, methode, probleme, theoreme
-#import "@preview/cetz:0.5.3" as cetz
 
 #let competences = competences-cours(
   titre: "Complexité",

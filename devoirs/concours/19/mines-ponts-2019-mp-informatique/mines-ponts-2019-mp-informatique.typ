@@ -1,11 +1,10 @@
-#import "/load.typ": est-corrige
+#import "/load.typ": cetz, est-corrige
 #import "/load.typ": code
 #import code: code-extrait
 #import "/load.typ": automate
 #import automate: dessiner-automate, dist-lettre, rayon-etat, rayon-grand-etat
 #import "/load.typ": exercice, partie, question
 #import "/load.typ": sep
-#import "@preview/cetz:0.5.3" as cetz
 
 #let code = code-extrait.with(read("mines-ponts-2019-mp-informatique-cor.ml"))
 

@@ -1,6 +1,5 @@
-#import "/load.typ": exercice, question
+#import "/load.typ": cetz, exercice, question
 #import "/load.typ": sep
-#import "@preview/cetz:0.5.3" as cetz
 
 // Deux parenthésages de b a b a b, avec tous les terminaux des arbres d'analyse.
 #let arbres = align(center, grid(

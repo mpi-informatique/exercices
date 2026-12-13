@@ -14,6 +14,8 @@ Nix inclut les fichiers suivis avec leurs modifications locales : ajouter les no
 
 Dans les contenus et modèles, importer les fonctions utiles depuis `/load.typ`. Le dépôt privé utilise ce même chemin comme relais vers le package public.
 
+Pour les dessins, utiliser `#import "/load.typ": cetz` : la version commune est définie dans `lib/automate.typ` et dans le manifeste Nix.
+
 Dans un autre dépôt, verrouiller cette banque comme entrée Nix et utiliser sa sortie `packages.<system>.typst-packages`. Pour réutiliser un contenu public :
 
 ```typst

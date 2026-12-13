@@ -13,6 +13,7 @@
 #import "lib/blocs.typ": bloc-solution, coeur-en-marge, epaisseur-trait, marge
 #import "lib/meta.typ" as meta
 #import "lib/automate.typ" as automate
+#import automate: cetz
 #import "lib/logique/regles.typ" as logique
 #import "lib/code.typ" as code
 #import "lib/theoremes.typ" as theoremes
