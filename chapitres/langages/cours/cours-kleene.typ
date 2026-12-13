@@ -221,7 +221,7 @@ La construction de Thompson est une alternative récursive à @algorithme-berry-
 ]
 #underline[Remarques] :
 - Un automate avec $ε$-transitions est un cas particulier d'automate généralisé.
-- Une transition de $p limits(⟶)^(e) q$ peut être franchie en lisant un mot quelconque de $Le$.
+- Une transition $p limits(⟶)^(ε) q$ peut être franchie en lisant un mot quelconque de $Le$.
 
 #slide()
 #theoreme(hp: true)[Tout automate généralisé est équivalent à un automate fini classique.]<thm-automate-generalise>
