@@ -3,18 +3,19 @@ import { ChevronLeft, ChevronRight, Maximize, Minimize, Minus, Plus } from 'luci
 import { getDocument, GlobalWorkerOptions, TextLayer, type PDFDocumentProxy, type PDFPageProxy } from 'pdfjs-dist';
 import 'pdfjs-dist/web/pdf_viewer.css';
 import { pdfSource, renderPdfPage } from '../../../shared/src/pdf-canvas';
+import { extractPdfLinks, type PdfLink } from '../lib/pdf-links';
 import { assetUrl } from '../lib/urls';
 
 GlobalWorkerOptions.workerSrc = assetUrl('pdfjs/pdf.worker.min.mjs');
 
-function PdfPage({ document, number, width, dark, pinch }: { document: PDFDocumentProxy; number: number; width: number; dark: boolean; pinch: number }) {
+function PdfPage({ document, number, width, dark, pinch, onNavigate }: { document: PDFDocumentProxy; number: number; width: number; dark: boolean; pinch: number; onNavigate: (page: number, y?: number) => void }) {
   const container = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const text = useRef<HTMLDivElement>(null);
   const [page, setPage] = useState<PDFPageProxy>();
   const [visible, setVisible] = useState(false);
   const [error, setError] = useState('');
-  const [links, setLinks] = useState<{ url: string; left: number; top: number; width: number; height: number }[]>([]);
+  const [links, setLinks] = useState<PdfLink[]>([]);
 
   useEffect(() => {
     let cancelled = false;
@@ -38,13 +39,9 @@ function PdfPage({ document, number, width, dark, pinch }: { document: PDFDocume
     const layer = new TextLayer({ textContentSource: page.streamTextContent(), container: text.current!, viewport });
     let cancelled = false;
     setLinks([]);
-    const annotations = page.getAnnotations({ intent: 'display' }).then(annotations => {
-      if (cancelled) return;
-      setLinks(annotations.filter(annotation => annotation.subtype === 'Link' && typeof annotation.url === 'string').map(annotation => {
-        const [x1, y1] = viewport.convertToViewportPoint(annotation.rect[0], annotation.rect[1]);
-        const [x2, y2] = viewport.convertToViewportPoint(annotation.rect[2], annotation.rect[3]);
-        return { url: annotation.url, left: Math.min(x1, x2), top: Math.min(y1, y2), width: Math.abs(x2 - x1), height: Math.abs(y2 - y1) };
-      }));
+    const annotations = page.getAnnotations({ intent: 'display' }).then(async raw => {
+      const next = await extractPdfLinks(document, number, raw, viewport);
+      if (!cancelled) setLinks(next);
     });
     Promise.all([layer.render(), annotations]).catch(error => { if (error?.name !== 'RenderingCancelledException' && error?.name !== 'AbortException') setError(String(error)); });
     return () => { cancelled = true; layer.cancel(); };
@@ -53,7 +50,10 @@ function PdfPage({ document, number, width, dark, pinch }: { document: PDFDocume
   const viewport = page?.getViewport({ scale: 1 });
   return <div ref={container} className="pdf-page" id={`pdf-page-${number}`} role="region" aria-label={`Page ${number}`} style={{ width, height: viewport ? width * viewport.height / viewport.width : width * Math.SQRT2, '--scale-factor': viewport ? width / viewport.width : 1 } as React.CSSProperties}>
     <canvas ref={canvas} aria-hidden="true" /><div ref={text} className="textLayer" />
-    <div className="pdf-links">{links.map((link, i) => <a key={i} href={link.url} target="_blank" rel="noopener noreferrer" aria-label={`Ouvrir ${link.url}`} title={link.url} style={{ left: link.left, top: link.top, width: link.width, height: link.height }} />)}</div>
+    <div className="pdf-links">{links.map((link, i) => link.kind === 'url'
+      ? <a key={i} href={link.url} target="_blank" rel="noopener noreferrer" aria-label={`Ouvrir ${link.url}`} title={link.url} style={{ left: link.left, top: link.top, width: link.width, height: link.height }} />
+      : <a key={i} href={`#pdf-page-${link.page}`} aria-label={`Aller à la page ${link.page}`} title={`Page ${link.page}`} onClick={event => { event.preventDefault(); onNavigate(link.page, link.y); }} style={{ left: link.left, top: link.top, width: link.width, height: link.height }} />
+    )}</div>
     {error && <p role="alert">{error}</p>}
   </div>;
 }
@@ -146,10 +146,25 @@ export default function PdfViewer({ pdf, pending, dark, toolbar, actions, onRead
     });
     setCurrent(best + 1);
   }
-  function goTo(page: number) {
+  async function goTo(page: number, y?: number) {
     if (!document || page < 1 || page > document.numPages) return;
     setCurrent(page);
-    if (!fullscreen) scroll.current?.querySelector(`#pdf-page-${page}`)?.scrollIntoView({ behavior: 'instant', block: 'start' });
+    if (fullscreen) return;
+    const container = scroll.current;
+    const target = container?.querySelector<HTMLElement>(`#pdf-page-${page}`);
+    if (!container || !target) return;
+    if (typeof y === 'number') {
+      try {
+        const p = await document.getPage(page);
+        if (!target.isConnected) return;
+        const vp = p.getViewport({ scale: 1 });
+        const [, vy] = vp.convertToViewportPoint(0, y);
+        const frac = Math.max(0, Math.min(1, vy / vp.height));
+        container.scrollTo({ top: Math.max(0, target.offsetTop + frac * target.offsetHeight - 12), behavior: 'instant' });
+        return;
+      } catch {}
+    }
+    target.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
 
   async function toggleFullscreen() {
@@ -201,7 +216,7 @@ export default function PdfViewer({ pdf, pending, dark, toolbar, actions, onRead
         goTo(event.key === 'Home' ? 1 : event.key === 'End' ? document?.numPages ?? 1 : current + (event.key === 'PageUp' || event.shiftKey ? -1 : 1));
       }
     }}>
-      {document && pages.map(number => <PdfPage key={`${document.loadingTask.docId}-${number}`} document={document} dark={dark} number={number} width={pageWidth} pinch={pinch} />)}
+      {document && pages.map(number => <PdfPage key={`${document.loadingTask.docId}-${number}`} document={document} dark={dark} number={number} width={pageWidth} pinch={pinch} onNavigate={(page, y) => void goTo(page, y)} />)}
       {!document && !error && <div className="preview-placeholder" aria-busy={pending || !!pdf}>{(pending || pdf) ? <span className="loading loading-spinner loading-sm" aria-label="Chargement" /> : <span>Aucun aperçu</span>}</div>}
       {error && <p className="viewer-error" role="alert">Impossible d’afficher le PDF : {error}</p>}
     </div>
