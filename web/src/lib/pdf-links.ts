@@ -59,14 +59,23 @@ function sameTarget(a: PdfLink, b: PdfLink) {
     : a.kind === 'dest' && b.kind === 'dest' && a.page === b.page && a.y === b.y;
 }
 
-function contains(outer: PdfLink, inner: PdfLink, eps = 1) {
-  return outer.left <= inner.left + eps
-    && outer.top <= inner.top + eps
-    && outer.left + outer.width >= inner.left + inner.width - eps
-    && outer.top + outer.height >= inner.top + inner.height - eps;
+function canMerge(a: PdfLink, b: PdfLink) {
+  if (!sameTarget(a, b)) return false;
+  const vOverlap = Math.min(a.top + a.height, b.top + b.height) - Math.max(a.top, b.top);
+  if (vOverlap < -1) return false;
+  const hGap = Math.max(b.left - (a.left + a.width), a.left - (b.left + b.width));
+  return hGap <= Math.max(a.height, b.height) * 0.8;
 }
 
-// extractPdfLinks convertit les annotations Link d'une page (URL et destinations internes) en zones cliquables dédupliquées.
+function unionBox(a: PdfLink, b: PdfLink): PdfLink {
+  const left = Math.min(a.left, b.left);
+  const top = Math.min(a.top, b.top);
+  const right = Math.max(a.left + a.width, b.left + b.width);
+  const bottom = Math.max(a.top + a.height, b.top + b.height);
+  return { ...a, left, top, width: right - left, height: bottom - top };
+}
+
+// extractPdfLinks convertit les annotations Link d'une page (URL et destinations internes) en zones cliquables fusionnées par ligne.
 export async function extractPdfLinks(doc: LinkDoc, page: number, annotations: LinkAnnotation[], viewport: LinkViewport): Promise<PdfLink[]> {
   const raw = await Promise.all(annotations.map(async (annot): Promise<PdfLink | undefined> => {
     if (annot.subtype !== 'Link' || !Array.isArray(annot.rect) || annot.rect.length < 4) return undefined;
@@ -77,11 +86,22 @@ export async function extractPdfLinks(doc: LinkDoc, page: number, annotations: L
     const target = annot.dest != null ? await resolveDest(doc, annot.dest) : resolveAction(annot.action, page, doc.numPages);
     return target ? { ...box, kind: 'dest', ...target } : undefined;
   }));
-  const links = raw.filter((link): link is PdfLink => link !== undefined);
-  const area = (l: PdfLink) => l.width * l.height;
-  return links.filter((link, i) => !links.some((other, j) => {
-    if (i === j || !sameTarget(other, link) || !contains(other, link)) return false;
-    const da = area(other) - area(link);
-    return da > 0 || (da === 0 && j < i);
-  }));
+  const merged: PdfLink[] = [];
+  for (const link of raw) {
+    if (!link) continue;
+    let box = link;
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (let i = merged.length - 1; i >= 0; i--) {
+        if (canMerge(merged[i]!, box)) {
+          box = unionBox(merged[i]!, box);
+          merged.splice(i, 1);
+          changed = true;
+        }
+      }
+    }
+    merged.push(box);
+  }
+  return merged;
 }

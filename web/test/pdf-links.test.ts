@@ -55,3 +55,27 @@ test('extractPdfLinks déduplique les boîtes imbriquées vers une même cible',
   assert.equal(links.length, 1);
   assert.deepEqual(links[0], { kind: 'dest', page: 1, y: 606, left: 168, top: 182, width: 32, height: 13 });
 });
+
+test('extractPdfLinks fusionne les fragments adjacents d’un séquent sur une même ligne sans fusionner deux lignes ou deux liens éloignés', async () => {
+  const doc = makeDoc(new Map());
+  const url = 'https://mpi-informatique.github.io/deduction-naturelle/?sequent=!A%7C!B%7C-!(A%26B)';
+
+  const links = await extractPdfLinks(doc, 1, [
+    // Fragments d'un même séquent sur la ligne 1 (séparés de ~2-3px)
+    { subtype: 'Link', url, rect: [79, 454, 102, 461] },
+    { subtype: 'Link', url, rect: [134, 454, 161, 461] },
+    { subtype: 'Link', url, rect: [104, 452, 131, 461] },
+    { subtype: 'Link', url, rect: [163, 452, 175, 462] },
+    // Même URL mais loin sur la même ligne (doit rester séparé)
+    { subtype: 'Link', url, rect: [350, 454, 400, 461] },
+    // Même URL sur une autre ligne (doit rester séparé)
+    { subtype: 'Link', url, rect: [79, 437, 175, 445] },
+  ], vp);
+
+  assert.equal(links.length, 3);
+  assert.deepEqual(links, [
+    { kind: 'url', url, left: 79, top: 338, width: 96, height: 10 },
+    { kind: 'url', url, left: 350, top: 339, width: 50, height: 7 },
+    { kind: 'url', url, left: 79, top: 355, width: 96, height: 8 },
+  ]);
+});
