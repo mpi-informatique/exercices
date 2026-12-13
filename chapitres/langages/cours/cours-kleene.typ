@@ -33,21 +33,19 @@
 
 == Langages locaux
 
-#let definition-facteurs-locaux = definition[$P(L)$, $S(L)$, $F(L)$, $N(L)$][
-  Pour un langage $L ⊂ Σ^*$, on note :
-  - $P(L) = {a ∈ Σ ∣ a Σ^* ∩ L ≠ ∅}$ : premières lettres.
-  - $S(L) = {a ∈ Σ ∣ Σ^* a ∩ L ≠ ∅}$ : dernières lettres.
-  - $F(L) = {m ∈ Σ^2 ∣ Σ^* m Σ^* ∩ L ≠ ∅}$ : facteurs de taille $2$.
-  - $N(L) = Σ^2 ∖ F(L)$ : facteurs de taille 2 interdits.
-]
-
-#colonnes-cours(
-  columns: (1.15fr, 1fr),
-  definition-facteurs-locaux,
-  [
-    #exercice[Donner ces ensembles pour $L = a (a | b)^*$.]
+#liste-cours(
+  numerotee: false,
+  encadrer: contenu => definition[$P(L)$, $S(L)$, $F(L)$, $N(L)$][
+    Pour un langage $L ⊂ Σ^*$, on note :
+    #contenu
   ],
+  [$P(L) = {a ∈ Σ ∣ a Σ^* ∩ L ≠ ∅}$ : premières lettres.],
+  [$S(L) = {a ∈ Σ ∣ Σ^* a ∩ L ≠ ∅}$ : dernières lettres.],
+  [$F(L) = {m ∈ Σ^2 ∣ Σ^* m Σ^* ∩ L ≠ ∅}$ : facteurs de taille $2$.],
+  [$N(L) = Σ^2 ∖ F(L)$ : facteurs de taille 2 interdits.],
 )
+
+#exercice[Donner ces ensembles pour $L = a (a | b)^*$.]
 
 #let definition-langage-local = definition[Langage local][
   Soit $"Loc"(L)$ l'ensemble des mots dont la première lettre appartient à $P(L)$, la dernière à $S(L)$ et sans facteur de $N(L)$ :
