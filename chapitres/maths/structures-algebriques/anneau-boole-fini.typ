@@ -44,7 +44,10 @@
     On suppose qu'il existe un élément $e ∈ A ∖ {0_A, 1_A}$, et l'on pose $f = 1_A - e$.
     + Vérifier que $e A$ et $f A$, munis des lois induites par celles de $A$, sont des anneaux de Boole non nuls d'éléments unités respectifs $e$ et $f$. Sont-ils des sous-anneaux de $A$ ?
     + Montrer que l'application
-      $ Φ : A ⟶ e A × f A, #sep x ⟼ (e x, f x) $
+      $
+        Φ : A & ⟶ e A × f A \
+            x & ⟼ (e x, f x)
+      $
       est un isomorphisme d'anneaux.
   ][
     + Observons d'abord que $f = 1_A - e ≠ 0_A$ (car $e ≠ 1_A$) et que

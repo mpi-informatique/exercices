@@ -61,7 +61,10 @@
     Si cette égalité est vérifiée, l'élément commun $u = h_0^(-1) h = k_0 k^(-1)$ appartient à la fois à $H$ et à $K$, donc à $H ∩ K$, et l'on a $h = h_0 u$ et $k = u^(-1) k_0$.
 
     Réciproquement, pour tout $u ∈ H ∩ K$, le couple $(h_0 u, u^(-1) k_0)$ appartient à $H × K$ et vérifie $(h_0 u)(u^(-1) k_0) = h_0 k_0 = x$. De plus, l'application
-    $ ψ : H ∩ K ⟶ Φ^(-1) ({x}), #sep u ⟼ (h_0 u, u^(-1) k_0) $
+    $
+      ψ : H ∩ K & ⟶ Φ^(-1) ({x}) \
+              u & ⟼ (h_0 u, u^(-1) k_0)
+    $
     est injective (si $h_0 u = h_0 u'$ alors $u = u'$ par simplification à gauche) et surjective d'après ce qui précède : c'est donc une bijection.
 
     Chaque image réciproque $Φ^(-1) ({x})$ est donc de cardinal $abs(H ∩ K)$. Comme la famille $(Φ^(-1) ({x}))_(x ∈ H K)$ forme une partition de $H × K$, on obtient
