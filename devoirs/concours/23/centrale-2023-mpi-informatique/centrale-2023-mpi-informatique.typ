@@ -1,4 +1,7 @@
-#import "/load.typ": cetz, code, double-implication, est-corrige, exercice, feuille, partie, pb, question, sep
+#import "/load.typ": (
+  cetz, code, double-implication, est-corrige, exercice, feuille, partie, pb,
+  question, sep,
+)
 #import code: code-extrait
 
 #let c-src = read("centrale-2023-mpi-informatique-cor.c")
@@ -13,13 +16,30 @@
 #let c-ambre = rgb("#b45309")
 #let c-gris = luma(58%)
 
-#let sommet(pos, etiq, r: 0.30, fill: white, stroke: 0.75pt + black, texte: black, taille: 0.85em) = {
+#let sommet(
+  pos,
+  etiq,
+  r: 0.30,
+  fill: white,
+  stroke: 0.75pt + black,
+  texte: black,
+  taille: 0.85em,
+) = {
   import cetz.draw: circle, content
   circle(pos, radius: r, fill: fill, stroke: stroke)
   content(pos, text(size: taille, fill: texte, etiq))
 }
 
-#let arc(p1, p2, r1: 0.30, r2: 0.30, courbe: 0, stroke: 0.75pt + black, fleche: true, marque: none) = {
+#let arc(
+  p1,
+  p2,
+  r1: 0.30,
+  r2: 0.30,
+  courbe: 0,
+  stroke: 0.75pt + black,
+  fleche: true,
+  marque: none,
+) = {
   import cetz.draw: bezier, line
   let (x1, y1) = p1
   let (x2, y2) = p2
@@ -29,10 +49,17 @@
   if d == 0 { return }
   let ux = dx / d
   let uy = dy / d
-  let col = if marque != none { marque } else if type(stroke) == color { stroke } else { black }
+  let col = if marque != none { marque } else if type(stroke) == color {
+    stroke
+  } else { black }
   let m = if fleche { (end: "stealth", fill: col, scale: 0.55) } else { (:) }
   if courbe == 0 {
-    line((x1 + ux * r1, y1 + uy * r1), (x2 - ux * r2, y2 - uy * r2), stroke: stroke, mark: m)
+    line(
+      (x1 + ux * r1, y1 + uy * r1),
+      (x2 - ux * r2, y2 - uy * r2),
+      stroke: stroke,
+      mark: m,
+    )
   } else {
     let nx = -uy
     let ny = ux
@@ -56,35 +83,70 @@
 
 #let etiq-poids(pos, val, fill: black) = {
   import cetz.draw: content
-  content(pos, box(fill: white, inset: 1.2pt, text(size: 0.78em, fill: fill, val)))
+  content(pos, box(fill: white, inset: 1.2pt, text(
+    size: 0.78em,
+    fill: fill,
+    val,
+  )))
 }
 
 // Figure 1 : graphe complet pondéré à 4 sommets.
-#let dessin-fig1(poids-bd: 2, cycle: false) = align(center, cetz.canvas(length: 0.9cm, {
-  let r = 0.28
-  let a = (0, 2)
-  let b = (2.2, 2)
-  let c = (2.2, 0)
-  let d = (0, 0)
-  let s-norm = if cycle { 0.65pt + c-gris } else { 0.8pt + black }
-  let s-cyc = 1.4pt + c-bleu
-  arc(a, b, r1: r, r2: r, stroke: s-norm, fleche: false)
-  arc(c, d, r1: r, r2: r, stroke: s-norm, fleche: false)
-  arc(b, c, r1: r, r2: r, stroke: if cycle { s-cyc } else { s-norm }, fleche: false)
-  arc(d, a, r1: r, r2: r, stroke: if cycle { s-cyc } else { s-norm }, fleche: false)
-  arc(a, c, r1: r, r2: r, stroke: if cycle { s-cyc } else { s-norm }, fleche: false)
-  arc(b, d, r1: r, r2: r, stroke: if cycle { s-cyc } else { s-norm }, fleche: false)
-  etiq-poids((1.1, 2.25), $2$)
-  etiq-poids((2.45, 1.0), $1$)
-  etiq-poids((1.1, -0.25), $3$)
-  etiq-poids((-0.25, 1.0), $1$)
-  etiq-poids((0.68, 1.38), $1$)
-  etiq-poids((1.52, 1.38), $#poids-bd$)
-  sommet(a, $A$, r: r)
-  sommet(b, $B$, r: r)
-  sommet(c, $C$, r: r)
-  sommet(d, $D$, r: r)
-}))
+#let dessin-fig1(poids-bd: 2, cycle: false) = align(center, cetz.canvas(
+  length: 0.9cm,
+  {
+    let r = 0.28
+    let a = (0, 2)
+    let b = (2.2, 2)
+    let c = (2.2, 0)
+    let d = (0, 0)
+    let s-norm = if cycle { 0.65pt + c-gris } else { 0.8pt + black }
+    let s-cyc = 1.4pt + c-bleu
+    arc(a, b, r1: r, r2: r, stroke: s-norm, fleche: false)
+    arc(c, d, r1: r, r2: r, stroke: s-norm, fleche: false)
+    arc(
+      b,
+      c,
+      r1: r,
+      r2: r,
+      stroke: if cycle { s-cyc } else { s-norm },
+      fleche: false,
+    )
+    arc(
+      d,
+      a,
+      r1: r,
+      r2: r,
+      stroke: if cycle { s-cyc } else { s-norm },
+      fleche: false,
+    )
+    arc(
+      a,
+      c,
+      r1: r,
+      r2: r,
+      stroke: if cycle { s-cyc } else { s-norm },
+      fleche: false,
+    )
+    arc(
+      b,
+      d,
+      r1: r,
+      r2: r,
+      stroke: if cycle { s-cyc } else { s-norm },
+      fleche: false,
+    )
+    etiq-poids((1.1, 2.25), $2$)
+    etiq-poids((2.45, 1.0), $1$)
+    etiq-poids((1.1, -0.25), $3$)
+    etiq-poids((-0.25, 1.0), $1$)
+    etiq-poids((0.68, 1.38), $1$)
+    etiq-poids((1.52, 1.38), $#poids-bd$)
+    sommet(a, $A$, r: r)
+    sommet(b, $B$, r: r)
+    sommet(c, $C$, r: r)
+    sommet(d, $D$, r: r)
+  },
+))
 
 // Schéma de la réduction orienté -> non orienté (Q7).
 #let dessin-triplet-oriente() = align(center, cetz.canvas(length: 0.78cm, {
@@ -101,7 +163,14 @@
   arc(u, w, r1: r, r2: r)
   sommet(p, $p$, r: r)
   sommet(q, $q$, r: r)
-  sommet(u, $u$, r: r, fill: rgb("#eff6ff"), stroke: 0.85pt + c-bleu, texte: c-bleu)
+  sommet(
+    u,
+    $u$,
+    r: r,
+    fill: rgb("#eff6ff"),
+    stroke: 0.85pt + c-bleu,
+    texte: c-bleu,
+  )
   sommet(v, $v$, r: r)
   sommet(w, $w$, r: r)
 
@@ -130,223 +199,407 @@
   arc(up, wm, r1: r2, r2: r2, fleche: false)
   sommet(pp, $p^+$, r: r2, taille: 0.74em)
   sommet(qp, $q^+$, r: r2, taille: 0.74em)
-  sommet(um, $u^-$, r: r2, taille: 0.74em, fill: rgb("#eff6ff"), stroke: 0.8pt + c-bleu, texte: c-bleu)
-  sommet(u0, $u^0$, r: r2, taille: 0.74em, fill: rgb("#fef3c7"), stroke: 0.8pt + c-ambre, texte: c-ambre)
-  sommet(up, $u^+$, r: r2, taille: 0.74em, fill: rgb("#eff6ff"), stroke: 0.8pt + c-bleu, texte: c-bleu)
+  sommet(
+    um,
+    $u^-$,
+    r: r2,
+    taille: 0.74em,
+    fill: rgb("#eff6ff"),
+    stroke: 0.8pt + c-bleu,
+    texte: c-bleu,
+  )
+  sommet(
+    u0,
+    $u^0$,
+    r: r2,
+    taille: 0.74em,
+    fill: rgb("#fef3c7"),
+    stroke: 0.8pt + c-ambre,
+    texte: c-ambre,
+  )
+  sommet(
+    up,
+    $u^+$,
+    r: r2,
+    taille: 0.74em,
+    fill: rgb("#eff6ff"),
+    stroke: 0.8pt + c-bleu,
+    texte: c-bleu,
+  )
   sommet(vm, $v^-$, r: r2, taille: 0.74em)
   sommet(wm, $w^-$, r: r2, taille: 0.74em)
 }))
 
 // Figure 2 : gadget de clause A (mode: "base", "1", "2", "3").
-#let dessin-gadget-a(mode: "base", unite: 0.92cm) = align(center, cetz.canvas(length: unite, {
-  let r = 0.31
-  let e1 = (0, 0.75)
-  let e2 = (-0.75, -0.45)
-  let e3 = (0.75, -0.45)
-  let s1 = (0, 1.85)
-  let s2 = (-1.70, -1.05)
-  let s3 = (1.70, -1.05)
+#let dessin-gadget-a(mode: "base", unite: 0.92cm) = align(center, cetz.canvas(
+  length: unite,
+  {
+    let r = 0.31
+    let e1 = (0, 0.75)
+    let e2 = (-0.75, -0.45)
+    let e3 = (0.75, -0.45)
+    let s1 = (0, 1.85)
+    let s2 = (-1.70, -1.05)
+    let s3 = (1.70, -1.05)
 
-  let style-arc(id) = {
-    if mode == "base" { (0.8pt + black, black) } else if mode == "1" {
-      if id in ("e1e2", "e2e3", "e3s3", "s3s2", "s2s1") { (1.5pt + c-bleu, c-bleu) } else {
-        (0.55pt + luma(72%), luma(72%))
+    let style-arc(id) = {
+      if mode == "base" { (0.8pt + black, black) } else if mode == "1" {
+        if id in ("e1e2", "e2e3", "e3s3", "s3s2", "s2s1") {
+          (1.5pt + c-bleu, c-bleu)
+        } else {
+          (0.55pt + luma(72%), luma(72%))
+        }
+      } else if mode == "2" {
+        if id == "e1s1" { (1.5pt + c-bleu, c-bleu) } else if (
+          id in ("e2e3", "e3s3", "s3s2")
+        ) {
+          (1.5pt + c-rouge, c-rouge)
+        } else { (0.55pt + luma(72%), luma(72%)) }
+      } else {
+        if id == "e1s1" { (1.5pt + c-bleu, c-bleu) } else if id == "e2s2" {
+          (1.5pt + c-rouge, c-rouge)
+        } else if (
+          id == "e3s3"
+        ) { (1.5pt + c-vert, c-vert) } else { (0.55pt + luma(72%), luma(72%)) }
       }
-    } else if mode == "2" {
-      if id == "e1s1" { (1.5pt + c-bleu, c-bleu) } else if id in ("e2e3", "e3s3", "s3s2") {
-        (1.5pt + c-rouge, c-rouge)
-      } else { (0.55pt + luma(72%), luma(72%)) }
-    } else {
-      if id == "e1s1" { (1.5pt + c-bleu, c-bleu) } else if id == "e2s2" { (1.5pt + c-rouge, c-rouge) } else if (
-        id == "e3s3"
-      ) { (1.5pt + c-vert, c-vert) } else { (0.55pt + luma(72%), luma(72%)) }
     }
-  }
 
-  for (id, p, q) in (
-    ("e1e2", e1, e2),
-    ("e2e3", e2, e3),
-    ("e3e1", e3, e1),
-    ("e1s1", e1, s1),
-    ("e2s2", e2, s2),
-    ("e3s3", e3, s3),
-    ("s1s3", s1, s3),
-    ("s3s2", s3, s2),
-    ("s2s1", s2, s1),
-  ) {
-    let (st, mk) = style-arc(id)
-    arc(p, q, r1: r, r2: r, stroke: st, marque: mk)
-  }
+    for (id, p, q) in (
+      ("e1e2", e1, e2),
+      ("e2e3", e2, e3),
+      ("e3e1", e3, e1),
+      ("e1s1", e1, s1),
+      ("e2s2", e2, s2),
+      ("e3s3", e3, s3),
+      ("s1s3", s1, s3),
+      ("s3s2", s3, s2),
+      ("s2s1", s2, s1),
+    ) {
+      let (st, mk) = style-arc(id)
+      arc(p, q, r1: r, r2: r, stroke: st, marque: mk)
+    }
 
-  sommet(e1, $e_1$, r: r, taille: 0.80em)
-  sommet(e2, $e_2$, r: r, taille: 0.80em)
-  sommet(e3, $e_3$, r: r, taille: 0.80em)
-  sommet(s1, $s_1$, r: r, taille: 0.80em)
-  sommet(s2, $s_2$, r: r, taille: 0.80em)
-  sommet(s3, $s_3$, r: r, taille: 0.80em)
-}))
+    sommet(e1, $e_1$, r: r, taille: 0.80em)
+    sommet(e2, $e_2$, r: r, taille: 0.80em)
+    sommet(e3, $e_3$, r: r, taille: 0.80em)
+    sommet(s1, $s_1$, r: r, taille: 0.80em)
+    sommet(s2, $s_2$, r: r, taille: 0.80em)
+    sommet(s3, $s_3$, r: r, taille: 0.80em)
+  },
+))
 
 // Exemple illustré de la réduction 3-SAT -> chemin hamiltonien orienté.
 // Formule : (y1 \/ y2 \/ y3) /\ (~y1 \/ y2 \/ ~y3).
-#let dessin-exemple-3sat(montrer-chemin: false) = align(center, cetz.canvas(length: 0.90cm, {
-  import cetz.draw: content, line, rect
-  let r = 0.28
-  let rp = 0.21
-  let v1 = (0, 0)
-  let v2 = (3.8, 0)
-  let v3 = (7.6, 0)
-  let v4 = (11.4, 0)
+#let dessin-exemple-3sat(montrer-chemin: false) = align(center, cetz.canvas(
+  length: 0.90cm,
+  {
+    import cetz.draw: content, line, rect
+    let r = 0.28
+    let rp = 0.21
+    let v1 = (0, 0)
+    let v2 = (3.8, 0)
+    let v3 = (7.6, 0)
+    let v4 = (11.4, 0)
 
-  // Boîtes schématiques A_1 (en haut) et A_2 (en bas), avec les 3 ports (e_p, s_p).
-  let boite(y, titre, ports-actifs: ()) = {
-    rect(
-      (1.75, y - 0.58),
-      (9.65, y + 0.58),
-      radius: 0.16,
-      fill: rgb("#f8fafc"),
-      stroke: 0.75pt + luma(45%),
-    )
-    content((10.15, y), anchor: "west", text(size: 0.82em, titre))
-    for (p, cx) in ((1, 3.0), (2, 5.7), (3, 8.4)) {
-      let ep = (cx - 0.52, y)
-      let sp = (cx + 0.52, y)
-      let actif = p in ports-actifs
-      let st = if montrer-chemin and actif { (paint: c-vert, thickness: 1.25pt, dash: "dotted") } else {
-        (paint: luma(65%), thickness: 0.65pt, dash: "dotted")
-      }
-      arc(ep, sp, r1: rp, r2: rp, stroke: st, marque: if montrer-chemin and actif { c-vert } else { luma(65%) })
-      sommet(
-        ep,
-        $e_#p$,
-        r: rp,
-        taille: 0.66em,
-        fill: if montrer-chemin and actif { rgb("#dcfce7") } else { white },
-        stroke: if montrer-chemin and actif { 0.8pt + c-vert } else { 0.65pt + black },
+    // Boîtes schématiques A_1 (en haut) et A_2 (en bas), avec les 3 ports (e_p, s_p).
+    let boite(y, titre, ports-actifs: ()) = {
+      rect(
+        (1.75, y - 0.58),
+        (9.65, y + 0.58),
+        radius: 0.16,
+        fill: rgb("#f8fafc"),
+        stroke: 0.75pt + luma(45%),
       )
-      sommet(
-        sp,
-        $s_#p$,
-        r: rp,
-        taille: 0.66em,
-        fill: if montrer-chemin and actif { rgb("#dcfce7") } else { white },
-        stroke: if montrer-chemin and actif { 0.8pt + c-vert } else { 0.65pt + black },
-      )
-    }
-  }
-
-  let y1 = 1.95
-  let y2 = -1.95
-  let e11 = (2.48, y1)
-  let s11 = (3.52, y1)
-  let e12 = (5.18, y1)
-  let s12 = (6.22, y1)
-  let e13 = (7.88, y1)
-  let s13 = (8.92, y1)
-  let e21 = (2.48, y2)
-  let s21 = (3.52, y2)
-  let e22 = (5.18, y2)
-  let s22 = (6.22, y2)
-  let e23 = (7.88, y2)
-  let s23 = (8.92, y2)
-
-  // Chemin mis en valeur dans le corrigé : y1 = V, y2 = V, y3 = F (A_1 traversé par 2 chemins, A_2 par 2 chemins).
-  let st-b(actif) = if not montrer-chemin { 0.85pt + c-bleu } else if actif { 1.55pt + c-bleu } else {
-    0.5pt + luma(74%)
-  }
-  let mk-b(actif) = if not montrer-chemin or actif { c-bleu } else { luma(74%) }
-  let st-r(actif) = if not montrer-chemin { (paint: c-rouge, thickness: 0.85pt, dash: "dashed") } else if actif {
-    1.55pt + c-rouge
-  } else { (paint: luma(74%), thickness: 0.5pt, dash: "dashed") }
-  let mk-r(actif) = if not montrer-chemin or actif { c-rouge } else { luma(74%) }
-
-  boite(y1, [$A_1$ ($C_1$)], ports-actifs: if montrer-chemin { (1, 2) } else { () })
-  boite(y2, [$A_2$ ($C_2$)], ports-actifs: if montrer-chemin { (2, 3) } else { () })
-
-  // G_1+ (y1 = V : actif) et G_1-
-  arc(v1, e11, r1: r, r2: rp, courbe: 0.25, stroke: st-b(true), marque: mk-b(true))
-  arc(s11, v2, r1: rp, r2: r, courbe: -0.10, stroke: st-b(true), marque: mk-b(true))
-  arc(v1, e21, r1: r, r2: rp, courbe: -0.25, stroke: st-r(false), marque: mk-r(false))
-  arc(s21, v2, r1: rp, r2: r, courbe: 0.10, stroke: st-r(false), marque: mk-r(false))
-
-  // G_2+ (y2 = V : actif, passe par A_1 puis A_2) et G_2- (arc direct l = 0)
-  arc(v2, e12, r1: r, r2: rp, courbe: 0.12, stroke: st-b(true), marque: mk-b(true))
-  arc(s12, e22, r1: rp, r2: rp, courbe: 0, stroke: st-b(true), marque: mk-b(true))
-  arc(s22, v3, r1: rp, r2: r, courbe: -0.12, stroke: st-b(true), marque: mk-b(true))
-  arc(v2, v3, r1: r, r2: r, courbe: 0, stroke: st-r(false), marque: mk-r(false))
-
-  // G_3+ et G_3- (y3 = F : actif)
-  arc(v3, e13, r1: r, r2: rp, courbe: 0.10, stroke: st-b(false), marque: mk-b(false))
-  arc(s13, v4, r1: rp, r2: r, courbe: -0.25, stroke: st-b(false), marque: mk-b(false))
-  arc(v3, e23, r1: r, r2: rp, courbe: -0.10, stroke: st-r(true), marque: mk-r(true))
-  arc(s23, v4, r1: rp, r2: r, courbe: 0.25, stroke: st-r(true), marque: mk-r(true))
-
-  sommet(v1, $v_1$, r: r, taille: 0.80em)
-  sommet(v2, $v_2$, r: r, taille: 0.80em)
-  sommet(v3, $v_3$, r: r, taille: 0.80em)
-  sommet(v4, $v_4$, r: r, taille: 0.80em)
-
-  // Légende compacte au-dessus
-  line((1.8, 3.05), (2.5, 3.05), stroke: 0.95pt + c-bleu, mark: (end: "stealth", fill: c-bleu, scale: 0.5))
-  content((2.65, 3.05), anchor: "west", text(size: 0.78em, fill: c-bleu)[chaînes $G_k^+$ ($y_k$ vrai)])
-  line(
-    (6.2, 3.05),
-    (6.9, 3.05),
-    stroke: if montrer-chemin { 0.95pt + c-rouge } else { (paint: c-rouge, thickness: 0.95pt, dash: "dashed") },
-    mark: (end: "stealth", fill: c-rouge, scale: 0.5),
-  )
-  content((7.05, 3.05), anchor: "west", text(size: 0.78em, fill: c-rouge)[chaînes $G_k^-$ ($y_k$ faux)])
-}))
-
-// Étapes de Christofides sur la figure 1 (corrigé Q23).
-#let dessin-christofides-etapes() = {
-  let mini(titre, aretes-norm, aretes-fort, poids: true) = cetz.canvas(length: 0.65cm, {
-    import cetz.draw: content
-    let r = 0.30
-    let pts = (A: (0, 2), B: (2.2, 2), C: (2.2, 0), D: (0, 0))
-    let w = (
-      AB: ((1.1, 2.28), $2$),
-      BC: ((2.48, 1.0), $1$),
-      CD: ((1.1, -0.28), $3$),
-      DA: ((-0.28, 1.0), $1$),
-      AC: ((0.70, 1.38), $1$),
-      BD: ((1.50, 1.38), $2$),
-    )
-    for (u, v) in aretes-norm {
-      arc(pts.at(u), pts.at(v), r1: r, r2: r, stroke: 0.5pt + luma(76%), fleche: false)
-    }
-    for (u, v, col) in aretes-fort {
-      arc(pts.at(u), pts.at(v), r1: r, r2: r, stroke: 1.4pt + col, fleche: false)
-      if poids {
-        let cle = if (u + v) in w { u + v } else { v + u }
-        let (pos, val) = w.at(cle)
-        etiq-poids(pos, val, fill: col)
-      }
-    }
-    let etiqs = (A: $A$, B: $B$, C: $C$, D: $D$)
-    for (nom, pos) in pts {
-      let imp = titre == [$M$ (sur $I$)] and nom in ("B", "D")
-      let vis = titre != [$M$ (sur $I$)] or nom in ("B", "D")
-      if vis {
+      content((10.15, y), anchor: "west", text(size: 0.82em, titre))
+      for (p, cx) in ((1, 3.0), (2, 5.7), (3, 8.4)) {
+        let ep = (cx - 0.52, y)
+        let sp = (cx + 0.52, y)
+        let actif = p in ports-actifs
+        let st = if montrer-chemin and actif {
+          (paint: c-vert, thickness: 1.25pt, dash: "dotted")
+        } else {
+          (paint: luma(65%), thickness: 0.65pt, dash: "dotted")
+        }
+        arc(ep, sp, r1: rp, r2: rp, stroke: st, marque: if montrer-chemin
+          and actif { c-vert } else { luma(65%) })
         sommet(
-          pos,
-          etiqs.at(nom),
-          r: r,
-          taille: 0.74em,
-          fill: if imp { rgb("#fee2e2") } else { white },
-          stroke: if imp { 0.85pt + c-rouge } else { 0.7pt + black },
+          ep,
+          $e_#p$,
+          r: rp,
+          taille: 0.66em,
+          fill: if montrer-chemin and actif { rgb("#dcfce7") } else { white },
+          stroke: if montrer-chemin and actif { 0.8pt + c-vert } else {
+            0.65pt + black
+          },
+        )
+        sommet(
+          sp,
+          $s_#p$,
+          r: rp,
+          taille: 0.66em,
+          fill: if montrer-chemin and actif { rgb("#dcfce7") } else { white },
+          stroke: if montrer-chemin and actif { 0.8pt + c-vert } else {
+            0.65pt + black
+          },
         )
       }
     }
-    content((1.1, -0.85), text(size: 0.82em, titre))
-  })
+
+    let y1 = 1.95
+    let y2 = -1.95
+    let e11 = (2.48, y1)
+    let s11 = (3.52, y1)
+    let e12 = (5.18, y1)
+    let s12 = (6.22, y1)
+    let e13 = (7.88, y1)
+    let s13 = (8.92, y1)
+    let e21 = (2.48, y2)
+    let s21 = (3.52, y2)
+    let e22 = (5.18, y2)
+    let s22 = (6.22, y2)
+    let e23 = (7.88, y2)
+    let s23 = (8.92, y2)
+
+    // Chemin mis en valeur dans le corrigé : y1 = V, y2 = V, y3 = F (A_1 traversé par 2 chemins, A_2 par 2 chemins).
+    let st-b(actif) = if not montrer-chemin { 0.85pt + c-bleu } else if actif {
+      1.55pt + c-bleu
+    } else {
+      0.5pt + luma(74%)
+    }
+    let mk-b(actif) = if not montrer-chemin or actif { c-bleu } else {
+      luma(74%)
+    }
+    let st-r(actif) = if not montrer-chemin {
+      (paint: c-rouge, thickness: 0.85pt, dash: "dashed")
+    } else if actif {
+      1.55pt + c-rouge
+    } else { (paint: luma(74%), thickness: 0.5pt, dash: "dashed") }
+    let mk-r(actif) = if not montrer-chemin or actif { c-rouge } else {
+      luma(74%)
+    }
+
+    boite(y1, [$A_1$ ($C_1$)], ports-actifs: if montrer-chemin { (1, 2) } else {
+      ()
+    })
+    boite(y2, [$A_2$ ($C_2$)], ports-actifs: if montrer-chemin { (2, 3) } else {
+      ()
+    })
+
+    // G_1+ (y1 = V : actif) et G_1-
+    arc(
+      v1,
+      e11,
+      r1: r,
+      r2: rp,
+      courbe: 0.25,
+      stroke: st-b(true),
+      marque: mk-b(true),
+    )
+    arc(
+      s11,
+      v2,
+      r1: rp,
+      r2: r,
+      courbe: -0.10,
+      stroke: st-b(true),
+      marque: mk-b(true),
+    )
+    arc(
+      v1,
+      e21,
+      r1: r,
+      r2: rp,
+      courbe: -0.25,
+      stroke: st-r(false),
+      marque: mk-r(false),
+    )
+    arc(
+      s21,
+      v2,
+      r1: rp,
+      r2: r,
+      courbe: 0.10,
+      stroke: st-r(false),
+      marque: mk-r(false),
+    )
+
+    // G_2+ (y2 = V : actif, passe par A_1 puis A_2) et G_2- (arc direct l = 0)
+    arc(
+      v2,
+      e12,
+      r1: r,
+      r2: rp,
+      courbe: 0.12,
+      stroke: st-b(true),
+      marque: mk-b(true),
+    )
+    arc(
+      s12,
+      e22,
+      r1: rp,
+      r2: rp,
+      courbe: 0,
+      stroke: st-b(true),
+      marque: mk-b(true),
+    )
+    arc(
+      s22,
+      v3,
+      r1: rp,
+      r2: r,
+      courbe: -0.12,
+      stroke: st-b(true),
+      marque: mk-b(true),
+    )
+    arc(
+      v2,
+      v3,
+      r1: r,
+      r2: r,
+      courbe: 0,
+      stroke: st-r(false),
+      marque: mk-r(false),
+    )
+
+    // G_3+ et G_3- (y3 = F : actif)
+    arc(
+      v3,
+      e13,
+      r1: r,
+      r2: rp,
+      courbe: 0.10,
+      stroke: st-b(false),
+      marque: mk-b(false),
+    )
+    arc(
+      s13,
+      v4,
+      r1: rp,
+      r2: r,
+      courbe: -0.25,
+      stroke: st-b(false),
+      marque: mk-b(false),
+    )
+    arc(
+      v3,
+      e23,
+      r1: r,
+      r2: rp,
+      courbe: -0.10,
+      stroke: st-r(true),
+      marque: mk-r(true),
+    )
+    arc(
+      s23,
+      v4,
+      r1: rp,
+      r2: r,
+      courbe: 0.25,
+      stroke: st-r(true),
+      marque: mk-r(true),
+    )
+
+    sommet(v1, $v_1$, r: r, taille: 0.80em)
+    sommet(v2, $v_2$, r: r, taille: 0.80em)
+    sommet(v3, $v_3$, r: r, taille: 0.80em)
+    sommet(v4, $v_4$, r: r, taille: 0.80em)
+
+    // Légende compacte au-dessus
+    line((1.8, 3.05), (2.5, 3.05), stroke: 0.95pt + c-bleu, mark: (
+      end: "stealth",
+      fill: c-bleu,
+      scale: 0.5,
+    ))
+    content((2.65, 3.05), anchor: "west", text(
+      size: 0.78em,
+      fill: c-bleu,
+    )[chaînes $G_k^+$ ($y_k$ vrai)])
+    line(
+      (6.2, 3.05),
+      (6.9, 3.05),
+      stroke: if montrer-chemin { 0.95pt + c-rouge } else {
+        (paint: c-rouge, thickness: 0.95pt, dash: "dashed")
+      },
+      mark: (end: "stealth", fill: c-rouge, scale: 0.5),
+    )
+    content((7.05, 3.05), anchor: "west", text(
+      size: 0.78em,
+      fill: c-rouge,
+    )[chaînes $G_k^-$ ($y_k$ faux)])
+  },
+))
+
+// Étapes de Christofides sur la figure 1 (corrigé Q23).
+#let dessin-christofides-etapes() = {
+  let mini(titre, aretes-norm, aretes-fort, poids: true) = cetz.canvas(
+    length: 0.65cm,
+    {
+      import cetz.draw: content
+      let r = 0.30
+      let pts = (A: (0, 2), B: (2.2, 2), C: (2.2, 0), D: (0, 0))
+      let w = (
+        AB: ((1.1, 2.28), $2$),
+        BC: ((2.48, 1.0), $1$),
+        CD: ((1.1, -0.28), $3$),
+        DA: ((-0.28, 1.0), $1$),
+        AC: ((0.70, 1.38), $1$),
+        BD: ((1.50, 1.38), $2$),
+      )
+      for (u, v) in aretes-norm {
+        arc(
+          pts.at(u),
+          pts.at(v),
+          r1: r,
+          r2: r,
+          stroke: 0.5pt + luma(76%),
+          fleche: false,
+        )
+      }
+      for (u, v, col) in aretes-fort {
+        arc(
+          pts.at(u),
+          pts.at(v),
+          r1: r,
+          r2: r,
+          stroke: 1.4pt + col,
+          fleche: false,
+        )
+        if poids {
+          let cle = if (u + v) in w { u + v } else { v + u }
+          let (pos, val) = w.at(cle)
+          etiq-poids(pos, val, fill: col)
+        }
+      }
+      let etiqs = (A: $A$, B: $B$, C: $C$, D: $D$)
+      for (nom, pos) in pts {
+        let imp = titre == [$M$ (sur $I$)] and nom in ("B", "D")
+        let vis = titre != [$M$ (sur $I$)] or nom in ("B", "D")
+        if vis {
+          sommet(
+            pos,
+            etiqs.at(nom),
+            r: r,
+            taille: 0.74em,
+            fill: if imp { rgb("#fee2e2") } else { white },
+            stroke: if imp { 0.85pt + c-rouge } else { 0.7pt + black },
+          )
+        }
+      }
+      content((1.1, -0.85), text(size: 0.82em, titre))
+    },
+  )
   align(center, grid(
     columns: (1fr, 1fr, 1fr),
     align: center,
-    mini([$T$ (poids $3$)], (("A", "B"), ("C", "D"), ("B", "D")), (
-      ("D", "A", c-bleu),
-      ("A", "C", c-bleu),
-      ("C", "B", c-bleu),
-    )),
+    mini(
+      [$T$ (poids $3$)],
+      (("A", "B"), ("C", "D"), ("B", "D")),
+      (
+        ("D", "A", c-bleu),
+        ("A", "C", c-bleu),
+        ("C", "B", c-bleu),
+      ),
+    ),
     mini([$M$ (sur $I$)], (), (("B", "D", c-rouge),)),
     mini([$H$ et circuit (poids $5$)], (), (
       ("D", "A", c-bleu),
@@ -492,26 +745,29 @@
 }))
 
 // Dessin d'une chenille à 5 feuilles {a, b} -- c -- {d, e}.
-#let mini-chenille5(a, b, c, d, e, legende: none) = cetz.canvas(length: 0.62cm, {
-  import cetz.draw: content, line
-  let st = 0.75pt + black
-  let u = (1.0, 0.75)
-  let v = (2.1, 0.75)
-  let w = (3.2, 0.75)
-  line(u, (0.2, 1.35), stroke: st)
-  line(u, (0.2, 0.15), stroke: st)
-  line(u, v, stroke: st)
-  line(v, (2.1, 1.5), stroke: st)
-  line(v, w, stroke: st)
-  line(w, (4.0, 1.35), stroke: st)
-  line(w, (4.0, 0.15), stroke: st)
-  content((0.0, 1.5), text(size: 0.78em, $#a$))
-  content((0.0, 0.0), text(size: 0.78em, $#b$))
-  content((2.1, 1.78), text(size: 0.78em, $#c$))
-  content((4.2, 1.5), text(size: 0.78em, $#d$))
-  content((4.2, 0.0), text(size: 0.78em, $#e$))
-  if legende != none { content((2.1, -0.45), text(size: 0.76em, legende)) }
-})
+#let mini-chenille5(a, b, c, d, e, legende: none) = cetz.canvas(
+  length: 0.62cm,
+  {
+    import cetz.draw: content, line
+    let st = 0.75pt + black
+    let u = (1.0, 0.75)
+    let v = (2.1, 0.75)
+    let w = (3.2, 0.75)
+    line(u, (0.2, 1.35), stroke: st)
+    line(u, (0.2, 0.15), stroke: st)
+    line(u, v, stroke: st)
+    line(v, (2.1, 1.5), stroke: st)
+    line(v, w, stroke: st)
+    line(w, (4.0, 1.35), stroke: st)
+    line(w, (4.0, 0.15), stroke: st)
+    content((0.0, 1.5), text(size: 0.78em, $#a$))
+    content((0.0, 0.0), text(size: 0.78em, $#b$))
+    content((2.1, 1.78), text(size: 0.78em, $#c$))
+    content((4.2, 1.5), text(size: 0.78em, $#d$))
+    content((4.2, 0.0), text(size: 0.78em, $#e$))
+    if legende != none { content((2.1, -0.45), text(size: 0.76em, legende)) }
+  },
+)
 
 // Graphe G_NNI(4) : triangle K_3 (corrigé Q34).
 #let dessin-gnni4() = align(center, cetz.canvas(length: 0.85cm, {
@@ -570,13 +826,29 @@
 
   let noeud-etq(pos, s, fill: white, stroke: 0.65pt + black) = {
     let (x, y) = pos
-    rect((x - 0.56, y - 0.20), (x + 0.56, y + 0.20), radius: 0.10, fill: fill, stroke: stroke)
+    rect(
+      (x - 0.56, y - 0.20),
+      (x + 0.56, y + 0.20),
+      radius: 0.10,
+      fill: fill,
+      stroke: stroke,
+    )
     content(pos, text(size: 0.66em, s))
   }
   for k in range(5) {
-    noeud-etq(o-pos.at(k), o-lbl.at(k), fill: rgb("#eff6ff"), stroke: 0.65pt + c-bleu)
+    noeud-etq(
+      o-pos.at(k),
+      o-lbl.at(k),
+      fill: rgb("#eff6ff"),
+      stroke: 0.65pt + c-bleu,
+    )
     noeud-etq(r-pos.at(k), r-lbl.at(k), fill: white, stroke: 0.7pt + black)
-    noeud-etq(i-pos.at(k), i-lbl.at(k), fill: rgb("#fef2f2"), stroke: 0.65pt + c-rouge)
+    noeud-etq(
+      i-pos.at(k),
+      i-lbl.at(k),
+      fill: rgb("#fef2f2"),
+      stroke: 0.65pt + c-rouge,
+    )
   }
 }))
 
@@ -596,9 +868,20 @@
       "structures",
     ),
     algorithmes: ("kruskal", "algorithme-glouton", "parcours-en-profondeur"),
-    structures: ("graphe", "arbre", "arbre-binaire", "tableau", "liste", "unir-et-trouver"),
+    structures: (
+      "graphe",
+      "arbre",
+      "arbre-binaire",
+      "tableau",
+      "liste",
+      "unir-et-trouver",
+    ),
     langages: ("C", "OCaml"),
-    competences: ("certificat-classe-np", "reduction-polynomiale", "np-completude"),
+    competences: (
+      "certificat-classe-np",
+      "reduction-polynomiale",
+      "np-completude",
+    ),
     difficulte: 4,
     niveaux: ("MPI",),
     duree: (4, 0),
@@ -641,7 +924,9 @@
 
     #partie("Prise en main du problème et appartenance à NP", numero: "I.A")[
       #dessin-fig1()
-      #align(center)[Figure 1 — Exemple d'instance du problème du voyageur de commerce.]
+      #align(
+        center,
+      )[Figure 1 — Exemple d'instance du problème du voyageur de commerce.]
 
       #question(bareme: 0.5, label: <q-exemple-pvc>)[
         Donner une solution du problème du voyageur de commerce sur l'exemple de la figure 1 en précisant le poids du circuit trouvé.
@@ -728,7 +1013,9 @@
           Montrer que le problème du chemin hamiltonien orienté se réduit en temps polynomial au problème du chemin hamiltonien.
         ][
           Soit $(G, a, b)$ avec $G = (V, E)$ une instance du problème du chemin hamiltonien orienté (sans boucle, une boucle ne pouvant figurer dans un chemin hamiltonien). On construit le graphe non orienté $G' = (V', E')$ en remplaçant chaque sommet $u ∈ V$ par un triplet $(u^-, u^0, u^+)$ :
-          $ V' = union.big_(u ∈ V) {u^-, u^0, u^+}, #sep E' = union.big_(u ∈ V) {{u^-, u^0}, {u^0, u^+}} ∪ {{u^+, v^-} mid(|) (u, v) ∈ E}, $
+          $
+            V' = union.big_(u ∈ V) {u^-, u^0, u^+}, #sep E' = union.big_(u ∈ V) {{u^-, u^0}, {u^0, u^+}} ∪ {{u^+, v^-} mid(|) (u, v) ∈ E},
+          $
           et l'on pose $a' = a^-$ et $b' = b^+$. Cette construction est linéaire en $|V| + |E|$ (ou en $cal(O)(|V|^2)$ en matrice), donc polynomiale.
 
           #dessin-triplet-oriente()
@@ -741,7 +1028,9 @@
         ]
 
         Le problème $3$-#pb("SAT") consiste, étant donnée une formule en forme normale conjonctive à $n$ clauses et $m$ variables $y_1, …, y_m$,
-        $ φ = C_1 ∧ C_2 ∧ ⋯ ∧ C_n #sep "avec" #sep C_i = x_(i, 1) ∨ x_(i, 2) ∨ x_(i, 3), $
+        $
+          φ = C_1 ∧ C_2 ∧ ⋯ ∧ C_n #sep "avec" #sep C_i = x_(i, 1) ∨ x_(i, 2) ∨ x_(i, 3),
+        $
         où chaque littéral $x_(i, p)$ vaut $y_k$ ou $¬ y_k$ pour un $k ∈ ⟦1, m⟧$, à déterminer s'il existe une valuation des $y_k$ qui satisfait $φ$. On admet que $3$-#pb("SAT") est NP-complet, et l'on va réduire $3$-#pb("SAT") au problème du chemin hamiltonien orienté.
 
         _Principe de la réduction._ On crée $m + 1$ sommets $v_1, …, v_(m + 1)$ : pour chaque variable $y_k$, le chemin devra choisir entre deux voies allant de $v_k$ à $v_(k + 1)$, l'une ($G_k^+$) reliant les clauses où $y_k$ apparaît positivement, l'autre ($G_k^-$) celles où $¬ y_k$ apparaît. Chaque clause $C_i$ est représentée par une copie du graphe $A$ ci-dessous, muni de trois entrées $e_1, e_2, e_3$ (une par littéral de $C_i$) et de trois sorties $s_1, s_2, s_3$. Le rôle du gadget $A$ est double : il doit pouvoir être entièrement couvert dès que $1$, $2$ ou $3$ de ses littéraux sont vrais, tout en empêchant un chemin qui entre par $e_p$ de ressortir par une sortie $s_q$ d'indice $q ≠ p$ (ce qui ferait changer de variable en cours de route).
@@ -763,9 +1052,15 @@
           #grid(
             columns: (1fr, 1fr, 1fr),
             align: center,
-            [#dessin-gadget-a(mode: "1", unite: 0.72cm) \ #text(size: 0.85em)[$1$ chemin]],
-            [#dessin-gadget-a(mode: "2", unite: 0.72cm) \ #text(size: 0.85em)[$2$ chemins]],
-            [#dessin-gadget-a(mode: "3", unite: 0.72cm) \ #text(size: 0.85em)[$3$ chemins]],
+            [#dessin-gadget-a(mode: "1", unite: 0.72cm) \ #text(
+                size: 0.85em,
+              )[$1$ chemin]],
+            [#dessin-gadget-a(mode: "2", unite: 0.72cm) \ #text(
+                size: 0.85em,
+              )[$2$ chemins]],
+            [#dessin-gadget-a(mode: "3", unite: 0.72cm) \ #text(
+                size: 0.85em,
+              )[$3$ chemins]],
           )
         ]
 
@@ -789,7 +1084,9 @@
         À titre d'exemple, la figure 3 représente le graphe $G$ associé à la formule $φ = (y_1 ∨ y_2 ∨ y_3) ∧ (¬ y_1 ∨ y_2 ∨ ¬ y_3)$, où chaque copie $A_i$ est schématisée par ses trois paires entrée/sortie $(e_p, s_p)$. On observe notamment le chaînage de $G_2^+$ passant successivement par $A_1$ puis $A_2$, et l'arc direct $v_2 ⟶ v_3$ pour $G_2^-$ (car $¬ y_2$ n'apparaît dans aucune clause).
 
         #dessin-exemple-3sat(montrer-chemin: false)
-        #align(center)[Figure 3 — Schéma du graphe $G$ pour $φ = (y_1 ∨ y_2 ∨ y_3) ∧ (¬ y_1 ∨ y_2 ∨ ¬ y_3)$.]
+        #align(
+          center,
+        )[Figure 3 — Schéma du graphe $G$ pour $φ = (y_1 ∨ y_2 ∨ y_3) ∧ (¬ y_1 ∨ y_2 ∨ ¬ y_3)$.]
 
         #question(bareme: 1.5, label: <q-3sat-aller>)[
           Montrer que pour toute valuation satisfaisant la formule $φ$, il existe un chemin hamiltonien orienté de $v_1$ à $v_(m + 1)$ dans le graphe $G$.
@@ -823,7 +1120,9 @@
           Dans la réduction précédente, $G$ possède $m + 1 + 6n$ sommets, $9n$ arcs internes aux copies $A_i$ et au plus $3n + 2m$ arcs externes (chaque occurrence d'un littéral contribue à un arc sortant et au plus un arc depuis $v_k$ pour une chaîne vide), soit un graphe de taille $cal(O)(n + m)$ construit en temps polynomial en la taille de $φ$. D'après la @q-3sat-aller et la @q-3sat-retour, $3#text[-]#pb("SAT")$ se réduit en temps polynomial au problème du chemin hamiltonien orienté.
 
           Par transitivité des réductions polynomiales (@q-cho-ch, @q-ch-cih et @q-cih-dvc), on obtient :
-          $ 3#text[-]#pb("SAT") ≤_p "Chemin hamiltonien orienté" ≤_p "Chemin hamiltonien" ≤_p "Circuit hamiltonien" ≤_p #pb("DVC"). $
+          $
+            3#text[-]#pb("SAT") ≤_p "Chemin hamiltonien orienté" ≤_p "Chemin hamiltonien" ≤_p "Circuit hamiltonien" ≤_p #pb("DVC").
+          $
           Comme $3#text[-]#pb("SAT")$ est NP-complet, les problèmes du circuit hamiltonien et #pb("DVC") sont tous deux NP-difficiles. Or $#pb("DVC") ∈ "NP"$ d'après la @q-dvc-np, et le problème du circuit hamiltonien appartient également à NP (un circuit hamiltonien sert de certificat de taille $cal(O)(n log n)$, vérifiable en temps polynomial). Les deux problèmes sont donc NP-complets.
         ]
       ]
@@ -1018,7 +1317,9 @@
           Si $I = ∅$ alors $c(M) = 0 ≤ c(U) / 2$. Sinon, notons $|I| = 2p$ et $i_1, i_2, …, i_(2p)$ les sommets de $I$ dans l'ordre où ils apparaissent le long du circuit optimal $U$. Ce circuit se décompose en $2p$ chemins arête-disjoints reliant $i_1$ à $i_2$, $i_2$ à $i_3$, …, $i_(2p)$ à $i_1$.
 
           Par applications répétées de l'inégalité triangulaire sur chacun de ces sous-chemins, le circuit raccourci $C = (i_1, i_2, …, i_(2p), i_1)$ vérifie $c(C) ≤ c(U)$. Ses arêtes se partitionnent en deux couplages parfaits de $G_(|I)$ :
-          $ M_1 = {{i_1, i_2}, {i_3, i_4}, …, {i_(2p - 1), i_(2p)}} #sep "et" #sep M_2 = {{i_2, i_3}, {i_4, i_5}, …, {i_(2p), i_1}}. $
+          $
+            M_1 = {{i_1, i_2}, {i_3, i_4}, …, {i_(2p - 1), i_(2p)}} #sep "et" #sep M_2 = {{i_2, i_3}, {i_4, i_5}, …, {i_(2p), i_1}}.
+          $
           Comme $c(M_1) + c(M_2) = c(C) ≤ c(U)$, on a $min(c(M_1), c(M_2)) ≤ frac(1, 2) c(U)$. Par minimalité du couplage parfait $M$, il vient $c(M) ≤ frac(1, 2) c(U)$.
         ]
 
@@ -1051,7 +1352,9 @@
     - _NNI_ (_Nearest Neighbor Interchange_) : pour une branche interne $e = {a, b}$, où $a$ a pour autres voisins $a_1, a_2$ et $b$ a pour autres voisins $b_1, b_2$, on échange un $a_i$ et un $b_j$ (par exemple, on remplace ${a, a_1}$ et ${b, b_1}$ par ${a, b_1}$ et ${b, a_1}$).
 
     #dessin-arbres-enonce()
-    #align(center)[Figure 4 — Exemples d'arbres non racinés et d'opérations SPR et NNI.]
+    #align(
+      center,
+    )[Figure 4 — Exemples d'arbres non racinés et d'opérations SPR et NNI.]
 
     Sur la figure 4 :
     - l'arbre 2 est obtenu depuis l'arbre 1 par un SPR en coupant la branche $e$ et en la greffant sur la branche $f$,
@@ -1092,7 +1395,9 @@
         - De même, pour $n ≥ 2$, attacher une nouvelle feuille d'étiquette $n$ à la racine d'un arbre de $R B(n - 1)$ établit une bijection de $R B(n - 1)$ sur $B(n)$ (la réciproque consistant à supprimer la feuille $n$ et sa branche incidente, son voisin devenant la racine). D'où $|B(n)| = |R B(n - 1)|$.
 
         On en déduit $|B(n)| = (2n - 5)|B(n - 1)|$ pour tout $n ≥ 3$, avec $|B(2)| = |B(3)| = 1$. Ainsi, pour tout $n ≥ 3$,
-        $ |B(n)| = product_(k = 1)^(n - 2) (2k - 1) = (2n - 5)!! = frac((2n - 4)!, 2^(n - 2) (n - 2)!). $
+        $
+          |B(n)| = product_(k = 1)^(n - 2) (2k - 1) = (2n - 5)!! = frac((2n - 4)!, 2^(n - 2) (n - 2)!).
+        $
       ]
 
       #question(bareme: 0.5, label: <q-gnni4>)[
@@ -1154,7 +1459,7 @@
         - _Cycles de longueur $5$_ : en alternant les échanges de part et d'autre, on obtient par exemple le $5$-cycle
           $
             {1, 2} - 3 - {4, 5} & ⟶ {1, 3} - 2 - {4, 5} ⟶ {1, 3} - 4 - {2, 5} \
-                                & ⟶ {3, 4} - 1 - {2, 5} ⟶ {3, 4} - 5 - {1, 2} ⟶ {1, 2} - 3 - {4, 5}.
+            & ⟶ {3, 4} - 1 - {2, 5} ⟶ {3, 4} - 5 - {1, 2} ⟶ {1, 2} - 3 - {4, 5}.
           $
         - _Arbres à distance $3$_ : les voisins de $u_1$ hors de ${T_0, u_2}$ sont ${2, 3} - 4 - {1, 5}$ et ${2, 3} - 5 - {1, 4}$. De même, $u_2$, $v_1$ et $v_2$ donnent chacun $2$ nouveaux arbres, soit $8$ arbres distincts à distance $2$ de $T_0$ (ce sont exactement les arbres où $3$ n'est pas feuille centrale et n'a pas conservé sa paire d'origine dans ${1, 2}$ ou ${4, 5}$). Il reste $15 - 1 - 4 - 8 = 2$ arbres dans $B(5)$, à savoir les deux autres arbres de feuille centrale $3$ :
           $ {1, 4} - 3 - {2, 5} #sep "et" #sep {1, 5} - 3 - {2, 4}. $
