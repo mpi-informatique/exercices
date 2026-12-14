@@ -28,8 +28,8 @@
 
     Pour obtenir toutes les solutions, utilisons le théorème chinois : comme $7 ∧ 11 = 1$, en notant $overline(k)_n$ la classe de $k$ dans $ZZ \/ n ZZ$, l'application
     $
-      Φ : ZZ \/ 77 ZZ & ⟶ ZZ \/ 7 ZZ × ZZ \/ 11 ZZ \
-       overline(k)_77 & ⟼ (overline(k)_7, overline(k)_11)
+      Φ : overline(k)_77 & ⟼ (overline(k)_7, overline(k)_11) \
+             ZZ \/ 77 ZZ & ⟶ ZZ \/ 7 ZZ × ZZ \/ 11 ZZ
     $
     est un isomorphisme d'anneaux, donc en particulier bijective. Un entier $x ∈ ZZ$ est solution du système si et seulement si $Φ(overline(x)_77) = (overline(3)_7, overline(5)_11) = Φ(overline(38)_77)$. Par injectivité de $Φ$, cela équivaut à $overline(x)_77 = overline(38)_77$, c'est-à-dire
     $ x ≡ 38 thick [77] $

@@ -62,8 +62,8 @@
 
     Réciproquement, pour tout $u ∈ H ∩ K$, le couple $(h_0 u, u^(-1) k_0)$ appartient à $H × K$ et vérifie $(h_0 u)(u^(-1) k_0) = h_0 k_0 = x$. De plus, l'application
     $
-      ψ : H ∩ K & ⟶ Φ^(-1) ({x}) \
-              u & ⟼ (h_0 u, u^(-1) k_0)
+      ψ : u & ⟼ (h_0 u, u^(-1) k_0) \
+      H ∩ K & ⟶ Φ^(-1) ({x})
     $
     est injective (si $h_0 u = h_0 u'$ alors $u = u'$ par simplification à gauche) et surjective d'après ce qui précède : c'est donc une bijection.
 

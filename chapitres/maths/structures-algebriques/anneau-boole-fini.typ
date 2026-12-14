@@ -45,8 +45,8 @@
     + Vérifier que $e A$ et $f A$, munis des lois induites par celles de $A$, sont des anneaux de Boole non nuls d'éléments unités respectifs $e$ et $f$. Sont-ils des sous-anneaux de $A$ ?
     + Montrer que l'application
       $
-        Φ : A & ⟶ e A × f A \
-            x & ⟼ (e x, f x)
+        Φ : x & ⟼ (e x, f x) \
+            A & ⟶ e A × f A
       $
       est un isomorphisme d'anneaux.
   ][
