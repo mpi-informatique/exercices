@@ -26,11 +26,11 @@
 
     Posons $x_0 = 3 e_1 + 5 e_2 = 66 - 105 = -39$. Comme $x_0 ≡ 3 × 1 + 5 × 0 = 3 thick [7]$ et $x_0 ≡ 3 × 0 + 5 × 1 = 5 thick [11]$, l'entier $x_0$ est une solution particulière du système, et $-39 ≡ 38 thick [77]$.
 
-    Pour obtenir toutes les solutions, utilisons le théorème chinois : comme $7 ∧ 11 = 1$, l'application
+    Pour obtenir toutes les solutions, utilisons le théorème chinois : comme $7 ∧ 11 = 1$, en notant $overline(k)_n$ la classe de $k$ dans $ZZ \/ n ZZ$, l'application
     $
-      Φ : ZZ \/ 77 ZZ ⟶ ZZ \/ 7 ZZ × ZZ \/ 11 ZZ, #sep k + 77 ZZ ⟼ (k + 7 ZZ, k + 11 ZZ)
+      Φ : ZZ \/ 77 ZZ ⟶ ZZ \/ 7 ZZ × ZZ \/ 11 ZZ, #sep overline(k)_77 ⟼ (overline(k)_7, overline(k)_11)
     $
-    est un isomorphisme d'anneaux, donc en particulier bijective. Un entier $x ∈ ZZ$ est solution du système si et seulement si $Φ(x + 77 ZZ) = (3 + 7 ZZ, 5 + 11 ZZ) = Φ(38 + 77 ZZ)$. Par injectivité de $Φ$, cela équivaut à $x + 77 ZZ = 38 + 77 ZZ$, c'est-à-dire
+    est un isomorphisme d'anneaux, donc en particulier bijective. Un entier $x ∈ ZZ$ est solution du système si et seulement si $Φ(overline(x)_77) = (overline(3)_7, overline(5)_11) = Φ(overline(38)_77)$. Par injectivité de $Φ$, cela équivaut à $overline(x)_77 = overline(38)_77$, c'est-à-dire
     $ x ≡ 38 thick [77] $
     (vérification : $38 = 5 × 7 + 3$ et $38 = 3 × 11 + 5$).
   ]
