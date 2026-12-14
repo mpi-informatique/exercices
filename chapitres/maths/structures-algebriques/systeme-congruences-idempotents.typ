@@ -24,7 +24,13 @@
     $ 1 = 4 - (7 - 4) = 2 × 4 - 7 = 2(11 - 7) - 7 = 2 × 11 - 3 × 7. $
     Notons $e_1 = 22 = 2 × 11$ et $e_2 = -21 = -3 × 7$. On a $e_1 ≡ 1 thick [7]$, $e_1 ≡ 0 thick [11]$, et $e_2 ≡ 0 thick [7]$, $e_2 ≡ 1 thick [11]$.
 
-    Posons $x_0 = 3 e_1 + 5 e_2 = 66 - 105 = -39$. Alors $x_0$ est solution particulière du système, et $-39 ≡ 38 thick [77]$. D'après le théorème chinois, les solutions dans $ZZ$ sont exactement les entiers tels que
+    Posons $x_0 = 3 e_1 + 5 e_2 = 66 - 105 = -39$. Comme $x_0 ≡ 3 × 1 + 5 × 0 = 3 thick [7]$ et $x_0 ≡ 3 × 0 + 5 × 1 = 5 thick [11]$, l'entier $x_0$ est une solution particulière du système, et $-39 ≡ 38 thick [77]$.
+
+    Pour obtenir toutes les solutions, utilisons le théorème chinois : comme $7 ∧ 11 = 1$, l'application
+    $
+      Φ : ZZ \/ 77 ZZ ⟶ ZZ \/ 7 ZZ × ZZ \/ 11 ZZ, #sep k + 77 ZZ ⟼ (k + 7 ZZ, k + 11 ZZ)
+    $
+    est un isomorphisme d'anneaux, donc en particulier bijective. Un entier $x ∈ ZZ$ est solution du système si et seulement si $Φ(x + 77 ZZ) = (3 + 7 ZZ, 5 + 11 ZZ) = Φ(38 + 77 ZZ)$. Par injectivité de $Φ$, cela équivaut à $x + 77 ZZ = 38 + 77 ZZ$, c'est-à-dire
     $ x ≡ 38 thick [77] $
     (vérification : $38 = 5 × 7 + 3$ et $38 = 3 × 11 + 5$).
   ]
@@ -32,10 +38,7 @@
   #question[
     Déterminer tous les éléments _idempotents_ de l'anneau $ZZ \/ 77 ZZ$, c'est-à-dire les éléments $x ∈ ZZ \/ 77 ZZ$ tels que $x^2 = x$.
   ][
-    Comme $7 ∧ 11 = 1$, le théorème chinois fournit l'isomorphisme d'anneaux
-    $
-      Φ : ZZ \/ 77 ZZ ⟶ ZZ \/ 7 ZZ × ZZ \/ 11 ZZ, #sep k + 77 ZZ ⟼ (k + 7 ZZ, k + 11 ZZ).
-    $
+    Reprenons l'isomorphisme d'anneaux $Φ : ZZ \/ 77 ZZ ⟶ ZZ \/ 7 ZZ × ZZ \/ 11 ZZ$ fourni par le théorème chinois.
     En notant $Φ(x) = (x_1, x_2)$, l'équation $x^2 = x$ dans $ZZ \/ 77 ZZ$ équivaut à $Φ(x)^2 = Φ(x)$, soit
     $
       x_1^2 = x_1 " dans " ZZ \/ 7 ZZ #sep "et" #sep x_2^2 = x_2 " dans " ZZ \/ 11 ZZ.
