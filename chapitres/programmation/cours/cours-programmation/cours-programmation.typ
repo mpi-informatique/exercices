@@ -261,30 +261,69 @@ Les tailles de valeurs ci-dessous ne comprennent pas nécessairement le coût de
 
 `Sys.int_size` donne la taille des entiers en bits. Certaines implémentations autres que l'environnement d'exécution OCaml habituel peuvent utiliser une taille différente.
 
-== Filtrage avec `match`
+== Filtrage par motifs (_pattern matching_)
 
-Le filtrage décompose une valeur selon des motifs. Un motif peut reconnaître un constructeur ou une constante, comme ```ocaml []```, ```ocaml Some x``` ou ```ocaml 0```. En revanche, un identifiant dans un motif lie une nouvelle variable : il ne teste pas l'égalité avec une variable déjà définie, qu'il masque.
+Le *filtrage par motifs* (_pattern matching_) analyse la forme d'une valeur pour choisir une branche et lier des variables à ses composantes, avec ```ocaml match e with ...``` (ou ```ocaml function ...```, raccourci pour ```ocaml fun x -> match x with ...```). Les motifs sont testés dans l'ordre jusqu'au premier qui correspond.
 
-Pour tester une condition sur les valeurs, on utilise ```ocaml if``` ou une *garde* ```ocaml when``` :
+#propriete(coeur: true)[Motifs en OCaml][
+  - *Constante, joker, variable* : littéral (```ocaml 0```, ```ocaml 'a'```, ```ocaml true```), joker ```ocaml _``` ou identifiant (lie une nouvelle variable).
+  - *Structures* : tuple ```ocaml (x, y)```, liste ```ocaml []```, ```ocaml x :: q```, ```ocaml [a; b]```, constructeur ```ocaml Some x```, enregistrement ```ocaml { x = a; y = b }``` (raccourci ```ocaml { x; y }```, ou partiel ```ocaml { x; _ }```).
+  - *Combinaisons* : disjonction ```ocaml p1 | p2``` (mêmes variables liées) et alias ```ocaml p as v``` (nomme tout le sous-motif).
+]
+
+#slide()
+
+Les motifs se composent sur *plusieurs niveaux* : un même motif décompose en une fois constructeurs, listes, tuples et enregistrements, évitant d'enchaîner des accès ou des ```ocaml match``` imbriqués.
+
+```ocaml
+type point = { x : int; y : int }
+type seg = { a : point; b : point }
+
+let est_horizontal = function (* enregistrements imbriqués *)
+  | { a = { y = y1; _ }; b = { y = y2; _ } } -> y1 = y2
+
+let premier_y = function (* option, liste, tuple et enregistrement *)
+  | Some (({ y; _ }, true) :: _) -> Some y
+  | _ -> None
+```
+
+#slide()
+
+Pour les types à un seul constructeur (tuples, enregistrements), on peut aussi décomposer sur plusieurs niveaux directement dans ```ocaml let``` ou en paramètre de fonction :
+
+```ocaml
+let dx { a = { x = x1; _ }; b = { x = x2; _ } } = x2 - x1
+let ({ x; _ }, (u, v)) = ({ x = 1; y = 2 }, (3, 4))
+```
+
+#underline[Remarque] : le compilateur avertit si un filtrage n'est pas *exhaustif* (cas manquant) ou comporte une branche *redondante*.
+
+#slide()
+
+Un identifiant dans un motif lie toujours une *nouvelle variable* : il ne teste pas l'égalité avec une variable déjà définie, qu'il masque. Pour tester une condition sur les valeurs extraites, on utilise ```ocaml if``` ou une *garde* ```ocaml when``` (si la garde est fausse, l'évaluation passe au motif suivant).
 
 ```ocaml
 let commence_par x l = match l with
   | y :: _ when y = x -> true
   | _ -> false
-```
 
-Ici, ```ocaml y``` est lié à la tête de la liste, puis la garde compare ```ocaml y``` à ```ocaml x```. Une garde fausse conduit à examiner le motif suivant.
+(* L'alias as conserve la valeur entière tout en la décomposant *)
+let rec insere x = function
+  | [] -> [x]
+  | y :: _ as l when x <= y -> x :: l
+  | y :: q -> y :: insere x q
+```
 
 #slide()
 
-On parenthèse un ```ocaml match``` imbriqué pour délimiter ses branches. Sans ces parenthèses, les branches suivantes peuvent être interprétées comme appartenant au ```ocaml match``` intérieur :
+Quand un ```ocaml match``` reste imbriqué dans une branche (par exemple après un appel de fonction), on le parenthèse pour délimiter ses branches. Sans parenthèses, les branches suivantes peuvent être rattachées au ```ocaml match``` intérieur :
 
 ```ocaml
-let tete_ou x a = match a with
-  | Some l -> (match l with
-      | [] -> x
-      | y :: _ -> y)
-  | None -> x
+let cherche_tete f a = match a with
+  | Some l -> (match f l with
+      | [] -> None
+      | y :: _ -> Some y)
+  | None -> None
 ```
 
 == Mise à jour d'un enregistrement avec `with`
