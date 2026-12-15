@@ -26,7 +26,7 @@
 
     Posons $x_0 = 3 e_1 + 5 e_2 = 66 - 105 = -39$. Comme $x_0 ≡ 3 × 1 + 5 × 0 = 3 thick [7]$ et $x_0 ≡ 3 × 0 + 5 × 1 = 5 thick [11]$, l'entier $x_0$ est une solution particulière du système, et $-39 ≡ 38 thick [77]$.
 
-    Pour obtenir toutes les solutions, utilisons le théorème chinois : comme $7 ∧ 11 = 1$, en notant $overline(k)_n$ la classe de $k$ dans $ZZ \/ n ZZ$, l'application
+    Pour obtenir toutes les solutions, utilisons le théorème chinois : comme $op("PGCD")(7, 11) = 1$, en notant $overline(k)_n$ la classe de $k$ dans $ZZ \/ n ZZ$, l'application
     $
       Φ : overline(k)_77 & ⟼ (overline(k)_7, overline(k)_11) \
              ZZ \/ 77 ZZ & ⟶ ZZ \/ 7 ZZ × ZZ \/ 11 ZZ

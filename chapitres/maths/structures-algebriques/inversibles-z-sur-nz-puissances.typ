@@ -23,7 +23,7 @@
     $
       49 = 2 × 18 + 13, #sep 18 = 1 × 13 + 5, #sep 13 = 2 × 5 + 3, #sep 5 = 1 × 3 + 2, #sep 3 = 1 × 2 + 1.
     $
-    On a $18 ∧ 49 = 1$, donc $overline(18)$ est inversible dans $ZZ \/ 49 ZZ$. En remontant l'algorithme d'Euclide :
+    On a $op("PGCD")(18, 49) = 1$, donc $overline(18)$ est inversible dans $ZZ \/ 49 ZZ$. En remontant l'algorithme d'Euclide :
     $
       1 & = 3 - 2 = 3 - (5 - 3) = 2 × 3 - 5 \
         & = 2(13 - 2 × 5) - 5 = 2 × 13 - 5 × 5 \
@@ -32,7 +32,7 @@
     $
     En réduisant modulo $49$, on obtient $overline(18) × overline(-19) = overline(1)$, donc l'inverse de $overline(18)$ dans $ZZ \/ 49 ZZ$ est $overline(-19) = overline(30)$ (vérification : $18 × 30 = 540 = 11 × 49 + 1$).
 
-    Pour $overline(42)$ dans $ZZ \/ 135 ZZ$, on observe que $42 = 3 × 14$ et $135 = 3 × 45$. Ainsi $3$ divise $42 ∧ 135$ (en fait $42 ∧ 135 = 3 ≠ 1$), donc $overline(42)$ n'est pas inversible dans $ZZ \/ 135 ZZ$.
+    Pour $overline(42)$ dans $ZZ \/ 135 ZZ$, on observe que $42 = 3 × 14$ et $135 = 3 × 45$. Ainsi $3$ divise $op("PGCD")(42, 135)$ (en fait $op("PGCD")(42, 135) = 3 ≠ 1$), donc $overline(42)$ n'est pas inversible dans $ZZ \/ 135 ZZ$.
   ]
 
   #question[

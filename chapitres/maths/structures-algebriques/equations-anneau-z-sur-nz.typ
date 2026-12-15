@@ -23,7 +23,7 @@
   ][
     Appliquons l'algorithme d'Euclide à $37$ et $7$ :
     $ 37 = 5 × 7 + 2, #sep 7 = 3 × 2 + 1. $
-    Donc $7 ∧ 37 = 1$, ce qui montre que $overline(7)$ est inversible dans $ZZ \/ 37 ZZ$. En remontant les divisions euclidiennes, on obtient une relation de Bézout :
+    Donc $op("PGCD")(7, 37) = 1$, ce qui montre que $overline(7)$ est inversible dans $ZZ \/ 37 ZZ$. En remontant les divisions euclidiennes, on obtient une relation de Bézout :
     $ 1 = 7 - 3 × 2 = 7 - 3(37 - 5 × 7) = 16 × 7 - 3 × 37. $
     En passant modulo $37$, il vient $overline(16) × overline(7) = overline(1)$, donc $overline(7)^(-1) = overline(16)$.
 
@@ -37,7 +37,7 @@
   #question[
     Résoudre dans $ZZ \/ 34 ZZ$ les équations $overline(10) x = overline(6)$ puis $overline(10) x = overline(5)$.
   ][
-    Comme $10 ∧ 34 = 2 ≠ 1$, l'élément $overline(10)$ n'est pas inversible dans $ZZ \/ 34 ZZ$. Revenons aux entiers en posant $x = overline(k)$ avec $k ∈ ZZ$.
+    Comme $op("PGCD")(10, 34) = 2 ≠ 1$, l'élément $overline(10)$ n'est pas inversible dans $ZZ \/ 34 ZZ$. Revenons aux entiers en posant $x = overline(k)$ avec $k ∈ ZZ$.
 
     Pour la première équation,
     $
@@ -53,18 +53,18 @@
   ]
 
   #question[
-    Plus généralement, soient $n ≥ 2$, $a, b ∈ ZZ$ et $d = a ∧ n$. Montrer que l'équation $overline(a) x = overline(b)$ admet au moins une solution dans $ZZ \/ n ZZ$ si et seulement si $d ∣ b$, et préciser le nombre de solutions dans ce cas.
+    Plus généralement, soient $n ≥ 2$, $a, b ∈ ZZ$ et $d = op("PGCD")(a, n)$. Montrer que l'équation $overline(a) x = overline(b)$ admet au moins une solution dans $ZZ \/ n ZZ$ si et seulement si $d ∣ b$, et préciser le nombre de solutions dans ce cas.
   ][
     #double-implication[
       S'il existe $k ∈ ZZ$ tel que $overline(a) overline(k) = overline(b)$, alors il existe $q ∈ ZZ$ tel que $a k - n q = b$. Comme $d$ divise $a$ et $n$, $d$ divise $b$.
     ][
-      Supposons $d ∣ b$ et écrivons $a = d a'$, $n = d n'$ et $b = d b'$, où $a', n', b' ∈ ZZ$ avec $n' ≥ 1$ et $a' ∧ n' = 1$. Pour tout $k ∈ ZZ$,
+      Supposons $d ∣ b$ et écrivons $a = d a'$, $n = d n'$ et $b = d b'$, où $a', n', b' ∈ ZZ$ avec $n' ≥ 1$ et $op("PGCD")(a', n') = 1$. Pour tout $k ∈ ZZ$,
       $
         overline(a) overline(k) = overline(b) " dans " ZZ \/ n ZZ <==> ∃ q ∈ ZZ, thick a k - n q = b <==> ∃ q ∈ ZZ, thick a' k - n' q = b' <==> a' k ≡ b' thick [n'].
       $
-      Comme $a' ∧ n' = 1$, la classe de $a'$ est inversible dans $ZZ \/ n' ZZ$. Il existe donc un unique $k_0 ∈ ⟦0, n' - 1⟧$ tel que $a' k ≡ b' thick [n']$ équivaille à $k ≡ k_0 thick [n']$. Les solutions dans $ZZ$ sont les entiers $k_0 + j n'$ ($j ∈ ZZ$), qui forment exactement $d$ classes distinctes modulo $n = d n'$ : les classes $overline(k_0 + j n')$ pour $j ∈ ⟦0, d - 1⟧$.
+      Comme $op("PGCD")(a', n') = 1$, la classe de $a'$ est inversible dans $ZZ \/ n' ZZ$. Il existe donc un unique $k_0 ∈ ⟦0, n' - 1⟧$ tel que $a' k ≡ b' thick [n']$ équivaille à $k ≡ k_0 thick [n']$. Les solutions dans $ZZ$ sont les entiers $k_0 + j n'$ ($j ∈ ZZ$), qui forment exactement $d$ classes distinctes modulo $n = d n'$ : les classes $overline(k_0 + j n')$ pour $j ∈ ⟦0, d - 1⟧$.
     ]
 
-    #underline[Remarque] : dans un corps comme $ZZ \/ 37 ZZ$, l'équation $overline(a) x = overline(b)$ ($overline(a) ≠ overline(0)$) a toujours une unique solution. Dans un anneau non intègre $ZZ \/ n ZZ$, elle a soit $0$, soit $d = a ∧ n$ solutions.
+    #underline[Remarque] : dans un corps comme $ZZ \/ 37 ZZ$, l'équation $overline(a) x = overline(b)$ ($overline(a) ≠ overline(0)$) a toujours une unique solution. Dans un anneau non intègre $ZZ \/ n ZZ$, elle a soit $0$, soit $d = op("PGCD")(a, n)$ solutions.
   ]
 ]

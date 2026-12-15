@@ -54,7 +54,7 @@
   #question[
     En déduire que $A$ et $B$ sont premiers entre eux, puis déterminer explicitement un couple $(U, V) ∈ RR[X]^2$ tel que $A U + B V = 1$.
   ][
-    D'après les deux questions précédentes, les facteurs irréductibles unitaires de $A$ et $B$ dans $RR[X]$ sont deux à deux distincts, donc $A ∧ B = 1$.
+    D'après les deux questions précédentes, les facteurs irréductibles unitaires de $A$ et $B$ dans $RR[X]$ sont deux à deux distincts, donc $op("PGCD")(A, B) = 1$.
 
     Appliquons l'algorithme d'Euclide à $B$ et $A$ :
     $ B = 1 · A + X^2, #sep A = X^2 · X^2 + 1. $
@@ -66,9 +66,9 @@
   #question[
     On pose $I = A RR[X]$ et $J = B RR[X]$. Déterminer le générateur unitaire de l'idéal somme $I + J$ et celui de l'idéal intersection $I ∩ J$.
   ][
-    Dans $RR[X]$, tout idéal est principal. On a $I + J = (A ∧ B) RR[X]$ et $I ∩ J = (A ∨ B) RR[X]$ :
+    Dans $RR[X]$, tout idéal est principal. On a $I + J = op("PGCD")(A, B) RR[X]$ et $I ∩ J = op("PPCM")(A, B) RR[X]$ :
     - D'après la question précédente, $1 = U A + V B ∈ I + J$, donc $I + J = RR[X]$, dont le générateur unitaire est $1$.
-    - Comme $A$ et $B$ sont unitaires et premiers entre eux, leur PPCM unitaire vaut $A B$. En effet, l'inclusion $A B RR[X] ⊂ I ∩ J$ est immédiate, et réciproquement si $P ∈ I ∩ J$ alors $A ∣ P$ et $B ∣ P$, donc $A B ∣ P$ par le lemme de Gauss puisque $A ∧ B = 1$. Le générateur unitaire de $I ∩ J$ est donc
+    - Comme $A$ et $B$ sont unitaires et premiers entre eux, leur PPCM unitaire vaut $A B$. En effet, l'inclusion $A B RR[X] ⊂ I ∩ J$ est immédiate, et réciproquement si $P ∈ I ∩ J$ alors $A ∣ P$ et $B ∣ P$, donc $A B ∣ P$ par le lemme de Gauss puisque $op("PGCD")(A, B) = 1$. Le générateur unitaire de $I ∩ J$ est donc
       $ A B = (X^4 + 1)(X^4 + X^2 + 1) = X^8 + X^6 + 2 X^4 + X^2 + 1. $
   ]
 ]

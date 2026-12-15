@@ -32,10 +32,10 @@
   ][
     Montrons que $A^×$ est l'ensemble des rationnels s'écrivant sous la forme $p / q$ avec $p$ et $q$ impairs.
 
-    Soit $x ∈ A$. Si $x = 0$, alors $x$ n'est pas inversible. Supposons $x ≠ 0$ et écrivons $x = p / q$ sous forme irréductible, avec $p ∈ ZZ^*$, $q ∈ NN^*$ et $p ∧ q = 1$. Comme $x ∈ A$, il existe $a ∈ ZZ$ et $b$ impair tels que $p / q = a / b$, soit $p b = a q$. Par le lemme de Gauss, puisque $p ∧ q = 1$, $q$ divise $b$ et donc $q$ est impair.
+    Soit $x ∈ A$. Si $x = 0$, alors $x$ n'est pas inversible. Supposons $x ≠ 0$ et écrivons $x = p / q$ sous forme irréductible, avec $p ∈ ZZ^*$, $q ∈ NN^*$ et $op("PGCD")(p, q) = 1$. Comme $x ∈ A$, il existe $a ∈ ZZ$ et $b$ impair tels que $p / q = a / b$, soit $p b = a q$. Par le lemme de Gauss, puisque $op("PGCD")(p, q) = 1$, $q$ divise $b$ et donc $q$ est impair.
 
     #double-implication[
-      Si $x ∈ A^×$, son inverse dans $A$ coïncide avec son inverse $q / p$ dans $QQ$, donc $q / p ∈ A$. Il existe $u ∈ ZZ$ et $v$ impair tels que $q / p = u / v$, soit $q v = p u$. Comme $p ∧ q = 1$, le lemme de Gauss implique que $p$ divise $v$, donc $p$ est impair.
+      Si $x ∈ A^×$, son inverse dans $A$ coïncide avec son inverse $q / p$ dans $QQ$, donc $q / p ∈ A$. Il existe $u ∈ ZZ$ et $v$ impair tels que $q / p = u / v$, soit $q v = p u$. Comme $op("PGCD")(p, q) = 1$, le lemme de Gauss implique que $p$ divise $v$, donc $p$ est impair.
     ][
       Si $p$ et $q$ sont impairs, alors $q / p ∈ A$ et $(p / q) · (q / p) = 1$, donc $x ∈ A^×$.
     ]
