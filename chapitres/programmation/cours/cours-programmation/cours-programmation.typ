@@ -123,6 +123,49 @@ Les variantes `unsigned` ont la même taille que les types signés correspondant
 
 Les tailles des flottants et des pointeurs ne sont pas fixées par la norme. Dans `stdint.h`, les types `int8_t`, `int16_t`, `int32_t` et `int64_t` ont exactement $8$, $16$, $32$ et $64$ bits, mais ne sont définis que si l'implémentation les fournit. Il existe aussi leurs variantes non signées `uint8_t`, etc.
 
+== Initialisation : variables, tableaux et structures
+
+La valeur initiale d'une variable dépend de sa _durée de stockage_ :
+
+#propriete(coeur: true)[Initialisation par défaut et comportement indéfini][
+  - *Globale ou `static`* (stockage statique) : initialisée à zéro (`0`, `0.0`, `NULL`, récursivement pour tableaux et structures).
+  - *Locale* (stockage automatique) ou *bloc `malloc`* : valeur _indéterminée_. La lire provoque un _comportement indéfini_.
+  - *Initialisation partielle* : dès qu'un initialiseur `{...}` est fourni, les éléments ou champs omis sont initialisés à zéro.
+]
+
+#slide()
+
+```c
+int g;                     // globale : vaut 0
+void f(void) {
+  static int s;            // static : vaut 0
+  int x;                   // locale : indéterminée (lire x -> comportement indéfini)
+  int t[5] = {1, 2};       // {1, 2, 0, 0, 0}
+  int z[5] = {0};          // toutes les cases à 0
+  char a[] = "abc";        // {'a', 'b', 'c', '\0'} (taille 4)
+  char b[3] = "abc";       // pas de '\0' : strlen(b) -> comportement indéfini
+}
+```
+
+#underline[Remarque] : `int t[5] = {1};` met `t[0]` à `1` et les autres cases à `0`, pas toutes les cases à `1`. Pour un tableau à taille variable `int t[n];`, l'initialiseur `{0}` est interdit avant C23 et `n <= 0` provoque un comportement indéfini.
+
+#slide()
+
+Pour une structure, on peut initialiser par position, par *initialiseurs désignés* (`.champ = ...`), ou après déclaration via un *littéral composé* :
+
+```c
+typedef struct { int x; int y; } point;
+
+point p = {1, 2};                 // positionnel
+point q = {.y = 2};               // désigné : q.x vaut 0, q.y vaut 2
+point r = {0};                    // tous les champs à 0
+p = (point){.x = 3, .y = 4};      // réaffectation (p = {3, 4} est invalide)
+```
+
+#underline[Remarque] :
+- `calloc(n, sizeof(int))` alloue et met les bits à zéro, contrairement à `malloc` dont le contenu est indéterminé.
+- Une structure peut contenir des _octets de bourrage_ (_padding_) entre ses champs, de valeur indéterminée : comparer deux structures avec `memcmp` n'est pas fiable.
+
 == Pointeurs et `const`
 
 #propriete(coeur: true)[Pointeurs et `const`][
