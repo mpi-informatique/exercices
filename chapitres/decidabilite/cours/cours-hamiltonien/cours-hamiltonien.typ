@@ -4,7 +4,7 @@
 )
 #import theoremes: corollaire, definition, exercice, lemme, probleme, proposition, theoreme
 
-#show: cours-et-presentation.with(titre: "Complexité : graphes hamiltoniens (bonus)", niveau: "MPI")
+#show: cours-et-presentation.with(titre: "Complexité : graphes hamiltoniens", niveau: "MPI")
 
 // Palette douce et helpers graphiques CeTZ à mise à l'échelle homothétique (cours / diapositives).
 #let c-bleu = rgb("#1d4ed8")
