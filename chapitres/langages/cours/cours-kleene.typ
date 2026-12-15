@@ -34,7 +34,7 @@
 
 == Langages locaux
 
-#liste-cours(
+#let definition-facteurs-locaux = liste-cours(
   numerotee: false,
   encadrer: contenu => definition[$P(L)$, $S(L)$, $F(L)$, $N(L)$][
     Pour un langage $L ⊂ Σ^*$, on note :
@@ -45,6 +45,7 @@
   [$F(L) = {m ∈ Σ^2 ∣ Σ^* m Σ^* ∩ L ≠ ∅}$ : facteurs de taille $2$.],
   [$N(L) = Σ^2 ∖ F(L)$ : facteurs de taille 2 interdits.],
 )
+#definition-facteurs-locaux
 
 #exercice[Donner ces ensembles pour $L = a (a | b)^*$.]
 
