@@ -21,11 +21,13 @@
   On note $N ∈ NN^*$ le nombre de divisions euclidiennes effectuées jusqu'à obtenir $r_(N + 1) = 0$ (de sorte que $r_N > 0$ et $r_(N + 1) = 0$).
 
   #question[
-    Justifier brièvement la terminaison de l'algorithme et l'égalité $r_N = a ∧ b$, puis montrer que pour tout $k ∈ ⟦0, N - 1⟧$,
+    Justifier brièvement la terminaison de l'algorithme et l'égalité $r_N = op("PGCD")(a, b)$, puis montrer que pour tout $k ∈ ⟦0, N - 1⟧$,
     $ r_(k + 2) < r_k / 2. $
   ][
-    La suite des restes $(r_k)_(k ≥ 0)$ est une suite strictement décroissante d'entiers naturels, donc elle atteint nécessairement $0$ en un nombre fini d'étapes $N ≥ 1$. À chaque étape, $r_(k - 1) ∧ r_k = r_k ∧ r_(k + 1)$, d'où de proche en proche
-    $ a ∧ b = r_0 ∧ r_1 = ⋯ = r_N ∧ r_(N + 1) = r_N ∧ 0 = r_N. $
+    La suite des restes $(r_k)_(k ≥ 0)$ est une suite strictement décroissante d'entiers naturels, donc elle atteint nécessairement $0$ en un nombre fini d'étapes $N ≥ 1$. À chaque étape, $op("PGCD")(r_(k - 1), r_k) = op("PGCD")(r_k, r_(k + 1))$, d'où de proche en proche
+    $
+      op("PGCD")(a, b) = op("PGCD")(r_0, r_1) = ⋯ = op("PGCD")(r_N, r_(N + 1)) = op("PGCD")(r_N, 0) = r_N.
+    $
 
     Fixons $k ∈ ⟦0, N - 1⟧$. On a $r_k > r_(k + 1) > 0$ et $r_k = q_(k + 1) r_(k + 1) + r_(k + 2)$ avec $0 ≤ r_(k + 2) < r_(k + 1)$ et $q_(k + 1) ≥ 1$. Distinguons deux cas :
     - Si $r_(k + 1) ≤ r_k / 2$, alors $r_(k + 2) < r_(k + 1) ≤ r_k / 2$.
