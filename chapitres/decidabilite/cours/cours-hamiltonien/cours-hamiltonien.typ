@@ -1,6 +1,6 @@
 #import "/load.typ": (
   article-only, cetz, colonnes-cours, cours-et-presentation, double-implication, est-presentation, only, pause, pb,
-  slide, slides-only, solution, taille-presentation, theoremes, uncover,
+  saut-page-cours, slide, slides-only, solution, taille-presentation, theoremes, uncover,
 )
 #import theoremes: corollaire, definition, exercice, lemme, probleme, proposition, theoreme
 
@@ -611,6 +611,7 @@ On va construire un graphe orienté $G_φ$ qui est hamiltonien si et seulement s
   Chaque $H_i$ est traversé intégralement dans un seul sens ($g_i ⟶ ⋯ ⟶ d_i$ ou $d_i ⟶ ⋯ ⟶ g_i$) : $G_0$ possède exactement $2^n$ cycles hamiltoniens, en bijection avec les $2^n$ valuations de $V$.
 ]
 
+#saut-page-cours()
 == Encodage des clauses
 
 #taille-presentation(18pt)[
@@ -775,6 +776,7 @@ Les sommets séparateurs $z_(i, j)$ servent à empêcher un cycle hamiltonien d'
   On a donc $#pb("CHO") ≤_p #pb("CH")$. Par le @thm-cho, le problème #pb("CH") est NP-complet.
 ]
 
+#saut-page-cours()
 = Applications classiques
 
 La NP-complétude de #pb("CH") entraîne celle du _problème du voyageur de commerce_ (_PVC_, ou _TSP_) et celle du _chemin hamiltonien_.
