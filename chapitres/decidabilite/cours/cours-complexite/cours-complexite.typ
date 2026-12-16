@@ -35,10 +35,10 @@
     Évaluer $|x|$ en encodage raisonnable (binaire pour un entier : $|n| = Θ(log(n + 1))$, jamais unaire) et éviter le piège des algorithmes pseudo-polynomiaux (ex. Euclide $∈$ P vs divisions jusqu'à $sqrt(n)$ en $cal(O)(2^(|n| slash 2))$).
   ],
   competence("certificat-classe-np", [Exhiber un certificat et un vérificateur pour montrer l'appartenance à NP])[
-    Préciser le certificat $c$, justifier $|c| ≤ Q(|x|)$ (taille polynomiale : ex. un mot d'une grammaire peut être exponentiel) et que $V(x, c)$ s'exécute en temps polynomial et caractérise $x ∈ I^+$.
+    Préciser le certificat $c$, justifier $|c| ≤ Q(|x|)$ (taille polynomiale : ex. un mot d'une grammaire peut être exponentiel) et que $V(x, c)$ s'exécute en temps polynomial et caractérise $x ∈ Π^+$.
   ],
   competence("reduction-polynomiale", [Construire une réduction polynomiale et passer par un seuil])[
-    Ramener un problème d'optimisation à la décision par un seuil $k$, et construire $ρ$ calculable en temps polynomial vérifiant $x ∈ I_1^+ <==> ρ(x) ∈ I_2^+$ (ex. $(G, k) ⟼ (overline(G), k)$ pour $#pb("STABLE") ≤_p #pb("CLIQUE")$).
+    Ramener un problème d'optimisation à la décision par un seuil $k$, et construire $ρ : Π_1 ⟶ Π_2$ calculable en temps polynomial vérifiant $x ∈ Π_1^+ <==> ρ(x) ∈ Π_2^+$ (ex. $(G, k) ⟼ (overline(G), k)$ pour $#pb("STABLE") ≤_p #pb("CLIQUE")$).
   ],
   competence("np-completude", [Démontrer qu'un problème est NP-complet])[
     Procéder en deux étapes : (1) montrer $Π ∈ "NP"$ et (2) réduire un problème NP-complet connu ($#pb("SAT")$, $3$-#pb("SAT"), #pb("STABLE")…) *vers* $Π$ en prouvant la complexité polynomiale et les deux sens de l'équivalence.
@@ -102,7 +102,7 @@ Comme $log_b (a) = ln(a) / ln(b)$, les complexités sont alors les mêmes à une
 
 #definition(coeur: true)[Classe P][
   La classe P est l'ensemble des problèmes décidables en temps polynomial en la taille de l'instance.\
-  Plus précisément, $Pi = (I, I^+) ∈ "P"$ s'il existe un algorithme $A$ décidant $Pi$ tel que pour tout $x ∈ I$, $A(x)$ s'exécute en complexité en temps $cal(O)(|x|^k)$ dans le pire cas, où $k$ est une constante indépendante de $x$.
+  Plus précisément, $Π ∈ "P"$ s'il existe un algorithme $A$ décidant $Π$ tel que pour tout $x ∈ Π$, $A(x)$ s'exécute en complexité en temps $cal(O)(|x|^k)$ dans le pire cas, où $k$ est une constante indépendante de $x$.
 ]
 
 #slide()
@@ -187,15 +187,15 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 = Classe NP
 
 #definition(coeur: true)[Classe NP][
-  Un problème de décision $(I, I^+)$ appartient à NP s'il existe un polynôme $Q$ et un algorithme $V$ tels que :
-  - Pour $x ∈ I$ et $c ∈ {0, 1}^*$, $V(x, c)$ s'exécute en temps polynomial en $|x| + |c|$.
-  - Pour toute instance $x ∈ I$ :
+  Un problème de décision $Π$ appartient à NP s'il existe un polynôme $Q$ et un algorithme $V$ tels que :
+  - Pour $x ∈ Π$ et $c ∈ {0, 1}^*$, $V(x, c)$ s'exécute en temps polynomial en $|x| + |c|$.
+  - Pour toute instance $x ∈ Π$ :
   #v(-0.5em)
-  $ x ∈ I^+ <==> lr((∃ c ∈ {0, 1}^*, thick |c| ≤ Q(|x|) " et " V(x, c) = sans("true")), size: #150%). $
+  $ x ∈ Π^+ <==> lr((∃ c ∈ {0, 1}^*, thick |c| ≤ Q(|x|) " et " V(x, c) = sans("true")), size: #150%). $
 ]
 
 #slide()
-- $c$ un _certificat_ représentant l'encodage d'une preuve que $x ∈ I^+$.
+- $c$ un _certificat_ représentant l'encodage d'une preuve que $x ∈ Π^+$.
 - $V$ est un _vérificateur_ de la validité du certificat. $V$ doit d'abord décoder $c$ mais on ne détaille en général pas cette étape.
 - Un problème appartient donc à NP si chaque instance positive possède une preuve courte et vérifiable efficacement.
 
@@ -219,7 +219,7 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 #solution(cours: false)[
   L'équivalence pour P découle de la simulation en temps polynomial entre un algorithme usuel et une MT déterministe. Pour NP :
   #double-implication[
-    Si $Π ∈ "NP"$ avec un vérificateur $V$ et une borne polynomiale $Q$, une MT non-déterministe peut tester en parallèle tous les certificats $c ∈ {0, 1}^*$ de longueur au plus $Q(|x|)$ puis vérifier si $V(x, c) = sans("true")$. Chaque branche s'exécute en temps polynomial en $|x|$ et il existe une branche acceptante si et seulement si $x ∈ I^+$.
+    Si $Π ∈ "NP"$ avec un vérificateur $V$ et une borne polynomiale $Q$, une MT non-déterministe peut tester en parallèle tous les certificats $c ∈ {0, 1}^*$ de longueur au plus $Q(|x|)$ puis vérifier si $V(x, c) = sans("true")$. Chaque branche s'exécute en temps polynomial en $|x|$ et il existe une branche acceptante si et seulement si $x ∈ Π^+$.
   ][
     Réciproquement, si une MT non-déterministe $M$ décide $Π$ en temps au plus $Q(|x|)$, on choisit pour certificat $c$ la suite des transitions parcourues le long d'une branche acceptante. Le nombre de transitions possibles à chaque étape étant borné par une constante, la taille de $c$ est $cal(O)(Q(|x|))$, donc polynomiale en $|x|$. Le vérificateur déterministe $V(x, c)$ simule $M$ sur $x$ en suivant les choix dictés par $c$, ce qui s'exécute en temps polynomial en $|x|$.
   ]
@@ -349,19 +349,19 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 = Réduction polynomiale
 
 #exercice[Pourquoi une réduction polynomiale ?][
-  Montrer que si $Π_1 = (I_1, I_1^+)$ est décidable et si $Π_2 = (I_2, I_2^+)$ est _non trivial_ ($I_2^+ ≠ ∅$ et $I_2^+ ≠ I_2$) alors $Π_1 ≤_m Π_2$.
+  Montrer que si $Π_1$ est décidable et si $Π_2$ est _non trivial_ ($Π_2^+ ≠ ∅$ et $Π_2^+ ≠ Π_2$) alors $Π_1 ≤_m Π_2$.
 ][
-  Soit $A_1$ un algorithme qui décide $Π_1$, et soit $y_+ ∈ I_2^+$ et $y_- ∈ I_2 ∖ I_2^+$. On définit $ρ : I_1 ⟶ I_2$ par :
+  Soit $A_1$ un algorithme qui décide $Π_1$, et soit $y_+ ∈ Π_2^+$ et $y_- ∈ Π_2 ∖ Π_2^+$. On définit $ρ : Π_1 ⟶ Π_2$ par :
   $ ρ(x) = cases(y_+ &"si" A_1(x) = sans("true"), y_- &"sinon.") $
-  Comme $A_1$ termine sur toute entrée, $ρ$ est calculable et vérifie $x ∈ I_1^+ <==> ρ(x) ∈ I_2^+$, d'où $Π_1 ≤_m Π_2$.
+  Comme $A_1$ termine sur toute entrée, $ρ$ est calculable et vérifie $x ∈ Π_1^+ <==> ρ(x) ∈ Π_2^+$, d'où $Π_1 ≤_m Π_2$.
 ]
 #underline[Remarque] : sans borne de complexité sur $ρ$, la réduction $≤_m$ peut résoudre elle-même $Π_1$ (même en temps exponentiel) et ne distingue donc pas la difficulté relative des problèmes décidables. On restreint alors la réduction au temps polynomial.
 
 #slide()
 #definition(coeur: true)[Réduction polynomiale][
-  $Π_1 = (I_1, I_1^+)$ _se réduit polynomialement_ à $Π_2 = (I_2, I_2^+)$, noté $Π_1 ≤_p Π_2$, s'il existe une fonction $ρ : I_1 → I_2$ calculable en temps polynomial telle que :
+  $Π_1$ _se réduit polynomialement_ à $Π_2$, noté $Π_1 ≤_p Π_2$, s'il existe une fonction $ρ : Π_1 → Π_2$ calculable en temps polynomial telle que :
   #v(-0.5em)
-  $ ∀ x ∈ I_1, quad x ∈ I_1^+ <==> ρ(x) ∈ I_2^+ $
+  $ ∀ x ∈ Π_1, quad x ∈ Π_1^+ <==> ρ(x) ∈ Π_2^+ $
 ]
 
 $ρ$ est donc une réduction many-one (comme dans le cours de décidabilité) calculable en temps polynomial.\
@@ -391,7 +391,7 @@ $ρ$ est donc une réduction many-one (comme dans le cours de décidabilité) ca
 #solution[
   L'identité prouve la réflexivité. La composition de deux réductions est une réduction. Elle est polynomiale, car la première fonction produit une sortie de taille au plus son temps de calcul et la seconde travaille en temps polynomial en cette taille.
 
-  La relation n'est pas antisymétrique. Sur $I = {0, 1}$, les problèmes dont les instances positives sont respectivement ${0}$ et ${1}$ se réduisent l'un à l'autre par $x ↦ 1 - x$. Ce sont deux problèmes distincts.
+  La relation n'est pas antisymétrique. Sur l'ensemble d'instances ${0, 1}$, les deux problèmes dont les instances positives sont respectivement ${0}$ et ${1}$ se réduisent l'un à l'autre par $x ↦ 1 - x$. Ce sont deux problèmes distincts.
 ]
 
 #slide()
@@ -402,25 +402,25 @@ $ρ$ est donc une réduction many-one (comme dans le cours de décidabilité) ca
     [Si $Π_1 ≤_p Π_2$ alors :], [$Π_2 ∈ "P" ⟹ Π_1 ∈ "P"$], [$Π_2 ∈ "NP" ⟹ Π_1 ∈ "NP"$],
   )
 ][
-  Soit $ρ : I_1 → I_2$ une réduction polynomiale de $Π_1$ vers $Π_2$. Son temps de calcul est majoré par un polynôme $R(|x|)$, donc $|ρ(x)| ≤ R(|x|)$.
+  Soit $ρ : Π_1 → Π_2$ une réduction polynomiale de $Π_1$ vers $Π_2$. Son temps de calcul est majoré par un polynôme $R(|x|)$, donc $|ρ(x)| ≤ R(|x|)$.
 
   - *$Π_2 ∈ "P" ⟹ Π_1 ∈ "P"$* : soit $A_2$ un algorithme décidant $Π_2$ en temps polynomial. On définit un décideur $A_1$ de $Π_1$ :
     #algorithme[
-      - *Entrée* : $x ∈ I_1$
+      - *Entrée* : $x ∈ Π_1$
       - $y ← ρ(x)$ #commentaire[temps $≤ R(|x|)$, donc $|y| ≤ R(|x|)$]
       - *Renvoyer* $A_2(y)$ #commentaire[temps polynomial en $|y|$, donc en $|x|$]
     ]
-    Comme $x ∈ I_1^+ <==> ρ(x) ∈ I_2^+$, $A_1$ décide $Π_1$ en temps polynomial, donc $Π_1 ∈ "P"$.
+    Comme $x ∈ Π_1^+ <==> ρ(x) ∈ Π_2^+$, $A_1$ décide $Π_1$ en temps polynomial, donc $Π_1 ∈ "P"$.
 
   - *$Π_2 ∈ "NP" ⟹ Π_1 ∈ "NP"$* : soient $V_2$ un vérificateur polynomial de $Π_2$ et $Q_2$ un polynôme croissant bornant la taille des certificats. On définit un vérificateur $V_1$ de $Π_1$ :
     #algorithme[
-      - *Entrée* : $x ∈ I_1$, $c ∈ {0, 1}^*$
+      - *Entrée* : $x ∈ Π_1$, $c ∈ {0, 1}^*$
       - $y ← ρ(x)$ #commentaire[temps $≤ R(|x|)$, donc $|y| ≤ R(|x|)$]
       - *Renvoyer* $|c| ≤ Q_2(|y|)$ et $V_2(y, c)$ #commentaire[temps polynomial en $|y| + |c|$, donc en $|x| + |c|$]
     ]
-    On pose le polynôme $Q_1(n) = Q_2(R(n))$. Pour tout $x ∈ I_1$, comme $|ρ(x)| ≤ R(|x|)$ implique $Q_2(|ρ(x)|) ≤ Q_1(|x|)$, on a :
+    On pose le polynôme $Q_1(n) = Q_2(R(n))$. Pour tout $x ∈ Π_1$, comme $|ρ(x)| ≤ R(|x|)$ implique $Q_2(|ρ(x)|) ≤ Q_1(|x|)$, on a :
     $
-      x ∈ I_1^+ <==> ρ(x) ∈ I_2^+ <==> lr((∃ c ∈ {0, 1}^*, thick |c| ≤ Q_1(|x|) " et " V_1(x, c) = sans("true")), size: #150%)
+      x ∈ Π_1^+ <==> ρ(x) ∈ Π_2^+ <==> lr((∃ c ∈ {0, 1}^*, thick |c| ≤ Q_1(|x|) " et " V_1(x, c) = sans("true")), size: #150%)
     $
     Ainsi $Π_1 ∈ "NP"$.
 ]<thm-reduction>
@@ -776,12 +776,12 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
   ),
   (
     [Décidable $⊂$\ Semi-décidable],
-    [Un décideur termine toujours et accepte exactement $I^+$, c'est donc un semi-décideur.],
+    [Un décideur termine toujours et accepte exactement $Π^+$, c'est donc un semi-décideur.],
     [#pb("ARRET") : semi-décidable par simulation, indécidable par argument diagonal.],
   ),
   (
     [Semi-décidable $⊂$ Langage],
-    [Tout problème semi-décidable $(I, I^+)$ correspond au langage ${⟨x⟩ mid(|) x ∈ I^+} ⊂ Σ^*$.],
+    [Tout problème semi-décidable $Π$ correspond au langage ${⟨x⟩ mid(|) x ∈ Π^+} ⊂ Σ^*$.],
     [$overline(pb("ARRET"))$ : non semi-décidable (sinon #pb("ARRET") serait décidable). Aussi par cardinalité : ensemble dénombrable de programmes contre $cal(P)(Σ^*)$ non dénombrable.],
   ),
 )

@@ -44,6 +44,10 @@ let exec m k entree =
   in
   aux k { etat = 0; ruban = init entree }
 
+let exec_fold m k entree =
+  let c0 = Some { etat = 0; ruban = init entree } in
+  List.fold_left (fun c _ -> Option.bind c (etape m)) c0 (List.init (k + 1) ignore) = None
+
 type terme =
   | V of string
   | E
@@ -153,6 +157,8 @@ module Tests = struct
     (* Tests M1 : incrémentation binaire *)
     assert (not (exec m1 5 [2; 2]));
     assert (exec m1 6 [2; 2]);
+    assert (not (exec_fold m1 5 [2; 2]));
+    assert (exec_fold m1 6 [2; 2]);
     let c11 = executer_config m1 20 [2; 2] in
     assert (c11.etat = 2);
     assert (ruban_reduit c11.ruban = [2; 1; 1]);

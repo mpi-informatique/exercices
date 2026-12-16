@@ -233,6 +233,9 @@
     ),
   ))
   if not est-presentation() or (not empiler-presentation and not saut-slide) {
+    if not est-presentation() and not contenus.pos().any(touying.utils.tree.has-touying-mark) {
+      return composer-colonnes(..contenus.pos())
+    }
     return touying.touying-fn-wrapper-raw(composer-colonnes, ..contenus)
   }
   slides-only(if saut-slide {

@@ -86,7 +86,7 @@
     #underline[Remarque] : la valuation $(v(x), v(y), v(z)) = (0, 1, 0)$ convient aussi.
   ]
 
-  #question(bareme: 1.5)[
+  #question(bareme: 2)[
     On rappelle que le problème @pb-arret est indécidable et on considère le problème @pb-identite :
     #grid(
       columns: (1fr, 1fr),

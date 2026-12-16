@@ -33,10 +33,12 @@
 = Problèmes de décision
 
 #definition(coeur: true)[Problème de décision][
-  Un _problème de décision_ est un couple $(I, I^+)$ où $I$ est l'ensemble des _instances_ et $I^+ ⊂ I$ l'ensemble des _instances positives_, pour lesquelles la réponse est « oui ».
+  Un _problème de décision_ $Π$ est la donnée d'un ensemble d'_instances_ (également noté $Π$) et d'un sous-ensemble $Π^+ ⊂ Π$ d'_instances positives_, pour lesquelles la réponse est « oui ».
 ]
-On définit souvent $I^+$ par une question binaire sur les instances. \
-Toute instance $x$ (entier, graphe, formule, programme…) peut être _encodée_ par un mot $⟨x⟩$ sur un alphabet fini $Σ$ : on peut donc voir un problème de décision comme le langage ${⟨x⟩ ∣ x ∈ I^+} ⊂ Σ^*$.
+#underline[Remarque] : identifier $Π$ à son ensemble d'instances n'est pas la notation classique, qui distingue explicitement le couple $(I, I^+)$ (ensemble $I$ des instances et partie $I^+ ⊂ I$ des instances positives) ou assimile directement un problème au langage $L ⊂ Σ^*$ des encodages positifs.
+
+On définit souvent $Π^+$ par une question binaire sur les instances. \
+Toute instance $x$ (entier, graphe, formule, programme…) peut être _encodée_ par un mot $⟨x⟩$ sur un alphabet fini $Σ$ : on peut donc voir un problème de décision comme le langage ${⟨x⟩ ∣ x ∈ Π^+} ⊂ Σ^*$.
 
 #slide()
 #colonnes-cours(
@@ -45,16 +47,16 @@ Toute instance $x$ (entier, graphe, formule, programme…) peut être _encodée_
       - Instance : une formule propositionnelle $φ$.
       - Question : $φ$ est-elle satisfiable ?
     ] <pb-sat>
-    $I$ = ensemble des formules propositionnelles.\
-    $I^+$ = ensemble des formules satisfiables.
+    $#[@pb-sat]$ = ensemble des formules propositionnelles.\
+    $#[@pb-sat]^+$ = ensemble des formules satisfiables.
   ],
   [
     #probleme[APPARTIENT][
       - Instance : un mot $m$ et un automate $A$.
       - Question : $m ∈ cal(L)(A)$ ?
     ] <pb-appartient>
-    $I = {(m, A) ∣ m ∈ Σ^*, thick A "est un automate"}$.\
-    $I^+ = {(m, A) ∈ I ∣ m ∈ cal(L)(A)}$.
+    $#[@pb-appartient] = {(m, A) ∣ m ∈ Σ^*, thick A "est un automate"}$.\
+    $#[@pb-appartient]^+ = {(m, A) ∈ #[@pb-appartient] ∣ m ∈ cal(L)(A)}$.
   ],
 )
 
@@ -92,12 +94,12 @@ La _thèse de Church-Turing_ affirme que tout modèle de calcul raisonnable (OCa
 = Décidabilité
 
 #definition(coeur: true)[Décidabilité][
-  On dit qu'un algorithme $A$ _décide_ un problème de décision $Π = (I, I^+)$ si :
-  - Pour toute instance $x ∈ I$, $A(x)$ termine.
-  - $A(x)$ renvoie `true` si et seulement si $x ∈ I^+$.
+  On dit qu'un algorithme $A$ _décide_ un problème de décision $Π$ si :
+  - Pour toute instance $x ∈ Π$, $A(x)$ termine.
+  - $A(x)$ renvoie `true` si et seulement si $x ∈ Π^+$.
 ]
 
-#hp[Une MT décide $Π = (I, I^+)$ (encodé comme un langage) si $M$ s'arrête sur toute entrée et $cal(L)(M) = I^+$.]
+#hp[Une MT décide $Π$ (encodé comme un langage) si $M$ s'arrête sur toute entrée et $cal(L)(M) = Π^+$.]
 
 #definition(coeur: true)[Problème décidable][
   Un problème de décision est _décidable_ (ou : _récursif_) s'il existe un algorithme qui le décide. \
@@ -110,7 +112,7 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 #underline[Exemples] :
 - @pb-sat est décidable : tester les $2^n$ valuations des $n$ variables de $φ$.
 - @pb-appartient est décidable : lire chaque lettre de $m$ en maintenant l'ensemble des états atteints dans $A$.
-- Si $I^+$ est fini alors $Π$ est décidable, en testant l'égalité de l'instance avec chaque élément de $I^+$ (stocké en dur).
+- Si $Π^+$ est fini alors $Π$ est décidable, en testant l'égalité de l'instance avec chaque élément de $Π^+$ (stocké en dur).
 
 #slide()
 #exercice[Décidabilité non constructive][
@@ -126,15 +128,15 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
   )
 ][
   On distingue deux cas, sans avoir besoin de savoir lequel est réalisé :
-  - Si pour tout $k ∈ NN$ il existe $k$ chiffres $7$ consécutifs dans le développement décimal de $π$, alors $I^+ = NN$ et l'algorithme qui renvoie toujours `true` décide @pb-sept-pi.
-  - Sinon, il existe un plus grand entier $k_max ∈ NN$ tel que $k_max$ chiffres $7$ consécutifs apparaissent dans $π$. Alors $I^+ = {0, …, k_max}$ est fini et l'algorithme qui renvoie `k <= k_max` décide @pb-sept-pi.
+  - Si pour tout $k ∈ NN$ il existe $k$ chiffres $7$ consécutifs dans le développement décimal de $π$, alors $#[@pb-sept-pi]^+ = NN$ et l'algorithme qui renvoie toujours `true` décide @pb-sept-pi.
+  - Sinon, il existe un plus grand entier $k_max ∈ NN$ tel que $k_max$ chiffres $7$ consécutifs apparaissent dans $π$. Alors $#[@pb-sept-pi]^+ = {0, …, k_max}$ est fini et l'algorithme qui renvoie `k <= k_max` décide @pb-sept-pi.
   Dans les deux cas, il existe un algorithme qui décide @pb-sept-pi, même si l'on ne sait pas aujourd'hui lequel.
 ]
 
 #slides-only[== Semi-décidabilité]
 
 #let definition-semi-decidable(hp: false) = definition(hp: hp)[Problème semi-décidable][
-  $Π = (I, I^+)$ est un _problème semi-décidable_ (ou : _récursivement énumérable_) s'il existe un algorithme qui, pour tout $x ∈ I$, termine et renvoie `true` si $x ∈ I^+$, et renvoie `false` ou ne termine pas si $x ∉ I^+$.
+  Un problème de décision $Π$ est _semi-décidable_ (ou : _récursivement énumérable_) s'il existe un algorithme qui, pour tout $x ∈ Π$, termine et renvoie `true` si $x ∈ Π^+$, et renvoie `false` ou ne termine pas si $x ∉ Π^+$.
 ]
 #definition-semi-decidable(hp: true)
 #underline[Remarque] : tout problème décidable est semi-décidable.
@@ -142,27 +144,27 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 #exercice[Existence de problèmes indécidables][
   Par un argument de dénombrement, montrer qu'il existe des problèmes qui ne sont pas décidables.
 ][
-  Un programme est un mot fini sur un alphabet fini $Σ$. Comme $Σ^* = union.big_(n ∈ NN) Σ^n$ est une union dénombrable d'ensembles finis, l'ensemble des programmes est dénombrable. Or l'ensemble des problèmes de décision $(NN, E)$ pour $E ⊂ NN$ est en bijection avec $cal(P)(NN)$, qui n'est pas dénombrable. Comme un même programme ne peut pas semi-décider deux problèmes $(NN, E)$ et $(NN, E')$ avec $E ≠ E'$ (l'ensemble des entrées sur lesquelles il renvoie `true` détermine $E$), il existe des problèmes qui ne sont pas semi-décidables, et a fortiori indécidables.
+  Un programme est un mot fini sur un alphabet fini $Σ$. Comme $Σ^* = union.big_(n ∈ NN) Σ^n$ est une union dénombrable d'ensembles finis, l'ensemble des programmes est dénombrable. Or l'ensemble des problèmes de décision sur $NN$ est en bijection avec $cal(P)(NN)$ (via l'ensemble $E ⊂ NN$ des instances positives), qui n'est pas dénombrable. Comme un même programme ne peut pas semi-décider deux problèmes sur $NN$ ayant des ensembles d'instances positives distincts $E ≠ E'$ (l'ensemble des entrées sur lesquelles il renvoie `true` détermine $E$), il existe des problèmes qui ne sont pas semi-décidables, et a fortiori indécidables.
 ]
 
 #slide()
 #exercice[Complémentaire d'un problème][
-  On note $overline(Π) = (I, I ∖ I^+)$ le _problème complémentaire_ de $Π = (I, I^+)$.
+  On note $overline(Π)$ le _problème complémentaire_ de $Π$, de même ensemble d'instances ($overline(Π) = Π$) et d'instances positives $overline(Π)^+ = Π ∖ Π^+$.
   + Montrer que $Π$ est décidable si et seulement si $overline(Π)$ est décidable.
   + Montrer que $Π$ est décidable si et seulement si $Π$ et $overline(Π)$ sont tous deux semi-décidables.
 ][
   + Si $A$ décide $Π$, l'algorithme qui exécute $A(x)$ puis renvoie sa négation termine toujours et décide $overline(Π)$. La réciproque s'obtient de même puisque $overline(overline(Π)) = Π$.
-  + Si $Π$ est décidable alors $Π$ et $overline(Π)$ sont décidables, donc semi-décidables. Réciproquement, soient $A_1$ un semi-décideur de $Π$ et $A_2$ un semi-décideur de $overline(Π)$. Sur une instance $x ∈ I$, on simule $A_1(x)$ et $A_2(x)$ en parallèle (en alternant une étape de chaque calcul) : on renvoie `true` dès que $A_1(x)$ termine en renvoyant `true`, et `false` dès que $A_2(x)$ termine en renvoyant `true`. Comme $x ∈ I^+$ ou $x ∈ I ∖ I^+$, l'un des deux termine forcément en renvoyant `true`, donc cet algorithme décide $Π$.
+  + Si $Π$ est décidable alors $Π$ et $overline(Π)$ sont décidables, donc semi-décidables. Réciproquement, soient $A_1$ un semi-décideur de $Π$ et $A_2$ un semi-décideur de $overline(Π)$. Sur une instance $x ∈ Π$, on simule $A_1(x)$ et $A_2(x)$ en parallèle (en alternant une étape de chaque calcul) : on renvoie `true` dès que $A_1(x)$ termine en renvoyant `true`, et `false` dès que $A_2(x)$ termine en renvoyant `true`. Comme $x ∈ Π^+$ ou $x ∈ Π ∖ Π^+$, l'un des deux termine forcément en renvoyant `true`, donc cet algorithme décide $Π$.
 ] <ex-complementaire>
 
 #slide()
 #exercice[Stabilité par opérations][
-  Soient $Π_1 = (I, I_1^+)$ et $Π_2 = (I, I_2^+)$ deux problèmes de décision.
-  + Montrer que si $Π_1$ et $Π_2$ sont décidables alors $(I, I_1^+ ∩ I_2^+)$ et $(I, I_1^+ ∪ I_2^+)$ sont décidables.
-  + Montrer que si $Π_1$ et $Π_2$ sont semi-décidables alors $(I, I_1^+ ∩ I_2^+)$ et $(I, I_1^+ ∪ I_2^+)$ sont semi-décidables.
+  Soient $Π_1$ et $Π_2$ deux problèmes de décision ayant le même ensemble d'instances ($Π_1 = Π_2$). On note $Π_1 ∩ Π_2$ (resp. $Π_1 ∪ Π_2$) le problème sur ce même ensemble d'instances dont les instances positives sont $Π_1^+ ∩ Π_2^+$ (resp. $Π_1^+ ∪ Π_2^+$).
+  + Montrer que si $Π_1$ et $Π_2$ sont décidables alors $Π_1 ∩ Π_2$ et $Π_1 ∪ Π_2$ sont décidables.
+  + Montrer que si $Π_1$ et $Π_2$ sont semi-décidables alors $Π_1 ∩ Π_2$ et $Π_1 ∪ Π_2$ sont semi-décidables.
   + Montrer que l'ensemble des problèmes décidables n'est pas stable par inclusion.
 ][
-  + Soient $A_1$ et $A_2$ des décideurs respectifs de $Π_1$ et $Π_2$. Sur $x ∈ I$, on exécute $A_1(x)$ puis $A_2(x)$ et on renvoie `A_1(x) && A_2(x)` pour l'intersection, ou `A_1(x) || A_2(x)` pour l'union.
+  + Soient $A_1$ et $A_2$ des décideurs respectifs de $Π_1$ et $Π_2$. Sur $x ∈ Π_1$, on exécute $A_1(x)$ puis $A_2(x)$ et on renvoie `A_1(x) && A_2(x)` pour l'intersection, ou `A_1(x) || A_2(x)` pour l'union.
   + Soient $A_1$ et $A_2$ des semi-décideurs respectifs de $Π_1$ et $Π_2$.
     - Pour l'intersection, on exécute $A_1(x)$ puis, s'il termine en renvoyant `true`, on exécute $A_2(x)$ et on renvoie son résultat.
     - Pour l'union, on simule $A_1(x)$ et $A_2(x)$ en parallèle (en alternant une étape de chaque calcul) et on renvoie `true` dès que l'un des deux termine en renvoyant `true`.
@@ -170,18 +172,18 @@ Pour montrer qu'un problème est décidable, il suffit d'exhiber un algorithme (
 
 #slide()
 #theoreme(hp: true)[Semi-décidabilité et certificat][
-  $Π = (I, I^+)$ est semi-décidable si et seulement s'il existe un alphabet fini $Σ ≠ ∅$ et un algorithme $V$ qui termine sur toute entrée $(x, c) ∈ I × Σ^*$ tels que :
-  $ ∀ x ∈ I, thick x ∈ I^+ <==> ∃ c ∈ Σ^*, thick V(x, c) = #`true` $
+  Un problème de décision $Π$ est semi-décidable si et seulement s'il existe un alphabet fini $Σ ≠ ∅$ et un algorithme $V$ qui termine sur toute entrée $(x, c) ∈ Π × Σ^*$ tels que :
+  $ ∀ x ∈ Π, thick x ∈ Π^+ <==> ∃ c ∈ Σ^*, thick V(x, c) = #`true` $
 ][
   #double-implication[
-    Si $A$ semi-décide $Π$, on définit $V(x, c)$ en simulant $A(x)$ pendant au plus $|c|$ étapes : $V$ renvoie `true` si $A(x)$ termine en renvoyant `true` dans ce délai, et `false` sinon. Alors $V$ termine toujours et vérifie l'équivalence (pour $x ∈ I^+$ accepté en $n$ étapes, tout mot $c$ de longueur $n$ convient).
+    Si $A$ semi-décide $Π$, on définit $V(x, c)$ en simulant $A(x)$ pendant au plus $|c|$ étapes : $V$ renvoie `true` si $A(x)$ termine en renvoyant `true` dans ce délai, et `false` sinon. Alors $V$ termine toujours et vérifie l'équivalence (pour $x ∈ Π^+$ accepté en $n$ étapes, tout mot $c$ de longueur $n$ convient).
   ][
-    Réciproquement, on énumère les mots $c ∈ Σ^*$ par longueur croissante (et ordre lexicographique à longueur fixée) et on exécute $V(x, c)$ jusqu'à obtenir `true`. Si $x ∈ I^+$ alors un certificat finit par être trouvé, sinon l'algorithme ne termine jamais.
+    Réciproquement, on énumère les mots $c ∈ Σ^*$ par longueur croissante (et ordre lexicographique à longueur fixée) et on exécute $V(x, c)$ jusqu'à obtenir `true`. Si $x ∈ Π^+$ alors un certificat finit par être trouvé, sinon l'algorithme ne termine jamais.
   ]
 ] <thm-certificat>
 
 #underline[Remarques] :
-- On dit que $V$ est un _vérifieur_ et $c$ un _certificat_ (preuve) de l'appartenance de $x$ à $I^+$.
+- On dit que $V$ est un _vérifieur_ et $c$ un _certificat_ (preuve) de l'appartenance de $x$ à $Π^+$.
 - Un problème est donc semi-décidable s'il est possible de vérifier qu'une instance est positive à l'aide d'un certificat.
 
 #let probleme-preuve(contexte: $Γ$, pause: false) = probleme(pause: pause)[PREUVE][
@@ -282,9 +284,9 @@ _Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en ent
 
 #slide()
 #definition(coeur: true)[Réductions many-one et Turing][
-  Soient $Π_1 = (I_1, I_1^+)$ et $Π_2 = (I_2, I_2^+)$ deux problèmes de décision.
-  - $Π_1$ se _réduit many-one_ à $Π_2$, noté $Π_1 ≤_m Π_2$, s'il existe une fonction calculable $ρ : I_1 ⟶ I_2$ telle que :
-  $ ∀ x ∈ I_1, thick x ∈ I_1^+ <==> ρ(x) ∈ I_2^+ $
+  Soient $Π_1$ et $Π_2$ deux problèmes de décision.
+  - $Π_1$ se _réduit many-one_ à $Π_2$, noté $Π_1 ≤_m Π_2$, s'il existe une fonction calculable $ρ : Π_1 ⟶ Π_2$ telle que :
+  $ ∀ x ∈ Π_1, thick x ∈ Π_1^+ <==> ρ(x) ∈ Π_2^+ $
   - $Π_1$ se _réduit au sens de Turing_ à $Π_2$, noté $Π_1 ≤_T Π_2$, si, en disposant d'un algorithme $A_2$ qui décide $Π_2$, on peut construire un algorithme $A_1$ qui décide $Π_1$ en effectuant un nombre fini d'appels à $A_2$.
 
   Lorsqu'il n'y a pas d'ambiguïté, on note simplement $Π_1 ≤ Π_2$.
@@ -298,8 +300,8 @@ _Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en ent
   + Montrer que : $Π_1 ≤_m Π_2 ==> Π_1 ≤_T Π_2$.
 ][
   + La fonction identité $i ⟼ i$ (calculable) montre $Π ≤_m Π$, et un algorithme effectuant un unique appel à un décideur de $Π$ montre $Π ≤_T Π$.
-    Pour la transitivité : si $ρ_1 : I_1 ⟶ I_2$ réalise $Π_1 ≤_m Π_2$ et $ρ_2 : I_2 ⟶ I_3$ réalise $Π_2 ≤_m Π_3$, alors $ρ_2 ∘ ρ_1$ est calculable et réalise $Π_1 ≤_m Π_3$. De même pour $≤_T$, en remplaçant dans le décideur de $Π_1$ chaque appel au décideur de $Π_2$ par un algorithme appelant un nombre fini de fois un décideur de $Π_3$, on obtient un décideur de $Π_1$ n'effectuant qu'un nombre fini d'appels au décideur de $Π_3$.
-  + Si $ρ : I_1 ⟶ I_2$ est calculable et vérifie $∀ x ∈ I_1, thick x ∈ I_1^+ <==> ρ(x) ∈ I_2^+$, et si $A_2$ décide $Π_2$, alors l'algorithme $A_1 = A_2 ∘ ρ$ effectue un unique appel à $A_2$ (sans en modifier le résultat) et décide $Π_1$, d'où $Π_1 ≤_T Π_2$.
+    Pour la transitivité : si $ρ_1 : Π_1 ⟶ Π_2$ réalise $Π_1 ≤_m Π_2$ et $ρ_2 : Π_2 ⟶ Π_3$ réalise $Π_2 ≤_m Π_3$, alors $ρ_2 ∘ ρ_1$ est calculable et réalise $Π_1 ≤_m Π_3$. De même pour $≤_T$, en remplaçant dans le décideur de $Π_1$ chaque appel au décideur de $Π_2$ par un algorithme appelant un nombre fini de fois un décideur de $Π_3$, on obtient un décideur de $Π_1$ n'effectuant qu'un nombre fini d'appels au décideur de $Π_3$.
+  + Si $ρ : Π_1 ⟶ Π_2$ est calculable et vérifie $∀ x ∈ Π_1, thick x ∈ Π_1^+ <==> ρ(x) ∈ Π_2^+$, et si $A_2$ décide $Π_2$, alors l'algorithme $A_1 = A_2 ∘ ρ$ effectue un unique appel à $A_2$ (sans en modifier le résultat) et décide $Π_1$, d'où $Π_1 ≤_T Π_2$.
 ]
 
 #slide()
@@ -350,7 +352,7 @@ _Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en ent
   + Ce résultat reste-t-il vrai si l'on remplace $≤_m$ par $≤_T$ ?
   + En déduire un exemple de problèmes $Π_1$ et $Π_2$ tels que $Π_1 ≤_T Π_2$ mais $Π_1 ≰_m Π_2$.
 ][
-  + Soient $ρ : I_1 ⟶ I_2$ réalisant $Π_1 ≤_m Π_2$ et $A_2$ un semi-décideur de $Π_2$. Sur $x ∈ I_1$, on calcule $ρ(x)$ (qui termine toujours) puis on exécute $A_2(ρ(x))$. Si $x ∈ I_1^+$ alors $ρ(x) ∈ I_2^+$ et $A_2(ρ(x))$ termine en renvoyant `true`. Sinon $ρ(x) ∉ I_2^+$ et $A_2(ρ(x))$ renvoie `false` ou ne termine pas. Le second énoncé est la contraposée.
+  + Soient $ρ : Π_1 ⟶ Π_2$ réalisant $Π_1 ≤_m Π_2$ et $A_2$ un semi-décideur de $Π_2$. Sur $x ∈ Π_1$, on calcule $ρ(x)$ (qui termine toujours) puis on exécute $A_2(ρ(x))$. Si $x ∈ Π_1^+$ alors $ρ(x) ∈ Π_2^+$ et $A_2(ρ(x))$ termine en renvoyant `true`. Sinon $ρ(x) ∉ Π_2^+$ et $A_2(ρ(x))$ renvoie `false` ou ne termine pas. Le second énoncé est la contraposée.
   + Non. En effet, `let non_arret f x = not (arret f x)` montre $overline(#[@pb-arret]) ≤_T #[@pb-arret]$, alors que @pb-arret est semi-décidable et $overline(#[@pb-arret])$ ne l'est pas.
   + D'après la question précédente, $overline(#[@pb-arret]) ≤_T #[@pb-arret]$. Si l'on avait $overline(#[@pb-arret]) ≤_m #[@pb-arret]$, la première question impliquerait que $overline(#[@pb-arret])$ est semi-décidable (puisque @pb-arret l'est), ce qui est faux. Ainsi $overline(#[@pb-arret]) ≰_m #[@pb-arret]$.
 ]

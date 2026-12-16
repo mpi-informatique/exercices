@@ -170,6 +170,7 @@
 }
 
 /// Regroupe des textes, questions et sous-parties sans les afficher.
+/// Réservée aux cas nécessitant une extraction (`donnees`) ou ses options propres (`contexte`, `meta`, `jury`, `numero`) ; pour un simple découpage interne d'exercice, utiliser des titres Typst ordinaires (`= Titre`).
 /// `contexte` conserve les rappels à reprendre explicitement dans un extrait autonome.
 ///
 /// - titre (str): Titre non vide.

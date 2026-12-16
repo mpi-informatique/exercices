@@ -165,9 +165,9 @@
     Dans `deplacer`, un filtrage sur la direction puis sur la tête d'une liste (`g` ou `d`) effectue un nombre constant d'opérations élémentaires (construction d'une paire `::` et d'un enregistrement), donc un temps $cal(O)(1)$. Dans `etape`, un appel à `m.delta`, un filtrage, la création d'un enregistrement et un appel à `deplacer` s'exécutent aussi en temps $cal(O)(1)$.
   ]
 
-  #question(bareme: 1.5)[
+  #question(bareme: 1)[
     Écrire en OCaml une fonction `exec : machine -> int -> int list -> bool` telle que `exec m k entree` renvoie `true` si `m` s'arrête sur `entree` en au plus `k` pas de calcul, et `false` sinon. Justifier que `exec m k entree` s'exécute en temps $cal(O)(k)$, indépendamment de la taille de `entree`.\
-    En déduire que le problème @pb-arret-borne est décidable. Expliquer pourquoi cela ne suffit pas à décider le problème @pb-arret-mt (où aucune borne $k$ n'est donnée).
+    En déduire que le problème @pb-arret-borne est décidable.
 
     #grid(
       columns: (1fr, 1fr),
@@ -188,12 +188,12 @@
     )
   ][
     #extrait("exec")
+    Version alternative avec `List.fold_left` :
+    #extrait("exec_fold")
 
     L'appel à `init` s'exécute en temps $cal(O)(1)$ (simple filtrage sur la tête de `entree`, sans parcourir la liste). La boucle récursive effectue au plus $k + 1$ appels, car le paramètre `n` est un entier naturel qui diminue strictement de $1$ à chaque appel jusqu'à $0$, et chaque appel exécute `etape` en temps $cal(O)(1)$. La complexité totale de `exec m k entree` est donc en $cal(O)(k)$, indépendamment de la taille de `entree`.
 
     En particulier, `exec` termine toujours sur toute instance $(M, m, k)$ et renvoie `true` si et seulement si $M$ se bloque en au plus $k$ pas : elle décide directement @pb-arret-borne, qui est donc décidable.
-
-    En revanche, pour décider @pb-arret-mt par simulation, il faudrait connaître à l'avance une borne calculable sur le nombre d'étapes avant arrêt (lorsque la machine s'arrête). Une simulation sans borne termine sur les instances positives mais boucle indéfiniment sur les instances négatives : elle semi-décide seulement @pb-arret-mt.
   ]
 
   = Logique du premier ordre et déduction naturelle
@@ -355,7 +355,7 @@
               ),
               [$Δ ⊢ C_(q_k, c_k)(overline(g_k), e(overline(d'))) → C_(q', e)(b(overline(g_k)), overline(d'))$],
             ),
-            rule(name: [HR], [$Δ ⊢ C_(q_k, c_k)(overline(g_k), e(overline(d')))$]),
+            rule(name: [$cal(P)(k)$], [$Δ ⊢ C_(q_k, c_k)(overline(g_k), e(overline(d')))$]),
             [$Δ ⊢ C_(q', e)(b(overline(g_k)), overline(d'))$],
           ))]
           ce qui donne bien $Δ ⊢ C_(q_(k + 1), c_(k + 1))(overline(g_(k + 1)), overline(d_(k + 1)))$.
@@ -367,16 +367,28 @@
               rule(name: [ax], [$Δ ⊢ ψ$]),
               [$Δ ⊢ C_(q_k, c_k)(overline(g_k), ε) → C_(q', □)(b(overline(g_k)), ε)$],
             ),
-            rule(name: [HR], [$Δ ⊢ C_(q_k, c_k)(overline(g_k), ε)$]),
+            rule(name: [$cal(P)(k)$], [$Δ ⊢ C_(q_k, c_k)(overline(g_k), ε)$]),
             [$Δ ⊢ C_(q', □)(b(overline(g_k)), ε)$],
           ))]
         - Les deux cas $μ = -1$ ($g_k = e g'$ et $g_k = ε$) sont symétriques en utilisant les axiomes de déplacement à gauche.
 
       La propriété est donc établie pour tout $k ∈ {0, …, T}$.
 
-    + À l'étape $T$, la machine se bloque, donc $δ(q_T, c_T)$ n'est pas définie. L'axiome d'arrêt $∀ g ∀ d (C_(q_T, c_T)(g, d) → H)$ appartient à $Δ_(M, m)$. Par deux applications de $∀_e$ avec les termes clos $overline(g_T)$ et $overline(d_T)$, on obtient $Δ_(M, m) ⊢ C_(q_T, c_T)(overline(g_T), overline(d_T)) → H$. La règle $scripts(→)_e$ combinée à $cal(P)(T)$ donne alors $Δ_(M, m) ⊢ H$.
-
-    #underline[Remarque] : hors programme, on peut aussi utiliser le théorème de complétude du premier ordre. Dans tout modèle de $Δ_(M, m)$, l'axiome initial est vrai et, par récurrence, les axiomes de transition rendent vraie la formule associée à chaque configuration $κ_k$. L'axiome d'arrêt rend alors $H$ vraie. Ainsi $Δ_(M, m) ⊨ C_(q_k, c_k)(overline(g_k), overline(d_k))$ pour tout $k ∈ {0, …, T}$ et $Δ_(M, m) ⊨ H$. La complétude donne les séquents demandés. Elle fournit toutefois une preuve en logique classique, sans garantir qu'elle utilise uniquement les règles rappelées dans le sujet.
+    + À l'étape $T$, la machine se bloque, donc $δ(q_T, c_T)$ n'est pas définie. L'axiome d'arrêt $χ = ∀ g ∀ d (C_(q_T, c_T)(g, d) → H)$ appartient à $Δ$ :
+      #arbre[#prooftree(rule(
+        name: [$scripts(→)_e$],
+        rule(
+          name: [$∀_e$],
+          rule(
+            name: [$∀_e$],
+            rule(name: [ax], [$Δ ⊢ χ$]),
+            [$Δ ⊢ ∀ d (C_(q_T, c_T)(overline(g_T), d) → H)$],
+          ),
+          [$Δ ⊢ C_(q_T, c_T)(overline(g_T), overline(d_T)) → H$],
+        ),
+        rule(name: [$cal(P)(T)$], [$Δ ⊢ C_(q_T, c_T)(overline(g_T), overline(d_T))$]),
+        [$Δ ⊢ H$],
+      ))]
   ]
 
   Pour établir la réciproque — si $Δ_(M, m) ⊢ H$ est prouvable alors $M$ s'arrête sur $m$ —, on utilise la sémantique de la logique du premier ordre dont on rappelle les définitions :

@@ -1,10 +1,10 @@
 #import "/load.typ": (
   article-only, cetz, colonnes-cours, cours-et-presentation, double-implication, est-presentation, only, pause, pb,
-  slide, slides-only, solution, taille-presentation, theoremes,
+  slide, slides-only, solution, taille-presentation, theoremes, uncover,
 )
 #import theoremes: corollaire, definition, exercice, lemme, probleme, proposition, theoreme
 
-#show: cours-et-presentation.with(titre: "Complexité : graphes hamiltoniens", niveau: "MPI")
+#show: cours-et-presentation.with(titre: "Complexité : graphes hamiltoniens (bonus)", niveau: "MPI")
 
 // Palette douce et helpers graphiques CeTZ à mise à l'échelle homothétique (cours / diapositives).
 #let c-bleu = rgb("#1d4ed8")
@@ -476,8 +476,8 @@ $ 3#text[-]#pb("SAT") quad ≤_p quad #pb("CHO") quad ≤_p quad #pb("CH") $
 
 = Réduction de $3$-SAT vers CHO
 
-Soit $φ = C_1 ∧ ⋯ ∧ C_p ∈ 3$-SAT portant sur $n$ variables $V = {x_1, …, x_n}$. \
-Quitte à les retirer, on suppose qu'aucune clause ne contient simultanément une variable $x_i$ et sa négation $¬ x_i$. \
+Soit $φ = C_1 ∧ ⋯ ∧ C_p ∈ 3$-SAT portant sur $n$ variables $V = {x_1, …, x_n}$. #pause\
+Quitte à les retirer, on suppose qu'aucune clause ne contient simultanément une variable $x_i$ et sa négation $¬ x_i$. #pause\
 On va construire un graphe orienté $G_φ$ qui est hamiltonien si et seulement si $φ$ est satisfiable.
 
 == Encodage des valuations
@@ -487,7 +487,7 @@ On va construire un graphe orienté $G_φ$ qui est hamiltonien si et seulement s
   - un sommet d'entrée $s_i$ et un sommet de sortie $t_i$,
   - un chemin dans les deux sens reliant $g_i$ à $d_i$ :
   $ g_i ⇄ v_(i, 1) ⇄ f_(i, 1) ⇄ z_(i, 1) ⇄ v_(i, 2) ⇄ f_(i, 2) ⇄ ⋯ ⇄ z_(i, p - 1) ⇄ v_(i, p) ⇄ f_(i, p) ⇄ d_i, $
-  - quatre arcs de branchement : $(s_i, g_i)$, $(s_i, d_i)$, $(g_i, t_i)$ et $(d_i, t_i)$.
+  - quatre arcs de branchement : $(s_i, g_i)$, $(s_i, d_i)$, $(g_i, t_i)$ et $(d_i, t_i)$.#pause
 
   Chaque clause $C_j$ dispose sur cette chaîne de sa propre paire $(v_(i, j), f_(i, j))$. Entre deux paires consécutives $(v_(i, j), f_(i, j))$ et $(v_(i, j + 1), f_(i, j + 1))$, on intercale un _sommet séparateur_ $z_(i, j)$ dont le rôle sera d'empêcher tout « saut » illégal d'une variable à une autre.
 ]
@@ -500,7 +500,7 @@ On va construire un graphe orienté $G_φ$ qui est hamiltonien si et seulement s
   align: center + horizon,
   [
     #figure(
-      schema(0.86cm, facteur: 1.65, {
+      schema(0.8cm, facteur: 1.8, {
         import cetz.draw: content
         let xs = (0, 1.35, 2.7, 4.05, 5.4, 6.75, 8.1)
         let pts = xs.map(x => (x, 0))
@@ -542,12 +542,12 @@ On va construire un graphe orienté $G_φ$ qui est hamiltonien si et seulement s
           )[$⟵$ droite vers gauche ($x_i = ⊥$)] \
         ]))
       }),
-      caption: legende([Gadget $H_i$ associé à $x_i$ ($p = 2$ clauses).]),
+      caption: [Gadget $H_i$ associé à $x_i$ ($p = 2$ clauses).],
     ) <fig-gadget>
   ],
   [
-    #figure(
-      schema(0.80cm, facteur: 1.55, {
+    #uncover("2-")[#figure(
+      schema(0.8cm, facteur: 1.55, {
         import cetz.draw: bezier, content
         let r = 0.27
         let ys = (2.45, 0.65, -2.05)
@@ -597,8 +597,8 @@ On va construire un graphe orienté $G_φ$ qui est hamiltonien si et seulement s
           scale: 0.55,
         ))
       }),
-      caption: legende([Assemblage des $n$ gadgets en $G_0$.]),
-    ) <fig-boucle>
+      caption: [Assemblage des $n$ gadgets en $G_0$.],
+    ) <fig-boucle>]
   ],
 )
 
@@ -608,7 +608,7 @@ On va construire un graphe orienté $G_φ$ qui est hamiltonien si et seulement s
 
 #slides-only[
   #pause
-  Chaque $H_i$ est traversé intégralement dans un seul sens ($g_i ⟶ ⋯ ⟶ d_i$ ou $d_i ⟶ ⋯ ⟶ g_i$) : $G_0$ possède exactement *$2^n$ cycles hamiltoniens*, en bijection avec les $2^n$ valuations de $V$.
+  Chaque $H_i$ est traversé intégralement dans un seul sens ($g_i ⟶ ⋯ ⟶ d_i$ ou $d_i ⟶ ⋯ ⟶ g_i$) : $G_0$ possède exactement $2^n$ cycles hamiltoniens, en bijection avec les $2^n$ valuations de $V$.
 ]
 
 == Encodage des clauses
@@ -673,7 +673,7 @@ On va construire un graphe orienté $G_φ$ qui est hamiltonien si et seulement s
 
 #slides-only[
   #taille-presentation(18pt)[
-    Formule $φ = underbrace((x_1 ∨ x_2), C_1) ∧ underbrace((¬ x_1 ∨ ¬ x_2), C_2)$ #only(2)[— valuation $x_1 = ⊤$, $x_2 = ⊥$]
+    Formule $φ = underbrace((x_1 ∨ x_2), C_1) ∧ underbrace((¬ x_1 ∨ ¬ x_2), C_2)$ #only(2)[et cycle hamiltonien associé à $x_1 = ⊤$, $x_2 = ⊥$]
   ]
   #v(0.2em)
   #only(1, dessin-exemple(montrer-cycle: false, facteur: 1.55))
