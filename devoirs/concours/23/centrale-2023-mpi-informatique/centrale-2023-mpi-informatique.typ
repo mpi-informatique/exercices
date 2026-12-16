@@ -2,7 +2,11 @@
   cetz, code, double-implication, est-corrige, exercice, feuille, partie, pb,
   question, sep,
 )
+#import "/chapitres/complexite/problemes.typ": SAT3
 #import code: code-extrait
+
+// Mettre "false" par défaut (ou compiler avec `--input partie-2=false`) pour retirer la partie II.
+#let inclure-partie-2 = sys.inputs.at("partie-2", default: "true") == "true"
 
 #let c-src = read("centrale-2023-mpi-informatique-cor.c")
 #let ml-src = read("centrale-2023-mpi-informatique-cor.ml")
@@ -854,75 +858,29 @@
 
 #let concours = (nom: "Centrale", annee: 2023, filiere: "MPI")
 
-#let ex = exercice(
-  meta: (
-    titre: "Problème du voyageur de commerce et espaces d'arbres",
-    chapitres: (
-      "decidabilite-et-classes-de-complexite",
-      "algorithme-approximation",
-      "graphes",
-      "arbre-couvrant-minimum",
-      "couplage",
-      "arbres",
-      "recursivite-et-induction",
-      "structures",
-    ),
-    algorithmes: ("kruskal", "algorithme-glouton", "parcours-en-profondeur"),
-    structures: (
-      "graphe",
-      "arbre",
-      "arbre-binaire",
-      "tableau",
-      "liste",
-      "unir-et-trouver",
-    ),
-    langages: ("C", "OCaml"),
-    competences: (
-      "certificat-classe-np",
-      "reduction-polynomiale",
-      "np-completude",
-    ),
-    difficulte: 4,
-    niveaux: ("MPI",),
-    duree: (4, 0),
-    concours: concours,
-  ),
-  corrections: [
-    - Introduction : corriger le sens de la réduction (réduire $3$-SAT au problème du voyageur de commerce, et non l'inverse).
-    - Partie I.A : préciser dans `struct Chemin` que `longueur` désigne le nombre de sommets du tableau (le sommet de départ étant répété à la fin pour un circuit) et supposer $n ≥ 3$ au dénombrement des circuits hamiltoniens.
-    - Partie I.B.1 : ajouter une courte présentation de l'idée de la réduction, une question intermédiaire sur la propriété de non-croisement du gadget $A$ (indispensable à la réciproque), l'arc direct $(v_k, v_(k + 1))$ lorsqu'un littéral n'apparaît dans aucune clause ($ℓ = 0$), le chaînage par occurrences et un petit exemple illustré, et préciser « valuation satisfaisant la formule » dans les deux questions d'équivalence.
-    - Partie I.B.2 : préciser « algorithme polynomial », utiliser l'inégalité large $p ≤ (1 + ε) p^*$ et choisir le poids entier $ceil(n(1 + ε)) + 1$ afin de respecter la contrainte de poids entiers strictement positifs.
-    - Partie I.C : préciser la numérotation des sommets renvoyée par `graphe_induit` (ce qui impose de reporter les arêtes du couplage sur les sommets d'origine avant l'appel à `multigraphe`) et corriger la coquille `christophides` en `christofides`.
-    - Partie II.D : préciser $n ≥ 4$ et faire établir l'existence d'au moins $2n - 5 ≥ 3$ arêtes deux à deux disjointes entre $S_i$ et $S_j$ pour assurer la fermeture du circuit dans la récurrence.
-  ],
-)[
-  Le sujet est composé de deux parties indépendantes : la première utilise le langage C et la seconde le langage OCaml. Toutes deux traitent de graphes.
+#let construire(partie-2: inclure-partie-2) = {
+  let partie-1 = (
+    [
+      On considère des graphes non orientés simples $G = (V, E)$, où $V$ est l'ensemble des sommets et $E$ l'ensemble des arêtes. On note $n = |V|$ le nombre de sommets.
 
-  La première partie se concentre sur un problème classique, le _problème du voyageur de commerce_. Elle étudie d'abord sa complexité, en le comparant aux problèmes du circuit et du chemin hamiltonien, en réduisant $3$-#pb("SAT") à ce problème, puis en établissant un résultat de non-approximabilité. On étudie ensuite une heuristique, l'_algorithme de Christofides_, qui repose sur les arbres couvrants, les couplages et les cycles eulériens, et l'on montre que sous l'hypothèse d'inégalité triangulaire cet algorithme est une $3 / 2$-approximation. Les graphes y sont représentés en C par des matrices d'adjacence.
+      Un _chemin_ est une suite de sommets consécutivement reliés par des arêtes. Un _circuit_ est un chemin qui commence et se termine au même sommet. Un _chemin hamiltonien_ est un chemin qui passe une et une seule fois par chaque sommet du graphe. Un _circuit hamiltonien_ (pour $n ≥ 3$) est un circuit qui passe exactement une fois par chaque sommet du graphe, seul le sommet de départ étant répété à la fin.
 
-  La deuxième partie s'intéresse à des processus d'édition sur des arbres binaires non racinés à feuilles étiquetées, utilisés en bio-informatique pour modéliser l'évolution des espèces. On étudie la structure des graphes d'arbres induits par ces opérations, on construit l'un d'eux en OCaml par listes d'adjacence et l'on montre que l'autre est hamiltonien.
+      Le _problème du voyageur de commerce_ consiste, étant donné un graphe complet non orienté dont les arêtes portent des poids entiers strictement positifs, à trouver un circuit hamiltonien qui minimise la somme des poids de ses arêtes (appelée _poids du circuit_).
 
-  #partie("Problème du voyageur de commerce", numero: "I")[
-    On considère des graphes non orientés simples $G = (V, E)$, où $V$ est l'ensemble des sommets et $E$ l'ensemble des arêtes. On note $n = |V|$ le nombre de sommets.
+      #if partie-2 [Dans cette partie, on] else [On] représente les graphes en C par des matrices d'adjacence symétriques à diagonale nulle. Le poids d'une arête est représenté par un ```c int```, une arête absente étant représentée par `0`. Les sommets sont numérotés de `0` à `V - 1`, et le poids de l'arête entre `i` et `j` dans `g` est stocké dans ```c g.adj[i * g.V + j]```. On dispose des structures et fonctions suivantes, supposées s'exécuter en temps constant (dans ```c struct Chemin```, l'attribut `longueur` est la taille du tableau `l_sommets`, et pour un circuit le sommet de départ est répété à l'indice `longueur - 1`) :
 
-    Un _chemin_ est une suite de sommets consécutivement reliés par des arêtes. Un _circuit_ est un chemin qui commence et se termine au même sommet. Un _chemin hamiltonien_ est un chemin qui passe une et une seule fois par chaque sommet du graphe. Un _circuit hamiltonien_ (pour $n ≥ 3$) est un circuit qui passe exactement une fois par chaque sommet du graphe, seul le sommet de départ étant répété à la fin.
-
-    Le _problème du voyageur de commerce_ consiste, étant donné un graphe complet non orienté dont les arêtes portent des poids entiers strictement positifs, à trouver un circuit hamiltonien qui minimise la somme des poids de ses arêtes (appelée _poids du circuit_).
-
-    Dans cette partie, on représente les graphes en C par des matrices d'adjacence. Le poids d'une arête est représenté par un ```c int```, une arête absente étant représentée par `0`. Les sommets sont numérotés de `0` à `V - 1`, et le poids de l'arête entre `i` et `j` dans `g` est stocké dans ```c g.adj[i * g.V + j]```. On dispose des structures et fonctions suivantes, supposées s'exécuter en temps constant (dans ```c struct Chemin```, l'attribut `longueur` est la taille du tableau `l_sommets`, et pour un circuit le sommet de départ est répété à l'indice `longueur - 1`) :
-
-    #block(
-      breakable: false,
-      grid(
-        columns: (47fr, 53fr),
-        column-gutter: 1em,
-        align: left + top,
-        code-c(("Graphe", "alloue_graphe", "libere_graphe")),
-        code-c(("Chemin", "alloue_chemin", "libere_chemin")),
-      ),
-    )
-
-    #partie("Prise en main du problème et appartenance à NP", numero: "I.A")[
+      #block(
+        breakable: false,
+        grid(
+          columns: (47fr, 53fr),
+          column-gutter: 1em,
+          align: left + top,
+          code-c(("Graphe", "alloue_graphe", "libere_graphe")),
+          code-c(("Chemin", "alloue_chemin", "libere_chemin")),
+        ),
+      )
+    ],
+    partie("Prise en main du problème et appartenance à NP")[
       #dessin-fig1()
       #align(
         center,
@@ -970,15 +928,14 @@
 
         Un tel certificat existe si et seulement si l'instance est positive, donc $#pb("DVC") ∈ "NP"$.
       ]
-    ]
-
-    #partie("Étude de la complexité", numero: "I.B")[
+    ],
+    partie("Étude de la complexité")[
       On considère trois problèmes de décision sur les graphes :
       - le _problème du chemin hamiltonien_ : étant donnés un graphe non orienté $G$ et deux sommets $a$ et $b$, existe-t-il un chemin hamiltonien commençant en $a$ et finissant en $b$ ?
       - le _problème du chemin hamiltonien orienté_ : même question dans un graphe orienté,
       - le _problème du circuit hamiltonien_ : étant donné un graphe non orienté $G$, existe-t-il un circuit hamiltonien dans $G$ ?
 
-      #partie("NP-complétude", numero: "I.B.1")[
+      #partie("NP-complétude")[
         #question(bareme: 1, label: <q-ch-cih>)[
           Montrer que le problème du chemin hamiltonien se réduit en temps polynomial au problème du circuit hamiltonien.
         ][
@@ -1027,11 +984,11 @@
           ]
         ]
 
-        Le problème $3$-#pb("SAT") consiste, étant donnée une formule en forme normale conjonctive à $n$ clauses et $m$ variables $y_1, …, y_m$,
+        Le problème #SAT3 consiste, étant donnée une formule en forme normale conjonctive à $n$ clauses et $m$ variables $y_1, …, y_m$,
         $
           φ = C_1 ∧ C_2 ∧ ⋯ ∧ C_n #sep "avec" #sep C_i = x_(i, 1) ∨ x_(i, 2) ∨ x_(i, 3),
         $
-        où chaque littéral $x_(i, p)$ vaut $y_k$ ou $¬ y_k$ pour un $k ∈ ⟦1, m⟧$, à déterminer s'il existe une valuation des $y_k$ qui satisfait $φ$. On admet que $3$-#pb("SAT") est NP-complet, et l'on va réduire $3$-#pb("SAT") au problème du chemin hamiltonien orienté.
+        où chaque littéral $x_(i, p)$ vaut $y_k$ ou $¬ y_k$ pour un $k ∈ ⟦1, m⟧$, à déterminer s'il existe une valuation des $y_k$ qui satisfait $φ$. On admet que #SAT3 est NP-complet, et l'on va réduire #SAT3 au problème du chemin hamiltonien orienté.
 
         _Principe de la réduction._ On crée $m + 1$ sommets $v_1, …, v_(m + 1)$ : pour chaque variable $y_k$, le chemin devra choisir entre deux voies allant de $v_k$ à $v_(k + 1)$, l'une ($G_k^+$) reliant les clauses où $y_k$ apparaît positivement, l'autre ($G_k^-$) celles où $¬ y_k$ apparaît. Chaque clause $C_i$ est représentée par une copie du graphe $A$ ci-dessous, muni de trois entrées $e_1, e_2, e_3$ (une par littéral de $C_i$) et de trois sorties $s_1, s_2, s_3$. Le rôle du gadget $A$ est double : il doit pouvoir être entièrement couvert dès que $1$, $2$ ou $3$ de ses littéraux sont vrais, tout en empêchant un chemin qui entre par $e_p$ de ressortir par une sortie $s_q$ d'indice $q ≠ p$ (ce qui ferait changer de variable en cours de route).
 
@@ -1109,7 +1066,7 @@
           Suivons alors $P$ à partir de $v_1$. Par récurrence sur $k ∈ ⟦1, m⟧$, montrons que $P$ arrive en $v_k$ puis rejoint $v_(k + 1)$ en parcourant intégralement soit les arcs externes de $G_k^+$, soit ceux de $G_k^-$ :
           - Au départ de $v_k$, il n'existe que deux arcs sortants (ou un seul si les deux chaînes sont vides) : le premier arc de $G_k^+$ et celui de $G_k^-$. Supposons que $P$ emprunte le début de $G_k^+$ (le cas $G_k^-$ est symétrique).
           - Si $G_k^+$ est réduit à l'arc direct $(v_k, v_(k + 1))$, $P$ atteint directement $v_(k + 1)$. Sinon, à chaque copie $A_(i_r)$ rencontrée en $e_(p_r)$, la propriété précédente impose de ressortir en $s_(p_r)$, dont l'unique arc sortant externe mène à l'occurrence suivante (ou à $v_(k + 1)$ pour $r = ℓ$). Ainsi $P$ suit toute la chaîne $G_k^+$ jusqu'à $v_(k + 1)$.
-          - De plus, comme $P$ ne peut quitter $v_k$ qu'une fois, le premier arc de $G_k^-$ n'est pas emprunté. Par invariance entrée/sortie dans chaque $A_i$, aucun arc externe de $G_k^-$ n'est jamais emprunté par $P$.
+          - De plus, comme $P$ ne peut quitter $v_k$ qu'une fois, le premier arc de $G_k^-$ n'est pas emprunté. Or chaque entrée $e_p$ d'une copie $A_i$ possède un unique arc entrant externe (et chaque sortie $s_p$ un unique arc sortant externe) : par invariance entrée/sortie dans chaque $A_i$, aucun arc externe de $G_k^-$ n'est jamais emprunté par $P$.
 
           On définit alors une valuation $ν$ sans ambiguïté en posant $ν(y_k) = ⊤$ si $P$ suit $G_k^+$ entre $v_k$ et $v_(k + 1)$, et $ν(y_k) = ⊥$ sinon. Pour chaque clause $C_i$, le chemin $P$ étant hamiltonien, il visite les sommets de $A_i$ et y entre donc par au moins un port $e_p$. L'arc externe entrant en $e_p$ appartient à la chaîne $G_k^+$ (si $x_(i, p) = y_k$) ou $G_k^-$ (si $x_(i, p) = ¬ y_k$) empruntée par $P$, ce qui garantit que $x_(i, p)$ vaut $⊤$ sous $ν$. Toutes les clauses sont satisfaites, donc $ν$ satisfait $φ$.
         ]
@@ -1117,17 +1074,17 @@
         #question(bareme: 1, label: <q-npc-conclusion>)[
           En déduire que le problème du circuit hamiltonien et le problème de décision du voyageur de commerce sont NP-complets.
         ][
-          Dans la réduction précédente, $G$ possède $m + 1 + 6n$ sommets, $9n$ arcs internes aux copies $A_i$ et au plus $3n + 2m$ arcs externes (chaque occurrence d'un littéral contribue à un arc sortant et au plus un arc depuis $v_k$ pour une chaîne vide), soit un graphe de taille $cal(O)(n + m)$ construit en temps polynomial en la taille de $φ$. D'après la @q-3sat-aller et la @q-3sat-retour, $3#text[-]#pb("SAT")$ se réduit en temps polynomial au problème du chemin hamiltonien orienté.
+          Dans la réduction précédente, $G$ possède $m + 1 + 6n$ sommets, $9n$ arcs internes aux copies $A_i$ et au plus $3n + 2m$ arcs externes (chaque chaîne $G_k^+$ ou $G_k^-$ de $ℓ$ occurrences comporte $ℓ + 1$ arcs externes, soit $3n + 2m$ au total avant dédoublonnage éventuel d'arcs directs), soit un graphe de taille $cal(O)(n + m)$ construit en temps polynomial en la taille de $φ$. D'après la @q-3sat-aller et la @q-3sat-retour, #SAT3 se réduit en temps polynomial au problème du chemin hamiltonien orienté.
 
           Par transitivité des réductions polynomiales (@q-cho-ch, @q-ch-cih et @q-cih-dvc), on obtient :
           $
-            3#text[-]#pb("SAT") ≤_p "Chemin hamiltonien orienté" ≤_p "Chemin hamiltonien" ≤_p "Circuit hamiltonien" ≤_p #pb("DVC").
+            SAT3 ≤_p "Chemin hamiltonien orienté" ≤_p "Chemin hamiltonien" ≤_p "Circuit hamiltonien" ≤_p #pb("DVC").
           $
-          Comme $3#text[-]#pb("SAT")$ est NP-complet, les problèmes du circuit hamiltonien et #pb("DVC") sont tous deux NP-difficiles. Or $#pb("DVC") ∈ "NP"$ d'après la @q-dvc-np, et le problème du circuit hamiltonien appartient également à NP (un circuit hamiltonien sert de certificat de taille $cal(O)(n log n)$, vérifiable en temps polynomial). Les deux problèmes sont donc NP-complets.
+          Comme #SAT3 est NP-complet, les problèmes du circuit hamiltonien et #pb("DVC") sont tous deux NP-difficiles. Or $#pb("DVC") ∈ "NP"$ d'après la @q-dvc-np, et le problème du circuit hamiltonien appartient également à NP (pour un graphe $G = (V, E)$, un circuit hamiltonien sert de certificat de taille $cal(O)(|V| log |V|)$, vérifiable en temps polynomial). Les deux problèmes sont donc NP-complets.
         ]
       ]
 
-      #partie("Approximation", numero: "I.B.2")[
+      #partie("Approximation")[
         Soit $ε > 0$. On rappelle qu'un algorithme polynomial est une _$(1 + ε)$-approximation_ pour un problème de minimisation lorsque, pour toute instance, la solution renvoyée de poids $p$ vérifie $p ≤ (1 + ε) p^*$, où $p^*$ désigne le poids d'une solution optimale.
 
         Soit $G = (V, E)$ un graphe non orienté à $n ≥ 3$ sommets. On pose $M = ceil(n(1 + ε)) + 1$ et l'on considère le graphe complet $G'$ sur $V$ obtenu en affectant le poids $1$ aux arêtes de $G$ et le poids $M$ aux arêtes absentes de $G$.
@@ -1155,9 +1112,8 @@
           Tester si $p ≤ (1 + ε) n$ décide donc le problème du circuit hamiltonien en temps polynomial. Or ce problème est NP-complet (@q-npc-conclusion), ce qui implique $"P" = "NP"$ : contradiction.
         ]
       ]
-    ]
-
-    #partie("Algorithme de Christofides", numero: "I.C")[
+    ],
+    partie("Algorithme de Christofides")[
       On étudie maintenant une heuristique pour le problème du voyageur de commerce, l'_algorithme de Christofides_, qui constitue un algorithme d'approximation sous l'hypothèse d'inégalité triangulaire. Étant donné un graphe complet pondéré $G$, l'algorithme procède en cinq étapes :
       - calculer un arbre couvrant de poids minimal $T$ de $G$,
       - en notant $I$ l'ensemble des sommets de degré impair dans $T$, calculer un couplage parfait $M$ de poids minimal dans le sous-graphe induit $G_(|I)$,
@@ -1165,7 +1121,7 @@
       - trouver un cycle eulérien dans $H$,
       - transformer ce cycle eulérien en un circuit hamiltonien de $G$ en supprimant les doublons intermédiaires.
 
-      #partie("Arbre couvrant", numero: "I.C.1")[
+      #partie("Arbre couvrant")[
         Un _arbre couvrant_ est un sous-graphe connexe sans cycle contenant tous les sommets de $G$. On rappelle que l'algorithme de Kruskal trie les arêtes par poids croissant et ajoute chacune d'elles si elle ne crée pas de cycle avec les arêtes déjà retenues. On représente une arête par la structure :
         #code-c("Arete")
 
@@ -1194,13 +1150,13 @@
           - _Arbre couvrant_ : par construction, $F_k$ est acyclique à chaque étape. Si $F_m$ n'était pas connexe, comme $G$ est complet (donc connexe), il existerait une arête $e_j$ reliant deux composantes connexes distinctes de $F_m$. Lors de son examen, $e_j$ reliait deux composantes distinctes de $F_(j - 1)$ et aurait donc été ajoutée, contradiction. Ainsi $F_m$ est connexe et acyclique : c'est un arbre couvrant.
           - _Optimalité_ : montrons par récurrence sur $k ∈ ⟦0, m⟧$ l'invariant « il existe un arbre couvrant de poids minimal $T_k$ de $G$ tel que $F_k ⊆ T_k$ ».
             - Pour $k = 0$, $F_0 = ∅$ est inclus dans n'importe quel arbre couvrant minimal $T_0$.
-            - Supposons $F_(k - 1) ⊆ T_(k - 1)$ pour un arbre couvrant minimal $T_(k - 1)$. Si $e_k$ n'est pas ajoutée, $F_k = F_(k - 1) ⊆ T_(k - 1)$. Si $e_k$ est ajoutée et $e_k ∈ T_(k - 1)$, on pose $T_k = T_(k - 1)$. Sinon, $T_(k - 1) ∪ {e_k}$ contient un unique cycle passant par $e_k$. Ce cycle ne peut être entièrement inclus dans $F_k$ (qui est acyclique) : il contient donc une arête $e' ∈ T_(k - 1) ∖ F_(k - 1)$ reliant les deux composantes de $F_(k - 1)$ connectées par $e_k$. L'arête $e'$ ne formait pas de cycle avec $F_(k - 1)$, donc elle n'a pas pu être rejetée avant l'étape $k$ : elle apparaît après $e_k$ dans le tri, d'où $w(e_k) ≤ w(e')$. L'arbre couvrant $T_k = (T_(k - 1) ∖ {e'}) ∪ {e_k}$ vérifie alors $w(T_k) ≤ w(T_(k - 1))$, donc est encore minimal, et contient $F_k$.
+            - Supposons $F_(k - 1) ⊆ T_(k - 1)$ pour un arbre couvrant minimal $T_(k - 1)$. Si $e_k$ n'est pas ajoutée, $F_k = F_(k - 1) ⊆ T_(k - 1)$. Si $e_k$ est ajoutée et $e_k ∈ T_(k - 1)$, on pose $T_k = T_(k - 1)$. Sinon, $T_(k - 1) ∪ {e_k}$ contient un unique cycle passant par $e_k$. Notons $C$ la composante connexe dans $F_(k - 1)$ d'une extrémité de $e_k$ (l'autre extrémité appartient à $V ∖ C$, puisque $e_k$ est ajoutée). Comme le cycle traverse la coupe $(C, V ∖ C)$ par $e_k$, il doit la retraverser par une autre arête $e' ∈ T_(k - 1) ∖ {e_k}$. Cette arête $e'$ relie deux composantes connexes distinctes de $F_(k - 1)$ : elle n'appartient donc pas à $F_(k - 1)$ et ne formait de cycle avec aucun $F_(j - 1)$ ($j < k$). Elle n'a donc pas pu être rejetée avant l'étape $k$ : elle apparaît après $e_k$ dans le tri, d'où $w(e_k) ≤ w(e')$. L'arbre couvrant $T_k = (T_(k - 1) ∖ {e'}) ∪ {e_k}$ vérifie alors $w(T_k) ≤ w(T_(k - 1))$, donc est encore minimal, et contient $F_k$.
 
           En fin d'algorithme, l'arbre couvrant $F_m$ est inclus dans un arbre couvrant minimal $T_m$ ayant le même nombre d'arêtes $n - 1$, d'où $F_m = T_m$.
         ]
       ]
 
-      #partie("Couplage", numero: "I.C.2")[
+      #partie("Couplage")[
         Un _couplage_ d'un graphe est un ensemble d'arêtes deux à deux sans sommet commun. Il est _parfait_ si tout sommet du graphe appartient à une arête du couplage.
 
         #question(bareme: 0.5, label: <q-degre>)[
@@ -1233,11 +1189,11 @@
         La fonction `graphe_induit` renvoie le sous-graphe induit par les `nb_sommets` sommets donnés dans `liste_sommets` (numérotés de `0` à `nb_sommets - 1`, le sommet `k` correspondant à `liste_sommets[k]` dans `g`). La fonction `couplage` renvoie un couplage parfait de poids minimal s'il existe, sous forme d'une matrice d'adjacence à valeurs dans ${0, 1}$.
       ]
 
-      #partie("Cycle eulérien", numero: "I.C.3")[
+      #partie("Cycle eulérien")[
         Un _cycle eulérien_ est un circuit qui passe exactement une fois par chaque arête. On admet qu'un graphe ou multigraphe possède un cycle eulérien si et seulement s'il est connexe et tous ses sommets sont de degré pair (en comptant la multiplicité des arêtes).
 
         #question(bareme: 1, label: <q-h-eulerien>)[
-          Montrer que le multigraphe $H$, défini dans l'introduction de la partie I.C, possède un cycle eulérien.
+          Montrer que le multigraphe $H$, défini dans l'introduction de la partie #if partie-2 [I.C] else [III], possède un cycle eulérien.
         ][
           Vérifions les deux conditions du théorème admis :
           - _Connexité_ : $H$ possède les mêmes sommets que $G$ et contient toutes les arêtes de l'arbre couvrant $T$, donc $H$ est connexe.
@@ -1261,7 +1217,7 @@
         ]
       ]
 
-      #partie("Implémentation", numero: "I.C.4")[
+      #partie("Implémentation")[
         #question(bareme: 1, label: <q-christofides-exemple>)[
           Sur l'exemple de la figure 1, réaliser les différentes étapes de l'algorithme de Christofides (sans détailler le calcul du couplage ni du cycle eulérien).
         ][
@@ -1302,7 +1258,7 @@
         ]
       ]
 
-      #partie("Preuve de l'approximation", numero: "I.C.5")[
+      #partie("Preuve de l'approximation")[
         On suppose désormais que les poids des arêtes vérifient l'_inégalité triangulaire_ : pour tous sommets $u, v, w ∈ V$, en notant $c_(i, j)$ le poids de l'arête ${i, j}$, on a $c_(u, v) ≤ c_(u, w) + c_(w, v)$. On note $U$ une solution optimale du problème du voyageur de commerce et $c(U)$ son poids.
 
         #question(bareme: 0.5, label: <q-cout-t>)[
@@ -1316,7 +1272,7 @@
         ][
           Si $I = ∅$ alors $c(M) = 0 ≤ c(U) / 2$. Sinon, notons $|I| = 2p$ et $i_1, i_2, …, i_(2p)$ les sommets de $I$ dans l'ordre où ils apparaissent le long du circuit optimal $U$. Ce circuit se décompose en $2p$ chemins arête-disjoints reliant $i_1$ à $i_2$, $i_2$ à $i_3$, …, $i_(2p)$ à $i_1$.
 
-          Par applications répétées de l'inégalité triangulaire sur chacun de ces sous-chemins, le circuit raccourci $C = (i_1, i_2, …, i_(2p), i_1)$ vérifie $c(C) ≤ c(U)$. Ses arêtes se partitionnent en deux couplages parfaits de $G_(|I)$ :
+          Par applications répétées de l'inégalité triangulaire sur chacun de ces sous-chemins, le circuit raccourci $C = (i_1, i_2, …, i_(2p), i_1)$ vérifie $c(C) ≤ c(U)$. Ses arêtes se partitionnent en deux couplages parfaits de $G_(|I)$ (avec répétition de l'unique arête ${i_1, i_2}$ si $p = 1$) :
           $
             M_1 = {{i_1, i_2}, {i_3, i_4}, …, {i_(2p - 1), i_(2p)}} #sep "et" #sep M_2 = {{i_2, i_3}, {i_4, i_5}, …, {i_(2p), i_1}}.
           $
@@ -1341,10 +1297,10 @@
           (Par ailleurs, d'après la @q-approx-concl, aucun algorithme polynomial ne peut garantir une $(1 + ε)$-approximation dans le cas général si $"P" ≠ "NP"$.)
         ]
       ]
-    ]
-  ]
+    ],
+  )
 
-  #partie("Espaces d'arbres", numero: "II")[
+  let partie-2-bloc = partie("Espaces d'arbres")[
     On considère des _arbres binaires non racinés_ à feuilles étiquetées : graphes connexes sans cycle dont tous les nœuds sont de degré $1$ (_feuilles_, étiquetées par les entiers distincts de $1$ à $n$) ou $3$ (_nœuds internes_). Un _arbre binaire raciné_ est un graphe connexe sans cycle dont les nœuds sont de degré $1$ ou $3$, sauf exactement un nœud de degré $2$ appelé _racine_ (un graphe réduit à un unique nœud est un arbre raciné à $1$ feuille, à la fois feuille et racine). Les arêtes sont appelées _branches_, et celles reliant deux nœuds internes _branches internes_. On note $B(n)$ l'ensemble des arbres binaires non racinés étiquetés à $n$ feuilles.
 
     On étudie deux opérations d'édition sur $B(n)$ :
@@ -1363,7 +1319,7 @@
 
     On définit $G_"NNI" (n)$ (resp. $G_"SPR" (n)$) le graphe non orienté de sommets $B(n)$ dans lequel deux arbres distincts sont reliés par une arête si l'on passe de l'un à l'autre par un mouvement NNI (resp. SPR).
 
-    #partie("Prise en main", numero: "II.A")[
+    #partie("Prise en main")[
       #question(bareme: 1, label: <q-voisins-a1>)[
         Montrer que l'on peut passer de l'arbre 1 à l'arbre 2 par une opération NNI. Dessiner tous les voisins de l'arbre 1 dans $G_"NNI" (5)$.
       ][
@@ -1439,7 +1395,7 @@
       ]
     ]
 
-    #partie("Étude du graphe NNI à 5 feuilles", numero: "II.B")[
+    #partie("Étude du graphe NNI à 5 feuilles")[
       #question(bareme: 0.5, label: <q-gnni5-card>)[
         Combien de sommets possède $G_"NNI" (5)$ et quel est le degré de ces sommets ?
       ][
@@ -1461,7 +1417,7 @@
             {1, 2} - 3 - {4, 5} & ⟶ {1, 3} - 2 - {4, 5} ⟶ {1, 3} - 4 - {2, 5} \
             & ⟶ {3, 4} - 1 - {2, 5} ⟶ {3, 4} - 5 - {1, 2} ⟶ {1, 2} - 3 - {4, 5}.
           $
-        - _Arbres à distance $3$_ : les voisins de $u_1$ hors de ${T_0, u_2}$ sont ${2, 3} - 4 - {1, 5}$ et ${2, 3} - 5 - {1, 4}$. De même, $u_2$, $v_1$ et $v_2$ donnent chacun $2$ nouveaux arbres, soit $8$ arbres distincts à distance $2$ de $T_0$ (ce sont exactement les arbres où $3$ n'est pas feuille centrale et n'a pas conservé sa paire d'origine dans ${1, 2}$ ou ${4, 5}$). Il reste $15 - 1 - 4 - 8 = 2$ arbres dans $B(5)$, à savoir les deux autres arbres de feuille centrale $3$ :
+        - _Arbres à distance $3$_ : les voisins de $u_1$ hors de ${T_0, u_2}$ sont ${2, 3} - 4 - {1, 5}$ et ${2, 3} - 5 - {1, 4}$. De même, $u_2$, $v_1$ et $v_2$ donnent chacun $2$ nouveaux arbres, soit $8$ arbres distincts à distance $2$ de $T_0$ (ce sont exactement les arbres où $3$ n'est pas feuille centrale et qui ne contiennent ni la paire ${1, 2}$ ni la paire ${4, 5}$). Il reste $15 - 1 - 4 - 8 = 2$ arbres dans $B(5)$, à savoir les deux autres arbres de feuille centrale $3$ :
           $ {1, 4} - 3 - {2, 5} #sep "et" #sep {1, 5} - 3 - {2, 4}. $
           Chacun est voisin d'un arbre à distance $2$ (par exemple ${1, 4} - 3 - {2, 5}$ est voisin de ${1, 3} - 4 - {2, 5}$), donc ils sont exactement à distance $3$ de $T_0$.
       ]
@@ -1474,7 +1430,7 @@
       ]
     ]
 
-    #partie("Construction du graphe NNI en OCaml", numero: "II.C")[
+    #partie("Construction du graphe NNI en OCaml")[
       On représente les arbres binaires (racinés ou non) en OCaml par le type :
       #code-ml("arbre")
       Un arbre non raciné à $n$ feuilles est représenté à partir d'une racine fictive ajoutée entre la feuille d'étiquette $n$ et le nœud auquel elle est reliée. Pour assurer l'unicité de cette représentation, on impose à chaque nœud interne `Noeud (g, d)` que la plus grande étiquette de `d` soit strictement supérieure à toutes les étiquettes de `g`. Par exemple, l'arbre 1 de la figure 4 est représenté par :
@@ -1547,7 +1503,7 @@
       ]
     ]
 
-    #partie("Caractère hamiltonien du graphe SPR", numero: "II.D")[
+    #partie("Caractère hamiltonien du graphe SPR")[
       Pour un arbre $t_i ∈ B(n)$ ($n ≥ 4$), on note $S_i ⊆ B(n + 1)$ l'ensemble des arbres obtenus à partir de $t_i$ en ajoutant une feuille d'étiquette $n + 1$ sur l'une de ses branches (en subdivisant cette branche par un nouveau nœud relié à la feuille $n + 1$).
 
       #question(bareme: 1, label: <q-si-complet>)[
@@ -1557,11 +1513,17 @@
       ]
 
       #question(bareme: 1, label: <q-aretes-si-sj>)[
-        Soient $t_i$ et $t_j$ deux sommets reliés dans $G_"SPR" (n)$ ($n ≥ 4$). Montrer qu'il existe au moins $2n - 5$ arêtes deux à deux sans sommet commun entre $S_i$ et $S_j$ dans $G_"SPR" (n + 1)$.
+        Soient $t_i$ et $t_j$ deux sommets reliés dans $G_"SPR" (n)$ ($n ≥ 4$). Montrer qu'il existe au moins $2n - 4$ arêtes deux à deux sans sommet commun entre $S_i$ et $S_j$ dans $G_"SPR" (n + 1)$.
       ][
-        Puisque $t_i$ et $t_j$ sont reliés dans $G_"SPR" (n)$, $t_j$ s'obtient depuis $t_i$ par un mouvement SPR coupant une branche $e$ et greffant sur une branche $f$ de $t_i$. Parmi les $2n - 3$ branches de $t_i$, au moins $2n - 5$ branches $g$ sont distinctes de $e$ et de $f$ (et demeurent présentes dans $t_j$).
+        Puisque $t_i$ et $t_j$ sont distincts et reliés dans $G_"SPR" (n)$, $t_j$ s'obtient depuis $t_i$ par un mouvement SPR coupant une branche $e$ (détachant $T_2$ d'un nœud $r_1$ de $T_1$) et greffant $T_2$ sur une branche $f$ de $T_1$ (subdivisée en deux branches $f_1, f_2$ par un nouveau nœud $v$, relié à $T_2$ par une branche $e'$). Notons $h_1, h_2$ les deux autres branches de $t_i$ incidentes à $r_1$, qui fusionnent en une unique branche $h$ dans $t_j$ lors de la suppression de $r_1$. Comme $t_i ≠ t_j$, $f$ n'est pas adjacente à $e$, donc $e, f, h_1, h_2$ sont quatre branches distinctes de $t_i$.
 
-        Pour chacune de ces branches $g$, notons $t_i^((g)) ∈ S_i$ (resp. $t_j^((g)) ∈ S_j$) l'arbre obtenu en insérant la feuille $n + 1$ sur $g$ dans $t_i$ (resp. dans $t_j$). Comme le SPR $(e, f)$ n'affecte pas la branche $g$, l'appliquer à $t_i^((g))$ produit exactement $t_j^((g))$. On obtient ainsi au moins $2n - 5$ arêtes ${t_i^((g)), t_j^((g))}$ entre $S_i$ et $S_j$, deux à deux disjointes puisque $g$ détermine de façon unique $t_i^((g))$ dans $S_i$ et $t_j^((g))$ dans $S_j$.
+        Pour une branche $b$ d'un arbre $t$, notons $t^((b))$ l'arbre obtenu en insérant la feuille $n + 1$ sur $b$. On exhibe $2n - 4$ arêtes deux à deux disjointes entre $S_i$ et $S_j$ :
+        - pour chacune des $2n - 7$ branches $g ∉ {e, f, h_1, h_2}$ de $t_i$, inchangées dans $t_j$, le SPR $(e, f)$ transforme $t_i^((g))$ en $t_j^((g))$,
+        - pour $h_1$, le SPR $(e, f)$ transforme $t_i^((h_1))$ en $t_j^((h))$ (on n'utilise pas $h_2$, qui donne aussi $t_j^((h))$),
+        - pour $e$, qui est subdivisée en $e_a$ (côté $T_1$) et $e_b$ (côté $T_2$) dans $t_i^((e))$, le SPR coupant $e_a$ et greffant sur $f$ emporte la feuille $n + 1$ avec $T_2$ et produit $t_j^((e'))$,
+        - pour $f$, qui est subdivisée en $f_a$ et $f_b$ dans $t_i^((f))$, le SPR coupant $e$ et greffant sur $f_a$ laisse la feuille $n + 1$ sur l'autre moitié et produit $t_j^((f_2))$.
+
+        Les $(2n - 7) + 3 = 2n - 4$ origines dans $S_i$ et leurs $2n - 4$ images dans $S_j$ correspondent à des branches deux à deux distinctes de $t_i$ et de $t_j$ : ces $2n - 4$ arêtes sont donc deux à deux sans sommet commun.
       ]
 
       #question(bareme: 1.5, label: <q-gspr-ham>)[
@@ -1571,10 +1533,10 @@
         - _Initialisation ($n = 4$)_ : d'après la @q-gnni4 et la @q-spr-nni, $G_"NNI" (4) = K_3$ est un sous-graphe couvrant de $G_"SPR" (4)$, donc $G_"SPR" (4) = K_3$ admet un circuit hamiltonien.
         - _Hérédité_ : soit $n ≥ 4$ et supposons que $G_"SPR" (n)$ possède un circuit hamiltonien $(t_1, t_2, …, t_N, t_1)$ avec $N = |B(n)| ≥ 3$. En supprimant la feuille $n + 1$ et son voisin de degré $2$, chaque arbre de $B(n + 1)$ provient d'un unique arbre de $B(n)$ (@q-card-bn) : les ensembles $S_1, …, S_N$ forment donc une partition de $B(n + 1)$, chacun de taille $2n - 3 ≥ 5$.
 
-          Pour chaque $i ∈ ⟦1, N⟧$, les arbres $t_i$ et $t_(i + 1)$ (avec $t_(N + 1) = t_1$) sont reliés dans $G_"SPR" (n)$, donc d'après la @q-aretes-si-sj il existe entre $S_i$ et $S_(i + 1)$ au moins $2n - 5 ≥ 3$ arêtes deux à deux disjointes. On choisit successivement :
+          Pour chaque $i ∈ ⟦1, N⟧$, les arbres $t_i$ et $t_(i + 1)$ (avec $t_(N + 1) = t_1$) sont reliés dans $G_"SPR" (n)$, donc d'après la @q-aretes-si-sj il existe entre $S_i$ et $S_(i + 1)$ au moins $2n - 4 ≥ 4$ arêtes deux à deux disjointes. On choisit successivement :
           - une arête ${y_1, x_2}$ entre $S_1$ et $S_2$,
-          - pour $i = 2, …, N - 1$, une arête ${y_i, x_(i + 1)}$ entre $S_i$ et $S_(i + 1)$ telle que $y_i ≠ x_i$ (possible car au moins $3$ choix d'extrémités distinctes dans $S_i$),
-          - entre $S_N$ et $S_1$, une arête ${y_N, x_1}$ telle que $y_N ≠ x_N$ et $x_1 ≠ y_1$ (possible car au moins $3$ arêtes disjointes entre $S_N$ et $S_1$, dont au plus une incidente à $x_N$ et au plus une à $y_1$).
+          - pour $i = 2, …, N - 1$, une arête ${y_i, x_(i + 1)}$ entre $S_i$ et $S_(i + 1)$ telle que $y_i ≠ x_i$ (possible car au moins $4$ choix d'extrémités distinctes dans $S_i$),
+          - entre $S_N$ et $S_1$, une arête ${y_N, x_1}$ telle que $y_N ≠ x_N$ et $x_1 ≠ y_1$ (possible car au moins $4$ arêtes disjointes entre $S_N$ et $S_1$, dont au plus une incidente à $x_N$ et au plus une à $y_1$).
 
           Pour chaque $i ∈ ⟦1, N⟧$, comme $G_"SPR" (n + 1)_(|S_i)$ est une clique (@q-si-complet) et $x_i ≠ y_i$, il existe un chemin hamiltonien $P_i$ de $x_i$ à $y_i$ dans $S_i$. La concaténation $P_1, P_2, …, P_N$ reliée par les arêtes ${y_i, x_(i + 1)}$ (et ${y_N, x_1}$) visite exactement une fois chaque sommet de $B(n + 1)$ : c'est un circuit hamiltonien de $G_"SPR" (n + 1)$.
 
@@ -1582,7 +1544,77 @@
       ]
     ]
   ]
-]
+
+  exercice(
+    meta: (
+      titre: if partie-2 { "Problème du voyageur de commerce et espaces d'arbres" } else {
+        "Problème du voyageur de commerce"
+      },
+      chapitres: (
+        "decidabilite-et-classes-de-complexite",
+        "algorithme-approximation",
+        "graphes",
+        "arbre-couvrant-minimum",
+        "couplage",
+        ..if partie-2 { ("arbres", "recursivite-et-induction", "structures") } else { () },
+      ),
+      algorithmes: (
+        "kruskal",
+        "algorithme-glouton",
+        ..if partie-2 { ("parcours-en-profondeur",) } else { () },
+      ),
+      structures: (
+        "graphe",
+        "arbre",
+        "tableau",
+        "unir-et-trouver",
+        ..if partie-2 { ("arbre-binaire", "liste") } else { () },
+      ),
+      langages: if partie-2 { ("C", "OCaml") } else { ("C",) },
+      competences: (
+        "certificat-classe-np",
+        "reduction-polynomiale",
+        "np-completude",
+      ),
+      difficulte: 4,
+      niveaux: ("MPI",),
+      duree: if partie-2 { (4, 0) } else { (2, 30) },
+      concours: concours,
+    ),
+    corrections: [
+      - Introduction : corriger le sens de la réduction (réduire #SAT3 au problème du voyageur de commerce, et non l'inverse).
+      - Partie I.A : préciser dans `struct Chemin` que `longueur` désigne le nombre de sommets du tableau (le sommet de départ étant répété à la fin pour un circuit) et supposer $n ≥ 3$ au dénombrement des circuits hamiltoniens.
+      - Partie I.B.1 : ajouter une courte présentation de l'idée de la réduction, une question intermédiaire sur la propriété de non-croisement du gadget $A$ (indispensable à la réciproque), l'arc direct $(v_k, v_(k + 1))$ lorsqu'un littéral n'apparaît dans aucune clause ($ℓ = 0$), le chaînage par occurrences et un petit exemple illustré, et préciser « valuation satisfaisant la formule » dans les deux questions d'équivalence.
+      - Partie I.B.2 : préciser « algorithme polynomial », utiliser l'inégalité large $p ≤ (1 + ε) p^*$ et choisir le poids entier $ceil(n(1 + ε)) + 1$ afin de respecter la contrainte de poids entiers strictement positifs.
+      - Partie I.C : préciser la numérotation des sommets renvoyée par `graphe_induit` (ce qui impose de reporter les arêtes du couplage sur les sommets d'origine avant l'appel à `multigraphe`) et corriger la coquille `christophides` en `christofides`.
+      #if partie-2 [
+        - Partie II.D : préciser $n ≥ 4$ et faire établir l'existence d'au moins $2n - 4 ≥ 4$ arêtes deux à deux disjointes entre $S_i$ et $S_j$ (en évitant la fusion des deux branches adjacentes à $e$ dans $T_1$) pour assurer la fermeture du circuit dans la récurrence.
+      ]
+    ],
+    if partie-2 {
+      (
+        [
+          Le sujet est composé de deux parties indépendantes : la première utilise le langage C et la seconde le langage OCaml. Toutes deux traitent de graphes.
+
+          La première partie se concentre sur un problème classique, le _problème du voyageur de commerce_. Elle étudie d'abord sa complexité, en le comparant aux problèmes du circuit et du chemin hamiltonien, en réduisant #SAT3 à ce problème, puis en établissant un résultat de non-approximabilité. On étudie ensuite une heuristique, l'_algorithme de Christofides_, qui repose sur les arbres couvrants, les couplages et les cycles eulériens, et l'on montre que sous l'hypothèse d'inégalité triangulaire cet algorithme est une $3 / 2$-approximation. Les graphes y sont représentés en C par des matrices d'adjacence.
+
+          La deuxième partie s'intéresse à des processus d'édition sur des arbres binaires non racinés à feuilles étiquetées, utilisés en bio-informatique pour modéliser l'évolution des espèces. On étudie la structure des graphes d'arbres induits par ces opérations, on construit l'un d'eux en OCaml par listes d'adjacence et l'on montre que l'autre est hamiltonien.
+        ],
+        partie("Problème du voyageur de commerce", partie-1),
+        partie-2-bloc,
+      )
+    } else {
+      (
+        [
+          Ce sujet se concentre sur un problème classique, le _problème du voyageur de commerce_. Il étudie d'abord sa complexité, en le comparant aux problèmes du circuit et du chemin hamiltonien, en réduisant #SAT3 à ce problème, puis en établissant un résultat de non-approximabilité. On étudie ensuite une heuristique, l'_algorithme de Christofides_, qui repose sur les arbres couvrants, les couplages et les cycles eulériens, et l'on montre que sous l'hypothèse d'inégalité triangulaire cet algorithme est une $3 / 2$-approximation. Les graphes y sont représentés en C par des matrices d'adjacence.
+        ],
+        ..partie-1,
+      )
+    },
+  )
+}
+
+#let ex = construire(partie-2: inclure-partie-2)
 
 #show: feuille.with(
   type: "concours",

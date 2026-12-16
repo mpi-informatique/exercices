@@ -62,12 +62,16 @@ let rec relie (g : graphe) a1 a2 = match g with
   | sl :: q -> sl :: relie q a1 a2
 
 let grapheNNI n =
+  let rec ajouter_voisins a g = function
+    | [] -> g
+    | v :: q -> ajouter_voisins a (relie (insere v g) a v) q
+  in
   let rec parcours g vus = function
     | [] -> g
     | a :: q when appartient vus a -> parcours g vus q
     | a :: q ->
       let vois = voisinsNNI a in
-      let g = List.fold_left (fun acc v -> relie (insere v acc) a v) (insere a g) vois in
+      let g = ajouter_voisins a (insere a g) vois in
       parcours g (a :: vus) (vois @ q)
   in
   parcours [] [] [chenille n]

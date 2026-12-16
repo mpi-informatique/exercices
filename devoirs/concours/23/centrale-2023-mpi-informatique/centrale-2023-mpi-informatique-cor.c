@@ -103,8 +103,11 @@ struct Graphe kruskal(struct Graphe g) {
   struct Arete* a = liste_aretes(g);
   tri_aretes(a, m);
   int* parent = malloc(n * sizeof(int));
-  int* rang = calloc(n, sizeof(int));
-  for (int i = 0; i < n; i++) parent[i] = i;
+  int* rang = malloc(n * sizeof(int));
+  for (int i = 0; i < n; i++) {
+    parent[i] = i;
+    rang[i] = 0;
+  }
   int nb = 0;
   for (int k = 0; k < m && nb < n - 1; k++) {
     int u = a[k].s1, v = a[k].s2;
@@ -255,7 +258,8 @@ struct Chemin euler_to_hamilton(struct Chemin c) {
   for (int i = 0; i < c.longueur; i++) {
     if (c.l_sommets[i] > vmax) vmax = c.l_sommets[i];
   }
-  bool* vu = calloc(vmax + 1, sizeof(bool));
+  bool* vu = malloc((vmax + 1) * sizeof(bool));
+  for (int i = 0; i <= vmax; i++) vu[i] = false;
   int nb = 0;
   for (int i = 0; i < c.longueur; i++) {
     int s = c.l_sommets[i];
