@@ -1,8 +1,8 @@
-#import "/load.typ": (
-  cetz, code, double-implication, est-corrige, exercice, feuille, pb, question, telecharger, theoremes,
+#import "/load.typ": cetz, code, double-implication, est-corrige, exercice, feuille, question, telecharger
+#import "/chapitres/complexite/problemes.typ": (
+  CLIQUE, COUVERTURE, DOMINANT, FNC-SAT, SAT3, STABLE, clique, couverture, dominant, fnc-sat, sat3, stable,
 )
 #import code: code-extrait
-#import theoremes: probleme
 
 #let outils = read("outils.h")
 #let corrige = read("tp-reductions-np-cor.c")
@@ -20,13 +20,13 @@
       line(a, b, stroke: stroke, mark: (end: "stealth", fill: luma(25%), scale: 0.55))
     }
 
-    boite((0.0, 0.5), 2.1, 0.72, pb("FNC-SAT"), fill: rgb("#eff6ff"), stroke: 0.8pt + rgb("#1d4ed8"))
-    boite((3.0, 0.5), 1.8, 0.72, [$3$-#pb("SAT")], fill: rgb("#eff6ff"), stroke: 0.8pt + rgb("#1d4ed8"))
+    boite((0.0, 0.5), 2.1, 0.72, FNC-SAT, fill: rgb("#eff6ff"), stroke: 0.8pt + rgb("#1d4ed8"))
+    boite((3.0, 0.5), 1.8, 0.72, SAT3, fill: rgb("#eff6ff"), stroke: 0.8pt + rgb("#1d4ed8"))
 
-    boite((6.1, 0.5), 2.0, 0.72, pb("STABLE"))
-    boite((9.4, 1.05), 2.0, 0.72, pb("CLIQUE"))
-    boite((9.4, 0.0), 2.9, 0.72, pb("COUVERTURE"))
-    boite((13.4, 0.0), 3.1, 0.72, pb("DOMINANT"))
+    boite((6.1, 0.5), 2.0, 0.72, STABLE)
+    boite((9.4, 1.05), 2.0, 0.72, CLIQUE)
+    boite((9.4, 0.0), 2.9, 0.72, COUVERTURE)
+    boite((13.4, 0.0), 3.1, 0.72, DOMINANT)
 
     fleche((1.08, 0.5), (2.06, 0.5))
     fleche((3.93, 0.5), (5.06, 0.5))
@@ -109,16 +109,10 @@
       column-gutter: 1.2em,
       align: left + top,
       [
-        #probleme[FNC-SAT][
-          - Instance : formule propositionnelle $φ$ en FNC.
-          - Question : $φ$ est-elle satisfiable ?
-        ] <pb-fnc-sat>
+        #fnc-sat() <pb-fnc-sat>
       ],
       [
-        #probleme([$3$-#pb("SAT")])[
-          - Instance : FNC $φ$ d'au plus $3$ littéraux par clause.
-          - Question : $φ$ est-elle satisfiable ?
-        ] <pb-3-sat>
+        #sat3() <pb-3-sat>
       ],
     ),
   )
@@ -175,29 +169,17 @@
       column-gutter: 0.9em,
       align: left + top,
       [
-        #probleme[STABLE][
-          - Instance : $G = (S, A)$, $k ∈ NN$.
-          - Question : $G$ a-t-il un stable de taille $>=$ $k$ ?
-        ] <pb-stable>
+        #stable() <pb-stable>
       ],
       [
-        #probleme[CLIQUE][
-          - Instance : $G = (S, A)$, $k ∈ NN$.
-          - Question : $G$ a-t-il une clique de taille $>=$ $k$ ?
-        ] <pb-clique>
+        #clique() <pb-clique>
       ],
 
       [#v(0.5em)
-        #probleme[COUVERTURE][
-          - Instance : $G = (S, A)$, $k ∈ NN$.
-          - Question : $G$ a-t-il une couverture par sommets de taille $<=$ $k$ ?
-        ] <pb-vc>
+        #couverture() <pb-vc>
       ],
       [#v(0.5em)
-        #probleme[DOMINANT][
-          - Instance : $G = (S, A)$, $k ∈ NN$.
-          - Question : $G$ a-t-il un dominant de taille $<=$ $k$ ?
-        ] <pb-dom>
+        #dominant() <pb-dom>
       ],
     ),
   )

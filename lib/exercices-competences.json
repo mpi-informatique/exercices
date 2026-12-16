@@ -5,6 +5,16 @@
       "titre": "Arbres de décision et fonctions booléennes"
     }
   ],
+  "arret": [
+    {
+      "id": "castor-affaire",
+      "titre": "Le castor affairé"
+    },
+    {
+      "id": "theoreme-kleene-quines",
+      "titre": "Théorème de récursion de Kleene et quines"
+    }
+  ],
   "certificat-classe-np": [
     {
       "id": "max-sat",
@@ -123,8 +133,42 @@
       "titre": "Clauses de Horn et plus petit modèle"
     },
     {
+      "id": "decidable-ou-indecidable",
+      "titre": "Décidable ou indécidable ?"
+    },
+    {
+      "id": "stabilites-et-enumerations",
+      "titre": "Ensembles récursivement énumérables"
+    },
+    {
       "id": "reduction-automate-preuve",
       "titre": "Réductions d'automates à PREUVE"
+    }
+  ],
+  "reduction-indecidabilite": [
+    {
+      "id": "decidable-ou-indecidable",
+      "titre": "Décidable ou indécidable ?"
+    },
+    {
+      "id": "stabilites-et-enumerations",
+      "titre": "Ensembles récursivement énumérables"
+    },
+    {
+      "id": "castor-affaire",
+      "titre": "Le castor affairé"
+    },
+    {
+      "id": "correspondance-de-post",
+      "titre": "Problème de correspondance de Post"
+    },
+    {
+      "id": "arret-universel-existentiel",
+      "titre": "Terminaison existentielle et universelle"
+    },
+    {
+      "id": "theoreme-kleene-quines",
+      "titre": "Théorème de récursion de Kleene et quines"
     }
   ],
   "reduction-polynomiale": [

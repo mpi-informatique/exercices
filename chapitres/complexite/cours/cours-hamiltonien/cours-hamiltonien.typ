@@ -2,7 +2,10 @@
   article-only, cetz, colonnes-cours, cours-et-presentation, double-implication, est-presentation, only, pause, pb,
   saut-page-cours, slide, slides-only, solution, taille-presentation, theoremes, uncover,
 )
-#import theoremes: corollaire, definition, exercice, lemme, probleme, proposition, theoreme
+#import "/chapitres/complexite/problemes.typ": (
+  CE, CEO, CH, CHO, CLIQUE, ChH, FVS, PARTITION, PLNE, PVC, SAT, SAT3, STABLE, ce-ceo, ch-cho, chh, pvc,
+)
+#import theoremes: corollaire, definition, exercice, lemme, proposition, theoreme
 
 #show: cours-et-presentation.with(titre: "Complexité : graphes hamiltoniens (bonus)", niveau: "MPI")
 
@@ -351,31 +354,25 @@
     Un graphe est dit _eulérien_ (resp. _hamiltonien_) s'il admet un cycle eulérien (resp. hamiltonien).
   ]
 
-  Les problèmes de décision associés ont des énoncés très proches, mais des complexités très différentes :
+  Les problèmes de décision associés ont des énoncés proches, mais des complexités très différentes :
 
   #colonnes-cours(
     empiler-presentation: false,
     column-gutter: 1em,
     align: left + top,
     [
-      #probleme(pause: false)[CE / CEO][
-        - Instance : graphe non orienté / orienté $G = (S, A)$.
-        - Question : $G$ est-il eulérien ?
-      ]
+      #ce-ceo(pause: false)
     ],
     [
-      #probleme(pause: false)[CH / CHO][
-        - Instance : graphe non orienté / orienté $G = (S, A)$.
-        - Question : $G$ est-il hamiltonien ?
-      ]
+      #ch-cho(pause: false)
     ],
   )
 
   #pause
   #exercice[Graphe eulérien][
     + Y a-t-il une implication entre graphe eulérien et graphe hamiltonien ?
-    + Donner et démontrer une caractérisation simple des graphes eulériens et en déduire #pb("CE") $∈$ P.
-    + Adapter cette caractérisation aux graphes orientés pour montrer #pb("CEO") $∈$ P.
+    + Donner et démontrer une caractérisation simple des graphes eulériens et en déduire #CE $∈$ P.
+    + Adapter cette caractérisation aux graphes orientés pour montrer #CEO $∈$ P.
   ][
     + Non, aucune des deux implications n'est vraie (même constat en orienté) :
 
@@ -454,21 +451,21 @@
         }))
       ]
 
-      En listes d'adjacence, tester la parité des degrés puis effectuer un parcours depuis un sommet de degré non nul coûte $cal(O)(|S| + |A|)$, donc $#pb("CE") ∈ "P"$.
-    + Un graphe orienté $G = (S, A)$ est eulérien si et seulement si tout sommet $v ∈ S$ vérifie $d^+(v) = d^-(v)$ (degrés sortant et entrant égaux) et tous les sommets de degré non nul appartiennent à une même composante connexe du graphe non orienté sous-jacent (ou, de façon équivalente ici, à une même composante fortement connexe). La preuve s'adapte directement : à chaque passage par $v$, un cycle eulérien emprunte un arc entrant et un arc sortant, et dans la réciproque, la promenade orientée ne peut s'arrêter qu'en $v_0$ car en tout sommet $w ≠ v_0$ il reste au moins un arc sortant libre puisque $d^+(w) = d^-(w)$. On teste ces deux conditions (égalité des degrés puis parcours sur le graphe non orienté sous-jacent, ou composantes fortement connexes) en temps $cal(O)(|S| + |A|)$ en listes d'adjacence, d'où $#pb("CEO") ∈ "P"$.
+      En listes d'adjacence, tester la parité des degrés puis effectuer un parcours depuis un sommet de degré non nul coûte $cal(O)(|S| + |A|)$, donc $CE ∈ "P"$.
+    + Un graphe orienté $G = (S, A)$ est eulérien si et seulement si tout sommet $v ∈ S$ vérifie $d^+(v) = d^-(v)$ (degrés sortant et entrant égaux) et tous les sommets de degré non nul appartiennent à une même composante connexe du graphe non orienté sous-jacent (ou, de façon équivalente ici, à une même composante fortement connexe). La preuve s'adapte directement : à chaque passage par $v$, un cycle eulérien emprunte un arc entrant et un arc sortant, et dans la réciproque, la promenade orientée ne peut s'arrêter qu'en $v_0$ car en tout sommet $w ≠ v_0$ il reste au moins un arc sortant libre puisque $d^+(w) = d^-(w)$. On teste ces deux conditions (égalité des degrés puis parcours sur le graphe non orienté sous-jacent, ou composantes fortement connexes) en temps $cal(O)(|S| + |A|)$ en listes d'adjacence, d'où $CEO ∈ "P"$.
   ]
 ]
 
 #slides-only[== Plan de la démonstration]
 
-On veut montrer que les problèmes #pb("CHO") et #pb("CH") sont NP-complets par réduction depuis 3#text[-]#pb("SAT") :
+On veut montrer que les problèmes #CHO et #CH sont NP-complets par réduction depuis #SAT3 :
 
-$ 3#text[-]#pb("SAT") quad ≤_p quad #pb("CHO") quad ≤_p quad #pb("CH") $
+$ SAT3 quad ≤_p quad CHO quad ≤_p quad CH $
 #v(-0.25cm)
 
 #pause
 #theoreme[
-  Les problèmes #pb("CHO") et #pb("CH") appartiennent à NP.
+  Les problèmes #CHO et #CH appartiennent à NP.
 ]
 #solution(cours: false)[
   Soit $G = (S, A)$ un graphe à $n = |S|$ sommets. On choisit pour certificat une suite $c = (u_1, …, u_n)$ de $n$ sommets. La taille de $c$ est $cal(O)(n log n)$, donc polynomiale en la taille de $G$. Le vérificateur teste en temps polynomial que $n ≥ 2$ (ou $n ≥ 3$ dans le cas non orienté), que les $n$ sommets de $c$ appartiennent à $S$ et sont deux à deux distincts, et que pour tout $1 ≤ k ≤ n$, l'arc $(u_k, u_(k + 1))$ (ou l'arête ${u_k, u_(k + 1)}$) appartient à $A$, avec la convention $u_(n + 1) = u_1$. Un tel certificat existe si et seulement si $G$ est hamiltonien.
@@ -711,15 +708,15 @@ Les sommets séparateurs $z_(i, j)$ servent à empêcher un cycle hamiltonien d'
 
 #slide()
 #theoreme[NP-complétude de CHO][
-  Le problème #pb("CHO") est NP-complet.
+  Le problème #CHO est NP-complet.
 ] <thm-cho>
 #slides-only[
   Taille de $G_φ$ :
   - $n(3p + 3) + p$ sommets et au plus $n(6p + 5) + 6p$ arcs, soit $cal(O)(n p)$.
-  - La réduction $3#text[-]#pb("SAT") ≤_p #pb("CHO")$ s'effectue en temps polynomial.
+  - La réduction $SAT3 ≤_p CHO$ s'effectue en temps polynomial.
 ]
 #solution(cours: false)[
-  On sait déjà que $#pb("CHO") ∈ "NP"$. Chaque gadget $H_i$ compte $3p + 3$ sommets ($s_i$, $t_i$, $g_i$, $d_i$, $2p$ sommets de clauses et $p - 1$ séparateurs) et $6p + 4$ arcs ($6p$ arcs sur la chaîne bidirectionnelle et $4$ arcs de branchement). En comptant les $n$ liaisons $(t_i, s_(i + 1))$ (et $(t_n, s_1)$), les $p$ sommets $c_j$ et au plus $6p$ arcs vers les clauses, $G_φ$ possède $n(3p + 3) + p$ sommets et au plus $n(6p + 5) + 6p$ arcs : il se construit en temps polynomial $cal(O)(n p)$ en la taille de $φ$. Montrons l'équivalence :
+  On sait déjà que $CHO ∈ "NP"$. Chaque gadget $H_i$ compte $3p + 3$ sommets ($s_i$, $t_i$, $g_i$, $d_i$, $2p$ sommets de clauses et $p - 1$ séparateurs) et $6p + 4$ arcs ($6p$ arcs sur la chaîne bidirectionnelle et $4$ arcs de branchement). En comptant les $n$ liaisons $(t_i, s_(i + 1))$ (et $(t_n, s_1)$), les $p$ sommets $c_j$ et au plus $6p$ arcs vers les clauses, $G_φ$ possède $n(3p + 3) + p$ sommets et au plus $n(6p + 5) + 6p$ arcs : il se construit en temps polynomial $cal(O)(n p)$ en la taille de $φ$. Montrons l'équivalence :
 
   #double-implication[
     Supposons qu'une valuation $ν$ satisfasse $φ$. Pour chaque variable $x_i$, on choisit de parcourir $H_i$ de gauche à droite si $ν(x_i) = ⊤$, et de droite à gauche si $ν(x_i) = ⊥$. Pour chaque clause $C_j$, on sélectionne un de ses littéraux rendu vrai par $ν$, portant sur une variable $x_i$, et l'on remplace dans $H_i$ la traversée directe entre $v_(i, j)$ et $f_(i, j)$ par le détour via $c_j$ (qui est bien orienté dans le sens de parcours de $H_i$). En reliant les gadgets par les arcs $(t_i, s_(i + 1))$ et $(t_n, s_1)$, on obtient un cycle hamiltonien de $G_φ$.
@@ -727,13 +724,13 @@ Les sommets séparateurs $z_(i, j)$ servent à empêcher un cycle hamiltonien d'
     Réciproquement, soit $Γ$ un cycle hamiltonien de $G_φ$. Par le @lem-pas-de-saut, chaque sommet $c_j$ est visité par un détour local entre $v_(i, j)$ et $f_(i, j)$ au sein d'un même gadget $H_i$. En remplaçant chaque détour par l'arc direct correspondant entre $v_(i, j)$ et $f_(i, j)$, on obtient un cycle hamiltonien du graphe sans clauses $G_0$. Chaque gadget $H_i$ est donc parcouru intégralement de $s_i$ à $t_i$ dans un unique sens. On définit une valuation $ν$ en posant $ν(x_i) = ⊤$ si $H_i$ est parcouru de gauche à droite et $ν(x_i) = ⊥$ sinon. Pour chaque clause $C_j$, le détour par $c_j$ s'effectue dans le sens de parcours d'un gadget $H_i$, ce qui assure que le littéral correspondant de $C_j$ est vrai sous $ν$. La valuation $ν$ satisfait donc $φ$.
   ]
 
-  On a ainsi $3#text[-]#pb("SAT") ≤_p #pb("CHO")$. Comme $3$-#pb("SAT") est NP-complet, le problème #pb("CHO") est NP-complet.
+  On a ainsi $SAT3 ≤_p CHO$. Comme #SAT3 est NP-complet, le problème #CHO est NP-complet.
 ]
 
 = Passage au cas non orienté
 
 #taille-presentation(18pt)[
-  Pour réduire $#pb("CHO")$ à #pb("CH"), on remplace chaque sommet en un chemin de trois sommets dont le sommet central, de degré $2$, force une traversée en bloc.
+  Pour réduire $CHO$ à #CH, on remplace chaque sommet en un chemin de trois sommets dont le sommet central, de degré $2$, force une traversée en bloc.
 
   Soit $G = (S, A)$ un graphe orienté simple. On construit le graphe non orienté $G' = (S', A')$ défini par :
   - $S' = union.big_(u ∈ S) {u_"in", u_"mid", u_"out"}$ (chaque sommet $u$ est remplacé par un triplet),
@@ -755,14 +752,14 @@ Les sommets séparateurs $z_(i, j)$ servent à empêcher un cycle hamiltonien d'
 
 #slide()
 #theoreme[NP-complétude de CH][
-  Le problème #pb("CH") est NP-complet.
+  Le problème #CH est NP-complet.
 ] <thm-ch>
 #slides-only[
   - $G'$ possède $3 |S|$ sommets et $2 |S| + |A|$ arêtes : construction linéaire $cal(O)(|S| + |A|)$.
   - Les sommets `mid` (degré $2$) imposent de traverser chaque triplet d'un bloc, et les liaisons `out`–`in` propagent un même sens à tout le cycle.
 ]
 #solution(cours: false)[
-  On sait déjà que $#pb("CH") ∈ "NP"$. Le graphe $G'$ compte $3 |S|$ sommets et $2 |S| + |A|$ arêtes, et se construit en temps linéaire $cal(O)(|S| + |A|)$. Si $|S| ≤ 1$, ni $G$ ni $G'$ n'est hamiltonien. Pour $|S| ≥ 2$, montrons que $G$ est hamiltonien si et seulement si $G'$ l'est :
+  On sait déjà que $CH ∈ "NP"$. Le graphe $G'$ compte $3 |S|$ sommets et $2 |S| + |A|$ arêtes, et se construit en temps linéaire $cal(O)(|S| + |A|)$. Si $|S| ≤ 1$, ni $G$ ni $G'$ n'est hamiltonien. Pour $|S| ≥ 2$, montrons que $G$ est hamiltonien si et seulement si $G'$ l'est :
 
   #double-implication[
     Si $(u_1, …, u_n)$ est un cycle hamiltonien orienté de $G$ alors
@@ -774,13 +771,13 @@ Les sommets séparateurs $z_(i, j)$ servent à empêcher un cycle hamiltonien d'
     Réciproquement, soit $Γ'$ un cycle hamiltonien de $G'$. Pour tout sommet $u ∈ S$, le sommet $u_"mid"$ est de degré $2$ dans $G'$, avec pour seuls voisins $u_"in"$ et $u_"out"$. Le cycle $Γ'$ doit donc traverser chaque triplet d'un seul bloc, soit dans le sens `in – mid – out`, soit dans le sens `out – mid – in`. Comme les arêtes reliant deux triplets distincts connectent exclusivement un sommet `out` à un sommet `in`, le sens de traversée d'un triplet impose le même sens au triplet suivant, et de proche en proche à tout le cycle. En parcourant le cycle non orienté $Γ'$ dans le sens où les triplets sont lus `in – mid – out`, chaque arête de liaison ${u_"out", v_"in"}$ correspond à un arc $(u, v) ∈ A$ : la suite des sommets $u$ ainsi rencontrés forme un cycle hamiltonien orienté de $G$.
   ]
 
-  On a donc $#pb("CHO") ≤_p #pb("CH")$. Par le @thm-cho, le problème #pb("CH") est NP-complet.
+  On a donc $CHO ≤_p CH$. Par le @thm-cho, le problème #CH est NP-complet.
 ]
 
 #saut-page-cours()
 = Applications classiques
 
-La NP-complétude de #pb("CH") entraîne celle du _problème du voyageur de commerce_ (_PVC_, ou _TSP_) et celle du _chemin hamiltonien_.
+La NP-complétude de #CH entraîne celle du _problème du voyageur de commerce_ (_PVC_, ou _TSP_) et celle du _chemin hamiltonien_.
 
 #taille-presentation(17pt)[
   #colonnes-cours(
@@ -788,16 +785,10 @@ La NP-complétude de #pb("CH") entraîne celle du _problème du voyageur de comm
     column-gutter: 1em,
     align: left + top,
     [
-      #probleme(pause: false)[PVC][
-        - Instance : un graphe complet non orienté $G = (S, A)$ muni de poids $w : A ⟶ NN$, et un seuil $k ∈ NN$.
-        - Question : $G$ admet-il un cycle hamiltonien de poids total au plus $k$ ?
-      ] <pb-pvc>
+      #pvc(pause: false) <pb-pvc>
     ],
     [
-      #probleme(pause: false)[ChH][
-        - Instance : un graphe non orienté $G = (S, A)$.
-        - Question : $G$ admet-il un chemin passant une et une seule fois par chaque sommet de $S$ ?
-      ] <pb-chh>
+      #chh(pause: false) <pb-chh>
     ],
   )
 ]
@@ -809,8 +800,8 @@ La NP-complétude de #pb("CH") entraîne celle du _problème du voyageur de comm
 #solution(cours: false)[
   L'appartenance à NP est immédiate pour les deux problèmes : un cycle (resp. un chemin) hamiltonien sert de certificat polynomial, vérifiable en temps polynomial (y compris la somme des poids pour @pb-pvc).
 
-  - *Réduction $#pb("CH") ≤_p #[@pb-pvc]$* : à $G = (S, A)$, on associe le graphe complet $G'$ sur $S$ muni des poids $w(e) = 1$ si $e ∈ A$ et $w(e) = 2$ si $e ∉ A$, avec le seuil $k = |S|$ (construction en $cal(O)(|S|^2)$). Un cycle hamiltonien de $G'$ comporte $|S|$ arêtes de poids au moins $1$ : son poids total vaut au plus $|S|$ si et seulement si toutes ses arêtes sont de poids $1$, donc s'il s'agit d'un cycle hamiltonien de $G$. (Les poids $1$ et $2$ vérifient même l'inégalité triangulaire : @pb-pvc reste NP-complet dans le cas métrique.)
-  - *Réduction $3#text[-]#pb("SAT") ≤_p #[@pb-chh]$* : on reprend le graphe $G_φ$ de la preuve du @thm-cho en supprimant l'arc de retour $(t_n, s_1)$, puis on applique la transformation vers le cas non orienté (@thm-ch), ce qui revient à retirer l'arête $e = {t_(n, "out"), s_(1, "in")}$ de $G'_φ$. Dans $G'_φ$, les sommets $s_(1, "in")$ et $t_(n, "out")$ sont de degré $2$, donc tout cycle hamiltonien de $G'_φ$ emprunte $e$ et fournit en la retirant un chemin hamiltonien de $G'_φ ∖ {e}$. Réciproquement, dans $G'_φ ∖ {e}$, ces deux sommets sont de degré $1$ : ils sont nécessairement les extrémités de tout chemin hamiltonien, que l'arête $e$ referme en un cycle hamiltonien de $G'_φ$.
+  - *Réduction $CH ≤_p #[@pb-pvc]$* : à $G = (S, A)$, on associe le graphe complet $G'$ sur $S$ muni des poids $w(e) = 1$ si $e ∈ A$ et $w(e) = 2$ si $e ∉ A$, avec le seuil $k = |S|$ (construction en $cal(O)(|S|^2)$). Un cycle hamiltonien de $G'$ comporte $|S|$ arêtes de poids au moins $1$ : son poids total vaut au plus $|S|$ si et seulement si toutes ses arêtes sont de poids $1$, donc s'il s'agit d'un cycle hamiltonien de $G$. (Les poids $1$ et $2$ vérifient même l'inégalité triangulaire : @pb-pvc reste NP-complet dans le cas métrique.)
+  - *Réduction $SAT3 ≤_p #[@pb-chh]$* : on reprend le graphe $G_φ$ de la preuve du @thm-cho en supprimant l'arc de retour $(t_n, s_1)$, puis on applique la transformation vers le cas non orienté (@thm-ch), ce qui revient à retirer l'arête $e = {t_(n, "out"), s_(1, "in")}$ de $G'_φ$. Dans $G'_φ$, les sommets $s_(1, "in")$ et $t_(n, "out")$ sont de degré $2$, donc tout cycle hamiltonien de $G'_φ$ emprunte $e$ et fournit en la retirant un chemin hamiltonien de $G'_φ ∖ {e}$. Réciproquement, dans $G'_φ ∖ {e}$, ces deux sommets sont de degré $1$ : ils sont nécessairement les extrémités de tout chemin hamiltonien, que l'arête $e$ referme en un cycle hamiltonien de $G'_φ$.
 
   #align(center, schema(0.74cm, {
     import cetz.draw: content
@@ -852,13 +843,13 @@ La NP-complétude de #pb("CH") entraîne celle du _problème du voyageur de comm
     content((4.90, 0.58), box(fill: white, inset: 1pt, text(size: 0.70em, fill: c-gris)[$1$]))
     content((5.90, 0.58), box(fill: white, inset: 1pt, text(size: 0.70em, fill: c-rouge)[$2$]))
     for (i, n) in ($a$, $b$, $c$, $d$).enumerate() { sommet(k.at(i), n, r: r, taille: 0.75em) }
-    content((5.4, -1.25), text(size: 0.80em)[$G'$ ($k = 4$, #pb("PVC"))])
+    content((5.4, -1.25), text(size: 0.80em)[$G'$ ($k = 4$, #PVC)])
   }))
 ]
 
 #slide()
 #taille-presentation(18pt)[
-  #underline[Remarque] : la partie I du #link("https://www.concours-centrale-supelec.fr/sites/default/files/documents/I012.pdf")[sujet Centrale-Supélec MPI 2023] propose une autre réduction de $3$-#pb("SAT") vers #pb("CH") et @pb-pvc, en passant par le chemin hamiltonien orienté à extrémités fixées et un gadget de clause à $6$ sommets (de taille linéaire en celle de la formule). Elle prolonge ensuite la réduction vers @pb-pvc pour montrer qu'il n'existe pas d'approximation de facteur $1 + ε$ (si $"P" ≠ "NP"$) sans inégalité triangulaire, puis étudie dans le cas métrique l'_algorithme de Christofides_ ($3 / 2$-approximation reposant sur un arbre couvrant minimal, un couplage parfait minimal et un cycle eulérien).
+  #underline[Remarque] : la partie I du #link("https://www.concours-centrale-supelec.fr/sites/default/files/documents/I012.pdf")[sujet Centrale-Supélec MPI 2023] propose une autre réduction de #SAT3 vers #CH et @pb-pvc, en passant par le chemin hamiltonien orienté à extrémités fixées et un gadget de clause à $6$ sommets (de taille linéaire en celle de la formule). Elle prolonge ensuite la réduction vers @pb-pvc pour montrer qu'il n'existe pas d'approximation de facteur $1 + ε$ (si $"P" ≠ "NP"$) sans inégalité triangulaire, puis étudie dans le cas métrique l'_algorithme de Christofides_ ($3 / 2$-approximation reposant sur un arbre couvrant minimal, un couplage parfait minimal et un cycle eulérien).
 ]
 
 = Condition suffisante : théorème de Dirac
@@ -937,21 +928,21 @@ La NP-complétude de #pb("CH") entraîne celle du _problème du voyageur de comm
       w: 4.8,
       h: 2.05,
       racine: true,
-      titre: [#pb("SAT") #text(weight: "regular", size: 0.88em)[(Cook-Levin)]],
+      titre: [#SAT #text(weight: "regular", size: 0.88em)[(Cook-Levin)]],
       question: [La formule propositionnelle $φ$ #box[est-elle] satisfiable ?],
     ),
     "3sat": (
       pos: (14.0, 15.4),
       w: 4.8,
       h: 2.05,
-      titre: [$3$-#pb("SAT")],
+      titre: [#SAT3],
       question: [La $3$-FNC $φ$ #box[est-elle] satisfiable ?],
     ),
     plne: (
       pos: (22.4, 15.4),
       w: 4.8,
       h: 2.05,
-      titre: [#pb("PLNE") #text(weight: "regular", size: 0.86em)[(prog. lin. entière)]],
+      titre: [#PLNE #text(weight: "regular", size: 0.86em)[(prog. lin. entière)]],
       question: [Existe-t-il $x ∈ ℤ^n$ tel que #box[$M x ≤ b$ ?]],
     ),
     "3col": (
@@ -965,14 +956,14 @@ La NP-complétude de #pb("CH") entraîne celle du _problème du voyageur de comm
       pos: (9.25, 11.1),
       w: 4.4,
       h: 2.05,
-      titre: [#pb("STABLE") #text(weight: "regular", size: 0.86em)[(indépendant)]],
+      titre: [#STABLE #text(weight: "regular", size: 0.86em)[(indépendant)]],
       question: [$G$ a-t-il un stable de taille $k$ ?],
     ),
     cho: (
       pos: (16.35, 11.1),
       w: 4.5,
       h: 2.05,
-      titre: [#pb("CHO") #text(weight: "regular", size: 0.86em)[(cycle ham. orienté)]],
+      titre: [#CHO #text(weight: "regular", size: 0.86em)[(cycle ham. orienté)]],
       question: [Le graphe orienté $G$ a-t-il un cycle hamiltonien ?],
     ),
     ss: (
@@ -993,7 +984,7 @@ La NP-complétude de #pb("CH") entraîne celle du _problème du voyageur de comm
       pos: (6.905, 6.4),
       w: 4.35,
       h: 2.15,
-      titre: [#pb("CLIQUE")],
+      titre: [#CLIQUE],
       question: [$G$ a-t-il une clique de taille $k$ ?],
     ),
     couv: (
@@ -1007,7 +998,7 @@ La NP-complétude de #pb("CH") entraîne celle du _problème du voyageur de comm
       pos: (16.365, 6.4),
       w: 4.35,
       h: 2.15,
-      titre: [#pb("CH") #text(weight: "regular", size: 0.86em)[(cycle hamiltonien)]],
+      titre: [#CH #text(weight: "regular", size: 0.86em)[(cycle hamiltonien)]],
       question: [$G$ a-t-il un cycle hamiltonien ?],
     ),
     sac: (
@@ -1021,28 +1012,28 @@ La NP-complétude de #pb("CH") entraîne celle du _problème du voyageur de comm
       pos: (25.825, 6.4),
       w: 4.35,
       h: 2.15,
-      titre: [#pb("PARTITION")],
+      titre: [#PARTITION],
       question: [Peut-on partager $(a_i)$ en deux parts de même somme ?],
     ),
     fvs: (
       pos: (10.45, 1.6),
       w: 4.8,
       h: 2.25,
-      titre: [#pb("FVS") #text(weight: "regular", size: 0.86em)[(feedback vertex set)]],
+      titre: [#FVS #text(weight: "regular", size: 0.86em)[(feedback vertex set)]],
       question: [Peut-on rendre $G$ acyclique en retirant au plus $k$ sommets ?],
     ),
     chh: (
       pos: (15.5, 1.6),
       w: 4.3,
       h: 2.25,
-      titre: [#pb("ChH") #text(weight: "regular", size: 0.86em)[(chemin hamiltonien)]],
+      titre: [#ChH #text(weight: "regular", size: 0.86em)[(chemin hamiltonien)]],
       question: [$G$ a-t-il un chemin hamiltonien ?],
     ),
     pvc: (
       pos: (20.4, 1.6),
       w: 4.5,
       h: 2.25,
-      titre: [#pb("PVC") #text(weight: "regular", size: 0.86em)[(voyageur de commerce)]],
+      titre: [#PVC #text(weight: "regular", size: 0.86em)[(voyageur de commerce)]],
       question: [$G$ complet pondéré a-t-il un cycle hamiltonien de poids #box[$≤ k$ ?]],
     ),
     bin: (

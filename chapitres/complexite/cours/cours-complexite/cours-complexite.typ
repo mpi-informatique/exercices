@@ -3,7 +3,11 @@
   est-corrige, est-presentation, extrait-programme, lien, liste-cours, pb, slide, slides-only, solution, tableau,
   taille-presentation, theoremes,
 )
-#import theoremes: algorithme, commentaire, definition, exercice, methode, probleme, theoreme
+#import "/chapitres/complexite/problemes.typ": (
+  CLIQUE, FNC-SAT, SAT, SAT1, SAT2, SAT3, STABLE, SUBSET-SUM, clique, couverture, k-SAT, k-clique, k-sat, pgcd,
+  premier, sans-carre, sat, stable,
+)
+#import theoremes: algorithme, commentaire, definition, exercice, methode, theoreme
 
 #let competences = competences-cours(
   titre: "Complexité",
@@ -38,10 +42,10 @@
     Préciser le certificat $c$, justifier $|c| ≤ Q(|x|)$ (taille polynomiale : ex. un mot d'une grammaire peut être exponentiel) et que $V(x, c)$ s'exécute en temps polynomial et caractérise $x ∈ Π^+$.
   ],
   competence("reduction-polynomiale", [Construire une réduction polynomiale et passer par un seuil])[
-    Ramener un problème d'optimisation à la décision par un seuil $k$, et construire $ρ : Π_1 ⟶ Π_2$ calculable en temps polynomial vérifiant $x ∈ Π_1^+ <==> ρ(x) ∈ Π_2^+$ (ex. $(G, k) ⟼ (overline(G), k)$ pour $#pb("STABLE") ≤_p #pb("CLIQUE")$).
+    Ramener un problème d'optimisation à la décision par un seuil $k$, et construire $ρ : Π_1 ⟶ Π_2$ calculable en temps polynomial vérifiant $x ∈ Π_1^+ <==> ρ(x) ∈ Π_2^+$ (ex. $(G, k) ⟼ (overline(G), k)$ pour $STABLE ≤_p CLIQUE$).
   ],
   competence("np-completude", [Démontrer qu'un problème est NP-complet])[
-    Procéder en deux étapes : (1) montrer $Π ∈ "NP"$ et (2) réduire un problème NP-complet connu ($#pb("SAT")$, $3$-#pb("SAT"), #pb("STABLE")…) *vers* $Π$ en prouvant la complexité polynomiale et les deux sens de l'équivalence.
+    Procéder en deux étapes : (1) montrer $Π ∈ "NP"$ et (2) réduire un problème NP-complet connu ($SAT$, #SAT3, #STABLE…) *vers* $Π$ en prouvant la complexité polynomiale et les deux sens de l'équivalence.
   ],
 )
 #show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)
@@ -111,10 +115,7 @@ Comme $log_b (a) = ln(a) / ln(b)$, les complexités sont alors les mêmes à une
     empiler-presentation: false,
     [Montrer que @pb-pgcd appartient à P.],
     [
-      #probleme(pause: false)[PGCD][
-        - Instance : trois entiers $a$, $b$ et $d$.
-        - Question : $d$ est-il le PGCD de $a$ et $b$ ?
-      ] <pb-pgcd>
+      #pgcd(pause: false) <pb-pgcd>
     ],
   )
 ][
@@ -141,10 +142,7 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
     empiler-presentation: false,
     [Donner un algorithme en $cal(O)(sqrt(n))$ pour décider @pb-premier. À quelle classe de complexité appartient-il ?],
     [
-      #probleme(pause: false)[PREMIER][
-        - Instance : un entier naturel $n$.
-        - Question : $n$ est-il premier ?
-      ] <pb-premier>
+      #premier(pause: false) <pb-premier>
     ],
   )
 ][
@@ -166,16 +164,10 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
   #colonnes-cours(
     empiler-presentation: false,
     [
-      #probleme([$k$-#pb("CLIQUE") ($k$ fixé)])[
-        - Instance : graphe non orienté $G$.
-        - Question : $G$ contient-il une clique de taille $k$ ?
-      ] <pb-k-clique>
+      #k-clique(fixe: true) <pb-k-clique>
     ],
     [
-      #probleme[CLIQUE][
-        - Instance : graphe non orienté $G$, entier $k ∈ NN$.
-        - Question : $G$ contient-il une clique de taille $k$ ?
-      ] <pb-clique>
+      #clique() <pb-clique>
     ],
   )
 ][
@@ -239,7 +231,7 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
     [#pb("RECONNU")],
     [@pb-clique],
     [@pb-sat],
-    [#pb("SUBSET-SUM")],
+    [#SUBSET-SUM],
   ),
   [*Instance*],
   [Automate $A$ et mot $m$],
@@ -273,10 +265,7 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
     empiler-presentation: false,
     [Montrer @pb-sans-carre $∈$ NP.],
     [
-      #probleme(pause: false)[SANS-CARRE][
-        - Instance : un entier $n ≥ 1$.
-        - Question : $n$ n'est-il divisible par aucun carré $d^2 > 1$ ?
-      ] <pb-sans-carre>
+      #sans-carre(pause: false) <pb-sans-carre>
     ],
   )
 ][
@@ -372,13 +361,11 @@ $ρ$ est donc une réduction many-one (comme dans le cours de décidabilité) ca
   On appelle _stable_ (ou _indépendant_) d'un graphe un ensemble de sommets deux à deux non adjacents.
   #v(0.25em)
   #colonnes-cours(
+    columns: (0.85fr, 1.15fr),
     empiler-presentation: false,
     [Montrer que $#[@pb-stable] ≤_p #[@pb-clique]$.],
     [
-      #probleme(pause: false)[STABLE][
-        - Instance : graphe non orienté $G$, entier $k ∈ NN$.
-        - Question : $G$ contient-il un stable de taille $k$ ?
-      ] <pb-stable>
+      #stable(pause: false) <pb-stable>
     ],
   )
 ][
@@ -466,16 +453,10 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
 
 #colonnes-cours(
   [
-    #probleme[SAT][
-      - Instance : une formule propositionnelle $φ$.
-      - Question : $φ$ est-elle satisfiable ?
-    ] <pb-sat>
+    #sat() <pb-sat>
   ],
   [
-    #probleme([$k$-#pb("SAT") ($k$ fixé)])[
-      - Instance : $φ$ FNC avec au plus $k$ littéraux par clause.
-      - Question : $φ$ est-elle satisfiable ?
-    ] <pb-k-sat>
+    #k-sat(fixe: true) <pb-k-sat>
   ],
 )
 
@@ -494,20 +475,20 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
 #slides-only[== 3-SAT]
 
 #theoreme(hp: true)[][
-  $3$-#pb("SAT") est NP-complet.
+  #SAT3 est NP-complet.
 ]<thm-3-sat>
 #solution(cours: true)[
   #underline[Idée de la réduction (transformation de Tseytin)] :\
   - Soit $φ$ une formule propositionnelle et $T(φ)$ son arbre.
   - On crée une variable $y_j$ pour chaque nœud $j$ de $T(φ)$.
   - On ajoute des 3-clauses $ψ_j$ pour que $y_j <-> T(j)$.
-  - $display(ρ : φ ↦ y_r ∧ and.big_(j∈ T(φ)) ψ_j)$ est une réduction polynomiale de #pb("SAT") vers $3$-#pb("SAT"), où $r$ est la racine de $T(φ)$.
+  - $display(ρ : φ ↦ y_r ∧ and.big_(j∈ T(φ)) ψ_j)$ est une réduction polynomiale de #SAT vers #SAT3, où $r$ est la racine de $T(φ)$.
 
   #underline[Attention] : $φ$ et $ρ(φ)$ sont équisatisfiables (les deux sont satisfiables ou aucune ne l'est), mais pas équivalentes (elles n'ont pas les mêmes variables).
 ]
 
 #solution[
-  Le problème $3$-#pb("SAT") appartient à NP, avec une valuation comme certificat. Pour réduire @pb-sat à $3$-#pb("SAT"), on associe à chaque nœud $j$ de l'arbre syntaxique une variable $y_j$ destinée à représenter la valeur de la sous-formule enracinée en $j$. Si $j$ est une feuille étiquetée par une variable $x_i$, on pose directement $y_j = x_i$. Sinon (nœud interne ou constante), on introduit une nouvelle variable $y_j$ et on impose une contrainte $ψ_j$ traduisant en FNC l'équivalence entre $y_j$ et l'opération du nœud (à l'aide de $A ↔ B ≡ (A → B) ∧ (B → A)$ et $A → B ≡ ¬ A ∨ B$).
+  Le problème #SAT3 appartient à NP, avec une valuation comme certificat. Pour réduire @pb-sat à #SAT3, on associe à chaque nœud $j$ de l'arbre syntaxique une variable $y_j$ destinée à représenter la valeur de la sous-formule enracinée en $j$. Si $j$ est une feuille étiquetée par une variable $x_i$, on pose directement $y_j = x_i$. Sinon (nœud interne ou constante), on introduit une nouvelle variable $y_j$ et on impose une contrainte $ψ_j$ traduisant en FNC l'équivalence entre $y_j$ et l'opération du nœud (à l'aide de $A ↔ B ≡ (A → B) ∧ (B → A)$ et $A → B ≡ ¬ A ∨ B$).
 
   - Négation de fils $k$, équivalence $y_j ↔ ¬ y_k$ :
     $ ψ_j = (y_j ∨ y_k) ∧ (¬ y_j ∨ ¬ y_k). $
@@ -522,7 +503,7 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
 
   #underline[Attention] : cette transformation de Tseytin ne préserve pas l'équivalence entre la formule originale et la formule obtenue, mais elle préserve la satisfiabilité.
 
-  On a donc $#[@pb-sat] ≤_p 3$-#pb("SAT"), d'où la NP-complétude de $3$-#pb("SAT").
+  On a donc $#[@pb-sat] ≤_p SAT3$, d'où la NP-complétude de #SAT3.
 ]
 
 #exercice[][
@@ -538,18 +519,18 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
 #slide()
 #slides-only[== Formes normales et réduction vers 3-SAT]
 #exercice[][
-  + Montrer que $1$-#pb("SAT") appartient à P. On montrera avec l'algorithme de Kosaraju que $2$-#pb("SAT") $∈$ P.
-  + Montrer que $k$-#pb("SAT") est NP-complet pour $k ≥ 3$
+  + Montrer que #SAT1 appartient à P. On montrera avec l'algorithme de Kosaraju que #SAT2 $∈$ P.
+  + Montrer que #k-SAT($k$) est NP-complet pour $k ≥ 3$
   + Décrire un algorithme polynomial pour décider si une FND est satisfiable, puis si une FNC est une tautologie.
-  + On suppose $pb("SAT") ∉ "P"$. Peut-on transformer toute formule en une FND équivalente en temps polynomial ? En une FNC équivalente ?
-  + On note #pb("FNC-SAT") la restriction de @pb-sat aux formules déjà sous forme normale conjonctive. En découpant chaque clause de taille $m ≥ 4$ à l'aide de nouvelles variables, montrer directement que $#pb("FNC-SAT") ≤_p 3$-#pb("SAT").
+  + On suppose $SAT ∉ "P"$. Peut-on transformer toute formule en une FND équivalente en temps polynomial ? En une FNC équivalente ?
+  + On note #FNC-SAT la restriction de @pb-sat aux formules déjà sous forme normale conjonctive. En découpant chaque clause de taille $m ≥ 4$ à l'aide de nouvelles variables, montrer directement que $#FNC-SAT ≤_p SAT3$.
 
 ][
-  + Une formule de $1$-#pb("SAT") est satisfiable si et seulement si elle ne contient ni clause vide ni deux clauses réduites à des littéraux opposés. Les comparaisons deux à deux entre clauses donnent un algorithme en $cal(O)(N^2)$ pour une formule de taille $N$.
+  + Une formule de #SAT1 est satisfiable si et seulement si elle ne contient ni clause vide ni deux clauses réduites à des littéraux opposés. Les comparaisons deux à deux entre clauses donnent un algorithme en $cal(O)(N^2)$ pour une formule de taille $N$.
   + Une FND est satisfiable si et seulement si au moins une clause ne contient pas de littéraux opposés. Symétriquement, une FNC est une tautologie si et seulement si chaque clause contient une variable et sa négation. Dans les deux cas, les comparaisons deux à deux dans chaque clause donnent un algorithme en $cal(O)(N^2)$ pour une formule de taille $N$.
   + Une conversion polynomiale produirait une formule de taille polynomiale. La conversion en FND, suivie de l'algorithme de la deuxième question, déciderait @pb-sat en temps polynomial.
 
-    Pour la FNC, convertir $¬ φ$ et tester si le résultat est une tautologie permettrait de décider si $φ$ est insatisfiable. En inversant la réponse, on déciderait encore @pb-sat en temps polynomial. Les deux conversions équivalentes sont donc impossibles sous l'hypothèse $pb("SAT") ∉ "P"$.
+    Pour la FNC, convertir $¬ φ$ et tester si le résultat est une tautologie permettrait de décider si $φ$ est insatisfiable. En inversant la réponse, on déciderait encore @pb-sat en temps polynomial. Les deux conversions équivalentes sont donc impossibles sous l'hypothèse $SAT ∉ "P"$.
   + On conserve les clauses de taille au plus $3$. Pour chaque clause $C = ℓ_1 ∨ ℓ_2 ∨ … ∨ ℓ_m$ avec $m ≥ 4$, on introduit $m - 3$ nouvelles variables $z_1, …, z_(m - 3)$ (propres à cette clause) et on remplace $C$ par la conjonction de $m - 2$ clauses de taille $3$ :
     $
       (ℓ_1 ∨ ℓ_2 ∨ z_1) ∧ (¬ z_1 ∨ ℓ_3 ∨ z_2) ∧ … ∧ (¬ z_(m - 4) ∨ ℓ_(m - 2) ∨ z_(m - 3)) ∧ (¬ z_(m - 3) ∨ ℓ_(m - 1) ∨ ℓ_m).
@@ -566,13 +547,13 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
 
 #taille-presentation(15pt)[
   #exercice[
-    Pour $φ$ une instance de $3$-#pb("SAT") à $p$ clauses, on construit le graphe $G_φ$ avec :
+    Pour $φ$ une instance de #SAT3 à $p$ clauses, on construit le graphe $G_φ$ avec :
     - Un sommet par occurrence de littéral dans $φ$.
     - Une arête entre deux sommets si leurs occurrences appartiennent à la même clause ou si leurs littéraux sont opposés.
     #v(-0.25em)
     + Dessiner $G_φ$ pour $φ = (¬ x ∨ y ∨ ¬ z) ∧ (x ∨ ¬ y ∨ z) ∧ (x ∨ y ∨ z) ∧ (¬ x ∨ ¬ y)$.
     + Donner un stable à quatre sommets de $G_φ$ et en déduire une valuation qui satisfait $φ$.
-    + Montrer que $3$-#pb("SAT") se réduit polynomialement à @pb-stable.
+    + Montrer que #SAT3 se réduit polynomialement à @pb-stable.
     + Montrer que @pb-stable et @pb-clique sont NP-complets.
   ]
 ]
@@ -626,8 +607,8 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
     ][
       Dans un stable de taille $p$, deux occurrences d'une même clause sont adjacentes, donc il y a exactement une occurrence choisie par clause. Elles ne contiennent jamais de littéraux opposés. On rend vrais ces littéraux et on donne une valeur arbitraire aux autres variables : chaque clause contient alors un littéral vrai.
     ]
-    Ainsi $3$-#pb("SAT") $≤_p$ @pb-stable.
-  + Un certificat pour @pb-stable est une liste de $k$ sommets. On vérifie en temps polynomial leur nombre et l'absence d'arête entre deux d'entre eux : @pb-stable est dans NP. Il est NP-difficile par la question précédente, car $3$-#pb("SAT") est NP-complet. Un stable de $G$ est une clique du graphe complémentaire, d'où @pb-stable $≤_p$ @pb-clique. De plus, @pb-clique est dans NP, car on vérifie un certificat en testant l'adjacence de chaque paire de sommets. Donc @pb-clique est NP-complet.
+    Ainsi #SAT3 $≤_p$ @pb-stable.
+  + Un certificat pour @pb-stable est une liste de $k$ sommets. On vérifie en temps polynomial leur nombre et l'absence d'arête entre deux d'entre eux : @pb-stable est dans NP. Il est NP-difficile par la question précédente, car #SAT3 est NP-complet. Un stable de $G$ est une clique du graphe complémentaire, d'où @pb-stable $≤_p$ @pb-clique. De plus, @pb-clique est dans NP, car on vérifie un certificat en testant l'adjacence de chaque paire de sommets. Donc @pb-clique est NP-complet.
 ]
 
 #slide()
@@ -638,10 +619,7 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
     + En déduire que @pb-vertex-cover est NP-complet.
     + Montrer que, restreint aux arbres, @pb-vertex-cover appartient à P.
     #v(-0.25em)
-    #probleme(pause: false)[COUVERTURE][
-      - Instance : graphe non orienté $G = (S, A)$, entier $k ∈ NN$.
-      - Question : $G$ a-t-il une couverture par sommets de taille $k$ ?
-    ] <pb-vertex-cover>
+    #couverture(pause: false) <pb-vertex-cover>
     #v(0.5em)
   ][
     + Pour $X ⊂ S$, une arête échappe à $S ∖ X$ exactement lorsque ses deux extrémités appartiennent à $X$. Ainsi $X$ est stable si et seulement si $S ∖ X$ rencontre chaque arête.
@@ -658,7 +636,7 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
           !pris
         in
         if n > 0 then ignore (aux (-1) 0);
-        !cpt <= k && k <= n
+        !cpt <= k
       ```
   ]
 ]
