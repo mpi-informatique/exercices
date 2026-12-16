@@ -1,7 +1,4 @@
-#import "/load.typ": (
-  cetz, code, double-implication, est-corrige, exercice, feuille, partie, pb,
-  question, sep,
-)
+#import "/load.typ": cetz, code, double-implication, est-corrige, exercice, feuille, partie, pb, question, sep
 #import "/chapitres/complexite/problemes.typ": CH, SAT3
 #import code: code-extrait
 
@@ -9,8 +6,9 @@
 #let ChHO = pb("ChHO")
 #let DVC = pb("DVC")
 
-// Mettre "false" par défaut (ou compiler avec `--input partie-2=false`) pour retirer la partie II.
-#let inclure-partie-2 = sys.inputs.at("partie-2", default: "true") == "true"
+// Mettre `false` pour retirer la partie II (ou compiler avec `--input partie-2=false`).
+#let partie-2-defaut = false
+#let inclure-partie-2 = sys.inputs.at("partie-2", default: if partie-2-defaut { "true" } else { "false" }) == "true"
 
 #let c-src = read("centrale-2023-mpi-informatique-cor.c")
 #let ml-src = read("centrale-2023-mpi-informatique-cor.ml")
@@ -100,7 +98,7 @@
 
 // Figure 1 : graphe complet pondéré à 4 sommets.
 #let dessin-fig1(poids-bd: 2, cycle: false) = align(center, cetz.canvas(
-  length: 0.9cm,
+  length: 0.78cm,
   {
     let r = 0.28
     let a = (0, 2)
@@ -239,7 +237,7 @@
 }))
 
 // Figure 2 : gadget de clause A (mode: "base", "1", "2", "3").
-#let dessin-gadget-a(mode: "base", unite: 0.92cm) = align(center, cetz.canvas(
+#let dessin-gadget-a(mode: "base", unite: 0.76cm) = align(center, cetz.canvas(
   length: unite,
   {
     let r = 0.31
@@ -299,7 +297,7 @@
 // Exemple illustré de la réduction 3-SAT -> chemin hamiltonien orienté.
 // Formule : (x1 \/ x2 \/ x3) /\ (~x1 \/ x2 \/ ~x3).
 #let dessin-exemple-3sat(montrer-chemin: false) = align(center, cetz.canvas(
-  length: 0.90cm,
+  length: 0.78cm,
   {
     import cetz.draw: content, line, rect
     let r = 0.28
@@ -328,8 +326,7 @@
         } else {
           (paint: luma(65%), thickness: 0.65pt, dash: "dotted")
         }
-        arc(ep, sp, r1: rp, r2: rp, stroke: st, marque: if montrer-chemin
-          and actif { c-vert } else { luma(65%) })
+        arc(ep, sp, r1: rp, r2: rp, stroke: st, marque: if montrer-chemin and actif { c-vert } else { luma(65%) })
         sommet(
           ep,
           $e_#p$,
@@ -539,7 +536,7 @@
 
 // Figure 4 : graphe métrique à 5 sommets pour illustrer Christofides avec doublon et raccourci.
 #let dessin-fig4-christofides() = align(center, cetz.canvas(
-  length: 0.85cm,
+  length: 0.72cm,
   {
     let r = 0.28
     let o = (0, 0)
@@ -696,7 +693,15 @@
     etiq-poids(((i + 0.5) * 1.55, 0), $k$, fill: c-bleu)
   }
   // Couplage M = {s_0, s_6}
-  arc(pts.at(0), pts.at(6), r1: r, r2: r, courbe: -2.05, stroke: (paint: c-rouge, thickness: 1.2pt, dash: "dashed"), fleche: false)
+  arc(
+    pts.at(0),
+    pts.at(6),
+    r1: r,
+    r2: r,
+    courbe: -2.05,
+    stroke: (paint: c-rouge, thickness: 1.2pt, dash: "dashed"),
+    fleche: false,
+  )
   etiq-poids((3 * 1.55, -1.18), $k(k + 1)$, fill: c-rouge)
   etiq-poids((1 * 1.55, 0.58), $k + 1$, fill: luma(35%))
   etiq-poids((3 * 1.55, 0.58), $k + 1$, fill: luma(35%))
@@ -967,16 +972,24 @@
 
       Le _problème du voyageur de commerce_ consiste, étant donné un graphe complet non orienté dont les arêtes portent des poids entiers strictement positifs, à trouver un circuit hamiltonien qui minimise la somme des poids de ses arêtes (appelée _poids du circuit_).
 
-      #if partie-2 [Dans cette partie, on] else [On] représente les graphes en C par des matrices d'adjacence symétriques à diagonale nulle. Le poids d'une arête est représenté par un ```c int```, une arête absente étant représentée par `0`. Les sommets sont numérotés de `0` à `V - 1`, et le poids de l'arête entre `i` et `j` dans `g` est stocké dans ```c g.adj[i * g.V + j]```. On dispose des structures et fonctions suivantes, supposées s'exécuter en temps constant (dans ```c struct Chemin```, l'attribut `longueur` est la taille du tableau `l_sommets`, et pour un circuit le sommet de départ est répété à l'indice `longueur - 1`) :
+      #if partie-2 [Dans cette partie, on] else [On] représente les graphes en C par des matrices d'adjacence symétriques à diagonale nulle. Le poids d'une arête est un ```c int``` (`0` si l'arête est absente). Les sommets sont numérotés de `0` à `V - 1`, et le poids entre `i` et `j` dans `g` est stocké dans ```c g.adj[i * g.V + j]```. Dans ```c struct Chemin```, `longueur` est la taille de `l_sommets` (pour un circuit, le sommet de départ est répété à l'indice `longueur - 1`). On dispose des structures et des fonctions d'allocation sur le tas (sans initialisation) et de libération suivantes, supposées en temps constant :
 
       #block(
         breakable: false,
         grid(
-          columns: (47fr, 53fr),
+          columns: (48fr, 52fr),
           column-gutter: 1em,
           align: left + top,
-          code-c(("Graphe", "alloue_graphe", "libere_graphe")),
-          code-c(("Chemin", "alloue_chemin", "libere_chemin")),
+          ```c
+          struct Graphe { int V; int* adj; };
+          struct Graphe alloue_graphe(int V);
+          void libere_graphe(struct Graphe g);
+          ```,
+          ```c
+          struct Chemin { int longueur; int* l_sommets; };
+          struct Chemin alloue_chemin(int longueur);
+          void libere_chemin(struct Chemin c);
+          ```,
         ),
       )
     ],
@@ -1598,7 +1611,7 @@
         - _Cycles de longueur $5$_ : en alternant les échanges de part et d'autre, on obtient par exemple le $5$-cycle
           $
             {1, 2} - 3 - {4, 5} & ⟶ {1, 3} - 2 - {4, 5} ⟶ {1, 3} - 4 - {2, 5} \
-            & ⟶ {3, 4} - 1 - {2, 5} ⟶ {3, 4} - 5 - {1, 2} ⟶ {1, 2} - 3 - {4, 5}.
+                                & ⟶ {3, 4} - 1 - {2, 5} ⟶ {3, 4} - 5 - {1, 2} ⟶ {1, 2} - 3 - {4, 5}.
           $
         - _Arbres à distance $3$_ : les voisins de $u_1$ hors de ${T_0, u_2}$ sont ${2, 3} - 4 - {1, 5}$ et ${2, 3} - 5 - {1, 4}$. De même, $u_2$, $v_1$ et $v_2$ donnent chacun $2$ nouveaux arbres, soit $8$ arbres distincts à distance $2$ de $T_0$ (ce sont exactement les arbres où $3$ n'est pas feuille centrale et qui ne contiennent ni la paire ${1, 2}$ ni la paire ${4, 5}$). Il reste $15 - 1 - 4 - 8 = 2$ arbres dans $B(5)$, à savoir les deux autres arbres de feuille centrale $3$ :
           $ {1, 4} - 3 - {2, 5} #sep "et" #sep {1, 5} - 3 - {2, 4}. $
