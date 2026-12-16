@@ -252,24 +252,10 @@ struct Chemin eulerien(struct Multigraphe h) {
   return c;
 }
 
-struct Chemin euler_to_hamilton(struct Chemin c) {
-  if (c.longueur == 0) return alloue_chemin(0);
-  int vmax = 0;
-  for (int i = 0; i < c.longueur; i++) {
-    if (c.l_sommets[i] > vmax) vmax = c.l_sommets[i];
-  }
-  bool* vu = malloc((vmax + 1) * sizeof(bool));
-  for (int i = 0; i <= vmax; i++) vu[i] = false;
-  int nb = 0;
-  for (int i = 0; i < c.longueur; i++) {
-    int s = c.l_sommets[i];
-    if (!vu[s]) {
-      vu[s] = true;
-      nb++;
-    }
-  }
-  struct Chemin res = alloue_chemin(nb + 1);
-  for (int i = 0; i <= vmax; i++) vu[i] = false;
+struct Chemin euler_to_hamilton(struct Chemin c, int n) {
+  bool* vu = malloc(n * sizeof(bool));
+  for (int i = 0; i < n; i++) vu[i] = false;
+  struct Chemin res = alloue_chemin(n + 1);
   int k = 0;
   for (int i = 0; i < c.longueur; i++) {
     int s = c.l_sommets[i];
@@ -278,7 +264,7 @@ struct Chemin euler_to_hamilton(struct Chemin c) {
       res.l_sommets[k++] = s;
     }
   }
-  res.l_sommets[k] = c.l_sommets[0];
+  res.l_sommets[n] = c.l_sommets[0];
   free(vu);
   return res;
 }
@@ -306,7 +292,7 @@ struct Chemin christofides(struct Graphe g) {
 
   struct Multigraphe h = multigraphe(t, m);
   struct Chemin ce = eulerien(h);
-  struct Chemin ch = euler_to_hamilton(ce);
+  struct Chemin ch = euler_to_hamilton(ce, g.V);
 
   free(imp);
   libere_graphe(t);
@@ -332,12 +318,12 @@ static void verifier_circuit_hamiltonien(struct Graphe g, struct Chemin c) {
 }
 
 int main(void) {
-  // Figure 1 : A=0, B=1, C=2, D=3
+  // Figure 1 : A=0, B=1, C=2, D=3 (vérifie l'inégalité triangulaire)
   int w1[4][4] = {
     {0, 2, 1, 1},
     {2, 0, 1, 2},
-    {1, 1, 0, 3},
-    {1, 2, 3, 0},
+    {1, 1, 0, 2},
+    {1, 2, 2, 0},
   };
   struct Graphe g1 = alloue_graphe(4);
   for (int i = 0; i < 4; i++)
@@ -356,7 +342,7 @@ int main(void) {
   assert(poids_chemin(g1, ch1) == 5);
   libere_chemin(ch1);
 
-  // Contre-exemple Q30 : BD = 100 (optimal 7, Christofides 103 > 10.5)
+  // Contre-exemple sans inégalité triangulaire : BD = 100 (optimal 6, Christofides 103 > 9)
   g1.adj[1 * 4 + 3] = 100;
   g1.adj[3 * 4 + 1] = 100;
   struct Chemin ch_ce = christofides(g1);
@@ -364,6 +350,42 @@ int main(void) {
   assert(poids_chemin(g1, ch_ce) == 103);
   libere_chemin(ch_ce);
   libere_graphe(g1);
+
+  // Exemple à 5 sommets pour Christofides : O=0, A=1, B=2, C=3, D=4
+  int w5[5][5] = {
+    {0, 3, 3, 3, 3},
+    {3, 0, 4, 6, 5},
+    {3, 4, 0, 5, 6},
+    {3, 6, 5, 0, 4},
+    {3, 5, 6, 4, 0},
+  };
+  struct Graphe g5 = alloue_graphe(5);
+  for (int i = 0; i < 5; i++)
+    for (int j = 0; j < 5; j++) g5.adj[i * 5 + j] = w5[i][j];
+  struct Graphe t5 = kruskal(g5);
+  assert(degre(t5, 0) == 4 && degre(t5, 1) == 1 && degre(t5, 2) == 1 && degre(t5, 3) == 1 && degre(t5, 4) == 1);
+  libere_graphe(t5);
+  struct Chemin ch5 = christofides(g5);
+  verifier_circuit_hamiltonien(g5, ch5);
+  int p5 = poids_chemin(g5, ch5);
+  assert(p5 == 19 || p5 == 20);
+  libere_chemin(ch5);
+  libere_graphe(g5);
+
+  // Famille serrée 3/2 pour k = 3 (n = 7 : Christofides = 30, optimal = 26)
+  int k = 3, n7 = 2 * k + 1;
+  struct Graphe g7 = alloue_graphe(n7);
+  for (int i = 0; i < n7; i++) {
+    for (int j = 0; j < n7; j++) {
+      int r = abs(i - j);
+      g7.adj[i * n7 + j] = (r / 2) * (k + 1) + (r % 2) * k;
+    }
+  }
+  struct Chemin ch7 = christofides(g7);
+  verifier_circuit_hamiltonien(g7, ch7);
+  assert(poids_chemin(g7, ch7) == 3 * k * k + k);
+  libere_chemin(ch7);
+  libere_graphe(g7);
 
   // Graphe métrique à 6 sommets (distances Manhattan sur 6 points du plan)
   int pts[6][2] = {{0, 0}, {2, 0}, {4, 0}, {4, 2}, {2, 2}, {0, 2}};

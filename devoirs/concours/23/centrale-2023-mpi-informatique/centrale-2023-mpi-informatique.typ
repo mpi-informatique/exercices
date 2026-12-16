@@ -2,8 +2,12 @@
   cetz, code, double-implication, est-corrige, exercice, feuille, partie, pb,
   question, sep,
 )
-#import "/chapitres/complexite/problemes.typ": SAT3
+#import "/chapitres/complexite/problemes.typ": CH, SAT3
 #import code: code-extrait
+
+#let ChH = pb("ChH")
+#let ChHO = pb("ChHO")
+#let DVC = pb("DVC")
 
 // Mettre "false" par défaut (ou compiler avec `--input partie-2=false`) pour retirer la partie II.
 #let inclure-partie-2 = sys.inputs.at("partie-2", default: "true") == "true"
@@ -141,7 +145,7 @@
     )
     etiq-poids((1.1, 2.25), $2$)
     etiq-poids((2.45, 1.0), $1$)
-    etiq-poids((1.1, -0.25), $3$)
+    etiq-poids((1.1, -0.25), $2$)
     etiq-poids((-0.25, 1.0), $1$)
     etiq-poids((0.68, 1.38), $1$)
     etiq-poids((1.52, 1.38), $#poids-bd$)
@@ -293,7 +297,7 @@
 ))
 
 // Exemple illustré de la réduction 3-SAT -> chemin hamiltonien orienté.
-// Formule : (y1 \/ y2 \/ y3) /\ (~y1 \/ y2 \/ ~y3).
+// Formule : (x1 \/ x2 \/ x3) /\ (~x1 \/ x2 \/ ~x3).
 #let dessin-exemple-3sat(montrer-chemin: false) = align(center, cetz.canvas(
   length: 0.90cm,
   {
@@ -364,7 +368,7 @@
     let e23 = (7.88, y2)
     let s23 = (8.92, y2)
 
-    // Chemin mis en valeur dans le corrigé : y1 = V, y2 = V, y3 = F (A_1 traversé par 2 chemins, A_2 par 2 chemins).
+    // Chemin mis en valeur dans le corrigé : x1 = V, x2 = V, x3 = F (A_1 traversé par 2 chemins, A_2 par 2 chemins).
     let st-b(actif) = if not montrer-chemin { 0.85pt + c-bleu } else if actif {
       1.55pt + c-bleu
     } else {
@@ -517,7 +521,7 @@
     content((2.65, 3.05), anchor: "west", text(
       size: 0.78em,
       fill: c-bleu,
-    )[chaînes $G_k^+$ ($y_k$ vrai)])
+    )[chaînes $G_k^+$ ($x_k$ vrai)])
     line(
       (6.2, 3.05),
       (6.9, 3.05),
@@ -529,25 +533,67 @@
     content((7.05, 3.05), anchor: "west", text(
       size: 0.78em,
       fill: c-rouge,
-    )[chaînes $G_k^-$ ($y_k$ faux)])
+    )[chaînes $G_k^-$ ($x_k$ faux)])
   },
 ))
 
-// Étapes de Christofides sur la figure 1 (corrigé Q23).
+// Figure 4 : graphe métrique à 5 sommets pour illustrer Christofides avec doublon et raccourci.
+#let dessin-fig4-christofides() = align(center, cetz.canvas(
+  length: 0.85cm,
+  {
+    let r = 0.28
+    let o = (0, 0)
+    let a = (-1.65, 1.15)
+    let b = (1.65, 1.15)
+    let c = (1.65, -1.15)
+    let d = (-1.65, -1.15)
+    let st = 0.8pt + black
+    for p in (a, b, c, d) {
+      arc(o, p, r1: r, r2: r, stroke: st, fleche: false)
+    }
+    arc(a, b, r1: r, r2: r, stroke: st, fleche: false)
+    arc(b, c, r1: r, r2: r, stroke: st, fleche: false)
+    arc(c, d, r1: r, r2: r, stroke: st, fleche: false)
+    arc(d, a, r1: r, r2: r, stroke: st, fleche: false)
+    etiq-poids((-0.88, 0.62), $3$)
+    etiq-poids((0.88, 0.62), $3$)
+    etiq-poids((0.88, -0.62), $3$)
+    etiq-poids((-0.88, -0.62), $3$)
+    etiq-poids((0, 1.40), $4$)
+    etiq-poids((0, -1.40), $4$)
+    etiq-poids((1.93, 0), $5$)
+    etiq-poids((-1.93, 0), $5$)
+    sommet(o, $O$, r: r)
+    sommet(a, $A$, r: r)
+    sommet(b, $B$, r: r)
+    sommet(c, $C$, r: r)
+    sommet(d, $D$, r: r)
+  },
+))
+
+// Étapes de Christofides sur le graphe métrique à 5 sommets.
 #let dessin-christofides-etapes() = {
-  let mini(titre, aretes-norm, aretes-fort, poids: true) = cetz.canvas(
-    length: 0.65cm,
+  let mini(titre, aretes-norm, aretes-fort, impairs: false, cacher-o: false) = cetz.canvas(
+    length: 0.54cm,
     {
       import cetz.draw: content
-      let r = 0.30
-      let pts = (A: (0, 2), B: (2.2, 2), C: (2.2, 0), D: (0, 0))
+      let r = 0.34
+      let pts = (
+        O: (0, 0),
+        A: (-1.65, 1.20),
+        B: (1.65, 1.20),
+        C: (1.65, -1.20),
+        D: (-1.65, -1.20),
+      )
       let w = (
-        AB: ((1.1, 2.28), $2$),
-        BC: ((2.48, 1.0), $1$),
-        CD: ((1.1, -0.28), $3$),
-        DA: ((-0.28, 1.0), $1$),
-        AC: ((0.70, 1.38), $1$),
-        BD: ((1.50, 1.38), $2$),
+        OA: ((-0.86, 0.63), $3$),
+        OB: ((0.86, 0.63), $3$),
+        OC: ((0.86, -0.63), $3$),
+        OD: ((-0.86, -0.63), $3$),
+        AB: ((0, 1.48), $4$),
+        CD: ((0, -1.48), $4$),
+        BC: ((1.96, 0), $5$),
+        DA: ((-1.96, 0), $5$),
       )
       for (u, v) in aretes-norm {
         arc(
@@ -555,7 +601,7 @@
           pts.at(v),
           r1: r,
           r2: r,
-          stroke: 0.5pt + luma(76%),
+          stroke: (paint: luma(74%), thickness: 0.55pt, dash: "dashed"),
           fleche: false,
         )
       }
@@ -568,53 +614,107 @@
           stroke: 1.4pt + col,
           fleche: false,
         )
-        if poids {
-          let cle = if (u + v) in w { u + v } else { v + u }
-          let (pos, val) = w.at(cle)
-          etiq-poids(pos, val, fill: col)
-        }
+        let cle = if (u + v) in w { u + v } else { v + u }
+        let (pos, val) = w.at(cle)
+        etiq-poids(pos, val, fill: col)
       }
-      let etiqs = (A: $A$, B: $B$, C: $C$, D: $D$)
+      let etiqs = (O: $O$, A: $A$, B: $B$, C: $C$, D: $D$)
       for (nom, pos) in pts {
-        let imp = titre == [$M$ (sur $I$)] and nom in ("B", "D")
-        let vis = titre != [$M$ (sur $I$)] or nom in ("B", "D")
-        if vis {
-          sommet(
-            pos,
-            etiqs.at(nom),
-            r: r,
-            taille: 0.74em,
-            fill: if imp { rgb("#fee2e2") } else { white },
-            stroke: if imp { 0.85pt + c-rouge } else { 0.7pt + black },
-          )
-        }
+        if cacher-o and nom == "O" { continue }
+        let imp = impairs and nom != "O"
+        sommet(
+          pos,
+          etiqs.at(nom),
+          r: r,
+          taille: 0.72em,
+          fill: if imp { rgb("#fee2e2") } else { white },
+          stroke: if imp { 0.85pt + c-rouge } else { 0.7pt + black },
+        )
       }
-      content((1.1, -0.85), text(size: 0.82em, titre))
+      content((0, -2.05), text(size: 0.80em, titre))
     },
   )
   align(center, grid(
-    columns: (1fr, 1fr, 1fr),
+    columns: (1fr, 1fr, 1fr, 1fr),
     align: center,
     mini(
-      [$T$ (poids $3$)],
-      (("A", "B"), ("C", "D"), ("B", "D")),
+      [$T$ (poids $12$)],
+      (("A", "B"), ("B", "C"), ("C", "D"), ("D", "A")),
       (
-        ("D", "A", c-bleu),
-        ("A", "C", c-bleu),
-        ("C", "B", c-bleu),
+        ("O", "A", c-bleu),
+        ("O", "B", c-bleu),
+        ("O", "C", c-bleu),
+        ("O", "D", c-bleu),
       ),
     ),
-    mini([$M$ (sur $I$)], (), (("B", "D", c-rouge),)),
-    mini([$H$ et circuit (poids $5$)], (), (
-      ("D", "A", c-bleu),
-      ("A", "C", c-bleu),
-      ("C", "B", c-bleu),
-      ("B", "D", c-rouge),
-    )),
+    mini(
+      [$M$ sur $I$ (poids $8$)],
+      (),
+      (("A", "B", c-rouge), ("C", "D", c-rouge)),
+      impairs: true,
+      cacher-o: true,
+    ),
+    mini(
+      [$H = T ∪ M$ (poids $20$)],
+      (),
+      (
+        ("O", "A", c-bleu),
+        ("O", "B", c-bleu),
+        ("O", "C", c-bleu),
+        ("O", "D", c-bleu),
+        ("A", "B", c-rouge),
+        ("C", "D", c-rouge),
+      ),
+    ),
+    mini(
+      [$K$ raccourci (poids $19$)],
+      (("O", "B"), ("O", "C")),
+      (
+        ("O", "A", c-bleu),
+        ("A", "B", c-rouge),
+        ("B", "C", c-vert),
+        ("C", "D", c-rouge),
+        ("D", "O", c-bleu),
+      ),
+    ),
   ))
 }
 
-// Figure 4 (figure 3 du sujet) : les 5 arbres non racinés.
+// Famille serrée pour le facteur 3/2 de Christofides (illustré pour k = 3, n = 7).
+#let dessin-famille-32() = align(center, cetz.canvas(length: 0.82cm, {
+  import cetz.draw: content
+  let r = 0.28
+  let pts = range(7).map(i => (i * 1.55, 0))
+  // Arêtes de pas 2 (poids k + 1)
+  for i in range(5) {
+    let c = if calc.rem(i, 2) == 0 { 0.82 } else { -0.82 }
+    arc(pts.at(i), pts.at(i + 2), r1: r, r2: r, courbe: c, stroke: 0.75pt + luma(45%), fleche: false)
+  }
+  // Arêtes de pas 1 (poids k) : unique ACM T
+  for i in range(6) {
+    arc(pts.at(i), pts.at(i + 1), r1: r, r2: r, stroke: 1.35pt + c-bleu, fleche: false)
+    etiq-poids(((i + 0.5) * 1.55, 0), $k$, fill: c-bleu)
+  }
+  // Couplage M = {s_0, s_6}
+  arc(pts.at(0), pts.at(6), r1: r, r2: r, courbe: -2.05, stroke: (paint: c-rouge, thickness: 1.2pt, dash: "dashed"), fleche: false)
+  etiq-poids((3 * 1.55, -1.18), $k(k + 1)$, fill: c-rouge)
+  etiq-poids((1 * 1.55, 0.58), $k + 1$, fill: luma(35%))
+  etiq-poids((3 * 1.55, 0.58), $k + 1$, fill: luma(35%))
+  etiq-poids((5 * 1.55, 0.58), $k + 1$, fill: luma(35%))
+  for i in range(7) {
+    let imp = i == 0 or i == 6
+    sommet(
+      pts.at(i),
+      $s_#i$,
+      r: r,
+      taille: 0.78em,
+      fill: if imp { rgb("#fee2e2") } else { white },
+      stroke: if imp { 0.85pt + c-rouge } else { 0.75pt + black },
+    )
+  }
+}))
+
+// Figure 5 (figure 3 du sujet) : les 5 arbres non racinés.
 #let dessin-arbres-enonce() = align(center, cetz.canvas(length: 0.72cm, {
   import cetz.draw: content, line
   let st = 0.75pt + black
@@ -890,19 +990,32 @@
         Donner une solution du problème du voyageur de commerce sur l'exemple de la figure 1 en précisant le poids du circuit trouvé.
       ][
         Les trois circuits hamiltoniens possibles (à point de départ et sens de parcours près) ont pour poids :
-        - $(A, B, C, D, A)$ : $2 + 1 + 3 + 1 = 7$,
+        - $(A, B, C, D, A)$ : $2 + 1 + 2 + 1 = 6$,
         - $(A, C, B, D, A)$ : $1 + 1 + 2 + 1 = 5$,
-        - $(A, B, D, C, A)$ : $2 + 2 + 3 + 1 = 8$.
+        - $(A, B, D, C, A)$ : $2 + 2 + 2 + 1 = 7$.
 
         Une solution optimale est donc le circuit $(A, C, B, D, A)$, de poids $5$.
       ]
 
       #question(bareme: 0.5, label: <q-nb-circuits>)[
-        Pour $n ≥ 3$, donner le nombre de circuits hamiltoniens sur un graphe complet à $n$ sommets. Donner un exemple de pondération pour que chacun de ces circuits soit de poids minimal.
+        Pour $n ≥ 3$, donner le nombre de circuits hamiltoniens sur un graphe complet à $n$ sommets (à point de départ et sens de parcours près). Donner un exemple de pondération pour que chacun de ces circuits soit de poids minimal.
       ][
-        En fixant arbitrairement un sommet de départ, il y a $(n - 1)!$ ordres possibles pour parcourir les $n - 1$ autres sommets. Comme le graphe est non orienté et $n ≥ 3$, chaque circuit est ainsi compté deux fois (une fois dans chaque sens), d'où exactement $(n - 1)! / 2$ circuits hamiltoniens (ou $n!$ si l'on distingue le départ et le sens de parcours).
+        En fixant arbitrairement un sommet de départ, il y a $(n - 1)!$ ordres possibles pour parcourir les $n - 1$ autres sommets. Comme le graphe est non orienté et $n ≥ 3$, chaque circuit est ainsi compté deux fois (une fois dans chaque sens), d'où exactement $(n - 1)! / 2$ circuits hamiltoniens (et $n!$ si l'on distingue le départ et le sens de parcours).
 
         Si toutes les arêtes ont le même poids $1$, chaque circuit hamiltonien a pour poids $n$ et est donc optimal.
+      ]
+
+      #question(bareme: 1.5, label: <q-held-karp>)[
+        Une recherche exhaustive sur tous les circuits hamiltoniens a un coût en $Θ(n!)$. Proposer une approche par programmation dynamique permettant de calculer le poids minimal d'un circuit hamiltonien en temps $cal(O)(n^2 2^n)$ et espace $cal(O)(n 2^n)$.
+      ][
+        On fixe le sommet de départ $0$. Pour toute partie non vide $S ⊆ ⟦1, n - 1⟧$ et tout sommet $v ∈ S$, on note $D(S, v)$ le poids minimal d'un chemin élémentaire partant de $0$, visitant exactement les sommets de ${0} ∪ S$ et se terminant en $v$.
+        - _Cas de base ($|S| = 1$)_ : pour tout $v ∈ ⟦1, n - 1⟧$, $D({v}, v) = w(0, v)$.
+        - _Relation de récurrence ($|S| ≥ 2$)_ : le prédécesseur $u$ de $v$ sur un tel chemin appartient à $S ∖ {v}$, et le sous-chemin jusqu'à $u$ doit être de poids minimal sur $S ∖ {v}$ :
+          $ D(S, v) = min_(u ∈ S ∖ {v}) lr((D(S ∖ {v}, u) + w(u, v))). $
+        - _Conclusion_ : le poids minimal d'un circuit hamiltonien vaut
+          $ min_(v ∈ ⟦1, n - 1⟧) lr((D(⟦1, n - 1⟧, v) + w(v, 0))). $
+
+        Il y a $(n - 1) 2^(n - 2) = Θ(n 2^n)$ états $(S, v)$ (avec $v ∈ S$), que l'on calcule par cardinal croissant de $S$ (en représentant $S$ par un entier sur $n - 1$ bits) : l'espace est $cal(O)(n 2^n)$, et chaque état requiert un minimum sur $|S| - 1 ≤ n$ prédécesseurs, d'où une complexité temporelle en $cal(O)(n^2 2^n)$ (algorithme de Held-Karp).
       ]
 
       #question(bareme: 1, label: <q-poids-chemin>)[
@@ -913,9 +1026,9 @@
       ]
 
       #question(bareme: 1, label: <q-dvc-np>)[
-        Transformer le problème du voyageur de commerce en un problème de décision à l'aide d'un seuil. Montrer que ce problème, appelé _problème de décision du voyageur de commerce_ (noté #pb("DVC")), appartient à la classe NP.
+        Transformer le problème du voyageur de commerce en un problème de décision à l'aide d'un seuil. Montrer que ce problème, appelé _problème de décision du voyageur de commerce_ (noté #DVC), appartient à la classe NP.
       ][
-        On définit le problème #pb("DVC") par :
+        On définit le problème #DVC par :
         - Instance : un graphe complet non orienté $G = (V, E)$ muni de poids entiers strictement positifs et un seuil entier $k ∈ NN$ (encodés en binaire).
         - Question : existe-t-il un circuit hamiltonien dans $G$ de poids au plus $k$ ?
 
@@ -926,20 +1039,32 @@
         - les sommets $s_0, …, s_(n - 1)$ appartiennent tous à $⟦0, n - 1⟧$ et sont deux à deux distincts (ce qui se vérifie en $cal(O)(n)$ avec un tableau de booléens),
         - le poids $∑_(i = 0)^(n - 1) w(s_i, s_(i + 1))$ du circuit (calculé par la boucle de la @q-poids-chemin) est inférieur ou égal à $k$ (les additions portant sur des entiers de taille polynomiale en celle de l'instance).
 
-        Un tel certificat existe si et seulement si l'instance est positive, donc $#pb("DVC") ∈ "NP"$.
+        Un tel certificat existe si et seulement si l'instance est positive, donc $DVC ∈ "NP"$.
+      ]
+
+      #question(bareme: 1.5, label: <q-dvc-opt>)[
+        Réciproquement, en supposant disposer d'un algorithme polynomial décidant #DVC, montrer que l'on peut calculer en temps polynomial le poids minimal $p^*$ d'un circuit hamiltonien de $G$, puis reconstruire un circuit hamiltonien optimal.
+      ][
+        Notons $w_max = max_(e ∈ E) w(e)$ le poids maximal d'une arête de $G$. Tout circuit hamiltonien comporte $n$ arêtes de poids dans $⟦1, w_max⟧$, donc $p^* ∈ ⟦n, n w_max⟧$.
+        - _Calcul de $p^*$_ : par recherche dichotomique sur $k ∈ ⟦n, n w_max⟧$ à l'aide du décideur de #DVC, on détermine le plus petit seuil $k$ pour lequel l'instance $(G, k)$ est positive en $cal(O)(log(n w_max)) = cal(O)(log n + log w_max)$ appels, nombre polynomial en la taille binaire de l'instance.
+        - _Reconstruction d'un circuit optimal_ : on parcourt successivement chaque arête $e ∈ E$ en maintenant un graphe courant $G'$ dont les circuits de poids $p^*$ forment un ensemble non vide de solutions optimales de $G$. Pour une arête $e$, on remplace temporairement son poids par $p^* + 1$ et l'on interroge le décideur sur $(G', p^*)$ :
+          - si la réponse est positive, il existe encore un circuit optimal de poids $p^*$ n'empruntant pas $e$ (car tout circuit utilisant $e$ est de poids au moins $(n - 1) + (p^* + 1) > p^*$) ; on conserve alors le poids $p^* + 1$ pour exclure définitivement $e$,
+          - si la réponse est négative, tout circuit optimal restant emprunte $e$ ; on rétablit son poids d'origine.
+
+          À l'issue des $n(n - 1) / 2$ appels (avec des poids bornés par $max(w_max, p^* + 1) ≤ n w_max + 1$, de taille binaire polynomiale), les arêtes conservées à leur poids initial forment exactement un circuit hamiltonien optimal de $G$.
       ]
     ],
     partie("Étude de la complexité")[
       On considère trois problèmes de décision sur les graphes :
-      - le _problème du chemin hamiltonien_ : étant donnés un graphe non orienté $G$ et deux sommets $a$ et $b$, existe-t-il un chemin hamiltonien commençant en $a$ et finissant en $b$ ?
-      - le _problème du chemin hamiltonien orienté_ : même question dans un graphe orienté,
-      - le _problème du circuit hamiltonien_ : étant donné un graphe non orienté $G$, existe-t-il un circuit hamiltonien dans $G$ ?
+      - le _problème du chemin hamiltonien_ (noté #ChH) : étant donnés un graphe non orienté $G$ et deux sommets fixés $a$ et $b$, existe-t-il un chemin hamiltonien commençant en $a$ et finissant en $b$ ?
+      - le _problème du chemin hamiltonien orienté_ (noté #ChHO) : même question dans un graphe orienté,
+      - le _problème du circuit hamiltonien_ (noté #CH) : étant donné un graphe non orienté $G$, existe-t-il un circuit hamiltonien dans $G$ ?
 
       #partie("NP-complétude")[
         #question(bareme: 1, label: <q-ch-cih>)[
-          Montrer que le problème du chemin hamiltonien se réduit en temps polynomial au problème du circuit hamiltonien.
+          Montrer que #ChH se réduit en temps polynomial à #CH.
         ][
-          Soit $(G, a, b)$ avec $G = (V, E)$ une instance du problème du chemin hamiltonien.
+          Soit $(G, a, b)$ avec $G = (V, E)$ une instance de #ChH.
           - Si $a = b$ et $|V| = 1$, l'instance est positive et on renvoie un triangle $K_3$. Si $a = b$ et $|V| ≥ 2$, l'instance est négative et on renvoie un graphe à $3$ sommets sans arête.
           - Si $a ≠ b$ (donc $|V| ≥ 2$), on construit le graphe non orienté $G' = (V', E')$ en ajoutant un nouveau sommet $z ∉ V$ relié uniquement à $a$ et $b$ :
             $ V' = V ∪ {z}, #sep E' = E ∪ {{a, z}, {b, z}}. $
@@ -953,9 +1078,9 @@
         ]
 
         #question(bareme: 1, label: <q-cih-dvc>)[
-          Montrer que le problème du circuit hamiltonien se réduit en temps polynomial au problème de décision du voyageur de commerce.
+          Montrer que #CH se réduit en temps polynomial à #DVC.
         ][
-          Soit $G = (V, E)$ un graphe non orienté à $n = |V|$ sommets. Si $n ≤ 2$, l'instance est négative et on renvoie un triangle pondéré par $2$ avec le seuil $k = 1$. Pour $n ≥ 3$, on associe à $G$ l'instance $(G', k)$ de #pb("DVC") où $G'$ est le graphe complet sur $V$ muni des poids
+          Soit $G = (V, E)$ un graphe non orienté à $n = |V|$ sommets. Si $n ≤ 2$, l'instance est négative et on renvoie un triangle pondéré par $2$ avec le seuil $k = 1$. Pour $n ≥ 3$, on associe à $G$ l'instance $(G', k)$ de #DVC où $G'$ est le graphe complet sur $V$ muni des poids
           $ w(e) = cases(1 & "si" e ∈ E, 2 & "si" e ∉ E) $
           et le seuil vaut $k = n$. La matrice d'adjacence de $G'$ se construit en temps $cal(O)(n^2)$, donc polynomial.
 
@@ -967,9 +1092,9 @@
         ]
 
         #question(bareme: 1.5, label: <q-cho-ch>)[
-          Montrer que le problème du chemin hamiltonien orienté se réduit en temps polynomial au problème du chemin hamiltonien.
+          Montrer que #ChHO se réduit en temps polynomial à #ChH.
         ][
-          Soit $(G, a, b)$ avec $G = (V, E)$ une instance du problème du chemin hamiltonien orienté (sans boucle, une boucle ne pouvant figurer dans un chemin hamiltonien). On construit le graphe non orienté $G' = (V', E')$ en remplaçant chaque sommet $u ∈ V$ par un triplet $(u^-, u^0, u^+)$ :
+          Soit $(G, a, b)$ avec $G = (V, E)$ une instance de #ChHO (sans boucle, une boucle ne pouvant figurer dans un chemin hamiltonien). On construit le graphe non orienté $G' = (V', E')$ en remplaçant chaque sommet $u ∈ V$ par un triplet $(u^-, u^0, u^+)$ :
           $
             V' = union.big_(u ∈ V) {u^-, u^0, u^+}, #sep E' = union.big_(u ∈ V) {{u^-, u^0}, {u^0, u^+}} ∪ {{u^+, v^-} mid(|) (u, v) ∈ E},
           $
@@ -984,13 +1109,13 @@
           ]
         ]
 
-        Le problème #SAT3 consiste, étant donnée une formule en forme normale conjonctive à $n$ clauses et $m$ variables $y_1, …, y_m$,
+        Le problème #SAT3 consiste, étant donnée une formule en forme normale conjonctive à $m$ clauses et $n$ variables $x_1, …, x_n$,
         $
-          φ = C_1 ∧ C_2 ∧ ⋯ ∧ C_n #sep "avec" #sep C_i = x_(i, 1) ∨ x_(i, 2) ∨ x_(i, 3),
+          φ = C_1 ∧ C_2 ∧ ⋯ ∧ C_m #sep "avec" #sep C_i = ℓ_(i, 1) ∨ ℓ_(i, 2) ∨ ℓ_(i, 3),
         $
-        où chaque littéral $x_(i, p)$ vaut $y_k$ ou $¬ y_k$ pour un $k ∈ ⟦1, m⟧$, à déterminer s'il existe une valuation des $y_k$ qui satisfait $φ$. On admet que #SAT3 est NP-complet, et l'on va réduire #SAT3 au problème du chemin hamiltonien orienté.
+        où chaque littéral $ℓ_(i, p)$ vaut $x_k$ ou $¬ x_k$ pour un $k ∈ ⟦1, n⟧$, à déterminer s'il existe une valuation des $x_k$ qui satisfait $φ$. On admet que #SAT3 est NP-complet, et l'on va réduire #SAT3 à #ChHO.
 
-        _Principe de la réduction._ On crée $m + 1$ sommets $v_1, …, v_(m + 1)$ : pour chaque variable $y_k$, le chemin devra choisir entre deux voies allant de $v_k$ à $v_(k + 1)$, l'une ($G_k^+$) reliant les clauses où $y_k$ apparaît positivement, l'autre ($G_k^-$) celles où $¬ y_k$ apparaît. Chaque clause $C_i$ est représentée par une copie du graphe $A$ ci-dessous, muni de trois entrées $e_1, e_2, e_3$ (une par littéral de $C_i$) et de trois sorties $s_1, s_2, s_3$. Le rôle du gadget $A$ est double : il doit pouvoir être entièrement couvert dès que $1$, $2$ ou $3$ de ses littéraux sont vrais, tout en empêchant un chemin qui entre par $e_p$ de ressortir par une sortie $s_q$ d'indice $q ≠ p$ (ce qui ferait changer de variable en cours de route).
+        _Principe de la réduction._ On crée $n + 1$ sommets $v_1, …, v_(n + 1)$ : pour chaque variable $x_k$, le chemin devra choisir entre deux voies allant de $v_k$ à $v_(k + 1)$, l'une ($G_k^+$) reliant les clauses où $x_k$ apparaît positivement, l'autre ($G_k^-$) celles où $¬ x_k$ apparaît. Chaque clause $C_i$ est représentée par une copie du graphe $A$ ci-dessous, muni de trois entrées $e_1, e_2, e_3$ (une par littéral de $C_i$) et de trois sorties $s_1, s_2, s_3$. Le rôle du gadget $A$ est double : il doit pouvoir être entièrement couvert dès que $1$, $2$ ou $3$ de ses littéraux sont vrais, tout en empêchant un chemin qui entre par $e_p$ de ressortir par une sortie $s_q$ d'indice $q ≠ p$ (ce qui ferait changer de variable en cours de route).
 
         #dessin-gadget-a()
         #align(center)[Figure 2 — Graphe orienté $A$.]
@@ -1032,55 +1157,61 @@
           Dans tous les cas, l'entrée $e_p$ est appariée à la sortie $s_p$.
         ]
 
-        Étant donnée une formule $φ = C_1 ∧ ⋯ ∧ C_n$ sur $m$ variables $y_1, …, y_m$, on construit le graphe orienté $G$ suivant :
-        - pour chaque variable $y_k$ ($1 ≤ k ≤ m$), on crée un sommet $v_k$, et l'on ajoute un sommet final $v_(m + 1)$,
-        - pour chaque clause $C_i$ ($1 ≤ i ≤ n$), on ajoute une copie $A_i$ du graphe $A$,
-        - pour chaque variable $y_k$, on énumère les occurrences $(i_1, p_1), …, (i_ℓ, p_ℓ)$ du littéral positif $y_k$ dans $φ$ (c'est-à-dire les couples $(i, p)$ tels que $x_(i, p) = y_k$). Si $ℓ = 0$, on ajoute l'arc direct $(v_k, v_(k + 1))$. Sinon, on ajoute l'arc de $v_k$ vers le sommet $e_(p_1)$ de $A_(i_1)$, puis pour chaque $1 ≤ r < ℓ$ l'arc de la sortie $s_(p_r)$ de $A_(i_r)$ vers l'entrée $e_(p_(r + 1))$ de $A_(i_(r + 1))$, et enfin l'arc de la sortie $s_(p_ℓ)$ de $A_(i_ℓ)$ vers $v_(k + 1)$. On note $G_k^+$ le sous-graphe formé de $v_k$, $v_(k + 1)$, de ces copies $A_(i_r)$ et des arcs externes ainsi ajoutés,
-        - on procède de même avec les occurrences du littéral négatif $¬ y_k$, en notant $G_k^-$ le sous-graphe correspondant entre $v_k$ et $v_(k + 1)$.
+        Étant donnée une formule $φ = C_1 ∧ ⋯ ∧ C_m$ sur $n$ variables $x_1, …, x_n$, on construit le graphe orienté $G$ suivant :
+        - pour chaque variable $x_k$ ($1 ≤ k ≤ n$), on crée un sommet $v_k$, et l'on ajoute un sommet final $v_(n + 1)$,
+        - pour chaque clause $C_i$ ($1 ≤ i ≤ m$), on ajoute une copie $A_i$ du graphe $A$,
+        - pour chaque variable $x_k$, on énumère les occurrences $(i_1, p_1), …, (i_t, p_t)$ du littéral positif $x_k$ dans $φ$ (c'est-à-dire les couples $(i, p)$ tels que $ℓ_(i, p) = x_k$). Si $t = 0$, on ajoute l'arc direct $(v_k, v_(k + 1))$. Sinon, on ajoute l'arc de $v_k$ vers le sommet $e_(p_1)$ de $A_(i_1)$, puis pour chaque $1 ≤ r < t$ l'arc de la sortie $s_(p_r)$ de $A_(i_r)$ vers l'entrée $e_(p_(r + 1))$ de $A_(i_(r + 1))$, et enfin l'arc de la sortie $s_(p_t)$ de $A_(i_t)$ vers $v_(k + 1)$. On note $G_k^+$ le sous-graphe formé de $v_k$, $v_(k + 1)$, de ces copies $A_(i_r)$ et des arcs externes ainsi ajoutés,
+        - on procède de même avec les occurrences du littéral négatif $¬ x_k$, en notant $G_k^-$ le sous-graphe correspondant entre $v_k$ et $v_(k + 1)$.
 
-        À titre d'exemple, la figure 3 représente le graphe $G$ associé à la formule $φ = (y_1 ∨ y_2 ∨ y_3) ∧ (¬ y_1 ∨ y_2 ∨ ¬ y_3)$, où chaque copie $A_i$ est schématisée par ses trois paires entrée/sortie $(e_p, s_p)$. On observe notamment le chaînage de $G_2^+$ passant successivement par $A_1$ puis $A_2$, et l'arc direct $v_2 ⟶ v_3$ pour $G_2^-$ (car $¬ y_2$ n'apparaît dans aucune clause).
+        À titre d'exemple, la figure 3 représente le graphe $G$ associé à la formule $φ = (x_1 ∨ x_2 ∨ x_3) ∧ (¬ x_1 ∨ x_2 ∨ ¬ x_3)$, où chaque copie $A_i$ est schématisée par ses trois paires entrée/sortie $(e_p, s_p)$. On observe notamment le chaînage de $G_2^+$ passant successivement par $A_1$ puis $A_2$, et l'arc direct $v_2 ⟶ v_3$ pour $G_2^-$ (car $¬ x_2$ n'apparaît dans aucune clause).
 
         #dessin-exemple-3sat(montrer-chemin: false)
         #align(
           center,
-        )[Figure 3 — Schéma du graphe $G$ pour $φ = (y_1 ∨ y_2 ∨ y_3) ∧ (¬ y_1 ∨ y_2 ∨ ¬ y_3)$.]
+        )[Figure 3 — Schéma du graphe $G$ pour $φ = (x_1 ∨ x_2 ∨ x_3) ∧ (¬ x_1 ∨ x_2 ∨ ¬ x_3)$.]
 
         #question(bareme: 1.5, label: <q-3sat-aller>)[
-          Montrer que pour toute valuation satisfaisant la formule $φ$, il existe un chemin hamiltonien orienté de $v_1$ à $v_(m + 1)$ dans le graphe $G$.
+          Montrer que pour toute valuation satisfaisant la formule $φ$, il existe un chemin hamiltonien orienté de $v_1$ à $v_(n + 1)$ dans le graphe $G$.
         ][
-          Soit $ν$ une valuation satisfaisant $φ$. On sélectionne, pour chaque variable $y_k$ ($1 ≤ k ≤ m$), tous les arcs externes de $G_k^+$ si $ν(y_k) = ⊤$, et tous ceux de $G_k^-$ si $ν(y_k) = ⊥$.
+          Soit $ν$ une valuation satisfaisant $φ$. On sélectionne, pour chaque variable $x_k$ ($1 ≤ k ≤ n$), tous les arcs externes de $G_k^+$ si $ν(x_k) = ⊤$, et tous ceux de $G_k^-$ si $ν(x_k) = ⊥$.
 
-          Considérons une clause quelconque $C_i$. Comme $ν$ satisfait $φ$, au moins un littéral $x_(i, p)$ de $C_i$ vaut $⊤$ sous $ν$ : l'ensemble $I_i ⊆ {1, 2, 3}$ des positions des littéraux vrais de $C_i$ est donc non vide, et les arcs externes sélectionnés arrivent dans $A_i$ exactement sur ${e_p mid(|) p ∈ I_i}$ et en repartent depuis ${s_p mid(|) p ∈ I_i}$. D'après la @q-gadget-a-aller (et par symétrie de rotation de $A$), on peut choisir dans $A_i$ un ensemble de $|I_i|$ chemins orientés élémentaires disjoints reliant chaque $e_p$ à $s_p$ ($p ∈ I_i$) et couvrant exactement tous les sommets de $A_i$.
+          Considérons une clause quelconque $C_i$. Comme $ν$ satisfait $φ$, au moins un littéral $ℓ_(i, p)$ de $C_i$ vaut $⊤$ sous $ν$ : l'ensemble $I_i ⊆ {1, 2, 3}$ des positions des littéraux vrais de $C_i$ est donc non vide, et les arcs externes sélectionnés arrivent dans $A_i$ exactement sur ${e_p mid(|) p ∈ I_i}$ et en repartent depuis ${s_p mid(|) p ∈ I_i}$. D'après la @q-gadget-a-aller (et par symétrie de rotation de $A$), on peut choisir dans $A_i$ un ensemble de $|I_i|$ chemins orientés élémentaires disjoints reliant chaque $e_p$ à $s_p$ ($p ∈ I_i$) et couvrant exactement tous les sommets de $A_i$.
 
-          En raccordant, de $v_1$ à $v_(m + 1)$, les arcs externes choisis avec ces traversées internes de chaque $A_i$, on suit successivement la voie choisie entre $v_k$ et $v_(k + 1)$ pour $k = 1, …, m$ : chaque sommet $v_k$ est visité une fois dans l'ordre $v_1, …, v_(m + 1)$, et chaque sommet de chaque $A_i$ est visité exactement une fois. On obtient ainsi un chemin hamiltonien orienté de $v_1$ à $v_(m + 1)$ dans $G$.
+          En raccordant, de $v_1$ à $v_(n + 1)$, les arcs externes choisis avec ces traversées internes de chaque $A_i$, on suit successivement la voie choisie entre $v_k$ et $v_(k + 1)$ pour $k = 1, …, n$ : chaque sommet $v_k$ est visité une fois dans l'ordre $v_1, …, v_(n + 1)$, et chaque sommet de chaque $A_i$ est visité exactement une fois. On obtient ainsi un chemin hamiltonien orienté de $v_1$ à $v_(n + 1)$ dans $G$.
 
-          Sur l'exemple de la figure 3, la valuation $y_1 = ⊤$, $y_2 = ⊤$, $y_3 = ⊥$ donne le chemin hamiltonien mis en valeur ci-dessous ($A_1$ est couvert par les deux chemins sur les ports $1$ et $2$, et $A_2$ par les deux chemins sur les ports $2$ et $3$) :
+          Sur l'exemple de la figure 3, la valuation $x_1 = ⊤$, $x_2 = ⊤$, $x_3 = ⊥$ donne le chemin hamiltonien mis en valeur ci-dessous ($A_1$ est couvert par les deux chemins sur les ports $1$ et $2$, et $A_2$ par les deux chemins sur les ports $2$ et $3$) :
           #dessin-exemple-3sat(montrer-chemin: true)
         ]
 
         #question(bareme: 2, label: <q-3sat-retour>)[
-          Réciproquement, montrer qu'à tout chemin hamiltonien orienté de $v_1$ à $v_(m + 1)$ dans $G$ correspond une valuation satisfaisant la formule $φ$.
+          Réciproquement, montrer qu'à tout chemin hamiltonien orienté de $v_1$ à $v_(n + 1)$ dans $G$ correspond une valuation satisfaisant la formule $φ$.
         ][
-          Soit $P$ un chemin hamiltonien orienté de $v_1$ à $v_(m + 1)$ dans $G$. Pour chaque clause $C_i$, le chemin $P$ ne débute ni ne finit dans $A_i$, les arcs entrants dans $A_i$ arrivent uniquement sur ${e_1, e_2, e_3}$ et les arcs sortants partent uniquement de ${s_1, s_2, s_3}$. La trace de $P$ sur $A_i$ forme donc une partition de $V(A_i)$ en chemins orientés élémentaires disjoints débutant dans $E$ et finissant dans $S$. D'après la @q-gadget-a-retour, tout passage de $P$ entrant dans $A_i$ par $e_p$ en ressort nécessairement par $s_p$.
+          Soit $P$ un chemin hamiltonien orienté de $v_1$ à $v_(n + 1)$ dans $G$. Pour chaque clause $C_i$, le chemin $P$ ne débute ni ne finit dans $A_i$, les arcs entrants dans $A_i$ arrivent uniquement sur ${e_1, e_2, e_3}$ et les arcs sortants partent uniquement de ${s_1, s_2, s_3}$. La trace de $P$ sur $A_i$ forme donc une partition de $V(A_i)$ en chemins orientés élémentaires disjoints débutant dans $E$ et finissant dans $S$. D'après la @q-gadget-a-retour, tout passage de $P$ entrant dans $A_i$ par $e_p$ en ressort nécessairement par $s_p$.
 
-          Suivons alors $P$ à partir de $v_1$. Par récurrence sur $k ∈ ⟦1, m⟧$, montrons que $P$ arrive en $v_k$ puis rejoint $v_(k + 1)$ en parcourant intégralement soit les arcs externes de $G_k^+$, soit ceux de $G_k^-$ :
+          Suivons alors $P$ à partir de $v_1$. Par récurrence sur $k ∈ ⟦1, n⟧$, montrons que $P$ arrive en $v_k$ puis rejoint $v_(k + 1)$ en parcourant intégralement soit les arcs externes de $G_k^+$, soit ceux de $G_k^-$ :
           - Au départ de $v_k$, il n'existe que deux arcs sortants (ou un seul si les deux chaînes sont vides) : le premier arc de $G_k^+$ et celui de $G_k^-$. Supposons que $P$ emprunte le début de $G_k^+$ (le cas $G_k^-$ est symétrique).
-          - Si $G_k^+$ est réduit à l'arc direct $(v_k, v_(k + 1))$, $P$ atteint directement $v_(k + 1)$. Sinon, à chaque copie $A_(i_r)$ rencontrée en $e_(p_r)$, la propriété précédente impose de ressortir en $s_(p_r)$, dont l'unique arc sortant externe mène à l'occurrence suivante (ou à $v_(k + 1)$ pour $r = ℓ$). Ainsi $P$ suit toute la chaîne $G_k^+$ jusqu'à $v_(k + 1)$.
+          - Si $G_k^+$ est réduit à l'arc direct $(v_k, v_(k + 1))$, $P$ atteint directement $v_(k + 1)$. Sinon, à chaque copie $A_(i_r)$ rencontrée en $e_(p_r)$, la propriété précédente impose de ressortir en $s_(p_r)$, dont l'unique arc sortant externe mène à l'occurrence suivante (ou à $v_(k + 1)$ pour $r = t$). Ainsi $P$ suit toute la chaîne $G_k^+$ jusqu'à $v_(k + 1)$.
           - De plus, comme $P$ ne peut quitter $v_k$ qu'une fois, le premier arc de $G_k^-$ n'est pas emprunté. Or chaque entrée $e_p$ d'une copie $A_i$ possède un unique arc entrant externe (et chaque sortie $s_p$ un unique arc sortant externe) : par invariance entrée/sortie dans chaque $A_i$, aucun arc externe de $G_k^-$ n'est jamais emprunté par $P$.
 
-          On définit alors une valuation $ν$ sans ambiguïté en posant $ν(y_k) = ⊤$ si $P$ suit $G_k^+$ entre $v_k$ et $v_(k + 1)$, et $ν(y_k) = ⊥$ sinon. Pour chaque clause $C_i$, le chemin $P$ étant hamiltonien, il visite les sommets de $A_i$ et y entre donc par au moins un port $e_p$. L'arc externe entrant en $e_p$ appartient à la chaîne $G_k^+$ (si $x_(i, p) = y_k$) ou $G_k^-$ (si $x_(i, p) = ¬ y_k$) empruntée par $P$, ce qui garantit que $x_(i, p)$ vaut $⊤$ sous $ν$. Toutes les clauses sont satisfaites, donc $ν$ satisfait $φ$.
+          On définit alors une valuation $ν$ sans ambiguïté en posant $ν(x_k) = ⊤$ si $P$ suit $G_k^+$ entre $v_k$ et $v_(k + 1)$, et $ν(x_k) = ⊥$ sinon. Pour chaque clause $C_i$, le chemin $P$ étant hamiltonien, il visite les sommets de $A_i$ et y entre donc par au moins un port $e_p$. L'arc externe entrant en $e_p$ appartient à la chaîne $G_k^+$ (si $ℓ_(i, p) = x_k$) ou $G_k^-$ (si $ℓ_(i, p) = ¬ x_k$) empruntée par $P$, ce qui garantit que $ℓ_(i, p)$ vaut $⊤$ sous $ν$. Toutes les clauses sont satisfaites, donc $ν$ satisfait $φ$.
         ]
 
         #question(bareme: 1, label: <q-npc-conclusion>)[
-          En déduire que le problème du circuit hamiltonien et le problème de décision du voyageur de commerce sont NP-complets.
+          En déduire que #CH et #DVC sont NP-complets.
         ][
-          Dans la réduction précédente, $G$ possède $m + 1 + 6n$ sommets, $9n$ arcs internes aux copies $A_i$ et au plus $3n + 2m$ arcs externes (chaque chaîne $G_k^+$ ou $G_k^-$ de $ℓ$ occurrences comporte $ℓ + 1$ arcs externes, soit $3n + 2m$ au total avant dédoublonnage éventuel d'arcs directs), soit un graphe de taille $cal(O)(n + m)$ construit en temps polynomial en la taille de $φ$. D'après la @q-3sat-aller et la @q-3sat-retour, #SAT3 se réduit en temps polynomial au problème du chemin hamiltonien orienté.
+          Dans la réduction précédente, $G$ possède $n + 1 + 6m$ sommets, $9m$ arcs internes aux copies $A_i$ et au plus $3m + 2n$ arcs externes (chaque chaîne $G_k^+$ ou $G_k^-$ de $t$ occurrences comporte $t + 1$ arcs externes, soit $3m + 2n$ au total avant dédoublonnage éventuel d'arcs directs), soit un graphe de taille $cal(O)(n + m)$ construit en temps polynomial en la taille de $φ$. D'après la @q-3sat-aller et la @q-3sat-retour, $SAT3 ≤_p ChHO$.
 
           Par transitivité des réductions polynomiales (@q-cho-ch, @q-ch-cih et @q-cih-dvc), on obtient :
           $
-            SAT3 ≤_p "Chemin hamiltonien orienté" ≤_p "Chemin hamiltonien" ≤_p "Circuit hamiltonien" ≤_p #pb("DVC").
+            SAT3 ≤_p ChHO ≤_p ChH ≤_p CH ≤_p DVC.
           $
-          Comme #SAT3 est NP-complet, les problèmes du circuit hamiltonien et #pb("DVC") sont tous deux NP-difficiles. Or $#pb("DVC") ∈ "NP"$ d'après la @q-dvc-np, et le problème du circuit hamiltonien appartient également à NP (pour un graphe $G = (V, E)$, un circuit hamiltonien sert de certificat de taille $cal(O)(|V| log |V|)$, vérifiable en temps polynomial). Les deux problèmes sont donc NP-complets.
+          Comme #SAT3 est NP-complet, #CH et #DVC sont tous deux NP-difficiles. Or $DVC ∈ "NP"$ d'après la @q-dvc-np, et $CH ∈ "NP"$ (pour un graphe $G = (V, E)$, un circuit hamiltonien sert de certificat de taille $cal(O)(|V| log |V|)$, vérifiable en temps polynomial). Les deux problèmes sont donc NP-complets.
+        ]
+
+        #question(bareme: 0.5, label: <q-dvc-metrique-npc>)[
+          En examinant la réduction de la @q-cih-dvc, montrer que #DVC reste NP-complet même lorsqu'on impose aux poids des arêtes de vérifier l'_inégalité triangulaire_ ($w(u, v) ≤ w(u, t) + w(t, v)$ pour tous sommets $u, v, t$).
+        ][
+          Dans la réduction de la @q-cih-dvc, toutes les arêtes du graphe complet $G'$ ont pour poids $1$ ou $2$. Pour tous sommets distincts $u, v, t$, on a donc $w(u, v) ≤ 2 = 1 + 1 ≤ w(u, t) + w(t, v)$ : toute instance produite par la réduction vérifie automatiquement l'inégalité triangulaire. La restriction métrique de #DVC est donc NP-difficile. Elle reste de plus dans NP (avec le même certificat qu'à la @q-dvc-np), donc elle est NP-complète.
         ]
       ]
 
@@ -1109,7 +1240,14 @@
           - si $G$ possède un circuit hamiltonien alors $p^* = n$ d'après la @q-approx-oui, donc $p ≤ (1 + ε) n$,
           - si $G$ ne possède pas de circuit hamiltonien alors $p ≥ n(2 + ε) > (1 + ε) n$ d'après la @q-approx-non.
 
-          Tester si $p ≤ (1 + ε) n$ décide donc le problème du circuit hamiltonien en temps polynomial. Or ce problème est NP-complet (@q-npc-conclusion), ce qui implique $"P" = "NP"$ : contradiction.
+          Tester si $p ≤ (1 + ε) n$ décide donc #CH en temps polynomial. Or #CH est NP-complet (@q-npc-conclusion), ce qui implique $"P" = "NP"$ : contradiction.
+        ]
+
+        #question(bareme: 1, label: <q-approx-limites>)[
+          Expliquer pourquoi la démonstration précédente ne s'applique plus sous l'hypothèse d'inégalité triangulaire. Le résultat de la @q-approx-concl s'étend-il à l'absence d'algorithme polynomial de $2^n$-approximation dans le cas général ?
+        ][
+          - _Inégalité triangulaire_ : pour $n ≥ 3$ et $ε > 0$, on a $M ≥ 5 > 2$. Dès que deux sommets $u, v$ non reliés dans $G$ ont un voisin commun $w$, on a $w(u, v) = M > 2 = w(u, w) + w(w, v)$ : le graphe $G'$ viole l'inégalité triangulaire (et un graphe sans triplet de ce type est une union disjointe de cliques, pour laquelle #CH est trivial).
+          - _Facteur $2^n$_ : oui. En posant $M = n · 2^n + 1$, la taille binaire de $M$ vaut $cal(O)(n)$, qui reste polynomiale en la taille de $G$. La construction de $G'$ s'effectue donc toujours en temps polynomial (en $cal(O)(n^3)$ opérations binaires). Si $G$ n'est pas hamiltonien, tout circuit de $G'$ est de poids au moins $(n - 1) + M = n(2^n + 1) > n · 2^n$, ce qui permet encore de décider #CH en temps polynomial. Si $"P" ≠ "NP"$, il n'existe donc pas non plus de $2^n$-approximation polynomiale dans le cas général.
         ]
       ]
     ],
@@ -1210,22 +1348,40 @@
         ```
         La fonction `multigraphe` prend deux graphes sur les mêmes sommets et renvoie le multigraphe réunissant leurs arêtes, et `eulerien` renvoie un cycle eulérien d'un multigraphe sous forme d'un ```c struct Chemin```.
 
-        #question(bareme: 1.5, label: <q-euler-to-ham>)[
-          Écrire une fonction ```c struct Chemin euler_to_hamilton(struct Chemin c);``` qui transforme un cycle eulérien `c` de $H$ en un circuit hamiltonien de $G$ en supprimant les doublons intermédiaires.
+        #question(bareme: 1.5, label: <q-hierholzer>)[
+          Décrire le principe d'un algorithme de complexité polynomiale (algorithme de Hierholzer) permettant d'implémenter la fonction `eulerien` sur un multigraphe connexe dont tous les sommets sont de degré pair.
+        ][
+          On maintient une copie modifiable du multigraphe (dont on supprime chaque arête dès qu'elle est empruntée) et une pile de sommets initialisée avec un sommet quelconque $v_0$ :
+          - Tant que la pile est non vide, on regarde son sommet courant $u$.
+          - S'il existe encore une arête incidente à $u$ non utilisée vers un voisin $v$, on retire cette arête (en décrémentant sa multiplicité) et l'on empile $v$.
+          - Sinon, $u$ n'a plus d'arête incidente disponible : on dépile $u$ et on l'ajoute à la fin du cycle construit (puis on inverse l'ordre en fin d'algorithme).
+
+          _Correction_ : comme tous les degrés initiaux sont pairs, la première promenade depuis $v_0$ ne peut se bloquer qu'en $v_0$, formant un premier circuit. La suppression de ses arêtes laisse encore tous les degrés pairs. Lors du dépilage, chaque sommet $u$ possédant encore des arêtes incidentes engendre un nouveau circuit fermé qui s'insère à l'emplacement de $u$ dans le cycle final. La connexité assure que toutes les arêtes sont finalement parcourues exactement une fois.
+
+          _Complexité_ : chaque arête est empilée puis retirée une unique fois, d'où un coût en $cal(O)(|V| + |E|)$ avec des listes d'adjacence (ou $cal(O)(|V| · |E|)$ avec une matrice d'adjacence).
+        ]
+
+        #question(bareme: 1, label: <q-euler-to-ham>)[
+          Écrire une fonction ```c struct Chemin euler_to_hamilton(struct Chemin c, int n);``` qui transforme un cycle eulérien `c` de $H$ (à `n` sommets numérotés de `0` à `n - 1`) en un circuit hamiltonien de $G$ en supprimant les doublons intermédiaires.
         ][
           #code-c("euler_to_hamilton")
         ]
       ]
 
       #partie("Implémentation")[
-        #question(bareme: 1, label: <q-christofides-exemple>)[
-          Sur l'exemple de la figure 1, réaliser les différentes étapes de l'algorithme de Christofides (sans détailler le calcul du couplage ni du cycle eulérien).
+        #dessin-fig4-christofides()
+        #align(
+          center,
+        )[Figure 4 — Graphe complet métrique $G_2$ (les deux diagonales non tracées vérifient $c(A, C) = c(B, D) = 6$).]
+
+        #question(bareme: 1.5, label: <q-christofides-exemple>)[
+          Sur le graphe $G_2$ de la figure 4, réaliser les différentes étapes de l'algorithme de Christofides (sans détailler le calcul du cycle eulérien) et préciser le poids du circuit hamiltonien obtenu.
         ][
-          - _Arbre couvrant minimal $T$_ : les trois arêtes de poids $1$ sont ${D, A}$, ${A, C}$ et ${C, B}$, qui forment l'unique arbre couvrant minimal, de poids $3$.
-          - _Sommets de degré impair_ : $d_T (D) = 1$, $d_T (A) = 2$, $d_T (C) = 2$, $d_T (B) = 1$, donc $I = {B, D}$.
-          - _Couplage parfait minimal $M$ dans $G_(|I)$_ : l'unique arête ${B, D}$, de poids $2$.
-          - _Multigraphe $H = T ∪ M$_ : le cycle simple $D - A - C - B - D$.
-          - _Cycle eulérien et suppression des doublons_ : $(D, A, C, B, D)$ ne contient aucun doublon intermédiaire, donc l'algorithme renvoie le circuit hamiltonien $(D, A, C, B, D)$, de poids $5$ (optimal ici).
+          - _Arbre couvrant minimal $T$_ : les quatre arêtes de poids $3$ forment l'étoile centrée en $O$, $T = {{O, A}, {O, B}, {O, C}, {O, D}}$, unique arbre couvrant minimal (de poids $12$), puisque toutes les autres arêtes sont de poids au moins $4$.
+          - _Sommets de degré impair_ : $d_T (O) = 4$ (pair) et $d_T (A) = d_T (B) = d_T (C) = d_T (D) = 1$, donc $I = {A, B, C, D}$.
+          - _Couplage parfait minimal $M$ dans $G_(2|I)$_ : les trois couplages parfaits de $G_(2|I)$ ont pour poids $c(A, B) + c(C, D) = 8$, $c(B, C) + c(D, A) = 10$ et $c(A, C) + c(B, D) = 12$. L'unique couplage parfait minimal est donc $M = {{A, B}, {C, D}}$ (poids $8$).
+          - _Multigraphe $H = T ∪ M$_ : deux triangles $(O, A, B)$ et $(O, C, D)$ partageant le sommet $O$, de poids total $12 + 8 = 20$.
+          - _Cycle eulérien et suppression des doublons_ : un cycle eulérien de $H$ est par exemple $(O, A, B, O, C, D, O)$, dans lequel $O$ apparaît deux fois. En supprimant le second passage par $O$ (raccourci $B - O - C ↦ B - C$, qui réduit le coût de $6$ à $5$), on obtient le circuit hamiltonien $(O, A, B, C, D, O)$ de poids $3 + 4 + 5 + 4 + 3 = 19$ (optimal ici ; le cycle eulérien $(O, A, B, O, D, C, O)$ donnerait $(O, A, B, D, C, O)$ de poids $20$, qui vérifie encore $20 ≤ frac(3, 2) × 19$).
 
           #dessin-christofides-etapes()
         ]
@@ -1252,7 +1408,7 @@
           - `graphe_induit` et `couplage` (sur au plus $n$ sommets) sont de complexité polynomiale par hypothèse.
           - La construction de `m` par report des arêtes de `mi` s'effectue en $cal(O)(n^2)$.
           - `multigraphe` et `eulerien` sont de complexité polynomiale par hypothèse. De plus, $H$ compte $|E(T)| + |E(M)| ≤ (n - 1) + n / 2 < 2n$ arêtes, donc le cycle eulérien `ce` est de longueur $cal(O)(n)$.
-          - `euler_to_hamilton(ce)` s'exécute en $cal(O)(#raw("ce.longueur") + n) = cal(O)(n)$ et les libérations sont en temps constant.
+          - `euler_to_hamilton(ce, g.V)` s'exécute en $cal(O)(#raw("ce.longueur") + n) = cal(O)(n)$ et les libérations sont en temps constant.
 
           Par composition séquentielle d'un nombre fini d'opérations polynomiales en $n$, `christofides` est de complexité polynomiale en la taille de l'instance.
         ]
@@ -1265,6 +1421,14 @@
           Montrer que $c(T) ≤ c(U)$, où $c(T)$ désigne le poids de l'arbre couvrant minimal $T$.
         ][
           En supprimant une arête quelconque du circuit hamiltonien optimal $U$, on obtient un chemin hamiltonien, donc un arbre couvrant $T_U$ de $G$. Les poids étant positifs, $c(T_U) ≤ c(U)$. Par minimalité de $T$, on conclut que $c(T) ≤ c(T_U) ≤ c(U)$.
+        ]
+
+        #question(bareme: 1, label: <q-approx-2>)[
+          En remplaçant l'étape du couplage $M$ par le doublement de chaque arête de l'arbre couvrant minimal $T$, montrer que l'on obtient une $2$-approximation en temps $cal(O)(n^2 ln n)$. Quel est l'intérêt d'introduire le couplage $M$ dans l'algorithme de Christofides ?
+        ][
+          En doublant chaque arête de $T$, on obtient un multigraphe connexe $H_2$ dans lequel chaque sommet $v$ est de degré pair $2 d_T (v)$ : il admet un cycle eulérien de poids $2 c(T)$ (que l'on obtient directement par un parcours en profondeur de $T$, en $cal(O)(n)$). En supprimant les doublons intermédiaires, chaque raccourci diminue ou conserve le poids total par inégalité triangulaire : le circuit hamiltonien $K_2$ renvoyé vérifie donc $c(K_2) ≤ 2 c(T) ≤ 2 c(U)$ (@q-cout-t). Le coût total est dominé par l'algorithme de Kruskal, en $cal(O)(n^2 ln n)$, sans avoir besoin de calculer un couplage parfait de poids minimal.
+
+          Remplacer la seconde copie de $T$ (de poids $c(T) ≤ c(U)$) par un couplage minimal $M$ sur les seuls sommets impairs (de poids $c(M) ≤ frac(1, 2) c(U)$, @q-cout-m) permet d'améliorer le facteur d'approximation de $2$ à $frac(3, 2)$.
         ]
 
         #question(bareme: 1.5, label: <q-cout-m>)[
@@ -1286,13 +1450,32 @@
           $ c(K) ≤ c(T) + c(M) ≤ c(U) + frac(1, 2) c(U) = frac(3, 2) c(U). $
         ]
 
+        #question(bareme: 1.5, label: <q-approx-32-serre>)[
+          Pour tout entier $k ≥ 2$, on considère le graphe pondéré $H_k$ à $n = 2k + 1$ sommets $s_0, s_1, …, s_(2k)$ possédant les arêtes ${s_i, s_(i + 1)}$ de poids $k$ (pour $0 ≤ i < 2k$) et ${s_i, s_(i + 2)}$ de poids $k + 1$ (pour $0 ≤ i < 2k - 1$), puis le graphe complet $G_k$ dans lequel le poids de ${s_i, s_j}$ est la distance de plus court chemin entre $s_i$ et $s_j$ dans $H_k$. Montrer que $G_k$ vérifie l'inégalité triangulaire et que le rapport $c(K_k) / c(U_k)$ entre la solution $K_k$ renvoyée par l'algorithme de Christofides et une solution optimale $U_k$ tend vers $3 / 2$ lorsque $k → +∞$.
+        ][
+          Comme les poids de $G_k$ sont les distances de plus court chemin dans le graphe connexe $H_k$ à poids strictement positifs, l'inégalité triangulaire est satisfaite par définition de la distance. Pour $0 ≤ i < j ≤ 2k$ avec $r = j - i$, le plus court chemin de $s_i$ à $s_j$ dans $H_k$ utilise le plus grand nombre possible d'arêtes de pas $2$ (poids $k + 1 < 2k$) et éventuellement une arête de pas $1$ (poids $k$), d'où :
+          $ c(s_i, s_j) = floor(r / 2)(k + 1) + (r mod 2) k. $
+          En particulier, les seules arêtes de poids $k$ sont les $2k$ arêtes ${s_i, s_(i + 1)}$ (toutes les autres sont de poids au moins $k + 1$).
+          - L'unique arbre couvrant minimal $T_k$ est donc la chaîne $s_0 - s_1 - ⋯ - s_(2k)$, de poids $2k^2$.
+          - Ses seuls sommets de degré impair sont $I = {s_0, s_(2k)}$, d'où l'unique couplage parfait $M_k = {{s_0, s_(2k)}}$, de poids $c(s_0, s_(2k)) = k(k + 1)$.
+          - Le multigraphe $H = T_k ∪ M_k$ est le cycle simple $(s_0, s_1, …, s_(2k), s_0)$ : l'algorithme de Christofides renvoie nécessairement $K_k = (s_0, s_1, …, s_(2k), s_0)$, de poids $c(K_k) = 2k^2 + k(k + 1) = 3k^2 + k$.
+
+          #dessin-famille-32()
+
+          Or le circuit hamiltonien $C_k = (s_0, s_2, …, s_(2k), s_(2k - 1), s_(2k - 3), …, s_1, s_0)$ emprunte $2k - 1$ arêtes de pas $2$ (poids $k + 1$) et $2$ arêtes de pas $1$ (poids $k$), d'où
+          $ c(U_k) ≤ c(C_k) = (2k - 1)(k + 1) + 2k = 2k^2 + 3k - 1. $
+          D'après la @q-approx-32, on obtient donc
+          $ frac(3k^2 + k, 2k^2 + 3k - 1) ≤ frac(c(K_k), c(U_k)) ≤ frac(3, 2). $
+          Comme le membre de gauche tend vers $3 / 2$ lorsque $k → +∞$, le rapport $c(K_k) / c(U_k)$ tend vers $3 / 2$ : la constante $3 / 2$ est optimale.
+        ]
+
         #question(bareme: 1, label: <q-contre-exemple>)[
           Sans l'hypothèse de l'inégalité triangulaire, cette solution est-elle toujours une $3 / 2$-approximation ? Proposer un contre-exemple ou une justification.
         ][
-          Non. Reprenons le graphe de la figure 1 en remplaçant le poids de l'arête ${B, D}$ par $100$ (les autres poids restant inchangés : $A B = 2$, $B C = 1$, $C D = 3$, $D A = 1$, $A C = 1$).
+          Non. Reprenons le graphe de la figure 1 en remplaçant le poids de l'arête ${B, D}$ par $100$ (les autres poids restant inchangés : $A B = 2$, $B C = 1$, $C D = 2$, $D A = 1$, $A C = 1$).
           - L'unique arbre couvrant minimal reste $T = {{D, A}, {A, C}, {C, B}}$ (poids $3$), d'où $I = {B, D}$ et l'unique couplage parfait $M = {{B, D}}$ (poids $100$).
           - L'algorithme de Christofides renvoie le circuit $(D, A, C, B, D)$ de poids $103$.
-          - Or le circuit $(A, B, C, D, A)$ est de poids $2 + 1 + 3 + 1 = 7$, et $103 > frac(3, 2) × 7 = 10,5$.
+          - Or le circuit $(A, B, C, D, A)$ est de poids $2 + 1 + 2 + 1 = 6$, et $103 > frac(3, 2) × 6 = 9$.
 
           (Par ailleurs, d'après la @q-approx-concl, aucun algorithme polynomial ne peut garantir une $(1 + ε)$-approximation dans le cas général si $"P" ≠ "NP"$.)
         ]
@@ -1310,9 +1493,9 @@
     #dessin-arbres-enonce()
     #align(
       center,
-    )[Figure 4 — Exemples d'arbres non racinés et d'opérations SPR et NNI.]
+    )[Figure 5 — Exemples d'arbres non racinés et d'opérations SPR et NNI.]
 
-    Sur la figure 4 :
+    Sur la figure 5 :
     - l'arbre 2 est obtenu depuis l'arbre 1 par un SPR en coupant la branche $e$ et en la greffant sur la branche $f$,
     - dans l'arbre 3, la branche interne $e$ sépare quatre sous-arbres racinés $A, B, C, D$, et l'arbre 4 résulte d'un NNI sur $e$ échangeant $B$ et $D$,
     - l'arbre 5 résulte de l'arbre 1 par un NNI sur $e$ échangeant la feuille $5$ et le sous-arbre portant les feuilles $1$ et $2$.
@@ -1433,7 +1616,7 @@
     #partie("Construction du graphe NNI en OCaml")[
       On représente les arbres binaires (racinés ou non) en OCaml par le type :
       #code-ml("arbre")
-      Un arbre non raciné à $n$ feuilles est représenté à partir d'une racine fictive ajoutée entre la feuille d'étiquette $n$ et le nœud auquel elle est reliée. Pour assurer l'unicité de cette représentation, on impose à chaque nœud interne `Noeud (g, d)` que la plus grande étiquette de `d` soit strictement supérieure à toutes les étiquettes de `g`. Par exemple, l'arbre 1 de la figure 4 est représenté par :
+      Un arbre non raciné à $n$ feuilles est représenté à partir d'une racine fictive ajoutée entre la feuille d'étiquette $n$ et le nœud auquel elle est reliée. Pour assurer l'unicité de cette représentation, on impose à chaque nœud interne `Noeud (g, d)` que la plus grande étiquette de `d` soit strictement supérieure à toutes les étiquettes de `g`. Par exemple, l'arbre 1 de la figure 5 est représenté par :
       ```ocaml
       Noeud (Noeud (Feuille 3,
                     Noeud (Noeud (Feuille 1, Feuille 2),
@@ -1561,6 +1744,8 @@
       algorithmes: (
         "kruskal",
         "algorithme-glouton",
+        "dichotomie",
+        "programmation-dynamique",
         ..if partie-2 { ("parcours-en-profondeur",) } else { () },
       ),
       structures: (
@@ -1578,15 +1763,15 @@
       ),
       difficulte: 4,
       niveaux: ("MPI",),
-      duree: if partie-2 { (4, 0) } else { (2, 30) },
+      duree: if partie-2 { (4, 0) } else { (3, 0) },
       concours: concours,
     ),
     corrections: [
       - Introduction : corriger le sens de la réduction (réduire #SAT3 au problème du voyageur de commerce, et non l'inverse).
-      - Partie I.A : préciser dans `struct Chemin` que `longueur` désigne le nombre de sommets du tableau (le sommet de départ étant répété à la fin pour un circuit) et supposer $n ≥ 3$ au dénombrement des circuits hamiltoniens.
-      - Partie I.B.1 : ajouter une courte présentation de l'idée de la réduction, une question intermédiaire sur la propriété de non-croisement du gadget $A$ (indispensable à la réciproque), l'arc direct $(v_k, v_(k + 1))$ lorsqu'un littéral n'apparaît dans aucune clause ($ℓ = 0$), le chaînage par occurrences et un petit exemple illustré, et préciser « valuation satisfaisant la formule » dans les deux questions d'équivalence.
-      - Partie I.B.2 : préciser « algorithme polynomial », utiliser l'inégalité large $p ≤ (1 + ε) p^*$ et choisir le poids entier $ceil(n(1 + ε)) + 1$ afin de respecter la contrainte de poids entiers strictement positifs.
-      - Partie I.C : préciser la numérotation des sommets renvoyée par `graphe_induit` (ce qui impose de reporter les arêtes du couplage sur les sommets d'origine avant l'appel à `multigraphe`) et corriger la coquille `christophides` en `christofides`.
+      - Partie I.A : rendre la figure 1 métrique ($C D = 2$), préciser dans `struct Chemin` que `longueur` désigne le nombre de sommets du tableau (le sommet de départ étant répété à la fin pour un circuit), supposer $n ≥ 3$ au dénombrement des circuits hamiltoniens (à départ et sens près), et ajouter l'algorithme de Held-Karp et le passage décision → optimisation.
+      - Partie I.B.1 : adopter les notations standard ($n$ variables $x_1, …, x_n$, $m$ clauses, littéraux $ℓ_(i, p)$), ajouter une courte présentation de l'idée de la réduction, une question intermédiaire sur la propriété de non-croisement du gadget $A$ (indispensable à la réciproque), l'arc direct $(v_k, v_(k + 1))$ lorsqu'un littéral n'apparaît dans aucune clause ($t = 0$), le chaînage par occurrences et un petit exemple illustré, préciser « valuation satisfaisant la formule » dans les deux questions d'équivalence, et ajouter la NP-complétude du cas métrique.
+      - Partie I.B.2 : préciser « algorithme polynomial », utiliser l'inégalité large $p ≤ (1 + ε) p^*$, choisir le poids entier $ceil(n(1 + ε)) + 1$ afin de respecter la contrainte de poids entiers strictement positifs, et ajouter la discussion sur l'inégalité triangulaire et le facteur $2^n$.
+      - Partie I.C : préciser la numérotation des sommets renvoyée par `graphe_induit` (ce qui impose de reporter les arêtes du couplage sur les sommets d'origine avant l'appel à `multigraphe`), passer `int n` à `euler_to_hamilton`, corriger la coquille `christophides` en `christofides`, illustrer Christofides sur un graphe métrique à $5$ sommets faisant apparaître un doublon et un raccourci, et ajouter Hierholzer, la $2$-approximation par doublement de $T$ et l'optimalité du facteur $3 / 2$.
       #if partie-2 [
         - Partie II.D : préciser $n ≥ 4$ et faire établir l'existence d'au moins $2n - 4 ≥ 4$ arêtes deux à deux disjointes entre $S_i$ et $S_j$ (en évitant la fusion des deux branches adjacentes à $e$ dans $T_1$) pour assurer la fermeture du circuit dans la récurrence.
       ]
