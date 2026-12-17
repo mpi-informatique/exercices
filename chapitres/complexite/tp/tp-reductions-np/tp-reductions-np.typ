@@ -191,7 +191,8 @@
     )
   ]
 
-  = Chaîne classique : FNC-SAT $<=_p$ 3-SAT $<=_p$ STABLE $<=_p$ COUVERTURE et STABLE $<=_p$ CLIQUE
+  = Chaîne de réductions
+
   #question(label: <q-stable-vc>)[
     Rappeler pourquoi un ensemble $X ⊆ S$ est un stable de $G = (S, A)$ de taille au moins $k$ si et seulement si $S ∖ X$ est une couverture par sommets de taille au plus $n - k$, et si et seulement si $X$ est une clique de taille au moins $k$ dans le graphe complémentaire $overline(G)$.
     Implémenter :
@@ -225,6 +226,8 @@
   #question(label: <q-fnc-3sat>)[
     Implémenter ```c fnc reduire_fnc_vers_3sat(const fnc *f)```.
     Justifier le temps d'exécution et le nombre de clauses produites en fonction de la taille de `f`.
+
+    _Indication._ Effectuer une première passe sur `f` pour compter le nombre final de variables et de clauses avant d'appeler `fnc_creer`, puis remplir chaque clause avec `fnc_ajouter_clause` en numérotant les nouvelles variables à partir de `f->nb_var + 1`.
   ][
     On effectue une première passe pour compter exactement le nombre final de clauses et de variables, puis on crée la formule avec `fnc_creer` et on ajoute chaque clause avec `fnc_ajouter_clause`. Une clause de taille $t ≥ 4$ produit $t - 2$ clauses et $t - 3$ variables nouvelles. Si $L$ est le nombre total d'occurrences de littéraux et $p$ le nombre de clauses de `f`, la formule produite comporte au plus $L + p$ clauses et au plus $v + L$ variables, en temps linéaire $cal(O)(L + p)$.
 
