@@ -197,6 +197,24 @@
   ]
 
   = Chaîne classique : FNC-SAT $<=_p$ 3-SAT $<=_p$ STABLE $<=_p$ COUVERTURE et STABLE $<=_p$ CLIQUE
+  #question(label: <q-stable-vc>)[
+    Rappeler pourquoi un ensemble $X ⊆ S$ est un stable de $G = (S, A)$ de taille au moins $k$ si et seulement si $S ∖ X$ est une couverture par sommets de taille au plus $n - k$, et si et seulement si $X$ est une clique de taille au moins $k$ dans le graphe complémentaire $overline(G)$.
+    Implémenter :
+    - ```c graphe reduire_stable_vers_couverture(const graphe *g, int k, int *k_out)``` (en traitant les cas $k > n$ et $k < 0$),
+    - ```c void traduire_couverture_vers_stable(int n, const bool *couv, bool *stab)```,
+    - ```c graphe reduire_stable_vers_clique(const graphe *g, int k, int *k_out)```.
+  ][
+    Une arête ${u, v} ∈ A$ n'est pas couverte par $S ∖ X$ si et seulement si $u ∈ X$ et $v ∈ X$. Ainsi $S ∖ X$ couvre toutes les arêtes si et seulement si $X$ est un stable, et $|X| ≥ k <==> |S ∖ X| ≤ n - k$. Par ailleurs, deux sommets distincts sont adjacents dans $overline(G)$ exactement lorsqu'ils ne le sont pas dans $G$, donc les stables de $G$ sont les cliques de $overline(G)$.
+
+    Dans `reduire_stable_vers_couverture`, si $k > n$, on renvoie une instance négative fixe (une arête et seuil $0$). Si $k < 0$, l'instance est toujours positive et on renvoie `(G, n)`. Chaque construction coûte $cal(O)(n^2)$ et `traduire_couverture_vers_stable` prend simplement le complémentaire booléen.
+
+    #code-extrait(
+      corrige,
+      ("reduire_stable_vers_couverture", "traduire_couverture_vers_stable", "reduire_stable_vers_clique"),
+      language: "c",
+    )
+  ]
+
   Pour construire et libérer une formule `fnc`, le squelette fournit les trois fonctions suivantes :
   ```c
   fnc fnc_creer(int nb_var, int nb_clauses);
@@ -204,7 +222,7 @@
   void fnc_detruire(fnc *f);
   ```
 
-  On commence par la réduction vue en cours de @pb-fnc-sat à @pb-3-sat, où toute clause de taille $t ≤ 3$ est conservée telle quelle, et toute clause $C = ℓ_1 ∨ ℓ_2 ∨ … ∨ ℓ_t$ de taille $t ≥ 4$ est remplacée par les $t - 2$ clauses de taille $3$ :
+  On passe ensuite à la réduction vue en cours de @pb-fnc-sat à @pb-3-sat, où toute clause de taille $t ≤ 3$ est conservée telle quelle, et toute clause $C = ℓ_1 ∨ ℓ_2 ∨ … ∨ ℓ_t$ de taille $t ≥ 4$ est remplacée par les $t - 2$ clauses de taille $3$ :
   $
     (ℓ_1 ∨ ℓ_2 ∨ z_1) ∧ (¬ z_1 ∨ ℓ_3 ∨ z_2) ∧ … ∧ (¬ z_(t - 4) ∨ ℓ_(t - 2) ∨ z_(t - 3)) ∧ (¬ z_(t - 3) ∨ ℓ_(t - 1) ∨ ℓ_t)
   $
@@ -229,24 +247,6 @@
     Dans le cas général, on mémorise pour chaque sommet $s ∈ ⟦0, N - 1⟧$ sa clause `cl[s]` et son littéral `lit[s]`, puis on ajoute une arête entre $a$ et $b$ lorsque `cl[a] == cl[b]` ou `lit[a] == -lit[b]`, en temps $cal(O)(N^2) = cal(O)(p^2)$. Pour traduire un stable `stab`, on initialise `val` à `false`, puis chaque sommet sélectionné force la variable de son littéral à la valeur qui le rend vrai.
 
     #code-extrait(corrige, ("reduire_3sat_vers_stable", "traduire_stable_vers_3sat"), language: "c")
-  ]
-
-  #question(label: <q-stable-vc>)[
-    Rappeler pourquoi un ensemble $X ⊆ S$ est un stable de $G = (S, A)$ de taille au moins $k$ si et seulement si $S ∖ X$ est une couverture par sommets de taille au plus $n - k$, et si et seulement si $X$ est une clique de taille au moins $k$ dans le graphe complémentaire $overline(G)$.
-    Implémenter :
-    - ```c graphe reduire_stable_vers_couverture(const graphe *g, int k, int *k_out)``` (en traitant les cas $k > n$ et $k < 0$),
-    - ```c void traduire_couverture_vers_stable(int n, const bool *couv, bool *stab)```,
-    - ```c graphe reduire_stable_vers_clique(const graphe *g, int k, int *k_out)```.
-  ][
-    Une arête ${u, v} ∈ A$ n'est pas couverte par $S ∖ X$ si et seulement si $u ∈ X$ et $v ∈ X$. Ainsi $S ∖ X$ couvre toutes les arêtes si et seulement si $X$ est un stable, et $|X| ≥ k <==> |S ∖ X| ≤ n - k$. Par ailleurs, deux sommets distincts sont adjacents dans $overline(G)$ exactement lorsqu'ils ne le sont pas dans $G$, donc les stables de $G$ sont les cliques de $overline(G)$.
-
-    Dans `reduire_stable_vers_couverture`, si $k > n$, on renvoie une instance négative fixe (une arête et seuil $0$). Si $k < 0$, l'instance est toujours positive et on renvoie `(G, n)`. Chaque construction coûte $cal(O)(n^2)$ et `traduire_couverture_vers_stable` prend simplement le complémentaire booléen.
-
-    #code-extrait(
-      corrige,
-      ("reduire_stable_vers_couverture", "traduire_couverture_vers_stable", "reduire_stable_vers_clique"),
-      language: "c",
-    )
   ]
 
   #question(label: <q-chaine-vc>)[

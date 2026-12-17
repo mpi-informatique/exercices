@@ -36,6 +36,22 @@ bool verif_dominant(const graphe *g, int k, const bool *c) {
 /* Partie 2 : Chaîne FNC-SAT <=p 3-SAT <=p STABLE <=p COUVERTURE / CLIQUE     */
 /* ========================================================================== */
 
+graphe reduire_stable_vers_couverture(const graphe *g, int k, int *k_out) {
+  /* TODO */
+  *k_out = 0;
+  return graphe_creer(0);
+}
+
+void traduire_couverture_vers_stable(int n, const bool *couv, bool *stab) {
+  /* TODO */
+}
+
+graphe reduire_stable_vers_clique(const graphe *g, int k, int *k_out) {
+  /* TODO */
+  *k_out = 0;
+  return graphe_creer(0);
+}
+
 fnc reduire_fnc_vers_3sat(const fnc *f) {
   /* TODO */
   return fnc_creer(0, 0);
@@ -53,22 +69,6 @@ graphe reduire_3sat_vers_stable(const fnc *f, int *k_out) {
 
 void traduire_stable_vers_3sat(const fnc *f, const bool *stab, bool *val) {
   /* TODO */
-}
-
-graphe reduire_stable_vers_couverture(const graphe *g, int k, int *k_out) {
-  /* TODO */
-  *k_out = 0;
-  return graphe_creer(0);
-}
-
-void traduire_couverture_vers_stable(int n, const bool *couv, bool *stab) {
-  /* TODO */
-}
-
-graphe reduire_stable_vers_clique(const graphe *g, int k, int *k_out) {
-  /* TODO */
-  *k_out = 0;
-  return graphe_creer(0);
 }
 
 bool resoudre_fnc_par_couverture(const fnc *f, bool *val) {

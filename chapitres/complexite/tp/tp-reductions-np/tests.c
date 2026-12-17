@@ -318,10 +318,10 @@ int main(int argc, char **argv) {
     tp_test_verif_clique();
     tp_test_verif_couverture();
     tp_test_verif_dominant();
-    tp_test_fnc_vers_3sat();
-    tp_test_3sat_vers_stable();
     tp_test_stable_vers_couverture();
     tp_test_stable_vers_clique();
+    tp_test_fnc_vers_3sat();
+    tp_test_3sat_vers_stable();
     tp_test_chaine_fnc_couverture();
     tp_test_couverture_vers_dominant();
     tp_test_croises();

@@ -78,6 +78,34 @@ bool verif_dominant(const graphe *g, int k, const bool *c) {
 /* Partie 2 : Chaîne FNC-SAT <=p 3-SAT <=p STABLE <=p COUVERTURE / CLIQUE     */
 /* ========================================================================== */
 
+graphe reduire_stable_vers_couverture(const graphe *g, int k, int *k_out) {
+  if (k > g->n) {
+    graphe neg = graphe_creer(2);
+    graphe_ajouter_arete(&neg, 0, 1);
+    *k_out = 0;
+    return neg;
+  }
+  graphe c = graphe_creer(g->n);
+  if (g->n > 0) memcpy(c.adj, g->adj, (size_t)(g->n * g->n) * sizeof(bool));
+  *k_out = (k < 0) ? g->n : g->n - k;
+  return c;
+}
+
+void traduire_couverture_vers_stable(int n, const bool *couv, bool *stab) {
+  for (int u = 0; u < n; u++) stab[u] = !couv[u];
+}
+
+graphe reduire_stable_vers_clique(const graphe *g, int k, int *k_out) {
+  graphe comp = graphe_creer(g->n);
+  for (int u = 0; u < g->n; u++) {
+    for (int v = u + 1; v < g->n; v++) {
+      if (!graphe_arete(g, u, v)) graphe_ajouter_arete(&comp, u, v);
+    }
+  }
+  *k_out = k;
+  return comp;
+}
+
 fnc reduire_fnc_vers_3sat(const fnc *f) {
   int nb_cl = 0, nb_var = f->nb_var;
   for (int i = 0; i < f->nb_clauses; i++) {
@@ -155,34 +183,6 @@ void traduire_stable_vers_3sat(const fnc *f, const bool *stab, bool *val) {
       }
     }
   }
-}
-
-graphe reduire_stable_vers_couverture(const graphe *g, int k, int *k_out) {
-  if (k > g->n) {
-    graphe neg = graphe_creer(2);
-    graphe_ajouter_arete(&neg, 0, 1);
-    *k_out = 0;
-    return neg;
-  }
-  graphe c = graphe_creer(g->n);
-  if (g->n > 0) memcpy(c.adj, g->adj, (size_t)(g->n * g->n) * sizeof(bool));
-  *k_out = (k < 0) ? g->n : g->n - k;
-  return c;
-}
-
-void traduire_couverture_vers_stable(int n, const bool *couv, bool *stab) {
-  for (int u = 0; u < n; u++) stab[u] = !couv[u];
-}
-
-graphe reduire_stable_vers_clique(const graphe *g, int k, int *k_out) {
-  graphe comp = graphe_creer(g->n);
-  for (int u = 0; u < g->n; u++) {
-    for (int v = u + 1; v < g->n; v++) {
-      if (!graphe_arete(g, u, v)) graphe_ajouter_arete(&comp, u, v);
-    }
-  }
-  *k_out = k;
-  return comp;
 }
 
 bool resoudre_fnc_par_couverture(const fnc *f, bool *val) {
