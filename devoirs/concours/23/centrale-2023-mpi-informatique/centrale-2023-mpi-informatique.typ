@@ -1776,7 +1776,7 @@
       ),
       difficulte: 4,
       niveaux: ("MPI",),
-      duree: if partie-2 { (4, 0) } else { (3, 0) },
+      duree: if partie-2 { (4, 0) } else { (4, 0) },
       concours: concours,
     ),
     corrections: [
@@ -1818,7 +1818,7 @@
   type: "concours",
   titre: ex.meta.titre,
   niveau: ex.meta.niveaux.join(" / "),
-  concours: ex.meta.concours,
+  concours: none, //ex.meta.concours,
   exercices: (ex,),
   corrige: est-corrige(),
 )

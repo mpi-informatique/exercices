@@ -5,7 +5,7 @@
 /// - Les fonctions en minuscules (`sat`, `sat3`, `clique`…) affichent un cadre `#probleme` et acceptent `..options`
 ///   (par exemple `pause: false`). Les étiquettes `<pb-...>` restent côté appelant pour éviter les doublons.
 
-#import "/load.typ": pb, theoremes
+#import "/load.typ": cetz, pb, theoremes
 #import theoremes: probleme
 
 /// Met en forme le nom d'un problème paramétré (ex. `3-SAT`, `k-COLOR`).
@@ -207,3 +207,216 @@
   - Instance : un entier $n ≥ 1$.
   - Question : $n$ n'est-il divisible par aucun carré $d^2 > 1$ ?
 ]
+
+/// Schéma récapitulatif des réductions polynomiales entre problèmes NP-complets.
+#let dessin-reductions(unite: 1cm) = {
+  let k = unite / 1cm
+  let sommets = (
+    sat: (
+      pos: (5.6, 15.4),
+      w: 4.8,
+      h: 2.05,
+      racine: true,
+      titre: [#SAT #text(weight: "regular", size: 0.88em)[(Cook-Levin)]],
+      question: [La formule propositionnelle $φ$ #box[est-elle] satisfiable ?],
+    ),
+    "3sat": (
+      pos: (14.0, 15.4),
+      w: 4.8,
+      h: 2.05,
+      titre: [#SAT3],
+      question: [La $3$-FNC $φ$ #box[est-elle] satisfiable ?],
+    ),
+    plne: (
+      pos: (22.4, 15.4),
+      w: 4.8,
+      h: 2.05,
+      titre: [#PLNE #text(weight: "regular", size: 0.86em)[(prog. lin. entière)]],
+      question: [Existe-t-il $x ∈ ℤ^n$ tel que #box[$M x ≤ b$ ?]],
+    ),
+    "3col": (
+      pos: (2.3, 11.1),
+      w: 4.4,
+      h: 2.05,
+      titre: [#COLOR3 #text(weight: "regular", size: 0.86em)[(3-coloration)]],
+      question: [$G$ est-il $3$-coloriable ?],
+    ),
+    stable: (
+      pos: (9.25, 11.1),
+      w: 4.4,
+      h: 2.05,
+      titre: [#STABLE #text(weight: "regular", size: 0.86em)[(indépendant)]],
+      question: [$G$ a-t-il un stable de taille $k$ ?],
+    ),
+    cho: (
+      pos: (16.35, 11.1),
+      w: 4.5,
+      h: 2.05,
+      titre: [#CHO #text(weight: "regular", size: 0.86em)[(cycle ham. orienté)]],
+      question: [Le graphe orienté $G$ a-t-il un cycle hamiltonien ?],
+    ),
+    ss: (
+      pos: (23.45, 11.1),
+      w: 4.7,
+      h: 2.05,
+      titre: [#SUBSET-SUM],
+      question: [Un sous-ensemble de $(a_i)$ a-t-il pour somme $S$ ?],
+    ),
+    kcol: (
+      pos: (2.175, 6.4),
+      w: 4.35,
+      h: 2.15,
+      titre: [#k-COLOR($k$) #text(weight: "regular", size: 0.86em)[($k ≥ 3$)]],
+      question: [$G$ est-il $k$-coloriable ?],
+    ),
+    clique: (
+      pos: (6.905, 6.4),
+      w: 4.35,
+      h: 2.15,
+      titre: [#CLIQUE],
+      question: [$G$ a-t-il une clique de taille $k$ ?],
+    ),
+    couv: (
+      pos: (11.635, 6.4),
+      w: 4.35,
+      h: 2.15,
+      titre: [#COUVERTURE],
+      question: [$G$ a-t-il une couverture par sommets de taille $k$ ?],
+    ),
+    ch: (
+      pos: (16.365, 6.4),
+      w: 4.35,
+      h: 2.15,
+      titre: [#CH #text(weight: "regular", size: 0.86em)[(cycle hamiltonien)]],
+      question: [$G$ a-t-il un cycle hamiltonien ?],
+    ),
+    sac: (
+      pos: (21.095, 6.4),
+      w: 4.35,
+      h: 2.15,
+      titre: [#pb("SAC") #text(weight: "regular", size: 0.86em)[(sac à dos)]],
+      question: [Des objets ont-ils un poids total $≤ P$ et une valeur $≥ V$ ?],
+    ),
+    part: (
+      pos: (25.825, 6.4),
+      w: 4.35,
+      h: 2.15,
+      titre: [#PARTITION],
+      question: [Peut-on partager $(a_i)$ en deux parts de même somme ?],
+    ),
+    dom: (
+      pos: (10.45, 1.6),
+      w: 4.8,
+      h: 2.25,
+      titre: [#DOMINANT],
+      question: [$G$ a-t-il un ensemble dominant de taille au plus $k$ ?],
+    ),
+    chh: (
+      pos: (15.5, 1.6),
+      w: 4.3,
+      h: 2.25,
+      titre: [#ChH #text(weight: "regular", size: 0.86em)[(chemin hamiltonien)]],
+      question: [$G$ a-t-il un chemin hamiltonien ?],
+    ),
+    pvc: (
+      pos: (20.4, 1.6),
+      w: 4.5,
+      h: 2.25,
+      titre: [#PVC #text(weight: "regular", size: 0.86em)[(voyageur de commerce)]],
+      question: [$G$ complet pondéré a-t-il un cycle hamiltonien de poids #box[$≤ k$ ?]],
+    ),
+    bin: (
+      pos: (25.6, 1.6),
+      w: 4.8,
+      h: 2.25,
+      titre: [#pb("BIN") #text(weight: "regular", size: 0.86em)[(bin packing)]],
+      question: [Peut-on ranger des objets de poids $(p_i)$ dans $k$ boîtes de capacité $C$ ?],
+    ),
+  )
+
+  let aretes = (
+    ("sat", "3sat", "droite", "gauche", 0, 0, [Tseytin], 0.50),
+    ("3sat", "plne", "droite", "gauche", 0, 0, [$x_i ∈ {0, 1}$], 0.50),
+    ("3sat", "3col", "bas", "haut", -1.65, 0, [gadgets OU], 0.52),
+    ("3sat", "stable", "bas", "haut", -0.55, 0, [occurrences\ variables], 0.52),
+    ("3sat", "cho", "bas", "haut", 0.55, 0, [gadgets $H_i$], 0.52),
+    ("3sat", "ss", "bas", "haut", 1.65, 0, [base $10$], 0.52),
+    ("3col", "kcol", "bas", "haut", 0, 0, [sommet universel], 0.50),
+    ("stable", "clique", "bas", "haut", -0.7, 0, [complémentaire $overline(G)$], 0.50),
+    ("stable", "couv", "bas", "haut", 0.7, 0, [$n - k$], 0.50),
+    ("couv", "dom", "bas", "haut", 0, 0, [triangles], 0.50),
+    ("cho", "ch", "bas", "haut", 0, 0, [triplets], 0.50),
+    ("ch", "chh", "bas", "haut", -0.7, 0, [duplication], 0.50),
+    ("ch", "pvc", "bas", "haut", 0.7, 0, [poids $1$ et $2$], 0.50),
+    ("ss", "sac", "bas", "haut", -0.8, 0, [$p_i = v_i = a_i$], 0.50),
+    ("ss", "part", "bas", "haut", 0.8, 0, [ajout $|T - 2 S|$], 0.50),
+    ("part", "bin", "bas", "haut", 0, 0, [$k = 2$, $C = T / 2$], 0.50),
+  )
+
+  let point-bord(s, bord, decalage) = {
+    let (x, y) = s.pos
+    if bord == "haut" { (x + decalage, y + s.h / 2) } else if bord == "bas" {
+      (x + decalage, y - s.h / 2)
+    } else if bord == "gauche" { (x - s.w / 2, y + decalage) } else { (x + s.w / 2, y + decalage) }
+  }
+
+  set par(justify: false)
+  cetz.canvas(length: unite, {
+    import cetz.draw: content, line
+
+    for (src, dst, b1, b2, d1, d2, etiq, t) in aretes {
+      let p1 = point-bord(sommets.at(src), b1, d1)
+      let p2 = point-bord(sommets.at(dst), b2, d2)
+      let trait = 0.85pt * k + luma(30%)
+      line(p1, p2, stroke: trait, mark: (end: "stealth", fill: luma(30%), scale: 0.5 * k))
+      let mx = p1.at(0) + (p2.at(0) - p1.at(0)) * t
+      let my = p1.at(1) + (p2.at(1) - p1.at(1)) * t
+      content(
+        (mx, my),
+        box(
+          fill: white,
+          inset: (x: 2.5pt * k, y: 1.5pt * k),
+          radius: 2pt * k,
+          text(size: 7.6pt * k, fill: luma(20%), etiq),
+        ),
+      )
+    }
+
+    for (_, s) in sommets {
+      let racine = s.at("racine", default: false)
+      let fond-titre = if racine { luma(18%) } else { luma(93%) }
+      let couleur-titre = if racine { white } else { black }
+      let epaisseur = if racine { 1.2pt * k } else { 0.85pt * k }
+      content(
+        s.pos,
+        block(
+          width: s.w * unite,
+          height: s.h * unite,
+          radius: 0.14 * unite,
+          clip: true,
+          fill: white,
+          stroke: epaisseur + black,
+          {
+            set par(justify: false, leading: 0.45em)
+            stack(
+              dir: ttb,
+              block(
+                width: 100%,
+                fill: fond-titre,
+                inset: (x: 5pt * k, y: 3.5pt * k),
+                stroke: (bottom: 0.6pt * k + black),
+                align(center, text(size: 8.5pt * k, weight: "bold", fill: couleur-titre, s.titre)),
+              ),
+              block(
+                width: 100%,
+                height: 1fr,
+                inset: (x: 5.5pt * k, y: 3pt * k),
+                align(center + horizon, text(size: 8.3pt * k, s.question)),
+              ),
+            )
+          },
+        ),
+      )
+    }
+  })
+}
