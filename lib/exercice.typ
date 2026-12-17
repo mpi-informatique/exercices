@@ -562,7 +562,7 @@
 /// - exercices (array): Exercices à composer dans l'ordre.
 /// - tp (dictionary, none): Fichiers du TP et fichier à ouvrir.
 /// - corrige (bool): Afficher les solutions, observations et points.
-/// - nouvelle-page (bool): Séparer les exercices par une page, sauf en colle.
+/// - nouvelle-page (bool): Séparer les exercices par une page, sauf en colle (un exercice peut aussi porter `nouvelle-page: true`).
 /// - afficher-exercices (bool): Composer les exercices après `body`.
 /// - espacement (length, auto): Espacement des blocs d'exercice.
 /// - bareme (array, none): Remplacer les points des exercices ; une entrée `none` masque les points.
@@ -633,7 +633,7 @@
   let afficher-contexte = type not in ("devoir", "concours") or concours == none or concours.at("oral", default: false)
   let debut-bareme = 0
   for (i, ex) in if afficher-exercices { exercices.enumerate(start: 1) } else { () } {
-    if i > 1 and type != "colle" and nouvelle-page { pagebreak() }
+    if i > 1 and type != "colle" and (nouvelle-page or ex.at("nouvelle-page", default: false)) { pagebreak() }
     let fin-bareme = debut-bareme + nombre-questions(ex.contenu)
     afficher-exercice(
       ex,
