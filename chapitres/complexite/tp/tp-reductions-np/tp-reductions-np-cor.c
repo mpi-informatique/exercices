@@ -91,10 +91,6 @@ graphe reduire_stable_vers_couverture(const graphe *g, int k, int *k_out) {
   return c;
 }
 
-void traduire_couverture_vers_stable(int n, const bool *couv, bool *stab) {
-  for (int u = 0; u < n; u++) stab[u] = !couv[u];
-}
-
 graphe reduire_stable_vers_clique(const graphe *g, int k, int *k_out) {
   graphe comp = graphe_creer(g->n);
   for (int u = 0; u < g->n; u++) {
@@ -137,10 +133,6 @@ fnc reduire_fnc_vers_3sat(const fnc *f) {
   return f3;
 }
 
-void traduire_3sat_vers_fnc(const fnc *f, const bool *val3, bool *val) {
-  for (int v = 1; v <= f->nb_var; v++) val[v] = val3[v];
-}
-
 graphe reduire_3sat_vers_stable(const fnc *f, int *k_out) {
   int n = 0;
   for (int i = 0; i < f->nb_clauses; i++) {
@@ -171,37 +163,12 @@ graphe reduire_3sat_vers_stable(const fnc *f, int *k_out) {
   return g;
 }
 
-void traduire_stable_vers_3sat(const fnc *f, const bool *stab, bool *val) {
-  for (int v = 1; v <= f->nb_var; v++) val[v] = false;
-  int s = 0;
-  for (int i = 0; i < f->nb_clauses; i++) {
-    for (int j = 0; j < f->clauses[i].taille; j++, s++) {
-      if (stab[s]) {
-        int l = f->clauses[i].lits[j];
-        if (l > 0) val[l] = true;
-        else val[-l] = false;
-      }
-    }
-  }
-}
-
-bool resoudre_fnc_par_couverture(const fnc *f, bool *val) {
+bool resoudre_fnc_par_couverture(const fnc *f) {
   fnc f3 = reduire_fnc_vers_3sat(f);
   int k_st = 0, k_vc = 0;
   graphe g_st = reduire_3sat_vers_stable(&f3, &k_st);
   graphe g_vc = reduire_stable_vers_couverture(&g_st, k_st, &k_vc);
-  bool *couv = malloc((size_t)(g_vc.n > 0 ? g_vc.n : 1) * sizeof(bool));
-  bool ok = resoudre_couverture(&g_vc, k_vc, couv);
-  if (ok) {
-    bool *stab = malloc((size_t)(g_st.n > 0 ? g_st.n : 1) * sizeof(bool));
-    bool *val3 = malloc((size_t)(f3.nb_var + 1) * sizeof(bool));
-    traduire_couverture_vers_stable(g_st.n, couv, stab);
-    traduire_stable_vers_3sat(&f3, stab, val3);
-    traduire_3sat_vers_fnc(f, val3, val);
-    free(stab);
-    free(val3);
-  }
-  free(couv);
+  bool ok = resoudre_couverture(&g_vc, k_vc);
   graphe_detruire(&g_vc);
   graphe_detruire(&g_st);
   fnc_detruire(&f3);
@@ -249,28 +216,4 @@ graphe reduire_couverture_vers_dominant(const graphe *g, int k, int *k_out) {
   free(id);
   *k_out = k;
   return gd;
-}
-
-void traduire_dominant_vers_couverture(const graphe *g, const bool *dom, bool *couv) {
-  for (int u = 0; u < g->n; u++) couv[u] = false;
-  int n0 = 0;
-  for (int u = 0; u < g->n; u++) {
-    bool deg = false;
-    for (int v = 0; v < g->n; v++) {
-      if (graphe_arete(g, u, v)) deg = true;
-    }
-    if (deg) {
-      if (dom[n0]) couv[u] = true;
-      n0++;
-    }
-  }
-  int w = n0;
-  for (int u = 0; u < g->n; u++) {
-    for (int v = u + 1; v < g->n; v++) {
-      if (graphe_arete(g, u, v)) {
-        if (dom[w]) couv[u] = true;
-        w++;
-      }
-    }
-  }
 }

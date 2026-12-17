@@ -42,10 +42,6 @@ graphe reduire_stable_vers_couverture(const graphe *g, int k, int *k_out) {
   return graphe_creer(0);
 }
 
-void traduire_couverture_vers_stable(int n, const bool *couv, bool *stab) {
-  /* TODO */
-}
-
 graphe reduire_stable_vers_clique(const graphe *g, int k, int *k_out) {
   /* TODO */
   *k_out = 0;
@@ -57,21 +53,13 @@ fnc reduire_fnc_vers_3sat(const fnc *f) {
   return fnc_creer(0, 0);
 }
 
-void traduire_3sat_vers_fnc(const fnc *f, const bool *val3, bool *val) {
-  /* TODO */
-}
-
 graphe reduire_3sat_vers_stable(const fnc *f, int *k_out) {
   /* TODO */
   *k_out = 0;
   return graphe_creer(0);
 }
 
-void traduire_stable_vers_3sat(const fnc *f, const bool *stab, bool *val) {
-  /* TODO */
-}
-
-bool resoudre_fnc_par_couverture(const fnc *f, bool *val) {
+bool resoudre_fnc_par_couverture(const fnc *f) {
   /* TODO */
   return false;
 }
@@ -84,8 +72,4 @@ graphe reduire_couverture_vers_dominant(const graphe *g, int k, int *k_out) {
   /* TODO */
   *k_out = 0;
   return graphe_creer(0);
-}
-
-void traduire_dominant_vers_couverture(const graphe *g, const bool *dom, bool *couv) {
-  /* TODO */
 }

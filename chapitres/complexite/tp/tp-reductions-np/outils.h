@@ -29,8 +29,8 @@ void graphe_detruire(graphe *g);
 void graphe_ajouter_arete(graphe *g, int u, int v);
 bool graphe_arete(const graphe *g, int u, int v);
 
-bool resoudre_couverture(const graphe *g, int k, bool *couv_out);
-bool resoudre_dominant(const graphe *g, int k, bool *dom_out);
+bool resoudre_couverture(const graphe *g, int k);
+bool resoudre_dominant(const graphe *g, int k);
 
 /* Fonctions à implémenter dans tp-reductions-np.c */
 bool verif_fnc(const fnc *f, const bool *val);
@@ -40,18 +40,14 @@ bool verif_couverture(const graphe *g, int k, const bool *c);
 bool verif_dominant(const graphe *g, int k, const bool *c);
 
 graphe reduire_stable_vers_couverture(const graphe *g, int k, int *k_out);
-void traduire_couverture_vers_stable(int n, const bool *couv, bool *stab);
 graphe reduire_stable_vers_clique(const graphe *g, int k, int *k_out);
 
 fnc reduire_fnc_vers_3sat(const fnc *f);
-void traduire_3sat_vers_fnc(const fnc *f, const bool *val3, bool *val);
 
 graphe reduire_3sat_vers_stable(const fnc *f, int *k_out);
-void traduire_stable_vers_3sat(const fnc *f, const bool *stab, bool *val);
 
-bool resoudre_fnc_par_couverture(const fnc *f, bool *val);
+bool resoudre_fnc_par_couverture(const fnc *f);
 
 graphe reduire_couverture_vers_dominant(const graphe *g, int k, int *k_out);
-void traduire_dominant_vers_couverture(const graphe *g, const bool *dom, bool *couv);
 
 #endif

@@ -72,10 +72,12 @@ bool tp_test_couverture_aux(const graphe *g, int k, bool *pris, int nb) {
   return true;
 }
 
-bool resoudre_couverture(const graphe *g, int k, bool *couv_out) {
+bool resoudre_couverture(const graphe *g, int k) {
   if (k < 0) return false;
-  for (int u = 0; u < g->n; u++) couv_out[u] = false;
-  return tp_test_couverture_aux(g, k, couv_out, 0);
+  bool *pris = calloc((size_t)(g->n > 0 ? g->n : 1), sizeof(bool));
+  bool ok = tp_test_couverture_aux(g, k, pris, 0);
+  free(pris);
+  return ok;
 }
 
 bool tp_test_dominant_aux(const graphe *g, int k, bool *pris, int nb) {
@@ -102,10 +104,44 @@ bool tp_test_dominant_aux(const graphe *g, int k, bool *pris, int nb) {
   return false;
 }
 
-bool resoudre_dominant(const graphe *g, int k, bool *dom_out) {
+bool resoudre_dominant(const graphe *g, int k) {
   if (k < 0) return false;
-  for (int u = 0; u < g->n; u++) dom_out[u] = false;
-  return tp_test_dominant_aux(g, k, dom_out, 0);
+  bool *pris = calloc((size_t)(g->n > 0 ? g->n : 1), sizeof(bool));
+  bool ok = tp_test_dominant_aux(g, k, pris, 0);
+  free(pris);
+  return ok;
+}
+
+bool tp_test_resoudre_stable(const graphe *g, int k) {
+  if (k <= 0) return true;
+  if (k > g->n) return false;
+  return resoudre_couverture(g, g->n - k);
+}
+
+bool tp_test_resoudre_clique(const graphe *g, int k) {
+  graphe comp = graphe_creer(g->n);
+  for (int u = 0; u < g->n; u++) {
+    for (int v = u + 1; v < g->n; v++) {
+      if (!graphe_arete(g, u, v)) graphe_ajouter_arete(&comp, u, v);
+    }
+  }
+  bool ok = tp_test_resoudre_stable(&comp, k);
+  graphe_detruire(&comp);
+  return ok;
+}
+
+bool tp_test_sat_brut(const fnc *f) {
+  bool *val = calloc((size_t)(f->nb_var + 1), sizeof(bool));
+  bool ok = false;
+  for (int mask = 0; mask < (1 << f->nb_var); mask++) {
+    for (int i = 1; i <= f->nb_var; i++) val[i] = (mask >> (i - 1)) & 1;
+    if (verif_fnc(f, val)) {
+      ok = true;
+      break;
+    }
+  }
+  free(val);
+  return ok;
 }
 
 /* ========================================================================== */
@@ -165,14 +201,17 @@ void tp_test_fnc_vers_3sat(void) {
   clause cs[] = {{c0, 5}, {c1, 1}, {c2, 1}, {c3, 1}, {c4, 1}};
   fnc f = {5, 5, cs};
   fnc f3 = reduire_fnc_vers_3sat(&f);
-  assert(f3.nb_var == 7 && f3.nb_clauses == 7);
   for (int i = 0; i < f3.nb_clauses; i++) assert(f3.clauses[i].taille <= 3);
-  bool v3[] = {false, false, false, false, false, true, true, true};
-  assert(verif_fnc(&f3, v3));
-  bool v[6];
-  traduire_3sat_vers_fnc(&f, v3, v);
-  assert(verif_fnc(&f, v));
+  assert(tp_test_sat_brut(&f3));
   fnc_detruire(&f3);
+
+  int u0[] = {1, 2, 3, 4}, u1[] = {-1}, u2[] = {-2}, u3[] = {-3}, u4[] = {-4};
+  clause cu[] = {{u0, 4}, {u1, 1}, {u2, 1}, {u3, 1}, {u4, 1}};
+  fnc fu = {4, 5, cu};
+  fnc fu3 = reduire_fnc_vers_3sat(&fu);
+  for (int i = 0; i < fu3.nb_clauses; i++) assert(fu3.clauses[i].taille <= 3);
+  assert(!tp_test_sat_brut(&fu3));
+  fnc_detruire(&fu3);
 }
 
 void tp_test_3sat_vers_stable(void) {
@@ -181,14 +220,22 @@ void tp_test_3sat_vers_stable(void) {
   fnc f = {3, 4, cs};
   int k = 0;
   graphe g = reduire_3sat_vers_stable(&f, &k);
-  assert(g.n == 11 && k == 4);
-  bool stab[11] = {false};
-  stab[2] = stab[3] = stab[6] = stab[10] = true;
-  assert(verif_stable(&g, k, stab));
-  bool val[4];
-  traduire_stable_vers_3sat(&f, stab, val);
-  assert(verif_fnc(&f, val));
+  assert(tp_test_resoudre_stable(&g, k));
   graphe_detruire(&g);
+
+  int u0[] = {1, 2}, u1[] = {1, -2}, u2[] = {-1, 2}, u3[] = {-1, -2};
+  clause cu[] = {{u0, 2}, {u1, 2}, {u2, 2}, {u3, 2}};
+  fnc fu = {2, 4, cu};
+  g = reduire_3sat_vers_stable(&fu, &k);
+  assert(!tp_test_resoudre_stable(&g, k));
+  graphe_detruire(&g);
+
+  fnc fv = fnc_creer(1, 1);
+  fnc_ajouter_clause(&fv, 0, NULL, 0);
+  g = reduire_3sat_vers_stable(&fv, &k);
+  assert(!tp_test_resoudre_stable(&g, k));
+  graphe_detruire(&g);
+  fnc_detruire(&fv);
 }
 
 void tp_test_stable_vers_couverture(void) {
@@ -196,10 +243,19 @@ void tp_test_stable_vers_couverture(void) {
   for (int i = 0; i < 5; i++) graphe_ajouter_arete(&g, i, (i + 1) % 5);
   int k_vc = 0;
   graphe g_vc = reduire_stable_vers_couverture(&g, 2, &k_vc);
-  bool couv[5], stab[5];
-  assert(resoudre_couverture(&g_vc, k_vc, couv) && verif_couverture(&g_vc, k_vc, couv));
-  traduire_couverture_vers_stable(g.n, couv, stab);
-  assert(verif_stable(&g, 2, stab));
+  assert(resoudre_couverture(&g_vc, k_vc));
+  graphe_detruire(&g_vc);
+
+  g_vc = reduire_stable_vers_couverture(&g, 3, &k_vc);
+  assert(!resoudre_couverture(&g_vc, k_vc));
+  graphe_detruire(&g_vc);
+
+  g_vc = reduire_stable_vers_couverture(&g, 6, &k_vc);
+  assert(!resoudre_couverture(&g_vc, k_vc));
+  graphe_detruire(&g_vc);
+
+  g_vc = reduire_stable_vers_couverture(&g, -1, &k_vc);
+  assert(resoudre_couverture(&g_vc, k_vc));
   graphe_detruire(&g_vc);
   graphe_detruire(&g);
 }
@@ -209,8 +265,11 @@ void tp_test_stable_vers_clique(void) {
   for (int i = 0; i < 5; i++) graphe_ajouter_arete(&g, i, (i + 1) % 5);
   int k_cl = 0;
   graphe g_cl = reduire_stable_vers_clique(&g, 2, &k_cl);
-  bool stab[] = {true, false, true, false, false};
-  assert(verif_stable(&g, 2, stab) && verif_clique(&g_cl, k_cl, stab));
+  assert(tp_test_resoudre_clique(&g_cl, k_cl));
+  graphe_detruire(&g_cl);
+
+  g_cl = reduire_stable_vers_clique(&g, 3, &k_cl);
+  assert(!tp_test_resoudre_clique(&g_cl, k_cl));
   graphe_detruire(&g_cl);
   graphe_detruire(&g);
 }
@@ -219,12 +278,11 @@ void tp_test_chaine_fnc_couverture(void) {
   int c0[] = {1, 2, 3, 4}, c1[] = {-1, -2}, c2[] = {-3, -4}, c3[] = {1, -3}, c4[] = {-2, 4};
   clause cs[] = {{c0, 4}, {c1, 2}, {c2, 2}, {c3, 2}, {c4, 2}};
   fnc f_sat = {4, 5, cs};
-  bool val[5];
-  assert(resoudre_fnc_par_couverture(&f_sat, val) && verif_fnc(&f_sat, val));
+  assert(resoudre_fnc_par_couverture(&f_sat));
   int u0[] = {1, 2}, u1[] = {1, -2}, u2[] = {-1, 2}, u3[] = {-1, -2};
   clause cu[] = {{u0, 2}, {u1, 2}, {u2, 2}, {u3, 2}};
   fnc f_unsat = {2, 4, cu};
-  assert(!resoudre_fnc_par_couverture(&f_unsat, val));
+  assert(!resoudre_fnc_par_couverture(&f_unsat));
 }
 
 void tp_test_couverture_vers_dominant(void) {
@@ -232,25 +290,24 @@ void tp_test_couverture_vers_dominant(void) {
   int ar[][2] = {{0, 1}, {1, 2}, {0, 2}, {2, 3}};
   for (int i = 0; i < 4; i++) graphe_ajouter_arete(&g, ar[i][0], ar[i][1]);
   int k_d = 0;
-  bool dom[16], couv[6];
   graphe gd = reduire_couverture_vers_dominant(&g, 2, &k_d);
-  assert(resoudre_dominant(&gd, k_d, dom) && verif_dominant(&gd, k_d, dom));
-  traduire_dominant_vers_couverture(&g, dom, couv);
-  assert(verif_couverture(&g, 2, couv));
+  assert(resoudre_dominant(&gd, k_d));
   graphe_detruire(&gd);
+
   gd = reduire_couverture_vers_dominant(&g, 1, &k_d);
-  assert(!resoudre_dominant(&gd, k_d, dom));
+  assert(!resoudre_dominant(&gd, k_d));
+  graphe_detruire(&gd);
+
+  gd = reduire_couverture_vers_dominant(&g, -1, &k_d);
+  assert(!resoudre_dominant(&gd, k_d));
   graphe_detruire(&gd);
   graphe_detruire(&g);
-}
 
-bool tp_test_sat_brut(const fnc *f) {
-  bool val[10];
-  for (int mask = 0; mask < (1 << f->nb_var); mask++) {
-    for (int i = 1; i <= f->nb_var; i++) val[i] = (mask >> (i - 1)) & 1;
-    if (verif_fnc(f, val)) return true;
-  }
-  return false;
+  graphe g0 = graphe_creer(3);
+  gd = reduire_couverture_vers_dominant(&g0, 0, &k_d);
+  assert(resoudre_dominant(&gd, k_d));
+  graphe_detruire(&gd);
+  graphe_detruire(&g0);
 }
 
 void tp_test_croises(void) {
@@ -270,25 +327,10 @@ void tp_test_croises(void) {
     int k_st = 0, k_vc = 0, k_dom = 0;
     graphe g_st = reduire_3sat_vers_stable(&f, &k_st);
     graphe g_vc = reduire_stable_vers_couverture(&g_st, k_st, &k_vc);
-    bool couv[64], stab[64];
-    bool ok_vc = resoudre_couverture(&g_vc, k_vc, couv);
-    assert(ok_vc == ref);
-    if (ok_vc) {
-      bool val[10];
-      traduire_couverture_vers_stable(g_st.n, couv, stab);
-      assert(verif_stable(&g_st, k_st, stab));
-      traduire_stable_vers_3sat(&f, stab, val);
-      assert(verif_fnc(&f, val));
-    }
+    assert(resoudre_couverture(&g_vc, k_vc) == ref);
     if (g_vc.n <= 10 && k_vc <= 4) {
       graphe g_dom = reduire_couverture_vers_dominant(&g_vc, k_vc, &k_dom);
-      bool dom[128], couv2[64];
-      bool ok_dom = resoudre_dominant(&g_dom, k_dom, dom);
-      assert(ok_dom == ref);
-      if (ok_dom) {
-        traduire_dominant_vers_couverture(&g_vc, dom, couv2);
-        assert(verif_couverture(&g_vc, k_vc, couv2));
-      }
+      assert(resoudre_dominant(&g_dom, k_dom) == ref);
       graphe_detruire(&g_dom);
     }
     graphe_detruire(&g_vc);
@@ -297,16 +339,12 @@ void tp_test_croises(void) {
   }
   fnc f_vide_cl = fnc_creer(1, 1);
   fnc_ajouter_clause(&f_vide_cl, 0, NULL, 0);
-  bool val0[2];
-  assert(!resoudre_fnc_par_couverture(&f_vide_cl, val0));
+  assert(!resoudre_fnc_par_couverture(&f_vide_cl));
   fnc_detruire(&f_vide_cl);
   graphe g0 = graphe_creer(3);
   int kd = 0;
-  bool dom0[4], couv0[4];
   graphe gd0 = reduire_couverture_vers_dominant(&g0, 0, &kd);
-  assert(resoudre_dominant(&gd0, kd, dom0));
-  traduire_dominant_vers_couverture(&g0, dom0, couv0);
-  assert(verif_couverture(&g0, 0, couv0));
+  assert(resoudre_dominant(&gd0, kd));
   graphe_detruire(&gd0);
   graphe_detruire(&g0);
 }
@@ -334,12 +372,12 @@ int main(int argc, char **argv) {
   else if (strcmp(cmd, "verif_clique") == 0) tp_test_verif_clique();
   else if (strcmp(cmd, "verif_couverture") == 0) tp_test_verif_couverture();
   else if (strcmp(cmd, "verif_dominant") == 0) tp_test_verif_dominant();
-  else if (strcmp(cmd, "reduire_fnc_vers_3sat") == 0 || strcmp(cmd, "traduire_3sat_vers_fnc") == 0) tp_test_fnc_vers_3sat();
-  else if (strcmp(cmd, "reduire_3sat_vers_stable") == 0 || strcmp(cmd, "traduire_stable_vers_3sat") == 0) tp_test_3sat_vers_stable();
-  else if (strcmp(cmd, "reduire_stable_vers_couverture") == 0 || strcmp(cmd, "traduire_couverture_vers_stable") == 0) tp_test_stable_vers_couverture();
+  else if (strcmp(cmd, "reduire_fnc_vers_3sat") == 0) tp_test_fnc_vers_3sat();
+  else if (strcmp(cmd, "reduire_3sat_vers_stable") == 0) tp_test_3sat_vers_stable();
+  else if (strcmp(cmd, "reduire_stable_vers_couverture") == 0) tp_test_stable_vers_couverture();
   else if (strcmp(cmd, "reduire_stable_vers_clique") == 0) tp_test_stable_vers_clique();
   else if (strcmp(cmd, "resoudre_fnc_par_couverture") == 0) tp_test_chaine_fnc_couverture();
-  else if (strcmp(cmd, "reduire_couverture_vers_dominant") == 0 || strcmp(cmd, "traduire_dominant_vers_couverture") == 0) tp_test_couverture_vers_dominant();
+  else if (strcmp(cmd, "reduire_couverture_vers_dominant") == 0) tp_test_couverture_vers_dominant();
   else {
     fprintf(stderr, "Test inconnu : %s\n", cmd);
     return 1;

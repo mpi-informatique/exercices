@@ -86,16 +86,11 @@
     ),
   ),
 )[
-  En cours, un problème de décision demande seulement si une instance est positive. En pratique, on souhaite souvent obtenir en plus un _certificat_ lorsque l'instance est positive. \
-  On va résoudre une instance $x$ d'un problème $Π_1$ à l'aide d'un solveur d'un problème $Π_2$ :
-  - Transformer une instance $x$ de $Π_1$ en une instance $ρ(x)$ de $Π_2$.
-  - Trouver un certificat $c_2$ de $ρ(x)$ avec un solveur de $Π_2$.
-  - Reconstruire un certificat $c_1$ de $x$ pour $Π_1$ à partir de $c_2$ avec une _fonction de traduction_.
+  Ce TP met en pratique la notion de certificat (appartenance à NP) et les réductions polynomiales vues en cours : une réduction de $Π_1$ vers $Π_2$ transforme toute instance $x$ de $Π_1$ en une instance $ρ(x)$ de $Π_2$ de même réponse, ce qui permet en particulier de décider $x$ à l'aide d'un solveur pour $Π_2$.
 
   Les fonctions à implémenter dans `tp-reductions-np.c` suivent toutes la même convention :
   - `verif_<pb>` : vérificateur polynomial du problème `<pb>`, qui teste si un certificat (représenté dans ce TP par un tableau de booléens) est valide pour une instance donnée
   - `reduire_<pb1>_vers_<pb2>` : réduction polynomiale transformant une instance de `<pb1>` en une instance de `<pb2>`
-  - `traduire_<pb2>_vers_<pb1>` : reconstruit un certificat de `<pb1>` à partir d'un certificat de `<pb2>`
 
   #dessin-graphe-reductions
 
@@ -201,16 +196,15 @@
     Rappeler pourquoi un ensemble $X ⊆ S$ est un stable de $G = (S, A)$ de taille au moins $k$ si et seulement si $S ∖ X$ est une couverture par sommets de taille au plus $n - k$, et si et seulement si $X$ est une clique de taille au moins $k$ dans le graphe complémentaire $overline(G)$.
     Implémenter :
     - ```c graphe reduire_stable_vers_couverture(const graphe *g, int k, int *k_out)``` (en traitant les cas $k > n$ et $k < 0$),
-    - ```c void traduire_couverture_vers_stable(int n, const bool *couv, bool *stab)```,
     - ```c graphe reduire_stable_vers_clique(const graphe *g, int k, int *k_out)```.
   ][
     Une arête ${u, v} ∈ A$ n'est pas couverte par $S ∖ X$ si et seulement si $u ∈ X$ et $v ∈ X$. Ainsi $S ∖ X$ couvre toutes les arêtes si et seulement si $X$ est un stable, et $|X| ≥ k <==> |S ∖ X| ≤ n - k$. Par ailleurs, deux sommets distincts sont adjacents dans $overline(G)$ exactement lorsqu'ils ne le sont pas dans $G$, donc les stables de $G$ sont les cliques de $overline(G)$.
 
-    Dans `reduire_stable_vers_couverture`, si $k > n$, on renvoie une instance négative fixe (une arête et seuil $0$). Si $k < 0$, l'instance est toujours positive et on renvoie `(G, n)`. Chaque construction coûte $cal(O)(n^2)$ et `traduire_couverture_vers_stable` prend simplement le complémentaire booléen.
+    Dans `reduire_stable_vers_couverture`, si $k > n$, on renvoie une instance négative fixe (une arête et seuil $0$). Si $k < 0$, l'instance est toujours positive et on renvoie `(G, n)`. Chaque construction coûte $cal(O)(n^2)$.
 
     #code-extrait(
       corrige,
-      ("reduire_stable_vers_couverture", "traduire_couverture_vers_stable", "reduire_stable_vers_clique"),
+      ("reduire_stable_vers_couverture", "reduire_stable_vers_clique"),
       language: "c",
     )
   ]
@@ -226,33 +220,33 @@
   $
     (ℓ_1 ∨ ℓ_2 ∨ z_1) ∧ (¬ z_1 ∨ ℓ_3 ∨ z_2) ∧ … ∧ (¬ z_(t - 4) ∨ ℓ_(t - 2) ∨ z_(t - 3)) ∧ (¬ z_(t - 3) ∨ ℓ_(t - 1) ∨ ℓ_t)
   $
-  où $z_1, …, z_(t - 3)$ sont de nouvelles variables propres à $C$, numérotées consécutivement à partir de `f->nb_var + 1`.
+  où $z_1, …, z_(t - 3)$ sont de nouvelles variables propres à $C$.
 
   #question(label: <q-fnc-3sat>)[
-    Implémenter ```c fnc reduire_fnc_vers_3sat(const fnc *f)``` et ```c void traduire_3sat_vers_fnc(const fnc *f, const bool *val3, bool *val)```.
+    Implémenter ```c fnc reduire_fnc_vers_3sat(const fnc *f)```.
     Justifier le temps d'exécution et le nombre de clauses produites en fonction de la taille de `f`.
   ][
-    On effectue une première passe pour compter exactement le nombre final de clauses et de variables, puis on crée la formule avec `fnc_creer` et on ajoute chaque clause avec `fnc_ajouter_clause`. Une clause de taille $t ≥ 4$ produit $t - 2$ clauses et $t - 3$ variables nouvelles. Si $L$ est le nombre total d'occurrences de littéraux et $p$ le nombre de clauses de `f`, la formule produite comporte au plus $L + p$ clauses et au plus $v + L$ variables, en temps linéaire $cal(O)(L + p)$. Pour traduire `val3`, on la restreint aux `f->nb_var` variables d'origine.
+    On effectue une première passe pour compter exactement le nombre final de clauses et de variables, puis on crée la formule avec `fnc_creer` et on ajoute chaque clause avec `fnc_ajouter_clause`. Une clause de taille $t ≥ 4$ produit $t - 2$ clauses et $t - 3$ variables nouvelles. Si $L$ est le nombre total d'occurrences de littéraux et $p$ le nombre de clauses de `f`, la formule produite comporte au plus $L + p$ clauses et au plus $v + L$ variables, en temps linéaire $cal(O)(L + p)$.
 
-    #code-extrait(corrige, ("reduire_fnc_vers_3sat", "traduire_3sat_vers_fnc"), language: "c")
+    #code-extrait(corrige, "reduire_fnc_vers_3sat", language: "c")
   ]
 
-  Pour réduire @pb-3-sat à @pb-stable, on associe un sommet à chaque occurrence de littéral de $φ$ (numérotés de $0$ à $N - 1$ dans l'ordre des clauses puis des littéraux dans chaque clause). On relie deux sommets si leurs occurrences proviennent de la même clause ou si leurs littéraux sont opposés, et on fixe le seuil à $k = p$ (le nombre de clauses).
+  Pour réduire @pb-3-sat à @pb-stable, on associe un sommet à chaque occurrence de littéral de $φ$. On relie deux sommets si leurs occurrences proviennent de la même clause ou si leurs littéraux sont opposés, et on fixe le seuil à $k = p$ (le nombre de clauses).
 
   #question(label: <q-3sat-stable>)[
-    Implémenter ```c graphe reduire_3sat_vers_stable(const fnc *f, int *k_out)``` et ```c void traduire_stable_vers_3sat(const fnc *f, const bool *stab, bool *val)```.
+    Implémenter ```c graphe reduire_3sat_vers_stable(const fnc *f, int *k_out)```.
   ][
     Si $φ$ contient une clause vide, elle est insatisfiable et cette clause n'engendre aucun sommet. On détecte donc ce cas dès le comptage initial et on renvoie une instance négative fixe de @pb-stable, par exemple le graphe vide ($n = 0$) avec $k = 1$.
 
-    Dans le cas général, on mémorise pour chaque sommet $s ∈ ⟦0, N - 1⟧$ sa clause `cl[s]` et son littéral `lit[s]`, puis on ajoute une arête entre $a$ et $b$ lorsque `cl[a] == cl[b]` ou `lit[a] == -lit[b]`, en temps $cal(O)(N^2) = cal(O)(p^2)$. Pour traduire un stable `stab`, on initialise `val` à `false`, puis chaque sommet sélectionné force la variable de son littéral à la valeur qui le rend vrai.
+    Dans le cas général, on mémorise pour chaque sommet $s ∈ ⟦0, N - 1⟧$ sa clause `cl[s]` et son littéral `lit[s]`, puis on ajoute une arête entre $a$ et $b$ lorsque `cl[a] == cl[b]` ou `lit[a] == -lit[b]`, en temps $cal(O)(N^2) = cal(O)(p^2)$.
 
-    #code-extrait(corrige, ("reduire_3sat_vers_stable", "traduire_stable_vers_3sat"), language: "c")
+    #code-extrait(corrige, "reduire_3sat_vers_stable", language: "c")
   ]
 
   #question(label: <q-chaine-vc>)[
-    En composant les trois réductions précédentes et `resoudre_couverture`, implémenter ```c bool resoudre_fnc_par_couverture(const fnc *f, bool *val)``` qui décide si `f` est satisfiable et remplit `val` le cas échéant, en libérant la mémoire allouée.
+    En composant les trois réductions précédentes et `resoudre_couverture`, implémenter ```c bool resoudre_fnc_par_couverture(const fnc *f)``` qui décide si `f` est satisfiable, en libérant la mémoire allouée.
   ][
-    On applique successivement `reduire_fnc_vers_3sat`, `reduire_3sat_vers_stable` et `reduire_stable_vers_couverture`, puis on lance `resoudre_couverture`. En cas de succès, on remonte le certificat en sens inverse avant de libérer tous les objets intermédiaires.
+    On applique successivement `reduire_fnc_vers_3sat`, `reduire_3sat_vers_stable` et `reduire_stable_vers_couverture`, puis on lance `resoudre_couverture` avant de libérer tous les objets intermédiaires.
 
     #code-extrait(corrige, "resoudre_fnc_par_couverture", language: "c")
   ]
@@ -265,9 +259,7 @@
   #question(label: <q-vc-dom>)[
     + Expliquer pourquoi il faut retirer les sommets isolés avant d'appliquer cette construction.
     + Démontrer que $G$ possède une couverture par sommets de taille au plus $k$ si et seulement si $G'$ possède un ensemble dominant de taille au plus $k$. En déduire que @pb-dom est NP-complet.
-    + Implémenter ```c graphe reduire_couverture_vers_dominant(const graphe *g, int k, int *k_out)``` (en gérant les cas $k < 0$ et $A = ∅$) et ```c void traduire_dominant_vers_couverture(const graphe *g, const bool *dom, bool *couv)```.
-
-      _Indication._ Numéroter les sommets de $S_0$ de $0$ à $n_0 - 1$ dans l'ordre croissant de leurs indices dans $G$, puis les sommets $w_e$ de $n_0$ à $n_0 + |A| - 1$ dans l'ordre lexicographique des paires $(u, v)$ ($u < v$).
+    + Implémenter ```c graphe reduire_couverture_vers_dominant(const graphe *g, int k, int *k_out)``` (en gérant les cas $k < 0$ et $A = ∅$).
   ][
     + Un sommet isolé $x$ n'est incident à aucune arête : il n'a donc aucune incidence sur l'existence d'une couverture par sommets, alors qu'un ensemble dominant devrait obligatoirement contenir $x$ pour le dominer, ce qui augmenterait artificiellement la taille minimale d'un ensemble dominant. En revanche, $G$ et $G_0$ ont exactement les mêmes couvertures par sommets de taille au plus $k$.
     + #double-implication[
@@ -276,9 +268,9 @@
         Soit $D$ un ensemble dominant de $G'$ de taille au plus $k$. Si $D$ contient un sommet auxiliaire $w_e$ (pour $e = {u, v}$), on remplace $w_e$ par $u$ : le voisinage fermé de $w_e$ vaut ${u, v, w_e}$ qui est inclus dans le voisinage fermé de $u$ (puisque $u$ est voisin de $v$ et de $w_e$). En répétant cette opération pour chaque $w_e ∈ D$, on obtient un ensemble dominant $D' ⊆ S_0$ de taille $|D'| ≤ |D| ≤ k$. Pour toute arête $e = {u, v} ∈ A$, le sommet $w_e ∉ D'$ doit posséder un voisin dans $D'$, donc $u ∈ D'$ ou $v ∈ D'$. Ainsi $D'$ est une couverture par sommets de $G_0$ (et de $G$) de taille au plus $k$.
       ]
       Le graphe $G'$ a $n_0 + |A| ≤ n + n(n - 1) / 2$ sommets et se construit en temps $cal(O)(|S'|^2) = cal(O)(n^4)$, polynomial en $|G|$. Comme @pb-vc est NP-complet et @pb-dom $∈$ NP (@q-verif-graphes), @pb-dom est NP-complet.
-    + Si $k < 0$, on renvoie une instance négative fixe ($1$ sommet, $k' = 0$). Si $A = ∅$ et $k ≥ 0$, la couverture vide convient et on renvoie une instance positive fixe ($1$ sommet, $k' = 1$). Sinon, on construit $G'$ selon l'indexation indiquée et `traduire_dominant_vers_couverture` sélectionne dans `couv` chaque sommet original présent dans `dom` ainsi qu'une extrémité $u$ pour chaque sommet auxiliaire $w_e$ présent dans `dom`.
+    + Si $k < 0$, on renvoie une instance négative fixe ($1$ sommet, $k' = 0$). Si $A = ∅$ et $k ≥ 0$, la couverture vide convient et on renvoie une instance positive fixe ($1$ sommet, $k' = 1$). Sinon, on numérote les sommets de $S_0$ de $0$ à $n_0 - 1$ puis les sommets $w_e$ à partir de $n_0$, et l'on ajoute chaque triangle ${u, v, w_e}$.
 
-    #code-extrait(corrige, ("reduire_couverture_vers_dominant", "traduire_dominant_vers_couverture"), language: "c")
+    #code-extrait(corrige, "reduire_couverture_vers_dominant", language: "c")
   ]
 ]
 
