@@ -181,15 +181,15 @@
   #question(label: <q-kcolor-npc>)[
     Montrer que @pb-k-color est NP-complet pour tout entier fixé $k ≥ 4$.
   ][
-    Pour tout $k ≥ 3$ fixé, on a déjà $#[@pb-k-color] ∈ "NP"$ (@q-color-np). Montrons que $#k-COLOR($k$) ≤_p #k-COLOR($k + 1$)$.
+    Soit $k ≥ 4$ fixé. On a déjà $#[@pb-k-color] ∈ "NP"$ (@q-color-np). Comme #COLOR3 est NP-complet (@q-3color-npc), il suffit de montrer que $COLOR3 ≤_p #k-COLOR($k$)$.
 
-    À tout graphe $G = (S, A)$, on associe le graphe $G' = (S ∪ {s_0}, A ∪ {{s_0, u} mid(|) u ∈ S})$ obtenu en ajoutant un nouveau sommet $s_0 ∉ S$ relié à tous les sommets de $G$. Cette transformation s'effectue en temps polynomial.
+    À tout graphe $G = (S, A)$, on associe le graphe $G' = (S', A')$ obtenu en ajoutant $k - 3$ nouveaux sommets $u_1, …, u_(k - 3) ∉ S$ reliés deux à deux (une clique de taille $k - 3$) et tous reliés à chaque sommet de $S$. Comme $k$ est fixé, cette construction ajoute $k - 3$ sommets et $binom(k - 3, 2) + (k - 3) |S|$ arêtes, et s'effectue donc en temps polynomial en la taille de $G$.
     #double-implication[
-      Si $c : S ⟶ ⟦1, k⟧$ est une $k$-coloration de $G$, la fonction $c' : S ∪ {s_0} ⟶ ⟦1, k + 1⟧$ définie par $c'(s_0) = k + 1$ et $c'(u) = c(u)$ pour $u ∈ S$ est une $(k + 1)$-coloration de $G'$.
+      Si $c : S ⟶ {1, 2, 3}$ est une $3$-coloration de $G$, on la prolonge en une $k$-coloration $c' : S' ⟶ ⟦1, k⟧$ de $G'$ en posant $c'(u_j) = 3 + j$ pour tout $j ∈ ⟦1, k - 3⟧$.
     ][
-      Réciproquement, si $c' : S ∪ {s_0} ⟶ ⟦1, k + 1⟧$ est une $(k + 1)$-coloration de $G'$, aucun sommet de $S$ ne partage la couleur $c'(s_0)$ car $s_0$ est adjacent à tout $S$. La restriction de $c'$ à $S$ n'utilise donc que les $k$ couleurs de $⟦1, k + 1⟧ ∖ {c'(s_0)}$ : en remplaçant la couleur $k + 1$ par $c'(s_0)$ (si $c'(s_0) ≠ k + 1$), on obtient une $k$-coloration de $G$.
+      Réciproquement, si $c' : S' ⟶ ⟦1, k⟧$ est une $k$-coloration de $G'$, les $k - 3$ sommets $u_1, …, u_(k - 3)$ étant reliés deux à deux reçoivent $k - 3$ couleurs distinctes. Comme chaque sommet de $S$ est adjacent à tous les $u_j$, la restriction de $c'$ à $S$ n'utilise que les $3$ couleurs restantes de $⟦1, k⟧ ∖ {c'(u_1), …, c'(u_(k - 3))}$. En renommant ces $3$ couleurs en $1, 2, 3$, on obtient une $3$-coloration de $G$.
     ]
-    Comme #COLOR3 est NP-complet (@q-3color-npc), on conclut par récurrence sur $k ≥ 3$ que @pb-k-color est NP-complet pour tout $k ≥ 4$.
+    Ainsi $COLOR3 ≤_p #k-COLOR($k$)$, donc @pb-k-color est NP-complet.
   ]
 
   #question(label: <q-color-npc>)[
