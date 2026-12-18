@@ -12,22 +12,22 @@ bool verif_fnc(const fnc *f, const bool *val) {
   return false;
 }
 
-bool verif_stable(const instance *x, const bool *c) {
+bool verif_stable(instance x, const bool *c) {
   /* TODO */
   return false;
 }
 
-bool verif_clique(const instance *x, const bool *c) {
+bool verif_clique(instance x, const bool *c) {
   /* TODO */
   return false;
 }
 
-bool verif_couverture(const instance *x, const bool *c) {
+bool verif_couverture(instance x, const bool *c) {
   /* TODO */
   return false;
 }
 
-bool verif_dominant(const instance *x, const bool *c) {
+bool verif_dominant(instance x, const bool *c) {
   /* TODO */
   return false;
 }
@@ -36,12 +36,12 @@ bool verif_dominant(const instance *x, const bool *c) {
 /* Partie 2 : Chaîne FNC-SAT <=p 3-SAT <=p STABLE <=p COUVERTURE / CLIQUE     */
 /* ========================================================================== */
 
-instance reduire_stable_a_couverture(const instance *x) {
+instance reduire_stable_a_couverture(instance x) {
   /* TODO */
   return (instance){graphe_creer(0), 0};
 }
 
-instance reduire_stable_a_clique(const instance *x) {
+instance reduire_stable_a_clique(instance x) {
   /* TODO */
   return (instance){graphe_creer(0), 0};
 }
@@ -65,7 +65,7 @@ bool resoudre_fnc_par_couverture(const fnc *f) {
 /* Partie 3 : Réduction par gadget : COUVERTURE <=p DOMINANT                  */
 /* ========================================================================== */
 
-instance reduire_couverture_a_dominant(const instance *x) {
+instance reduire_couverture_a_dominant(instance x) {
   /* TODO */
   return (instance){graphe_creer(0), 0};
 }

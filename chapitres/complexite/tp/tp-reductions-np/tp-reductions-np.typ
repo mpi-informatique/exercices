@@ -184,7 +184,7 @@
   #code-extrait(outils, "instance", language: "c")
 
   #question(label: <q-verif-graphes>)[
-    Implémenter ```c bool verif_stable(const instance *x, const bool *c)```, ```c bool verif_clique(const instance *x, const bool *c)```, ```c bool verif_couverture(const instance *x, const bool *c)``` et ```c bool verif_dominant(const instance *x, const bool *c)```. Donner leur complexité en fonction de $n = |S|$ et conclure quant à l'appartenance à NP.
+    Implémenter ```c bool verif_stable(instance x, const bool *c)```, ```c bool verif_clique(instance x, const bool *c)```, ```c bool verif_couverture(instance x, const bool *c)``` et ```c bool verif_dominant(instance x, const bool *c)```. Donner leur complexité en fonction de $n = |S|$ et conclure quant à l'appartenance à NP.
   ][
     Un certificat est un tableau de $n$ booléens ($n$ bits), de taille polynomiale en $|G|$. On compte les sommets sélectionnés en $cal(O)(n)$ pour vérifier la contrainte sur $k$. Pour les trois premiers problèmes, on parcourt les $n(n - 1) / 2$ paires de sommets en $cal(O)(n^2)$. Pour @pb-dom, on cherche pour chaque sommet non sélectionné un voisin sélectionné, également en $cal(O)(n^2)$. Ces quatre problèmes appartiennent donc à NP.
 
@@ -200,8 +200,8 @@
   #question(label: <q-stable-vc>)[
     Rappeler pourquoi un ensemble $X ⊆ S$ est un stable de $G = (S, A)$ de taille au moins $k$ si et seulement si $S ∖ X$ est une couverture par sommets de taille au plus $n - k$, et si et seulement si $X$ est une clique de taille au moins $k$ dans le graphe complémentaire $overline(G)$.
     Implémenter :
-    - ```c instance reduire_stable_a_couverture(const instance *x)``` (en traitant les cas $k > n$ et $k < 0$),
-    - ```c instance reduire_stable_a_clique(const instance *x)```.
+    - ```c instance reduire_stable_a_couverture(instance x)``` (en traitant les cas $k > n$ et $k < 0$),
+    - ```c instance reduire_stable_a_clique(instance x)```.
   ][
     Une arête ${u, v} ∈ A$ n'est pas couverte par $S ∖ X$ si et seulement si $u ∈ X$ et $v ∈ X$. Ainsi $S ∖ X$ couvre toutes les arêtes si et seulement si $X$ est un stable, et $|X| ≥ k <==> |S ∖ X| ≤ n - k$. Par ailleurs, deux sommets distincts sont adjacents dans $overline(G)$ exactement lorsqu'ils ne le sont pas dans $G$, donc les stables de $G$ sont les cliques de $overline(G)$.
 
@@ -266,7 +266,7 @@
   #question(label: <q-vc-dom>)[
     + Expliquer pourquoi il faut retirer les sommets isolés avant d'appliquer cette construction.
     + Démontrer que $G$ possède une couverture par sommets de taille au plus $k$ si et seulement si $G'$ possède un ensemble dominant de taille au plus $k$. En déduire que @pb-dom est NP-complet.
-    + Implémenter ```c instance reduire_couverture_a_dominant(const instance *x)``` (en gérant les cas $k < 0$ et $A = ∅$).
+    + Implémenter ```c instance reduire_couverture_a_dominant(instance x)``` (en gérant les cas $k < 0$ et $A = ∅$).
   ][
     + Un sommet isolé $x$ n'est incident à aucune arête : il n'a donc aucune incidence sur l'existence d'une couverture par sommets, alors qu'un ensemble dominant devrait obligatoirement contenir $x$ pour le dominer, ce qui augmenterait artificiellement la taille minimale d'un ensemble dominant. En revanche, $G$ et $G_0$ ont exactement les mêmes couvertures par sommets de taille au plus $k$.
     + #double-implication[

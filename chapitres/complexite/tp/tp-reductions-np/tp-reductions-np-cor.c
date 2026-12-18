@@ -30,36 +30,36 @@ int compter(const bool *c, int n) {
   return nb;
 }
 
-bool verif_stable(const instance *x, const bool *c) {
-  const graphe *g = &x->g;
-  if (compter(c, g->n) < x->k) return false;
+bool verif_stable(instance x, const bool *c) {
+  const graphe *g = &x.g;
+  if (compter(c, g->n) < x.k) return false;
   for (int u = 0; u < g->n; u++)
     for (int v = u + 1; v < g->n; v++)
       if (c[u] && c[v] && graphe_arete(g, u, v)) return false;
   return true;
 }
 
-bool verif_clique(const instance *x, const bool *c) {
-  const graphe *g = &x->g;
-  if (compter(c, g->n) < x->k) return false;
+bool verif_clique(instance x, const bool *c) {
+  const graphe *g = &x.g;
+  if (compter(c, g->n) < x.k) return false;
   for (int u = 0; u < g->n; u++)
     for (int v = u + 1; v < g->n; v++)
       if (c[u] && c[v] && !graphe_arete(g, u, v)) return false;
   return true;
 }
 
-bool verif_couverture(const instance *x, const bool *c) {
-  const graphe *g = &x->g;
-  if (x->k < 0 || compter(c, g->n) > x->k) return false;
+bool verif_couverture(instance x, const bool *c) {
+  const graphe *g = &x.g;
+  if (x.k < 0 || compter(c, g->n) > x.k) return false;
   for (int u = 0; u < g->n; u++)
     for (int v = u + 1; v < g->n; v++)
       if (graphe_arete(g, u, v) && !c[u] && !c[v]) return false;
   return true;
 }
 
-bool verif_dominant(const instance *x, const bool *c) {
-  const graphe *g = &x->g;
-  if (x->k < 0 || compter(c, g->n) > x->k) return false;
+bool verif_dominant(instance x, const bool *c) {
+  const graphe *g = &x.g;
+  if (x.k < 0 || compter(c, g->n) > x.k) return false;
   for (int u = 0; u < g->n; u++) {
     if (c[u]) continue;
     bool dom = false;
@@ -74,21 +74,21 @@ bool verif_dominant(const instance *x, const bool *c) {
 /* Partie 2 : Chaîne FNC-SAT <=p 3-SAT <=p STABLE <=p COUVERTURE / CLIQUE     */
 /* ========================================================================== */
 
-instance reduire_stable_a_couverture(const instance *x) {
-  const graphe *g = &x->g;
-  if (x->k > g->n) {
+instance reduire_stable_a_couverture(instance x) {
+  const graphe *g = &x.g;
+  if (x.k > g->n) {
     instance neg = {graphe_creer(2), 0};
     graphe_ajouter_arete(&neg.g, 0, 1);
     return neg;
   }
-  instance r = {graphe_creer(g->n), (x->k < 0) ? g->n : g->n - x->k};
+  instance r = {graphe_creer(g->n), (x.k < 0) ? g->n : g->n - x.k};
   if (g->n > 0) memcpy(r.g.adj, g->adj, (size_t)(g->n * g->n) * sizeof(bool));
   return r;
 }
 
-instance reduire_stable_a_clique(const instance *x) {
-  const graphe *g = &x->g;
-  instance r = {graphe_creer(g->n), x->k};
+instance reduire_stable_a_clique(instance x) {
+  const graphe *g = &x.g;
+  instance r = {graphe_creer(g->n), x.k};
   for (int u = 0; u < g->n; u++)
     for (int v = u + 1; v < g->n; v++)
       if (!graphe_arete(g, u, v)) graphe_ajouter_arete(&r.g, u, v);
@@ -151,8 +151,8 @@ instance reduire_3sat_a_stable(const fnc *f) {
 bool resoudre_fnc_par_couverture(const fnc *f) {
   fnc f3 = reduire_fnc_a_3sat(f);
   instance st = reduire_3sat_a_stable(&f3);
-  instance vc = reduire_stable_a_couverture(&st);
-  bool ok = resoudre_couverture(&vc);
+  instance vc = reduire_stable_a_couverture(st);
+  bool ok = resoudre_couverture(vc);
   graphe_detruire(&vc.g);
   graphe_detruire(&st.g);
   fnc_detruire(&f3);
@@ -163,9 +163,9 @@ bool resoudre_fnc_par_couverture(const fnc *f) {
 /* Partie 3 : Réduction par gadget : COUVERTURE <=p DOMINANT                  */
 /* ========================================================================== */
 
-instance reduire_couverture_a_dominant(const instance *x) {
-  const graphe *g = &x->g;
-  if (x->k < 0) return (instance){graphe_creer(1), 0}; /* instance négative fixe */
+instance reduire_couverture_a_dominant(instance x) {
+  const graphe *g = &x.g;
+  if (x.k < 0) return (instance){graphe_creer(1), 0}; /* instance négative fixe */
   int *id = malloc((size_t)(g->n > 0 ? g->n : 1) * sizeof(int));
   int n0 = 0, m = 0;
   for (int u = 0; u < g->n; u++) {
@@ -181,7 +181,7 @@ instance reduire_couverture_a_dominant(const instance *x) {
     free(id);
     return (instance){graphe_creer(1), 1}; /* aucune arête : instance positive fixe */
   }
-  instance r = {graphe_creer(n0 + m), x->k};
+  instance r = {graphe_creer(n0 + m), x.k};
   int w = n0;
   for (int u = 0; u < g->n; u++)
     for (int v = u + 1; v < g->n; v++)
