@@ -132,7 +132,7 @@
       - le _problème du circuit hamiltonien_ (noté #CH) : étant donné un graphe non orienté $G$, existe-t-il un circuit hamiltonien dans $G$ ?
 
       #partie("NP-complétude")[
-        #question(jury: [Faire un schéma de la transformation. Prouver la correction de la construction plutôt que la paraphraser : des copies ont « prouvé » des constructions fausses.], bareme: 1, label: <q-ch-cih>)[
+        #question(jury: [Q5 à Q7 : faire un schéma de la transformation. Prouver la correction de la construction plutôt que la paraphraser : des copies ont « prouvé » des constructions fausses.], bareme: 1, label: <q-ch-cih>)[
           Montrer que #ChH se réduit en temps polynomial à #CH.
         ][
           Soit $(G, a, b)$ avec $G = (V, E)$ une instance de #ChH.
@@ -148,7 +148,7 @@
           ]
         ]
 
-        #question(jury: [Faire un schéma de la transformation. Prouver la correction de la construction plutôt que la paraphraser : des copies ont « prouvé » des constructions fausses.], bareme: 1, label: <q-cih-dvc>)[
+        #question(bareme: 1, label: <q-cih-dvc>)[
           Montrer que #CH se réduit en temps polynomial à #DVC.
         ][
           Soit $G = (V, E)$ un graphe non orienté à $n = |V|$ sommets. Si $n ≤ 2$, l'instance est négative et on renvoie un triangle pondéré par $2$ avec le seuil $k = 1$. Pour $n ≥ 3$, on associe à $G$ l'instance $(G', k)$ de #DVC où $G'$ est le graphe complet sur $V$ muni des poids
@@ -162,7 +162,7 @@
           ]
         ]
 
-        #question(jury: [Faire un schéma de la transformation. Prouver la correction de la construction plutôt que la paraphraser : des copies ont « prouvé » des constructions fausses.], bareme: 1.5, label: <q-cho-ch>)[
+        #question(bareme: 1.5, label: <q-cho-ch>)[
           Montrer que #ChHO se réduit en temps polynomial à #ChH.
         ][
           Soit $(G, a, b)$ avec $G = (V, E)$ une instance de #ChHO (sans boucle, une boucle ne pouvant figurer dans un chemin hamiltonien). On construit le graphe non orienté $G' = (V', E')$ en remplaçant chaque sommet $u ∈ V$ par un triplet $(u^-, u^0, u^+)$ :
