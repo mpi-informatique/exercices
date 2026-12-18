@@ -19,6 +19,11 @@ typedef struct {
   bool *adj; /* matrice d'adjacence n*n linéarisée */
 } graphe;
 
+typedef struct {
+  graphe g;
+  int k;
+} instance; /* instance (G, k) d'un problème de graphe */
+
 /* Utilitaires fournis (définis dans tests.c) */
 fnc fnc_creer(int nb_var, int nb_clauses);
 void fnc_ajouter_clause(fnc *f, int idx, const int *lits, int taille);
@@ -29,25 +34,25 @@ void graphe_detruire(graphe *g);
 void graphe_ajouter_arete(graphe *g, int u, int v);
 bool graphe_arete(const graphe *g, int u, int v);
 
-bool resoudre_couverture(const graphe *g, int k);
-bool resoudre_dominant(const graphe *g, int k);
+bool resoudre_couverture(const instance *x);
+bool resoudre_dominant(const instance *x);
 
 /* Fonctions à implémenter dans tp-reductions-np.c */
 bool verif_fnc(const fnc *f, const bool *val);
-bool verif_stable(const graphe *g, int k, const bool *c);
-bool verif_clique(const graphe *g, int k, const bool *c);
-bool verif_couverture(const graphe *g, int k, const bool *c);
-bool verif_dominant(const graphe *g, int k, const bool *c);
+bool verif_stable(const instance *x, const bool *c);
+bool verif_clique(const instance *x, const bool *c);
+bool verif_couverture(const instance *x, const bool *c);
+bool verif_dominant(const instance *x, const bool *c);
 
-graphe reduire_stable_vers_couverture(const graphe *g, int k, int *k_out);
-graphe reduire_stable_vers_clique(const graphe *g, int k, int *k_out);
+instance reduire_stable_a_couverture(const instance *x);
+instance reduire_stable_a_clique(const instance *x);
 
-fnc reduire_fnc_vers_3sat(const fnc *f);
+fnc reduire_fnc_a_3sat(const fnc *f);
 
-graphe reduire_3sat_vers_stable(const fnc *f, int *k_out);
+instance reduire_3sat_a_stable(const fnc *f);
 
 bool resoudre_fnc_par_couverture(const fnc *f);
 
-graphe reduire_couverture_vers_dominant(const graphe *g, int k, int *k_out);
+instance reduire_couverture_a_dominant(const instance *x);
 
 #endif

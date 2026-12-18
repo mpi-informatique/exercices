@@ -30,32 +30,36 @@ int compter(const bool *c, int n) {
   return nb;
 }
 
-bool verif_stable(const graphe *g, int k, const bool *c) {
-  if (compter(c, g->n) < k) return false;
+bool verif_stable(const instance *x, const bool *c) {
+  const graphe *g = &x->g;
+  if (compter(c, g->n) < x->k) return false;
   for (int u = 0; u < g->n; u++)
     for (int v = u + 1; v < g->n; v++)
       if (c[u] && c[v] && graphe_arete(g, u, v)) return false;
   return true;
 }
 
-bool verif_clique(const graphe *g, int k, const bool *c) {
-  if (compter(c, g->n) < k) return false;
+bool verif_clique(const instance *x, const bool *c) {
+  const graphe *g = &x->g;
+  if (compter(c, g->n) < x->k) return false;
   for (int u = 0; u < g->n; u++)
     for (int v = u + 1; v < g->n; v++)
       if (c[u] && c[v] && !graphe_arete(g, u, v)) return false;
   return true;
 }
 
-bool verif_couverture(const graphe *g, int k, const bool *c) {
-  if (k < 0 || compter(c, g->n) > k) return false;
+bool verif_couverture(const instance *x, const bool *c) {
+  const graphe *g = &x->g;
+  if (x->k < 0 || compter(c, g->n) > x->k) return false;
   for (int u = 0; u < g->n; u++)
     for (int v = u + 1; v < g->n; v++)
       if (graphe_arete(g, u, v) && !c[u] && !c[v]) return false;
   return true;
 }
 
-bool verif_dominant(const graphe *g, int k, const bool *c) {
-  if (k < 0 || compter(c, g->n) > k) return false;
+bool verif_dominant(const instance *x, const bool *c) {
+  const graphe *g = &x->g;
+  if (x->k < 0 || compter(c, g->n) > x->k) return false;
   for (int u = 0; u < g->n; u++) {
     if (c[u]) continue;
     bool dom = false;
@@ -70,29 +74,28 @@ bool verif_dominant(const graphe *g, int k, const bool *c) {
 /* Partie 2 : Chaîne FNC-SAT <=p 3-SAT <=p STABLE <=p COUVERTURE / CLIQUE     */
 /* ========================================================================== */
 
-graphe reduire_stable_vers_couverture(const graphe *g, int k, int *k_out) {
-  if (k > g->n) {
-    graphe neg = graphe_creer(2);
-    graphe_ajouter_arete(&neg, 0, 1);
-    *k_out = 0;
+instance reduire_stable_a_couverture(const instance *x) {
+  const graphe *g = &x->g;
+  if (x->k > g->n) {
+    instance neg = {graphe_creer(2), 0};
+    graphe_ajouter_arete(&neg.g, 0, 1);
     return neg;
   }
-  graphe c = graphe_creer(g->n);
-  if (g->n > 0) memcpy(c.adj, g->adj, (size_t)(g->n * g->n) * sizeof(bool));
-  *k_out = (k < 0) ? g->n : g->n - k;
-  return c;
+  instance r = {graphe_creer(g->n), (x->k < 0) ? g->n : g->n - x->k};
+  if (g->n > 0) memcpy(r.g.adj, g->adj, (size_t)(g->n * g->n) * sizeof(bool));
+  return r;
 }
 
-graphe reduire_stable_vers_clique(const graphe *g, int k, int *k_out) {
-  graphe comp = graphe_creer(g->n);
+instance reduire_stable_a_clique(const instance *x) {
+  const graphe *g = &x->g;
+  instance r = {graphe_creer(g->n), x->k};
   for (int u = 0; u < g->n; u++)
     for (int v = u + 1; v < g->n; v++)
-      if (!graphe_arete(g, u, v)) graphe_ajouter_arete(&comp, u, v);
-  *k_out = k;
-  return comp;
+      if (!graphe_arete(g, u, v)) graphe_ajouter_arete(&r.g, u, v);
+  return r;
 }
 
-fnc reduire_fnc_vers_3sat(const fnc *f) {
+fnc reduire_fnc_a_3sat(const fnc *f) {
   int nb_cl = 0, nb_var = f->nb_var;
   for (int i = 0; i < f->nb_clauses; i++) {
     int t = f->clauses[i].taille;
@@ -122,13 +125,10 @@ fnc reduire_fnc_vers_3sat(const fnc *f) {
   return f3;
 }
 
-graphe reduire_3sat_vers_stable(const fnc *f, int *k_out) {
+instance reduire_3sat_a_stable(const fnc *f) {
   int n = 0;
   for (int i = 0; i < f->nb_clauses; i++) {
-    if (f->clauses[i].taille == 0) {
-      *k_out = 1;
-      return graphe_creer(0); /* clause vide : instance négative fixe */
-    }
+    if (f->clauses[i].taille == 0) return (instance){graphe_creer(0), 1}; /* clause vide : instance négative fixe */
     n += f->clauses[i].taille;
   }
   int *cl = malloc((size_t)(n > 0 ? n : 1) * sizeof(int));
@@ -139,24 +139,22 @@ graphe reduire_3sat_vers_stable(const fnc *f, int *k_out) {
       cl[s] = i;
       lit[s++] = f->clauses[i].lits[j];
     }
-  graphe g = graphe_creer(n);
+  instance r = {graphe_creer(n), f->nb_clauses};
   for (int a = 0; a < n; a++)
     for (int b = a + 1; b < n; b++)
-      if (cl[a] == cl[b] || lit[a] == -lit[b]) graphe_ajouter_arete(&g, a, b);
+      if (cl[a] == cl[b] || lit[a] == -lit[b]) graphe_ajouter_arete(&r.g, a, b);
   free(cl);
   free(lit);
-  *k_out = f->nb_clauses;
-  return g;
+  return r;
 }
 
 bool resoudre_fnc_par_couverture(const fnc *f) {
-  fnc f3 = reduire_fnc_vers_3sat(f);
-  int k_st = 0, k_vc = 0;
-  graphe g_st = reduire_3sat_vers_stable(&f3, &k_st);
-  graphe g_vc = reduire_stable_vers_couverture(&g_st, k_st, &k_vc);
-  bool ok = resoudre_couverture(&g_vc, k_vc);
-  graphe_detruire(&g_vc);
-  graphe_detruire(&g_st);
+  fnc f3 = reduire_fnc_a_3sat(f);
+  instance st = reduire_3sat_a_stable(&f3);
+  instance vc = reduire_stable_a_couverture(&st);
+  bool ok = resoudre_couverture(&vc);
+  graphe_detruire(&vc.g);
+  graphe_detruire(&st.g);
   fnc_detruire(&f3);
   return ok;
 }
@@ -165,11 +163,9 @@ bool resoudre_fnc_par_couverture(const fnc *f) {
 /* Partie 3 : Réduction par gadget : COUVERTURE <=p DOMINANT                  */
 /* ========================================================================== */
 
-graphe reduire_couverture_vers_dominant(const graphe *g, int k, int *k_out) {
-  if (k < 0) {
-    *k_out = 0;
-    return graphe_creer(1); /* instance négative fixe */
-  }
+instance reduire_couverture_a_dominant(const instance *x) {
+  const graphe *g = &x->g;
+  if (x->k < 0) return (instance){graphe_creer(1), 0}; /* instance négative fixe */
   int *id = malloc((size_t)(g->n > 0 ? g->n : 1) * sizeof(int));
   int n0 = 0, m = 0;
   for (int u = 0; u < g->n; u++) {
@@ -183,20 +179,18 @@ graphe reduire_couverture_vers_dominant(const graphe *g, int k, int *k_out) {
   }
   if (m == 0) {
     free(id);
-    *k_out = 1;
-    return graphe_creer(1); /* aucune arête : instance positive fixe */
+    return (instance){graphe_creer(1), 1}; /* aucune arête : instance positive fixe */
   }
-  graphe gd = graphe_creer(n0 + m);
+  instance r = {graphe_creer(n0 + m), x->k};
   int w = n0;
   for (int u = 0; u < g->n; u++)
     for (int v = u + 1; v < g->n; v++)
       if (graphe_arete(g, u, v)) {
-        graphe_ajouter_arete(&gd, id[u], id[v]);
-        graphe_ajouter_arete(&gd, id[u], w);
-        graphe_ajouter_arete(&gd, id[v], w);
+        graphe_ajouter_arete(&r.g, id[u], id[v]);
+        graphe_ajouter_arete(&r.g, id[u], w);
+        graphe_ajouter_arete(&r.g, id[v], w);
         w++;
       }
   free(id);
-  *k_out = k;
-  return gd;
+  return r;
 }

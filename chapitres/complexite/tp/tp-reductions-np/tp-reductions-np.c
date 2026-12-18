@@ -12,22 +12,22 @@ bool verif_fnc(const fnc *f, const bool *val) {
   return false;
 }
 
-bool verif_stable(const graphe *g, int k, const bool *c) {
+bool verif_stable(const instance *x, const bool *c) {
   /* TODO */
   return false;
 }
 
-bool verif_clique(const graphe *g, int k, const bool *c) {
+bool verif_clique(const instance *x, const bool *c) {
   /* TODO */
   return false;
 }
 
-bool verif_couverture(const graphe *g, int k, const bool *c) {
+bool verif_couverture(const instance *x, const bool *c) {
   /* TODO */
   return false;
 }
 
-bool verif_dominant(const graphe *g, int k, const bool *c) {
+bool verif_dominant(const instance *x, const bool *c) {
   /* TODO */
   return false;
 }
@@ -36,27 +36,24 @@ bool verif_dominant(const graphe *g, int k, const bool *c) {
 /* Partie 2 : Chaîne FNC-SAT <=p 3-SAT <=p STABLE <=p COUVERTURE / CLIQUE     */
 /* ========================================================================== */
 
-graphe reduire_stable_vers_couverture(const graphe *g, int k, int *k_out) {
+instance reduire_stable_a_couverture(const instance *x) {
   /* TODO */
-  *k_out = 0;
-  return graphe_creer(0);
+  return (instance){graphe_creer(0), 0};
 }
 
-graphe reduire_stable_vers_clique(const graphe *g, int k, int *k_out) {
+instance reduire_stable_a_clique(const instance *x) {
   /* TODO */
-  *k_out = 0;
-  return graphe_creer(0);
+  return (instance){graphe_creer(0), 0};
 }
 
-fnc reduire_fnc_vers_3sat(const fnc *f) {
+fnc reduire_fnc_a_3sat(const fnc *f) {
   /* TODO */
   return fnc_creer(0, 0);
 }
 
-graphe reduire_3sat_vers_stable(const fnc *f, int *k_out) {
+instance reduire_3sat_a_stable(const fnc *f) {
   /* TODO */
-  *k_out = 0;
-  return graphe_creer(0);
+  return (instance){graphe_creer(0), 0};
 }
 
 bool resoudre_fnc_par_couverture(const fnc *f) {
@@ -68,8 +65,7 @@ bool resoudre_fnc_par_couverture(const fnc *f) {
 /* Partie 3 : Réduction par gadget : COUVERTURE <=p DOMINANT                  */
 /* ========================================================================== */
 
-graphe reduire_couverture_vers_dominant(const graphe *g, int k, int *k_out) {
+instance reduire_couverture_a_dominant(const instance *x) {
   /* TODO */
-  *k_out = 0;
-  return graphe_creer(0);
+  return (instance){graphe_creer(0), 0};
 }
