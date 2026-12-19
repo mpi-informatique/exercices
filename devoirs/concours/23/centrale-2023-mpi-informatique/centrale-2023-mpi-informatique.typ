@@ -96,7 +96,11 @@
         La boucle effectue `c.longueur - 1` itérations en temps constant chacune, donc la complexité temporelle est $cal(O)(#raw("c.longueur"))$.
       ]
 
-      #question(jury: [La transformation en problème de décision est une question de cours (bien traitée par 60 % des candidats). Pour l'appartenance à NP, ne pas oublier que le certificat doit être de taille polynomiale.], bareme: 1, label: <q-dvc-np>)[
+      #question(
+        jury: [La transformation en problème de décision est une question de cours (bien traitée par 60 % des candidats). Pour l'appartenance à NP, ne pas oublier que le certificat doit être de taille polynomiale.],
+        bareme: 1,
+        label: <q-dvc-np>,
+      )[
         Transformer le problème du voyageur de commerce en un problème de décision à l'aide d'un seuil. Montrer que ce problème, appelé _problème de décision du voyageur de commerce_ (noté #DVC), appartient à la classe NP.
       ][
         On définit le problème #DVC par :
@@ -132,7 +136,11 @@
       - le _problème du circuit hamiltonien_ (noté #CH) : étant donné un graphe non orienté $G$, existe-t-il un circuit hamiltonien dans $G$ ?
 
       #partie("NP-complétude")[
-        #question(jury: [Q5 à Q7 : faire un schéma de la transformation. Prouver la correction de la construction plutôt que la paraphraser : des copies ont « prouvé » des constructions fausses.], bareme: 1, label: <q-ch-cih>)[
+        #question(
+          jury: [Q5 à Q7 : faire un schéma de la transformation. Prouver la correction de la construction plutôt que la paraphraser : des copies ont « prouvé » des constructions fausses.],
+          bareme: 1,
+          label: <q-ch-cih>,
+        )[
           Montrer que #ChH se réduit en temps polynomial à #CH.
         ][
           Soit $(G, a, b)$ avec $G = (V, E)$ une instance de #ChH.
@@ -191,7 +199,11 @@
         #dessin-gadget-a()
         #align(center)[Figure 2 — Graphe orienté $A$.]
 
-        #question(jury: [Donner les idées directrices plutôt que lister tous les cas particuliers. Question réussie par 86 % des candidats.], bareme: 1, label: <q-gadget-a-aller>)[
+        #question(
+          jury: [Donner les idées directrices plutôt que lister tous les cas particuliers. Question réussie par 86 % des candidats.],
+          bareme: 1,
+          label: <q-gadget-a-aller>,
+        )[
           On considère le graphe $A$ (figure 2). Montrer qu'il existe :
           + un chemin orienté entrant par $e_1$, passant par tous les sommets de $A$ et sortant par $s_1$,
           + deux chemins orientés disjoints, l'un de $e_1$ à $s_1$ et l'autre de $e_2$ à $s_2$, couvrant ensemble tous les sommets de $A$,
@@ -342,7 +354,11 @@
 
         On dispose d'une fonction ```c void tri_aretes(struct Arete a[], int k);``` qui trie en place un tableau de `k` arêtes par ordre croissant de poids en complexité $cal(O)(k ln k)$.
 
-        #question(jury: [Algorithme difficile à implémenter en temps limité : les candidats l'ayant traitée ont obtenu en moyenne la moitié des points.], bareme: 2, label: <q-kruskal>)[
+        #question(
+          jury: [Algorithme difficile à implémenter en temps limité : les candidats l'ayant traitée ont obtenu en moyenne la moitié des points.],
+          bareme: 2,
+          label: <q-kruskal>,
+        )[
           Écrire une fonction ```c struct Graphe kruskal(struct Graphe g);``` implémentant l'algorithme de Kruskal et renvoyant un arbre couvrant de poids minimal de `g` (représenté par une matrice d'adjacence à valeurs dans ${0, 1}$, `1` indiquant la présence d'une arête). Donner la complexité de `kruskal`.
         ][
           On maintient les composantes connexes à l'aide d'une structure union-find avec compression de chemin et union par rang :
@@ -368,19 +384,31 @@
       #partie("Couplage")[
         Un _couplage_ d'un graphe est un ensemble d'arêtes deux à deux sans sommet commun. Il est _parfait_ si tout sommet du graphe appartient à une arête du couplage.
 
-        #question(jury: [Sans difficulté : 79 % des candidats ont obtenu tous les points.], bareme: 0.5, label: <q-degre>)[
+        #question(
+          jury: [Sans difficulté : 79 % des candidats ont obtenu tous les points.],
+          bareme: 0.5,
+          label: <q-degre>,
+        )[
           Écrire une fonction ```c int degre(struct Graphe g, int i);``` qui renvoie le degré du sommet `i` dans le graphe `g`.
         ][
           #code-c("degre")
         ]
 
-        #question(jury: [Traiter tous les points : taille du tableau, allocation dynamique, nombre de sommets écrit via le pointeur et tableau renvoyé. Seuls 35 % des candidats ayant traité la question ont une réponse entièrement juste.], bareme: 1, label: <q-sommets-impairs>)[
+        #question(
+          jury: [Traiter tous les points : taille du tableau, allocation dynamique, nombre de sommets écrit via le pointeur et tableau renvoyé. Seuls 35 % des candidats ayant traité la question ont une réponse entièrement juste.],
+          bareme: 1,
+          label: <q-sommets-impairs>,
+        )[
           Écrire une fonction ```c int* sommets_impairs(struct Graphe g, int* nb_sommets);``` qui alloue sur le tas un tableau contenant les indices des sommets de degré impair de `g`, renseigne `*nb_sommets` avec leur nombre et renvoie ce tableau.
         ][
           #code-c("sommets_impairs")
         ]
 
-        #question(jury: [Traitée par un candidat sur quatre seulement, alors qu'elle ne présente pas de difficulté majeure.], bareme: 1, label: <q-exist-couplage>)[
+        #question(
+          jury: [Traitée par un candidat sur quatre seulement, alors qu'elle ne présente pas de difficulté majeure.],
+          bareme: 1,
+          label: <q-exist-couplage>,
+        )[
           Montrer l'existence d'un couplage parfait de poids minimal dans $G_(|I)$.
         ][
           D'après le lemme des poignées de main appliqué à l'arbre $T$,
@@ -420,7 +448,7 @@
         La fonction `multigraphe` prend deux graphes sur les mêmes sommets et renvoie le multigraphe réunissant leurs arêtes, et `eulerien` renvoie un cycle eulérien d'un multigraphe sous forme d'un ```c struct Chemin```.
 
         #question(bareme: 1.5, label: <q-hierholzer>)[
-          Décrire le principe d'un algorithme de complexité polynomiale (algorithme de Hierholzer) permettant d'implémenter la fonction `eulerien` sur un multigraphe connexe dont tous les sommets sont de degré pair.
+          Décrire le principe d'un algorithme de complexité polynomiale (_algorithme de Hierholzer_) permettant d'implémenter la fonction `eulerien` sur un multigraphe connexe dont tous les sommets sont de degré pair.
         ][
           On maintient une copie modifiable du multigraphe (dont on supprime chaque arête dès qu'elle est empruntée) et une pile de sommets initialisée avec un sommet quelconque $v_0$ :
           - Tant que la pile est non vide, on regarde son sommet courant $u$.
@@ -573,7 +601,10 @@
 
     On définit $G_"NNI" (n)$ (resp. $G_"SPR" (n)$) le graphe non orienté de sommets $B(n)$ dans lequel deux arbres distincts sont reliés par une arête si l'on passe de l'un à l'autre par un mouvement NNI (resp. SPR).
 
-    #partie("Prise en main", jury: [Les meilleures copies illustrent leurs réponses par des schémas, y compris lorsqu'ils ne sont pas demandés.])[
+    #partie(
+      "Prise en main",
+      jury: [Les meilleures copies illustrent leurs réponses par des schémas, y compris lorsqu'ils ne sont pas demandés.],
+    )[
       #question(bareme: 1, label: <q-voisins-a1>)[
         Montrer que l'on peut passer de l'arbre 1 à l'arbre 2 par une opération NNI. Dessiner tous les voisins de l'arbre 1 dans $G_"NNI" (5)$.
       ][
@@ -684,7 +715,10 @@
       ]
     ]
 
-    #partie("Construction du graphe NNI en OCaml", jury: [Questions bien réussies par les candidats qui les ont traitées.])[
+    #partie(
+      "Construction du graphe NNI en OCaml",
+      jury: [Questions bien réussies par les candidats qui les ont traitées.],
+    )[
       On représente les arbres binaires (racinés ou non) en OCaml par le type :
       #code-ml("arbre")
       Un arbre non raciné à $n$ feuilles est représenté à partir d'une racine fictive ajoutée entre la feuille d'étiquette $n$ et le nœud auquel elle est reliée. Pour assurer l'unicité de cette représentation, on impose à chaque nœud interne `Noeud (g, d)` que la plus grande étiquette de `d` soit strictement supérieure à toutes les étiquettes de `g`. Par exemple, l'arbre 1 de la figure 5 est représenté par :

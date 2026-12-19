@@ -46,11 +46,7 @@ int poids_chemin(struct Graphe g, struct Chemin c) {
   return total;
 }
 
-struct Arete {
-  int s1;
-  int s2;
-  int p;
-};
+struct Arete { int s1; int s2; int p; };
 
 struct Arete* liste_aretes(struct Graphe g) {
   int n = g.V;
