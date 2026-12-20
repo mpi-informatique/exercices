@@ -151,7 +151,7 @@ function mountViewer(pane, prefix, post) {
       pdfPages = doc.numPages;
       for (let n = 1; n <= doc.numPages && revision === epoch; n++) {
         const page = await doc.getPage(n);
-        const scale = Math.max(0.2, (width - 24) / page.getViewport({ scale: 1 }).width);
+        const scale = Math.max(0.2, width / page.getViewport({ scale: 1 }).width);
         const viewport = page.getViewport({ scale });
         const pageView = document.createElement('div'); pageView.className = 'page';
         pageView.dataset.page = String(n);

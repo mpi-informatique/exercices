@@ -18,7 +18,8 @@ svg { vertical-align: middle; width: 18px; height: 18px; fill: none; stroke: cur
 .compile-error { margin: 0; padding: 8px; white-space: pre-wrap; max-height: 120px; overflow: auto; color: var(--vscode-errorForeground); background: var(--vscode-inputValidation-errorBackground); border-bottom: 1px solid var(--vscode-inputValidation-errorBorder); }
 .viewer-pages { flex: 1; min-height: 0; overflow: auto; }
 .native-preview > .viewer-pages { overflow: hidden; }
-.page { position: relative; width: fit-content; margin: 12px auto; background: white; }
+.page { position: relative; width: fit-content; margin: 0 auto 12px; background: white; }
+.page:last-child { margin-bottom: 0; }
 .vscode-theme > .viewer-pages .page { background: var(--vscode-editor-background); }
 canvas { display: block; }
 .pdf-dark > .viewer-pages canvas { filter: invert(1) hue-rotate(180deg); }
