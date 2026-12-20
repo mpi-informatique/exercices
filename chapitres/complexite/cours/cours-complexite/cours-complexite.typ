@@ -31,7 +31,6 @@
         [NP-complétude. Théorème de Cook-Levin (admis) : SAT est NP-complet.],
         [On présente des exemples de réduction de problèmes NP-complets à partir de SAT. La connaissance d'un catalogue de problèmes NP-complets n'est pas un objectif du programme.],
       ),
-      ([Transformation d'un problème d'optimisation en un problème de décision à l'aide d'un seuil.], []),
     ),
     mise-en-oeuvre: [On prend soin de distinguer la notion de complexité d'un algorithme de la notion de classe de complexité d'un problème. Le modèle de calcul est une machine à mémoire infinie qui exécute un programme rédigé en OCaml ou en C. La maîtrise ou la technicité dans des formalismes avancés n'est pas un objectif du programme.],
   ),
@@ -41,8 +40,8 @@
   competence("certificat-classe-np", [Exhiber un certificat et un vérificateur pour montrer l'appartenance à NP])[
     Préciser le certificat $c$, justifier $|c| ≤ Q(|x|)$ (taille polynomiale : ex. un mot d'une grammaire peut être exponentiel) et que $V(x, c)$ s'exécute en temps polynomial et caractérise $x ∈ Π^+$.
   ],
-  competence("reduction-polynomiale", [Construire une réduction polynomiale et passer par un seuil])[
-    Ramener un problème d'optimisation à la décision par un seuil $k$, et construire $ρ : Π_1 ⟶ Π_2$ calculable en temps polynomial vérifiant $x ∈ Π_1^+ <==> ρ(x) ∈ Π_2^+$ (ex. $(G, k) ⟼ (overline(G), k)$ pour $STABLE ≤_p CLIQUE$).
+  competence("reduction-polynomiale", [Construire une réduction polynomiale])[
+    Construire $ρ : Π_1 ⟶ Π_2$ calculable en temps polynomial vérifiant $x ∈ Π_1^+ <==> ρ(x) ∈ Π_2^+$ (ex. $(G, k) ⟼ (overline(G), k)$ pour $STABLE ≤_p CLIQUE$).
   ],
   competence("np-completude", [Démontrer qu'un problème est NP-complet])[
     Procéder en deux étapes : (1) montrer $Π ∈ "NP"$ et (2) réduire un problème NP-complet connu ($SAT$, #SAT3, #STABLE…) *vers* $Π$ en prouvant la complexité polynomiale et les deux sens de l'équivalence.
