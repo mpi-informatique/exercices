@@ -1,5 +1,5 @@
 #import "/load.typ": colonnes-cours, cours-et-presentation, slide, theoremes
-#import theoremes: exercice, propriete
+#import theoremes: definition, exercice, propriete
 
 #show: cours-et-presentation.with(titre: "Programmation", niveau: "MPI")
 
@@ -92,6 +92,60 @@ f(n, t)  # n vaut 1 et t vaut [2]
 ```
 
 La réaffectation locale de `x` ou `t` ne change pas les variables de l'appelant, mais `t[0] = x` modifie la liste partagée.
+
+== Fermetures (_closures_)
+
+#definition(coeur: true)[Fermeture (_closure_)][
+  Une _fermeture_ est une fonction associée à son _environnement_ de définition, c'est-à-dire aux liaisons des variables libres capturées dans les portées englobantes. Cet environnement subsiste après la fin de l'appel qui a créé la fonction.
+]
+
+*C* : le C standard ne dispose pas de fermetures (ni de fonctions imbriquées). Un pointeur de fonction ne désigne qu'une adresse de code, sans environnement capturé : pour paramétrer un rappel (_callback_), on transmet explicitement le contexte via un argument supplémentaire (souvent `void *`).
+
+#slide()
+
+*OCaml* : toute fonction capture les liaisons lexicales de son environnement (valeurs immuables ou références partagées).
+
+```ocaml
+let ajout k = fun x -> x + k
+let plus3 = ajout 3   (* plus3 10 vaut 13 *)
+
+let compteur () =
+  let c = ref 0 in
+  fun () -> incr c; !c
+
+let c1 = compteur ()
+let c2 = compteur ()  (* c1 () -> 1, c1 () -> 2, c2 () -> 1 *)
+```
+
+Chaque appel à `compteur ()` alloue une nouvelle référence `c` encapsulée dans la fermeture renvoyée : `c1` et `c2` possèdent des états indépendants.
+
+#slide()
+
+*Python* : les fonctions imbriquées et `lambda` forment des fermetures qui capturent les _variables_ (liaisons) de la portée englobante, et non leur valeur au moment de la définition.
+
+#colonnes-cours(align: left + top, saut-slide: true)[
+  ```python
+  def compteur():
+      c = 0
+      def suivant():
+          nonlocal c
+          c += 1
+          return c
+      return suivant
+  ```
+][
+  ```python
+  # Piège : liaison tardive en boucle
+  f = [lambda x: x + i for i in range(3)]
+  # [g(10) for g in f] -> [12, 12, 12]
+
+  # Capture par valeur (argument par défaut)
+  f = [lambda x, i=i: x + i for i in range(3)]
+  # [g(10) for g in f] -> [10, 11, 12]
+  ```
+]
+
+Sans `nonlocal c`, l'affectation `c += 1` ferait de `c` une variable locale non initialisée (`UnboundLocalError`). Dans la boucle, les trois `lambda` partagent la même variable `i`, qui vaut `2` à la sortie de la boucle.
 
 = C
 
