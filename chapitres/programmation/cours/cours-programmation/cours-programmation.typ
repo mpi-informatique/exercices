@@ -1,5 +1,5 @@
 #import "/load.typ": colonnes-cours, cours-et-presentation, slide, theoremes
-#import theoremes: propriete
+#import theoremes: exercice, propriete
 
 #show: cours-et-presentation.with(titre: "Programmation", niveau: "MPI")
 
@@ -9,6 +9,7 @@
 
 #table(
   columns: (1.3fr, 1fr, 1fr, 1fr, 1fr),
+  align: center + horizon,
   [*Opération*], [*OCaml*], [*C*], [*Python*], [*SQL*],
   [Égalité], [```ocaml =```], [```c ==```], [```python ==```], [```sql =```],
   [Différence], [```ocaml <>```], [```c !=```], [```python !=```], [```sql <>```],
@@ -21,7 +22,7 @@
 
 #slide()
 
-- En OCaml, ```ocaml =``` et ```ocaml <>``` comparent les valeurs structurellement. Attention, ```ocaml ==``` et ```ocaml !=``` testent l'égalité et la différence *physiques*.
+- En OCaml, ```ocaml =``` et ```ocaml <>``` comparent les valeurs structurellement. Attention, ```ocaml ==``` et ```ocaml !=``` testent l'égalité et la différence *physiques* (détaillé dans la partie OCaml).
 - En SQL, ```sql <>``` est l'opérateur standard de différence. Les comparaisons avec ```sql NULL``` donnent ```sql UNKNOWN``` : utiliser ```sql IS NULL``` ou ```sql IS NOT NULL``` pour tester l'absence de valeur.
 
 == Passage par valeur et par référence
@@ -486,6 +487,50 @@ ref 0 = ref 0        (* true  : même contenu *)
 ref 0 == ref 0       (* false : deux références distinctes *)
 nan = nan            (* false : norme IEEE 754 *)
 ```
+
+#slide()
+
+Sur une structure récursive comme une formule propositionnelle, une même sous-formule peut être _partagée_ en mémoire (représentation en graphe acyclique) ou dupliquée :
+
+```ocaml
+type formule = Var of string | Et of formule * formule
+
+let f = Et (Var "p", Var "q")
+let g = Et (f, f)
+let h = Et (Et (Var "p", Var "q"), Et (Var "p", Var "q"))
+(* g = h vaut true, g == h vaut false.
+   Dans g, les deux fils sont physiquement égaux (==), pas dans h. *)
+```
+
+#slide()
+
+Ce partage change radicalement le coût d'une comparaison : si l'on définit `let rec chaine n = if n = 0 then Var "p" else let f = chaine (n - 1) in Et (f, f)`, la valeur `c = chaine 30` n'occupe que $31$ blocs en mémoire, mais `c = c` parcourt l'arbre déplié de $2^30$ feuilles alors que `c == c` répond en $cal(O)(1)$. De même, lors d'une simplification ou substitution, tester `f1' == f1 && f2' == f2` en $cal(O)(1)$ permet de renvoyer le nœud d'origine sans réallocation.
+
+#slide()
+
+#exercice[Détection de cycle (algorithme de Floyd)][
+  On souhaite tester si une liste OCaml `l : 'a list` contient un cycle (comme `let rec l = 1 :: 2 :: l`), en temps linéaire et en espace auxiliaire $cal(O)(1)$, à l'aide de deux pointeurs _tortue_ (qui avance d'un maillon) et _lièvre_ (qui avance de deux maillons).
+  + Écrire une fonction `a_cycle : 'a list -> bool` mettant en œuvre cet algorithme.
+  + Expliquer pourquoi il faut comparer la tortue et le lièvre avec `==` et non `=`.
+  + Justifier la terminaison, la correction et la complexité de `a_cycle`.
+][
+  + On fait avancer `tortue` d'un maillon et `lievre` de deux maillons à chaque appel récursif terminal :
+    ```ocaml
+    let a_cycle l =
+      let rec aux tortue lievre = match tortue, lievre with
+        | _, [] | _, [_] -> false
+        | _ :: t, _ :: _ :: h -> t == h || aux t h
+        | [], _ -> false
+      in
+      aux l l
+    ```
+  + L'opérateur `=` compare les valeurs récursivement : sur une liste cyclique, `t = h` ne termine pas. Même sur une liste acyclique (par exemple `[1; 1; ...; 1]`), chaque appel à `t = h` parcourt le reste de la liste et fait passer la complexité de linéaire à quadratique. L'opérateur `==` compare directement les adresses des deux maillons en $cal(O)(1)$.
+  + *Sans cycle*, le lièvre atteint `[]` ou `[_]` en au plus $floor(n / 2)$ étapes, où $n$ est la taille de `l`. Comme il reste strictement en avance sur la tortue après le premier pas, `t == h` ne vaut jamais `true` et la fonction renvoie `false`.
+
+    *Avec cycle*, notons $μ ≥ 0$ le nombre de maillons avant l'entrée du cycle et $λ ≥ 1$ la taille du cycle. Après $k ≥ μ$ étapes, la tortue et le lièvre sont tous deux dans le cycle, aux positions $(k - μ) mod λ$ et $(2k - μ) mod λ$ depuis l'entrée. Ils coïncident si et seulement si $2k ≡ k [λ]$, soit $λ mid(|) k$. Le plus petit entier $k ≥ max(1, μ)$ multiple de $λ$ vérifie $k ≤ μ + λ$, donc les deux pointeurs se rencontrent en au plus $μ + λ$ étapes et `a_cycle` renvoie `true`.
+
+    Chaque étape s'exécute en $cal(O)(1)$ et la récursion est terminale, d'où une complexité en temps $cal(O)(μ + λ)$ et en espace auxiliaire $cal(O)(1)$.
+]
 
 == Valeurs _boxed_ et _unboxed_
 
