@@ -97,7 +97,7 @@
 ]
 
 On utilisera des encodages raisonnables : les entiers sont codés en binaire (ou en base $b ≥ 2$), jamais en unaire. \
-Comme $log_b (a) = ln(a) / ln(b)$, les complexités sont alors les mêmes à une constante multiplicative près, et les classes de complexité sont indépendantes du codage choisi.
+Comme $log_b (a) = ln(a) / ln(b)$, les complexités sont alors les mêmes à une constante multiplicative près.
 
 #underline[Attention] : un algorithme de complexité $cal(O)(n) = cal(O)(2^(|n|))$ sur une entrée $n ∈ ℕ$ a donc une complexité exponentielle en $|n|$.
 
@@ -190,7 +190,7 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 - $V$ est un _vérificateur_ de la validité du certificat. $V$ doit d'abord décoder $c$ mais on ne détaille en général pas cette étape.
 - Un problème appartient donc à NP si chaque instance positive possède une preuve courte et vérifiable efficacement.
 
-#underline[Attention] : NP ne signifie pas #strike[non polynomial] mais _nondeterministic polynomial_, justifié par le théorème ci-dessous. La seule différence entre P et NP est donc le non-déterminisme.
+#underline[Attention] : NP ne signifie pas #strike[non polynomial] mais _nondeterministic polynomial_, justifié par le théorème ci-dessous.
 
 #theoreme(hp: true)[P, NP et machine de Turing (MT)][
   #let mt(m) = [$Π$ est reconnu par une MT #m s'exécutant en temps polynomial.]
@@ -222,7 +222,6 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
 ]
 
 #slide()
-#underline[Exemples de problèmes dans NP] :
 #tableau(
   columns: if est-presentation() { (auto, 0.95fr, 1.05fr, 0.8fr, 1.2fr) } else { (auto, ..(1fr,) * 4) },
   table.header(
@@ -416,7 +415,7 @@ $ρ$ est donc une réduction many-one (comme dans le cours de décidabilité) ca
 
 #definition(coeur: true)[NP-difficile, NP-complet][
   - Un problème $Π$ est NP-_difficile_ si, pour tout $Π' ∈ "NP"$, on a $Π' ≤_p Π$.
-  - Un problème est NP-_complet_ s'il est NP-difficile et appartient à NP.
+  - Un problème est NP-_complet_ s'il est NP-difficile et appartient à NP : NP-complet = NP-difficile ∩ NP.
 ]
 
 #underline[Intuitivement] : les problèmes NP-complets sont les plus difficiles de NP.
