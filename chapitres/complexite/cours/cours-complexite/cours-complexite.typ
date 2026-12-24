@@ -415,7 +415,7 @@ $ρ$ est donc une réduction many-one (comme dans le cours de décidabilité) ca
 
 #definition(coeur: true)[NP-difficile, NP-complet][
   - Un problème $Π$ est NP-_difficile_ si, pour tout $Π' ∈ "NP"$, on a $Π' ≤_p Π$.
-  - Un problème est NP-_complet_ s'il est NP-difficile et appartient à NP : NP-complet = NP-difficile ∩ NP.
+  - Un problème est NP-_complet_ s'il est NP-difficile et appartient à NP. On note NPC la classe des problèmes NP-complets : $"NPC" = "NP-difficile" ∩ "NP"$.
 ]
 
 #underline[Intuitivement] : les problèmes NP-complets sont les plus difficiles de NP.
@@ -1647,7 +1647,7 @@ La NP-complétude de #CH entraîne celle du _problème du voyageur de commerce_ 
     [_Question ouverte_ (« P = NP ? »). Candidats : les problèmes NP-complets (@pb-sat, @pb-clique).],
   ),
   (
-    [NP-complet $⊂$ NP],
+    [NPC $⊂$ NP],
     [Par définition, un problème NP-complet est NP-difficile et appartient à NP.],
     [Le problème trivial $∅$ (toujours « non ») est dans P $⊂$ NP mais n'est pas NP-difficile (aucun problème non trivial ne s'y réduit). Sous $"P" ≠ "NP"$, aucun problème de P (ex. @pb-pgcd) n'est NP-complet.],
   ),
@@ -1695,7 +1695,7 @@ La NP-complétude de #CH entraîne celle du _problème du voyageur de commerce_ 
   #article-only[
     $
       "Linéaire" ⊊ "Local" ⊊ "Régulier" = "Reconnaissable" ⊊ "Algébrique" ⊊ "P" &⊂ "NP" ⊂ "EXP" ⊊ "Décidable" ⊊ "Semi-décidable" ⊊ "Langage" \
-      "NP-complet" &⊊
+      "NPC" &⊊
     $
   ]
   #slides-only[
@@ -1704,7 +1704,7 @@ La NP-complétude de #CH entraîne celle du _problème du voyageur de commerce_ 
       #v(-0.4em)
       $
                ⊊ "P" & ⊂ "NP" ⊂ "EXP" ⊊ "Décidable" ⊊ "Semi-décidable" ⊊ "Langage" \
-        "NP-complet" & ⊊
+               "NPC" & ⊊
       $
     ]
   ]
