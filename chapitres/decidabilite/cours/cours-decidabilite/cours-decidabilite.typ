@@ -342,7 +342,7 @@ _Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en ent
   Par définition de $Π_1 ≤_T Π_2$ (qui englobe $Π_1 ≤_m Π_2$), un décideur $A_2$ de $Π_2$ permet de construire un décideur $A_1$ de $Π_1$ (dans le cas many-one, $A_1 = A_2 ∘ ρ$). Le second énoncé est la contraposée du premier.
 ]
 #methode(
-  title: [Pour montrer que $Π$ est indécidable, il suffit de réduire à $Π$ un problème indécidable connu, par exemple $#[@pb-arret] ≤ Π$.],
+  title: [Pour montrer que $Π$ est indécidable, réduire à $Π$ un problème indécidable connu (par exemple $#[@pb-arret] ≤ Π$).],
 )[]
 #underline[Attention] : ne pas se tromper de sens. Montrer $Π ≤ #[@pb-arret]$ ne prouve rien sur $Π$.
 
@@ -414,12 +414,15 @@ _Et si le temps de simulation était borné ?_ Avec une borne $t$ fournie en ent
   #taille-presentation(18pt)[
     On admet qu'à toute MT $M$ et toute entrée $x$, on peut associer algorithmiquement une formule close $φ_(M, x)$ du premier ordre exprimant que $M(x)$ termine (en codant l'état initial, les transitions et l'atteinte d'un état d'arrêt), de sorte que $M(x)$ termine si et seulement si $⊢ φ_(M, x)$.
     + _Théorème de Church_. Montrer qu'en logique du premier ordre, @pb-preuve et @pb-consequence sont indécidables, et que $overline(#[@pb-preuve])$ n'est pas semi-décidable.
-    + _Premier théorème d'incomplétude de Gödel_. Soit $T$ une théorie cohérente contenant l'arithmétique de Peano et dont l'ensemble des axiomes est décidable, dans laquelle on peut construire $φ_(M, x)$. \
-      Montrer qu'il existe une formule close $A$ telle que $⊬_T A$ et $⊬_T ¬ A$.
+    + _Premier théorème d'incomplétude de Gödel_. Soit $T$ une théorie cohérente contenant l'arithmétique de Peano et dont l'ensemble des axiomes est décidable, dans laquelle on peut construire $φ_(M, x)$. Montrer qu'il existe une formule close $A$ telle que $⊬_T A$ et $⊬_T ¬ A$.
   ]
 ][
   + La fonction calculable $(M, x) ⟼ (∅, φ_(M, x))$ vérifie : $M(x)$ termine si et seulement si $∅ ⊢ φ_(M, x)$. Elle réalise donc $#[@pb-arret] ≤_m #[@pb-preuve]$, d'où l'indécidabilité de @pb-preuve (et de @pb-consequence, qui lui est équivalent par complétude). Comme @pb-preuve est semi-décidable, $overline(#[@pb-preuve])$ ne l'est pas d'après l'@ex-complementaire[!].
   + Supposons par l'absurde que pour toute formule close $A$, on ait $⊢_T A$ ou $⊢_T ¬ A$. Comme l'ensemble des axiomes de $T$ est décidable, un vérifieur peut contrôler un arbre de preuve dans $T$ : le problème « $⊢_T A$ ? » est donc semi-décidable d'après @thm-certificat. Par cohérence de $T$, on a alors $⊬_T A <==> thin ⊢_T ¬ A$ pour toute formule close $A$, si bien que le problème complémentaire est aussi semi-décidable (on applique le semi-décideur à $¬ A$). D'après l'@ex-complementaire[!], la démontrabilité dans $T$ serait décidable. Or la fonction calculable $(M, x) ⟼ φ_(M, x)$ réduit @pb-arret à ce problème, qui est donc indécidable : contradiction.
+]
+
+#taille-presentation(16.5pt)[
+  #underline[Remarque] : en logique, un énoncé $φ$ est _indécidable_ (ou _indépendant_) dans $T$ si $⊬_T φ$ et $⊬_T ¬ φ$, et _décidable_ sinon. Ainsi, d'après la preuve précédente, si $T$ est cohérente, _récursivement axiomatisable_ (axiomes décidables ou énumérables) et _complète_ (sans énoncé indécidable) alors « $⊢_T φ$ ? » est algorithmiquement décidable.
 ]
 
 #slide()
