@@ -50,56 +50,7 @@
 #show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)
 
 
-= Taille d'une instance
-
-#definition[Encodage][
-  Un _encodage_ d'un ensemble d'instances $I$ sur un alphabet fini $Σ$ (souvent $Σ = {0, 1}$) est une application injective qui à chaque $x ∈ I$ associe un mot $⟨x⟩ ∈ Σ^*$.
-]
-
-#exercice[][
-  Rappeler le principe des algorithmes de Huffman et LZW. S'agit-il d'encodages ?
-][
-  - *Huffman* : attribue à chaque symbole d'un texte un code binaire préfixe d'autant plus court que le symbole est fréquent, à l'aide d'un arbre binaire construit gloutonnement à partir des fréquences.
-  - *LZW* : construit dynamiquement un dictionnaire de facteurs (initialisé aux symboles de l'alphabet) en remplaçant à chaque étape le plus long préfixe présent dans le dictionnaire par son indice, puis en ajoutant ce préfixe suivi du caractère suivant.
-  - *Encodages* : oui, car ce sont des algorithmes de compression sans perte (la décompression retrouve de manière unique le texte initial, en incluant l'arbre ou la table de fréquences pour Huffman), donc l'application associée est injective.
-]
-
-#definition(coeur: true)[Taille d'une instance][
-  La taille $|x|$ d'une instance $x$ est la taille (en nombre de symboles) du mot $⟨x⟩$ encodant $x$.
-]
-
-#slide()
-#taille-presentation(15pt)[
-  #set par(justify: false)
-  #tableau(
-    columns: (auto, 1.05fr, 1.05fr, 0.75fr, 0.8fr, 1.2fr, 1.15fr),
-    table.header(
-      [*Instance*],
-      [$n ∈ NN$ \ base $b$],
-      [Graphe \ $G = (S, A)$],
-      [Arbre \ $T = (S, A)$],
-      [Formule \ $φ$],
-      [Automate \ $(Σ, Q, I, F, T)$],
-      [Grammaire \ $(Σ, V, R, S)$],
-    ),
-    [*Taille*],
-    ..(
-      [Unaire : $Θ(n)$ \ Base $b ≥ 2$ : $Θ(log(n + 1))$ \ ($floor(log_b (n)) + 1$ chiffres, $n ≥ 1$)],
-      [Listes : $cal(O)((|S| + |A|) log |S|)$ \ Matrice : $Θ(|S|^2)$],
-      [$Θ(|S|)$],
-      [Taille de son arbre syntaxique],
-      [$cal(O)(|Q| + |T|)$ \ (ADC : $Θ(|Q| |Σ|)$)],
-      [$∑_(X ⟶ α ∈ R) (1 + |α|)$],
-    ).map(reponse => if est-corrige() {
-      reponse
-    } else if not est-presentation() [#completer() \ #completer() \ #completer()]),
-  )
-]
-
-On utilisera des encodages raisonnables : les entiers sont codés en binaire (ou en base $b ≥ 2$), jamais en unaire. \
-Comme $log_b (a) = ln(a) / ln(b)$, les complexités sont alors les mêmes à une constante multiplicative près.
-
-#underline[Attention] : un algorithme de complexité $cal(O)(n) = cal(O)(2^(|n|))$ sur une entrée $n ∈ ℕ$ a donc une complexité exponentielle en $|n|$.
+#underline[Rappel] : on suppose les instances codées par des encodages raisonnables (entiers en base $b ≥ 2$, de taille $|n| = Θ(log(n + 1))$, jamais en unaire ; cf. cours de complexité MP2I). Un algorithme de complexité $cal(O)(n) = cal(O)(2^(|n|))$ sur un entier $n ∈ NN$ est donc exponentiel en $|n|$.
 
 = Classe P et EXP
 
@@ -216,6 +167,7 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
   ]
 ]
 
+#saut-page-cours()
 #slide()
 #methode(coeur: true)[
   Pour un problème de la forme « Existe-t-il $S$ tel que… ? », on choisit souvent $S$ comme certificat. Il faut alors justifier que sa taille est polynomiale en celle de l'instance et que la vérification est polynomiale.
