@@ -50,7 +50,7 @@
 #show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)
 
 
-#underline[Rappel] : on suppose les instances codées par des encodages raisonnables (entiers en base $b ≥ 2$, de taille $|n| = Θ(log(n + 1))$, jamais en unaire ; cf. cours de complexité MP2I). Un algorithme de complexité $cal(O)(n) = cal(O)(2^(|n|))$ sur un entier $n ∈ NN$ est donc exponentiel en $|n|$.
+#underline[Rappel] : on suppose les instances codées par des encodages raisonnables (entiers en base $b ≥ 2$, de taille $|n| = Θ(log(n + 1))$, jamais en unaire ; cf. cours d'analyse d'algorithmes MP2I). Un algorithme de complexité $cal(O)(n) = cal(O)(2^(|n|))$ sur un entier $n ∈ NN$ est donc exponentiel en $|n|$.
 
 = Classe P et EXP
 
