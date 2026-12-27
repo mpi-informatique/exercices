@@ -19,7 +19,7 @@ with TemporaryDirectory() as dossier:
     )
     subprocess.run([str(exe)], check=True)
     subprocess.run(
-        commande + ['-std=c11', '-Wall', '-Wextra', '-Werror', str(squelette), '-o', str(Path(dossier) / 'squelette')],
+        commande + ['-std=c11', '-Wall', '-Wextra', '-Wno-unused-parameter', '-Werror', str(squelette), '-o', str(Path(dossier) / 'squelette')],
         check=True,
     )
     # Vérifier le harnais TP unifié avec le corrigé (3/3 PASS) et avec le squelette (compilation OK).
@@ -33,4 +33,4 @@ with TemporaryDirectory() as dossier:
 
     runner_skel = Path(dossier) / 'run_skel.c'
     runner_skel.write_text(f'#define TP_TEST\n#include "{squelette.resolve()}"\n#include "{tests.resolve()}"\n')
-    subprocess.run(commande + ['-std=c11', '-Wall', '-Wextra', '-Werror', str(runner_skel), '-o', str(Path(dossier) / 'tp_skel')], check=True)
+    subprocess.run(commande + ['-std=c11', '-Wall', '-Wextra', '-Wno-unused-parameter', '-Werror', str(runner_skel), '-o', str(Path(dossier) / 'tp_skel')], check=True)

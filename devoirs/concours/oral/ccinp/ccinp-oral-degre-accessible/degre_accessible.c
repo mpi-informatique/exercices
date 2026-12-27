@@ -26,22 +26,16 @@ graphe g_exemple = {
 
 int degre_max(graphe *g, bool *partie) {
   /* TODO */
-  (void)g;
-  (void)partie;
   return 0;
 }
 
 bool *accessibles(graphe *g, int s) {
   /* TODO */
-  (void)g;
-  (void)s;
   return NULL;
 }
 
 int degre_etoile(graphe *g, int s) {
   /* TODO */
-  (void)g;
-  (void)s;
   return 0;
 }
 
