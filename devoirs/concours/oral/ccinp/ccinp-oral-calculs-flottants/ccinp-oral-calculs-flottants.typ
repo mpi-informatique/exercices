@@ -129,6 +129,7 @@
     ouvrir: "flottants.c",
     squelette: ((source: "flottants.c"),),
     corrige: ((source: "calculs-flottants-cor.c"),),
+    tests: ((source: "calculs-flottants-tests.c"),),
   ),
   corrige: est-corrige(),
 )

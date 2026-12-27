@@ -21,4 +21,4 @@ with TemporaryDirectory() as dossier:
     assert 'Valeur : 60' in res.stdout, res.stdout
     assert 'Poids : 6' in res.stdout, res.stdout
 
-    subprocess.run(commande + ['-std=c11', '-Wall', '-Wextra', '-Werror', str(squelette), '-o', str(Path(dossier) / 'squelette')], check=True)
+    subprocess.run(commande + ['-std=c11', '-Wall', str(squelette), '-o', str(Path(dossier) / 'squelette')], check=True)

@@ -291,6 +291,7 @@
     ouvrir: "tp-reductions-np.c",
     squelette: ((source: "tp-reductions-np.c"), (source: "outils.h"), (source: "tests.c"), (source: "Makefile")),
     corrige: ((source: "tp-reductions-np-cor.c"), (source: "outils.h"), (source: "tests.c"), (source: "Makefile")),
+    tests: ((source: "tp-reductions-np-tests.c"),),
   ),
   corrige: est-corrige(),
 )

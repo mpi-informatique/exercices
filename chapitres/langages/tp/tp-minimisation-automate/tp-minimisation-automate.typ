@@ -222,6 +222,7 @@
     ouvrir: "tp-minimisation-automate.ml",
     squelette: ((source: "tp-minimisation-automate.ml"),),
     corrige: ((source: "tp-minimisation-automate-cor.ml"),),
+    tests: ((source: "tp-minimisation-automate-tests.ml"),),
   ),
   corrige: est-corrige(),
   espacement: 0.7em,

@@ -107,6 +107,7 @@
     ouvrir: "tp-automates.ml",
     squelette: ((source: "tp-automates.ml"),),
     corrige: ((source: "tp-automates-cor.ml"),),
+    tests: ((source: "tp-automates-tests.ml"),),
   ),
   corrige: est-corrige(),
 )

@@ -94,4 +94,5 @@ int main(void) {
   }
   printf("Test nombre_occurrences : %s\n", test ? "validé" : "échec");
 
+  return 0;
 }

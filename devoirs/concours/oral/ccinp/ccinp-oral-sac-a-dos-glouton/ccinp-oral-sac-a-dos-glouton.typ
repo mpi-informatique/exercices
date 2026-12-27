@@ -123,6 +123,7 @@
     ouvrir: "sac_a_dos.c",
     squelette: ((source: "sac_a_dos.c"),),
     corrige: ((source: "sac-a-dos-glouton-cor.c"),),
+    tests: ((source: "sac-a-dos-glouton-tests.c"),),
   ),
   corrige: est-corrige(),
 )

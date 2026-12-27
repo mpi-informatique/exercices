@@ -113,6 +113,7 @@
     ouvrir: "exercice_b_1.ml",
     squelette: ((source: "exercice_b_1.ml"),),
     corrige: ((source: "tableaux-autoreferents-cor.ml"),),
+    tests: ((source: "tableaux-autoreferents-tests.ml"),),
   ),
   corrige: est-corrige(),
 )

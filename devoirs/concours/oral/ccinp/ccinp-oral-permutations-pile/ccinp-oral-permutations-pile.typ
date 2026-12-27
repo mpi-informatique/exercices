@@ -213,6 +213,7 @@
     ouvrir: "exercice_b_2.ml",
     squelette: ((source: "exercice_b_2.ml"),),
     corrige: ((source: "permutations-pile-cor.ml"),),
+    tests: ((source: "permutations-pile-tests.ml"),),
   ),
   corrige: est-corrige(),
 )

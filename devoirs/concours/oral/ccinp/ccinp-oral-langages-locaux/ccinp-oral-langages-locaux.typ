@@ -167,6 +167,7 @@
     ouvrir: "localite.ml",
     squelette: ((source: "localite.ml"),),
     corrige: ((source: "langages-locaux-cor.ml"),),
+    tests: ((source: "langages-locaux-tests.ml"),),
   ),
   corrige: est-corrige(),
 )

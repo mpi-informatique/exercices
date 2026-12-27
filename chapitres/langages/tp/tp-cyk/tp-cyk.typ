@@ -139,6 +139,7 @@
     ouvrir: "tp-cyk.ml",
     squelette: ((source: "tp-cyk.ml"),),
     corrige: ((source: "tp-cyk-cor.ml"),),
+    tests: ((source: "tp-cyk-tests.ml"),),
   ),
   corrige: est-corrige(),
 )

@@ -171,6 +171,7 @@
     squelette: ((source: "tp-deduction-naturelle.ml"),),
     ressources: ((source: "dnat.ml"),),
     corrige: ((source: "tp-deduction-naturelle-cor.ml"),),
+    tests: ((source: "tp-deduction-naturelle-tests.ml"),),
   ),
   corrige: est-corrige(),
 )

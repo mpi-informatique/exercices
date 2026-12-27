@@ -17,3 +17,15 @@ let ex_c = N (
   -1,
   N (V, -1, gauche)
 )
+
+let rec parcours_prefixe (a : arbre) : int list =
+  ignore a;
+  failwith "TODO"
+
+let etiquette (a : arbre) : arbre =
+  ignore a;
+  failwith "TODO"
+
+let trier (l : int list) : int list =
+  ignore l;
+  failwith "TODO"

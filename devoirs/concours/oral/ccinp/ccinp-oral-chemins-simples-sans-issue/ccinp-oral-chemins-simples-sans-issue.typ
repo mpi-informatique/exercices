@@ -120,6 +120,7 @@
     ouvrir: "chemins_simples.ml",
     squelette: ((source: "chemins_simples.ml"),),
     corrige: ((source: "chemins-simples-sans-issue-cor.ml"),),
+    tests: ((source: "chemins-simples-sans-issue-tests.ml"),),
   ),
   corrige: est-corrige(),
 )

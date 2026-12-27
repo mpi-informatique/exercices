@@ -91,6 +91,7 @@
     ouvrir: "exercice_b_3.ml",
     squelette: ((source: "exercice_b_3.ml"),),
     corrige: ((source: "sat-probabiliste-cor.ml"),),
+    tests: ((source: "sat-probabiliste-tests.ml"),),
   ),
   corrige: est-corrige(),
 )

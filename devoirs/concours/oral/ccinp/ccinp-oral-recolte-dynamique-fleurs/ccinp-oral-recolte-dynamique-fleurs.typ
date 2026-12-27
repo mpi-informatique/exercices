@@ -125,6 +125,7 @@
     ouvrir: "bouquet_enonce.c",
     squelette: ((source: "bouquet_enonce.c"),),
     corrige: ((source: "recolte-dynamique-fleurs-cor.c"),),
+    tests: ((source: "recolte-dynamique-fleurs-tests.c"),),
   ),
   corrige: est-corrige(),
 )

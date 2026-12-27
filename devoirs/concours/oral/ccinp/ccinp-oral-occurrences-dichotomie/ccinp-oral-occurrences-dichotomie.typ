@@ -88,6 +88,7 @@
     ouvrir: "exercice_b_4.c",
     squelette: ((source: "exercice_b_4.c"),),
     corrige: ((source: "occurrences-dichotomie-cor.c"),),
+    tests: ((source: "occurrences-dichotomie-tests.c"),),
   ),
   corrige: est-corrige(),
 )
