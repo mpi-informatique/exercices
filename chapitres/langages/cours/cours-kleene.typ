@@ -6,7 +6,7 @@
 #import theoremes: algorithme, corollaire, definition, exercice, lemme, theoreme
 #import automate: Ereg, LA, Le, Lloc, Lrec, Lreg, dessiner-automate
 
-#show: cours-et-presentation.with(titre: "Théorème de Kleene", niveau: "MPI")
+#show: cours-et-presentation.with(titre: "Théorème de Kleene", niveau: "MPI", chapitres: ("langages-reguliers", "automates-finis"))
 
 #slide()
 

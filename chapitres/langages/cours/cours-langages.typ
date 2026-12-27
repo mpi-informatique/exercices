@@ -14,7 +14,7 @@
 #let corrige-ocaml = read("langages-reguliers/langages-reguliers-cor.ml")
 #let corrige-c = read("langages-reguliers/langages-reguliers-cor.c")
 
-#show: cours-et-presentation.with(titre: "Langages réguliers", niveau: "MPI")
+#show: cours-et-presentation.with(titre: "Langages réguliers", niveau: "MPI", chapitres: ("langages-reguliers",))
 
 #slides-only[
   = Motivation

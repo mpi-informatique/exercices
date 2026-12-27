@@ -161,7 +161,7 @@ def document(typst, source, kind="document"):
         "nombreExercices": len(exercises),
         **({'tp': meta['tp']} if 'tp' in meta else {}),
         "competences": sorted({*meta.get("competences", []), *(value for ex in exercises for value in ex.get("competences", []))}),
-        **{field: sorted({value for ex in exercises for value in ex.get(field, [])})
+        **{field: sorted({*meta.get(field, ()), *(value for ex in exercises for value in ex.get(field, []))})
            for field in ("chapitres", "algorithmes", "structures", "langages", "niveaux")},
     }
 

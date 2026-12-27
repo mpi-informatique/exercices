@@ -4,6 +4,7 @@
 #import "competences.typ": cours-competences, ids-competences
 #import "cours.typ": cours
 #import "document.typ": auteur-par-defaut, configurer-figures, configurer-formules, titre-lie
+#import "meta.typ": chapitres-programme
 #import "theoremes.typ": configurer-theoremes
 #import "code.typ": configurer-code
 #import "themes/madrid.typ": theme-madrid, titre-madrid
@@ -99,6 +100,7 @@
 /// - animations (bool): Conserver les étapes ; sinon produire le mode handout.
 /// - article (bool): Produire le cours A4 avec les règles de Touying.
 /// - competences (dictionary, none): Compétences produites par `competences-cours`.
+/// - chapitres (array): Chapitres du programme couverts par le cours (issus de `chapitres-programme`).
 /// - body (content): Contenu commun ou projeté.
 /// -> content
 #let presentation(
@@ -113,8 +115,13 @@
   animations: true,
   article: false,
   competences: none,
+  chapitres: (),
   body,
 ) = {
+  assert(
+    type(chapitres) == array and chapitres.all(c => c in chapitres-programme),
+    message: "chapitres doit contenir uniquement des valeurs de chapitres-programme",
+  )
   show: configurer-theoremes
   set text(font: "New Computer Modern", lang: "fr")
   set align(if article { top } else { horizon })
@@ -144,7 +151,7 @@
           let enfants = it.body.fields().at("children", default: (it.body,))
           if enfants.len() > 0 and enfants.all(enfant => enfant == parbreak() or enfant == [ ]) { [] } else { it }
         }
-        cours(titre: titre, niveau: niveau, auteur: auteur, competences: competences, body)
+        cours(titre: titre, niveau: niveau, auteur: auteur, competences: competences, chapitres: chapitres, body)
       },
       breakable: false,
       detect-overflow: true,
@@ -158,6 +165,7 @@
         titre: titre,
         niveau: niveau,
         competences: ids-competences(competences),
+        chapitres: chapitres,
       )) <document-meta>
       #titre-lie(titre)
     ],

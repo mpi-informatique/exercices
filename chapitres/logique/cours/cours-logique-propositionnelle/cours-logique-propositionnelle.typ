@@ -72,7 +72,7 @@
   competence("algorithme-quine", [Appliquer l'algorithme de Quine])[
   ],
 )
-#show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)
+#show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences, chapitres: ("logique",))
 #set text(size: 10.5pt) if not est-presentation()
 #show <syntaxe>: set block(above: 0pt) if not est-presentation()
 #show <formes-normales>: set block(below: 0.4em) if not est-presentation()

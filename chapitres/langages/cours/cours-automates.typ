@@ -8,7 +8,7 @@
 #import automate: LA, LL, Lrec, cetz, dessiner-automate, finite, style-automates, unite-automates
 #import "@preview/touying:0.8.0": touying-reducer
 
-#show: cours-et-presentation.with(titre: "Automates", niveau: "MPI")
+#show: cours-et-presentation.with(titre: "Automates", niveau: "MPI", chapitres: ("automates-finis",))
 
 #let colonnes-definition = (1.5fr, 1fr)
 #let timess = $#h(0.08em) class(#"normal", ×) #h(0.08em)$

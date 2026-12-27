@@ -28,7 +28,7 @@
     Savoir montrer une réduction en vérifiant toutes les conditions.
   ],
 )
-#show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)
+#show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences, chapitres: ("decidabilite-et-classes-de-complexite",))
 
 = Problèmes de décision
 

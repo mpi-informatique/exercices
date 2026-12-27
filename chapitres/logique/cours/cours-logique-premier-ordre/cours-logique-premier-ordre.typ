@@ -31,7 +31,7 @@
     Appliquer $∀_i$, $∀_e$, $∃_i$, $∃_e$ en vérifiant les conditions de liberté.
   ],
 )
-#show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)
+#show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences, chapitres: ("logique",))
 
 La logique du premier ordre permet de raisonner sur d'autres objets que les booléens de la logique propositionnelle.
 

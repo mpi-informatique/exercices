@@ -1,7 +1,7 @@
 #import "/load.typ": colonnes-cours, cours-et-presentation, slide, theoremes
 #import theoremes: definition, exercice, propriete
 
-#show: cours-et-presentation.with(titre: "Programmation", niveau: "MPI")
+#show: cours-et-presentation.with(titre: "Programmation", niveau: "MPI", chapitres: ("methodes-de-programmation",))
 
 = Commun
 

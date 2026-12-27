@@ -47,7 +47,7 @@
     Procéder en deux étapes : (1) montrer $Π ∈ "NP"$ et (2) réduire un problème NP-complet connu ($SAT$, #SAT3, #STABLE…) *vers* $Π$ en prouvant la complexité polynomiale et les deux sens de l'équivalence.
   ],
 )
-#show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)
+#show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences, chapitres: ("decidabilite-et-classes-de-complexite",))
 
 
 #underline[Rappel] : on suppose les instances codées par des encodages raisonnables (entiers en base $b ≥ 2$, de taille $|n| = Θ(log(n + 1))$, jamais en unaire ; cf. cours d'analyse d'algorithmes MP2I). Un algorithme de complexité $cal(O)(n) = cal(O)(2^(|n|))$ sur un entier $n ∈ NN$ est donc exponentiel en $|n|$.

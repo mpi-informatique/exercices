@@ -37,7 +37,7 @@
     Savoir prouver la correction par récurrence sur la hauteur d'arbre, et l'utiliser par contraposée : un contre-modèle $v ⊨ Γ$ avec $v ⊭ A$ prouve $Γ scripts(⊬)_c A$.
   ],
 )
-#show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences)
+#show: cours-et-presentation.with(titre: competences.titre, niveau: "MPI", competences: competences, chapitres: ("logique", "deduction-naturelle"))
 
 = Systèmes formels
 

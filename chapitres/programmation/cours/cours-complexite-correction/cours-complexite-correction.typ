@@ -4,7 +4,7 @@
 )
 #import theoremes: definition, exemple, exercice, methode, proposition
 
-#show: cours-et-presentation.with(titre: "Complexité et correction – MP2I", niveau: "MPI")
+#show: cours-et-presentation.with(titre: "Complexité et correction – MP2I", niveau: "MPI", chapitres: ("algorithmique", "methodes-de-programmation"))
 
 = Correction d'un algorithme
 
