@@ -17,8 +17,20 @@
   ],
   "certificat-classe-np": [
     {
+      "id": "k-color",
+      "titre": "Coloration de graphes (k-COLOR)"
+    },
+    {
+      "id": "ensembles-dominants",
+      "titre": "Ensembles dominants"
+    },
+    {
       "id": "max-sat",
       "titre": "Problème MAX-SAT et approximation"
+    },
+    {
+      "id": "cloture-p-np",
+      "titre": "Propriétés de clôture des classes P et NP"
     }
   ],
   "correction-deduction": [
@@ -119,6 +131,14 @@
   ],
   "np-completude": [
     {
+      "id": "k-color",
+      "titre": "Coloration de graphes (k-COLOR)"
+    },
+    {
+      "id": "ensembles-dominants",
+      "titre": "Ensembles dominants"
+    },
+    {
       "id": "formes-normales-tseitin",
       "titre": "Formes normales et variables auxiliaires"
     },
@@ -173,6 +193,14 @@
   ],
   "reduction-polynomiale": [
     {
+      "id": "k-color",
+      "titre": "Coloration de graphes (k-COLOR)"
+    },
+    {
+      "id": "ensembles-dominants",
+      "titre": "Ensembles dominants"
+    },
+    {
       "id": "max-sat",
       "titre": "Problème MAX-SAT et approximation"
     }
@@ -221,8 +249,16 @@
   ],
   "taille-instance-classe-p": [
     {
+      "id": "k-color",
+      "titre": "Coloration de graphes (k-COLOR)"
+    },
+    {
       "id": "max-sat",
       "titre": "Problème MAX-SAT et approximation"
+    },
+    {
+      "id": "cloture-p-np",
+      "titre": "Propriétés de clôture des classes P et NP"
     }
   ],
   "valuations-modeles": [
