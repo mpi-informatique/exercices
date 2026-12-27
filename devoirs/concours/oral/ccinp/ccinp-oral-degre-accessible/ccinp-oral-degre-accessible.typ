@@ -60,7 +60,7 @@
     niveaux: ("MPI",),
     difficulte: 2,
     duree: (0, 45),
-    concours: (nom: "CCINP", filiere: "MPI", oral: true),
+    concours: (nom: "CCINP", annee: 2022, filiere: "MPI", oral: true),
     mots-cles: ("accessibilité", "degré sortant", "tri topologique", "Kosaraju", "composantes fortement connexes"),
   ),
 )[

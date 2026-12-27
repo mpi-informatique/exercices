@@ -8,6 +8,7 @@
   competences: ("derivation-sequent",),
   difficulte: 2,
   niveaux: ("MPI",),
+  concours: (nom: "CCINP", annee: 2022, filiere: "MPI", oral: true),
 ))[
   Dans tout l'exercice, $A$ et $B$ désignent deux formules propositionnelles quelconques. On rappelle les règles suivantes de la déduction naturelle intuitionniste :
   #rappel-regles(selection: (..regles.constantes.elimination, regles.implication, regles.negation))
