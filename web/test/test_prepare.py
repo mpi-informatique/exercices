@@ -139,9 +139,9 @@ class TpExportTests(unittest.TestCase):
             root = Path(temporary)
             directory = root / 'chapitres/langages/tp/tp-test'
             directory.mkdir(parents=True)
-            for name in ('main.ml', 'corrige.ml', 'data.zip', 'annexe.pdf'):
+            for name in ('main.ml', 'corrige.ml', 'tests.ml', 'data.zip', 'annexe.pdf'):
                 (directory / name).write_text('fictif')
-            data = {'ouvrir': 'travail.ml', 'squelette': [{'source': 'main.ml', 'destination': 'travail.ml'}], 'ressources': [{'source': 'data.zip', 'extraire': 'donnees'}, {'source': 'annexe.pdf'}], 'corrige': [{'source': 'corrige.ml'}]}
+            data = {'ouvrir': 'travail.ml', 'squelette': [{'source': 'main.ml', 'destination': 'travail.ml'}], 'ressources': [{'source': 'data.zip', 'extraire': 'donnees'}, {'source': 'annexe.pdf'}], 'corrige': [{'source': 'corrige.ml'}], 'tests': [{'source': 'tests.ml'}]}
             source = 'chapitres/langages/tp/tp-test/tp-test.typ'
             entries = [{'id': 'tp-test', 'fichier': source, 'type': 'tp', 'tp': data}]
             bank = root / 'web/public/banque'
@@ -150,8 +150,9 @@ class TpExportTests(unittest.TestCase):
             self.assertEqual(entries[0]['tp']['ouvrir'], 'travail.ml')
             self.assertEqual(entries[0]['tp']['fichiers'][1]['extraire'], 'donnees')
             self.assertEqual(len(entries[0]['tp']['corrige']), 1)
-            self.assertEqual(len(exported), 4)
-            for resource in entries[0]['tp']['fichiers'] + entries[0]['tp']['corrige']:
+            self.assertEqual(len(entries[0]['tp']['tests']), 1)
+            self.assertEqual(len(exported), 5)
+            for resource in entries[0]['tp']['fichiers'] + entries[0]['tp']['corrige'] + entries[0]['tp']['tests']:
                 self.assertEqual((root / 'web/public' / resource['url']).read_text(), 'fictif')
             self.assertIn('chapitres/langages/tp/tp-test/annexe.pdf', exported)
             self.assertFalse((directory / 'tp.json').exists())

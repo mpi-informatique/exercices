@@ -45,7 +45,9 @@ int degre_etoile(graphe *g, int s) {
   return 0;
 }
 
+#ifndef TP_TEST
 int main(void) {
   printf("d*(2) = %d (attendu : 2)\n", degre_etoile(&g_exemple, 2));
   return 0;
 }
+#endif

@@ -549,7 +549,7 @@
 
 /// Compose une feuille à partir d'exercices et publie `<document-meta>`.
 /// Le barème suit toutes les questions dans l'ordre, y compris les parties imbriquées.
-/// Pour un TP, `tp` contient `ouvrir`, `squelette`, `ressources` facultatif et `corrige`.
+/// Pour un TP, `tp` contient `ouvrir`, `squelette`, `ressources` facultatif, `corrige` et `tests` facultatif.
 /// Chaque fichier déclare `source` relative au `.typ`, `destination` facultative et
 /// `extraire` facultatif pour un ZIP. Ces ressources sont exportées sans modifier le PDF.
 ///

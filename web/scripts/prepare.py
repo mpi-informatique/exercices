@@ -140,6 +140,7 @@ def export_tp(entries, bank):
             'ouvrir': opening,
             'fichiers': skeleton + files(data.get('ressources', [])),
             'corrige': files(data.get('corrige', [])),
+            **({'tests': files(data['tests'])} if data.get('tests') else {}),
         }
     return sorted(exported)
 

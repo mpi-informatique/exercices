@@ -160,6 +160,7 @@
     ouvrir: "degre_accessible.c",
     squelette: ((source: "degre_accessible.c"),),
     corrige: ((source: "ccinp-oral-degre-accessible-cor.c"),),
+    tests: ((source: "degre-accessible-tests.c"),),
   ),
   corrige: est-corrige(),
 )

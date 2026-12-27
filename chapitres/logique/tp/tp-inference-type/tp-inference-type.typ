@@ -406,6 +406,7 @@
     ouvrir: "tp-inference-type.ml",
     squelette: ((source: "tp-inference-type.ml"),),
     corrige: ((source: "tp-inference-type-cor.ml"),),
+    tests: ((source: "tp-inference-type-tests.ml"),),
   ),
   corrige: est-corrige(),
 )
