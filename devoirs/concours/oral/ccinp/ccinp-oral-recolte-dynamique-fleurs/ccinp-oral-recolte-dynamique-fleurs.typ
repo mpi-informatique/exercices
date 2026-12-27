@@ -1,4 +1,4 @@
-#import "/load.typ": code, exercice, question, sep
+#import "/load.typ": code, est-corrige, exercice, feuille, question, sep, telecharger
 #import code: code-extrait
 
 #let c-code = read("recolte-dynamique-fleurs-cor.c")
@@ -20,7 +20,7 @@
     - Dans le code testé, les dimensions sont fixées par les constantes `M` et `N` (en C, les prototypes de l'énoncé supposent `m` et `n` définis globalement).
   ],
 )[
-  _Consignes : cet énoncé est accompagné d'un code compagnon en C `bouquet_enonce.c` fournissant certaines des fonctions mentionnées dans l'énoncé. Il est à compléter en y implémentant les fonctions demandées. La ligne de compilation `gcc -o main.exe *.c -lm` (ou `make`) permet de créer l'exécutable `main.exe`._
+  _Consignes : cet énoncé est accompagné d'un code compagnon en C #telecharger("https://mpi-informatique.github.io/exercices/banque/devoirs/concours/oral/ccinp/ccinp-oral-recolte-dynamique-fleurs/bouquet_enonce.c")[`bouquet_enonce.c`] fournissant certaines des fonctions mentionnées dans l'énoncé. Il est à compléter en y implémentant les fonctions demandées. La ligne de compilation `gcc -o main.exe *.c -lm` (ou `make`) permet de créer l'exécutable `main.exe`._
 
   Une petite fille se trouve en haut à gauche (case A) d'un champ modélisé par un tableau rectangulaire de taille $m × n$ et doit se rendre dans la case B en bas à droite du champ où réside sa grand-mère.
   Chaque case du tableau, y compris les cases A et B, contient un certain nombre de fleurs.
@@ -114,3 +114,17 @@
     L'appel `deplacements(fleurs, i, j);` est placé à la fin de `recolte_iterative` (@q-fleurs-iter), juste après le remplissage complet du tableau `fleurs` et avant le `return fleurs[i][j];`.
   ]
 ]
+
+#show: feuille.with(
+  type: "tp",
+  titre: ex.meta.titre,
+  niveau: "MPI",
+  concours: ex.meta.concours,
+  exercices: (ex,),
+  tp: (
+    ouvrir: "bouquet_enonce.c",
+    squelette: ((source: "bouquet_enonce.c"),),
+    corrige: ((source: "recolte-dynamique-fleurs-cor.c"),),
+  ),
+  corrige: est-corrige(),
+)

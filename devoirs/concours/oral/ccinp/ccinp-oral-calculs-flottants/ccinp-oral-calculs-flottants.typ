@@ -1,4 +1,4 @@
-#import "/load.typ": code, exercice, question, sep
+#import "/load.typ": code, est-corrige, exercice, feuille, question, sep, telecharger
 #import code: code-extrait
 
 #let c-code = read("calculs-flottants-cor.c")
@@ -14,7 +14,7 @@
     concours: (nom: "CCINP", annee: 2023, filiere: "MPI", oral: true),
   ),
 )[
-  _Consignes : cet énoncé est accompagné d'un code compagnon en C `flottants.c` fournissant les structures de données et certaines fonctions mentionnées dans l'énoncé. Il est à compléter en y implémentant les fonctions demandées. La ligne de compilation `gcc -o main.exe *.c -lm` (ou `make`) permet de créer l'exécutable `main.exe`._
+  _Consignes : cet énoncé est accompagné d'un code compagnon en C #telecharger("https://mpi-informatique.github.io/exercices/banque/devoirs/concours/oral/ccinp/ccinp-oral-calculs-flottants/flottants.c")[`flottants.c`] fournissant les structures de données et certaines fonctions mentionnées dans l'énoncé. Il est à compléter en y implémentant les fonctions demandées. La ligne de compilation `gcc -o main.exe *.c -lm` (ou `make`) permet de créer l'exécutable `main.exe`._
 
   Un nombre réel $x$ est représenté en machine en base $2$ par un flottant qui a un signe $s$, une mantisse $m$ et un exposant $e$ tels que $x = s × m × 2^e$.
   Dans la norme IEEE 754, en convention normalisée, la partie entière de la mantisse est $1$, qui est un bit caché.
@@ -118,3 +118,17 @@
     + Un cas souvent omis lors de la réinsertion dans la liste restante est l'insertion *en tête* de liste (lorsque `s <= l->x`, ce qui survient dès que la somme des deux plus petits éléments reste inférieure au troisième, par exemple pour $l = [1, 2, 10]$ où $s = 3 ≤ 10$, ou avec des nombres négatifs) ainsi que le cas où la liste restante est vide (deux éléments au départ).
   ]
 ]
+
+#show: feuille.with(
+  type: "tp",
+  titre: ex.meta.titre,
+  niveau: "MPI",
+  concours: ex.meta.concours,
+  exercices: (ex,),
+  tp: (
+    ouvrir: "flottants.c",
+    squelette: ((source: "flottants.c"),),
+    corrige: ((source: "calculs-flottants-cor.c"),),
+  ),
+  corrige: est-corrige(),
+)

@@ -1,4 +1,4 @@
-#import "/load.typ": code, exercice, question, sep
+#import "/load.typ": code, est-corrige, exercice, feuille, question, sep, telecharger
 #import code: code-extrait
 
 #let ocaml = read("chemins-simples-sans-issue-cor.ml")
@@ -18,7 +18,7 @@
     - Question 4 : dans l'énoncé d'origine, la phrase « où `est_chemin g l` est égal à `true` » comportait une coquille pour `est_chemin_simple_sans_issue g l`.
   ],
 )[
-  _Consignes : cet exercice est à traiter en OCaml. Le fichier `chemins_simples.ml` est fourni avec ce sujet et est à compléter en y implémentant les fonctions demandées._
+  _Consignes : cet exercice est à traiter en OCaml. Le fichier #telecharger("https://mpi-informatique.github.io/exercices/banque/devoirs/concours/oral/ccinp/ccinp-oral-chemins-simples-sans-issue/chemins_simples.ml")[`chemins_simples.ml`] est fourni avec ce sujet et est à compléter en y implémentant les fonctions demandées._
 
   L'objectif de cet exercice est de programmer une fonction générant la liste des chemins simples sans issue d'un graphe.
   On rappelle les définitions d'un graphe, d'un chemin, et on donne leur représentation en OCaml.
@@ -109,3 +109,17 @@
       La complexité totale est donc en $cal(O)(|S| + |l| + |A|)$, soit $cal(O)(|S| + |A|)$ puisque l'on s'arrête au plus tard après $|S| + 1$ sommets.
   ]
 ]
+
+#show: feuille.with(
+  type: "tp",
+  titre: ex.meta.titre,
+  niveau: "MPI",
+  concours: ex.meta.concours,
+  exercices: (ex,),
+  tp: (
+    ouvrir: "chemins_simples.ml",
+    squelette: ((source: "chemins_simples.ml"),),
+    corrige: ((source: "chemins-simples-sans-issue-cor.ml"),),
+  ),
+  corrige: est-corrige(),
+)

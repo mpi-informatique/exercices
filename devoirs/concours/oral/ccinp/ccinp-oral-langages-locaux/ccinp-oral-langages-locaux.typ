@@ -1,4 +1,4 @@
-#import "/load.typ": code, exercice, question, sep
+#import "/load.typ": code, est-corrige, exercice, feuille, question, sep, telecharger
 #import code: code-extrait
 
 #let ocaml = read("langages-locaux-cor.ml")
@@ -14,7 +14,7 @@
     concours: (nom: "CCINP", annee: 2023, filiere: "MPI", oral: true),
   ),
 )[
-  _Consignes : cet énoncé est accompagné d'un code compagnon en OCaml `localite.ml` fournissant le type décrit par l'énoncé et quelques fonctions auxiliaires. Il est à compléter en y implémentant les fonctions demandées. On privilégiera un style de programmation fonctionnel._
+  _Consignes : cet énoncé est accompagné d'un code compagnon en OCaml #telecharger("https://mpi-informatique.github.io/exercices/banque/devoirs/concours/oral/ccinp/ccinp-oral-langages-locaux/localite.ml")[`localite.ml`] fournissant le type décrit par l'énoncé et quelques fonctions auxiliaires. Il est à compléter en y implémentant les fonctions demandées. On privilégiera un style de programmation fonctionnel._
 
   On considère un alphabet $Σ$. Si $L$ est un langage sur $Σ$, on note :
   - $P(L) = {a ∈ Σ mid(|) a Σ^* ∩ L ≠ ∅}$ l'ensemble des premières lettres des mots de $L$
@@ -156,3 +156,17 @@
     - sinon, transformer inductivement $e$ en une expression équivalente $e'$ sans le symbole $∅$ et appliquer l'algorithme de la @q-locaux-decision à $e'$
   ]
 ]
+
+#show: feuille.with(
+  type: "tp",
+  titre: ex.meta.titre,
+  niveau: "MPI",
+  concours: ex.meta.concours,
+  exercices: (ex,),
+  tp: (
+    ouvrir: "localite.ml",
+    squelette: ((source: "localite.ml"),),
+    corrige: ((source: "langages-locaux-cor.ml"),),
+  ),
+  corrige: est-corrige(),
+)
