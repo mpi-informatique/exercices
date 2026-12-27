@@ -32,5 +32,7 @@ with TemporaryDirectory() as dossier:
     assert len(lignes) == 3, res.stdout
 
     runner_skel = Path(dossier) / 'run_skel.c'
-    runner_skel.write_text(f'#define TP_TEST\n#include "{squelette.resolve()}"\n#include "{tests.resolve()}"\n')
+    runner_skel.write_text(
+        f'#define TP_TEST\n#define main _tp_student_main\n#include "{squelette.resolve()}"\n#undef main\n#include "{tests.resolve()}"\n'
+    )
     subprocess.run(commande + ['-std=c11', '-Wall', '-Wextra', '-Wno-unused-parameter', '-Werror', str(runner_skel), '-o', str(Path(dossier) / 'tp_skel')], check=True)
