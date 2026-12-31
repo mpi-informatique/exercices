@@ -403,7 +403,7 @@
 }
 
 /// Met en valeur une méthode sans numéro, avec une double barre latérale.
-/// Seul « Méthode : » est souligné ; le titre facultatif reste en caractères ordinaires.
+/// « Méthode » et son titre facultatif sont soulignés.
 /// Le texte est droit et les listes conservent leur numérotation habituelle.
 /// Le rendu A4 est monochrome ; la présentation utilise la couleur `method` de la palette,
 /// ou celle des théorèmes par défaut. Les animations Touying sont prises en charge.
@@ -423,7 +423,7 @@
   rendre-cadre(
     "method",
     body,
-    full-title: [#underline[Méthode] :#if title != "" and title != [] { [ #title] }],
+    full-title: if title != "" and title != [] { [#underline[Méthode : #title]] } else { [#underline[Méthode] :] },
     coeur: coeur,
     hp: hp,
     marge: marge,
