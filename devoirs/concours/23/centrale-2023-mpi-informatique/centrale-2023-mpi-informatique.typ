@@ -916,7 +916,7 @@
   type: "concours",
   titre: ex.meta.titre,
   niveau: ex.meta.niveaux.join(" / "),
-  concours: none, //ex.meta.concours,
+  concours: ex.meta.concours,
   exercices: (ex,),
   corrige: est-corrige(),
 )
