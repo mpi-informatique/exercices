@@ -24,7 +24,7 @@
         [On se limite à quelques exemples élémentaires.],
       ),
       (
-        [Certificat. Classe *NP* comme la classe des problèmes que l'on peut vérifier en temps polynomial. Inclusion $"P" ⊆ "NP"$.],
+        [Certificat. Classe *NP* comme la classe des problèmes que l'on peut vérifier en temps polynomial. Inclusion $"P" ⊂ "NP"$.],
         [Les modèles de calcul non-déterministes sont hors programme.],
       ),
       (
@@ -192,13 +192,13 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
   [$m ∈ cal(L)(A)$ ?],
   [$G$ contient-il une clique de taille $k$ ?],
   [$φ$ satisfiable ?],
-  [$∃ I ⊆ ⟦1, n⟧,$ \ $∑_(i ∈ I) a_i = S$ ?],
+  [$∃ I ⊂ ⟦1, n⟧,$ \ $∑_(i ∈ I) a_i = S$ ?],
   [*Certificat*],
   ..(
     [Chemin acceptant ($|m| + 1$ états, sans $ε$-transition).],
     [Ensemble de $k$ sommets distincts ($k ≤ |S|$).],
     [Valuation des variables de $φ$ (un bit par variable).],
-    [Sous-ensemble $I ⊆ ⟦1, n⟧$ \ (un bit par entier).],
+    [Sous-ensemble $I ⊂ ⟦1, n⟧$ \ (un bit par entier).],
   ).map(reponse => if est-corrige() { reponse } else if not est-presentation() [#completer() \ #completer()]),
   [*Vérification*],
   ..(
@@ -233,7 +233,7 @@ On a $"P" ⊂ "EXP" ⊂ "Décidable"$.
   + Le plus court mot engendré par $G$ peut être de longueur exponentielle en la taille de $G$ (contrairement à un automate, où un plus court mot reconnu est de taille $< |Q|$ en supprimant les cycles d'un chemin acceptant). Par exemple, la grammaire de règles $A_0 ⟶ a$ et $A_i ⟶ A_(i - 1) A_(i - 1)$ pour $1 ≤ i ≤ n$ (d'axiome $A_n$) a une taille $cal(O)(n)$ et n'engendre que l'unique mot $a^(2^n)$, de longueur $2^n$. La taille du certificat ne serait donc pas polynomiale en $|G|$.
   + On calcule l'ensemble $P$ des non-terminaux _productifs_ (dérivant au moins un mot de $Σ^*$) :
     #algorithme[
-      - $P ← ∅$ #commentaire[Invariant : $P ⊆ {A ∈ V mid(|) ∃ w ∈ Σ^*, thick A ⇒^* w}$]
+      - $P ← ∅$ #commentaire[Invariant : $P ⊂ {A ∈ V mid(|) ∃ w ∈ Σ^*, thick A ⇒^* w}$]
       - *Tant que* $P$ croît : #commentaire[au plus $|V| + 1$ tours ($|P| ≤ |V|$)]
         - *Pour* $(A ⟶ α) ∈ R$ : #commentaire[chaque tour coûte $cal(O)(|G|)$]
           - *Si* $α ∈ (Σ ∪ P)^*$ : $P ← P ∪ {A}$
@@ -1516,7 +1516,7 @@ La NP-complétude de #CH entraîne celle du _problème du voyageur de commerce_ 
   ][
     + Si $G$ n'était pas connexe, sa plus petite composante connexe compterait au plus $floor(n / 2)$ sommets, donc chacun de ses sommets serait de degré au plus $floor(n / 2) - 1 < n / 2$, contradiction.
 
-    + Par maximalité de $P$, aucun voisin de $v_1$ ou de $v_k$ n'est hors de ${v_1, …, v_k}$ (sinon on prolongerait $P$). En particulier, $k ≥ d(v_1) + 1 ≥ 3$. Si ${v_1, v_k} ∈ A$, on referme directement $P$ en un cycle. Sinon, posons $I = {i ∈ ⟦1, k - 1⟧ mid(|) {v_1, v_(i + 1)} ∈ A}$ et $J = {i ∈ ⟦1, k - 1⟧ mid(|) {v_i, v_k} ∈ A}$. Comme tous les voisins de $v_1$ et $v_k$ sont dans $P$, on a $|I| = d(v_1) ≥ n / 2$ et $|J| = d(v_k) ≥ n / 2$, donc $|I| + |J| ≥ n ≥ k > k - 1$. Comme $I ∪ J ⊆ ⟦1, k - 1⟧$, le principe des tiroirs donne $i ∈ I ∩ J$, d'où le cycle élémentaire $C = (v_1, …, v_i, v_k, v_(k - 1), …, v_(i + 1), v_1)$ :
+    + Par maximalité de $P$, aucun voisin de $v_1$ ou de $v_k$ n'est hors de ${v_1, …, v_k}$ (sinon on prolongerait $P$). En particulier, $k ≥ d(v_1) + 1 ≥ 3$. Si ${v_1, v_k} ∈ A$, on referme directement $P$ en un cycle. Sinon, posons $I = {i ∈ ⟦1, k - 1⟧ mid(|) {v_1, v_(i + 1)} ∈ A}$ et $J = {i ∈ ⟦1, k - 1⟧ mid(|) {v_i, v_k} ∈ A}$. Comme tous les voisins de $v_1$ et $v_k$ sont dans $P$, on a $|I| = d(v_1) ≥ n / 2$ et $|J| = d(v_k) ≥ n / 2$, donc $|I| + |J| ≥ n ≥ k > k - 1$. Comme $I ∪ J ⊂ ⟦1, k - 1⟧$, le principe des tiroirs donne $i ∈ I ∩ J$, d'où le cycle élémentaire $C = (v_1, …, v_i, v_k, v_(k - 1), …, v_(i + 1), v_1)$ :
 
       #v(-0.2em)
       #align(center, schema(0.58cm, {

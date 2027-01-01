@@ -75,11 +75,11 @@
     ),
   ),
 )[
-  Soit $G = (S, A)$ un graphe fini simple non orienté à $n = |S|$ sommets. Lorsque $S ≠ ∅$, on note $Δ(G) = max_(s ∈ S) deg(s)$ son degré maximum. On appelle _ensemble dominant_ de $G$ toute partie $D ⊆ S$ telle que tout sommet de $S ∖ D$ possède au moins un voisin dans $D$, et _nombre de domination_ de $G$, noté $γ(G)$, le cardinal minimum d'un ensemble dominant de $G$.
+  Soit $G = (S, A)$ un graphe fini simple non orienté à $n = |S|$ sommets. Lorsque $S ≠ ∅$, on note $Δ(G) = max_(s ∈ S) deg(s)$ son degré maximum. On appelle _ensemble dominant_ de $G$ toute partie $D ⊂ S$ telle que tout sommet de $S ∖ D$ possède au moins un voisin dans $D$, et _nombre de domination_ de $G$, noté $γ(G)$, le cardinal minimum d'un ensemble dominant de $G$.
 
   = NP-complétude de DOMINANT
 
-  On appelle _couverture par sommets_ de $G = (S, A)$ toute partie $C ⊆ S$ telle que toute arête ${u, v} ∈ A$ possède au moins une extrémité dans $C$. On étudie les deux problèmes de décision suivants :
+  On appelle _couverture par sommets_ de $G = (S, A)$ toute partie $C ⊂ S$ telle que toute arête ${u, v} ∈ A$ possède au moins une extrémité dans $C$. On étudie les deux problèmes de décision suivants :
 
   #block(
     breakable: false,
@@ -94,7 +94,7 @@
   #question(label: <q-dom-np>)[
     Montrer que @pb-dominant appartient à NP.
   ][
-    Un certificat d'une instance $(G, k)$ avec $G = (S, A)$ est un sous-ensemble $D ⊆ S$, codé par un tableau de $n$ booléens de taille polynomiale en $|G|$. Le vérificateur contrôle que $|D| ≤ k$ et que chaque sommet hors de $D$ possède au moins un voisin dans $D$, en temps $cal(O)(|S| + |A|)$ (ou $cal(O)(|S|^2)$ en matrice d'adjacence), polynomial en $|G| + |k|$. Ainsi $#[@pb-dominant] ∈ "NP"$.
+    Un certificat d'une instance $(G, k)$ avec $G = (S, A)$ est un sous-ensemble $D ⊂ S$, codé par un tableau de $n$ booléens de taille polynomiale en $|G|$. Le vérificateur contrôle que $|D| ≤ k$ et que chaque sommet hors de $D$ possède au moins un voisin dans $D$, en temps $cal(O)(|S| + |A|)$ (ou $cal(O)(|S|^2)$ en matrice d'adjacence), polynomial en $|G| + |k|$. Ainsi $#[@pb-dominant] ∈ "NP"$.
   ]
 
   #question(label: <q-dom-couv-lien>)[
@@ -121,9 +121,9 @@
 
       Le graphe $G'$ compte $|S_0| + |A| ≤ |S| + |A|$ sommets et $3 |A|$ arêtes, donc la réduction s'effectue en temps $cal(O)(|S| + |A|)$, polynomial en $|G| + |k|$. Vérifions que $(G, k) ∈ #[@pb-couverture]^+ <==> (G', k) ∈ #[@pb-dominant]^+$ :
       #double-implication[
-        Soit $C ⊆ S_0$ une couverture par sommets de $G_0$ de taille au plus $k$. Chaque sommet auxiliaire $w_e$ (pour $e = {u, v} ∈ A$) a pour voisins $u$ et $v$, dont au moins un appartient à $C$. De plus, tout sommet $u ∈ S_0$ est de degré au moins $1$ dans $G_0$, donc incident à au moins une arête ${u, v} ∈ A$ : comme $C$ couvre cette arête, $u ∈ C$ ou $v ∈ C$, si bien que $u$ est dominé par $C$. Ainsi $C$ est un ensemble dominant de $G'$ de taille au plus $k$.
+        Soit $C ⊂ S_0$ une couverture par sommets de $G_0$ de taille au plus $k$. Chaque sommet auxiliaire $w_e$ (pour $e = {u, v} ∈ A$) a pour voisins $u$ et $v$, dont au moins un appartient à $C$. De plus, tout sommet $u ∈ S_0$ est de degré au moins $1$ dans $G_0$, donc incident à au moins une arête ${u, v} ∈ A$ : comme $C$ couvre cette arête, $u ∈ C$ ou $v ∈ C$, si bien que $u$ est dominé par $C$. Ainsi $C$ est un ensemble dominant de $G'$ de taille au plus $k$.
       ][
-        Soit $D ⊆ S'$ un ensemble dominant de $G'$ de taille au plus $k$. Pour chaque sommet auxiliaire $w_e ∈ D$ (avec $e = {u, v} ∈ A$), le voisinage fermé de $w_e$ dans $G'$ vaut ${u, v, w_e}$ et est inclus dans celui de $u$ (car $u$ est adjacent à $v$ et à $w_e$) : en remplaçant chaque $w_e ∈ D$ par $u$, on obtient donc un ensemble dominant $D' ⊆ S_0$ de $G'$ de taille $|D'| ≤ |D| ≤ k$. Pour toute arête $e = {u, v} ∈ A$, le sommet $w_e ∉ D'$ doit posséder un voisin dans $D'$, donc $u ∈ D'$ ou $v ∈ D'$. Ainsi $D'$ est une couverture par sommets de $G_0$, et donc de $G$, de taille au plus $k$.
+        Soit $D ⊂ S'$ un ensemble dominant de $G'$ de taille au plus $k$. Pour chaque sommet auxiliaire $w_e ∈ D$ (avec $e = {u, v} ∈ A$), le voisinage fermé de $w_e$ dans $G'$ vaut ${u, v, w_e}$ et est inclus dans celui de $u$ (car $u$ est adjacent à $v$ et à $w_e$) : en remplaçant chaque $w_e ∈ D$ par $u$, on obtient donc un ensemble dominant $D' ⊂ S_0$ de $G'$ de taille $|D'| ≤ |D| ≤ k$. Pour toute arête $e = {u, v} ∈ A$, le sommet $w_e ∉ D'$ doit posséder un voisin dans $D'$, donc $u ∈ D'$ ou $v ∈ D'$. Ainsi $D'$ est une couverture par sommets de $G_0$, et donc de $G$, de taille au plus $k$.
       ]
 
     Comme @pb-couverture est NP-complet et $#[@pb-dominant] ∈ "NP"$ (@q-dom-np), @pb-dominant est NP-complet.
@@ -254,7 +254,7 @@
     Comme $c_0 ≤ |D_0| = k$, le processus se termine en $t ≤ k - 1$ étapes avec $c_t = 1$, c'est-à-dire un ensemble dominant connexe $D_t$ de taille :
     $ |D_t| ≤ k + 2 t ≤ k + 2 (k - 1) = 3 k - 2. $
 
-    Pour $k ≥ 1$, le chemin $P_(3 k)$ à $3 k$ sommets vérifie $γ(P_(3 k)) = k$ (@q-dom-chemin). Par ailleurs, tout sous-graphe connexe de $P_(3 k)$ est un intervalle $⟦a, b⟧ ⊆ ⟦0, 3 k - 1⟧$ : pour dominer $0$ et $3 k - 1$, il doit vérifier $a ≤ 1$ et $b ≥ 3 k - 2$, donc contenir au moins $(3 k - 2) - 1 + 1 = 3 k - 2$ sommets (taille atteinte par $⟦1, 3 k - 2⟧$). D'où $γ_c (P_(3 k)) = 3 k - 2 = 3 γ(P_(3 k)) - 2$.
+    Pour $k ≥ 1$, le chemin $P_(3 k)$ à $3 k$ sommets vérifie $γ(P_(3 k)) = k$ (@q-dom-chemin). Par ailleurs, tout sous-graphe connexe de $P_(3 k)$ est un intervalle $⟦a, b⟧ ⊂ ⟦0, 3 k - 1⟧$ : pour dominer $0$ et $3 k - 1$, il doit vérifier $a ≤ 1$ et $b ≥ 3 k - 2$, donc contenir au moins $(3 k - 2) - 1 + 1 = 3 k - 2$ sommets (taille atteinte par $⟦1, 3 k - 2⟧$). D'où $γ_c (P_(3 k)) = 3 k - 2 = 3 γ(P_(3 k)) - 2$.
   ]
 
   #question(label: <q-dom-arbre-connexe>)[

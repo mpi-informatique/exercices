@@ -151,7 +151,7 @@
     ),
   )
 
-  Dans un graphe non orienté $G = (S, A)$, on rappelle qu'un ensemble $X ⊆ S$ est :
+  Dans un graphe non orienté $G = (S, A)$, on rappelle qu'un ensemble $X ⊂ S$ est :
   - un _stable_ si ses sommets sont deux à deux non adjacents
   - une _clique_ si ses sommets sont deux à deux adjacents
   - une _couverture par sommets_ si toute arête ${u, v} ∈ A$ a au moins une extrémité dans $X$
@@ -198,7 +198,7 @@
   = Chaîne de réductions
 
   #question(label: <q-stable-vc>)[
-    Rappeler pourquoi un ensemble $X ⊆ S$ est un stable de $G = (S, A)$ de taille au moins $k$ si et seulement si $S ∖ X$ est une couverture par sommets de taille au plus $n - k$, et si et seulement si $X$ est une clique de taille au moins $k$ dans le graphe complémentaire $overline(G)$.
+    Rappeler pourquoi un ensemble $X ⊂ S$ est un stable de $G = (S, A)$ de taille au moins $k$ si et seulement si $S ∖ X$ est une couverture par sommets de taille au plus $n - k$, et si et seulement si $X$ est une clique de taille au moins $k$ dans le graphe complémentaire $overline(G)$.
     Implémenter :
     - ```c instance reduire_stable_a_couverture(instance x)``` (en traitant les cas $k > n$ et $k < 0$),
     - ```c instance reduire_stable_a_clique(instance x)```.
@@ -270,9 +270,9 @@
   ][
     + Un sommet isolé $x$ n'est incident à aucune arête : il n'a donc aucune incidence sur l'existence d'une couverture par sommets, alors qu'un ensemble dominant devrait obligatoirement contenir $x$ pour le dominer, ce qui augmenterait artificiellement la taille minimale d'un ensemble dominant. En revanche, $G$ et $G_0$ ont exactement les mêmes couvertures par sommets de taille au plus $k$.
     + #double-implication[
-        Soit $C ⊆ S_0$ une couverture par sommets de $G_0$ de taille au plus $k$. Chaque sommet auxiliaire $w_e$ (avec $e = {u, v}$) a pour voisins $u$ et $v$ dont l'un au moins appartient à $C$, donc $w_e$ est dominé par $C$. De plus, tout sommet $u ∈ S_0$ est de degré au moins $1$ dans $G_0$, donc incident à au moins une arête ${u, v} ∈ A$ : comme $C$ couvre cette arête, on a $u ∈ C$ ou $v ∈ C$, donc $u$ est dominé par $C$. Ainsi $C$ est un ensemble dominant de $G'$ de taille au plus $k$.
+        Soit $C ⊂ S_0$ une couverture par sommets de $G_0$ de taille au plus $k$. Chaque sommet auxiliaire $w_e$ (avec $e = {u, v}$) a pour voisins $u$ et $v$ dont l'un au moins appartient à $C$, donc $w_e$ est dominé par $C$. De plus, tout sommet $u ∈ S_0$ est de degré au moins $1$ dans $G_0$, donc incident à au moins une arête ${u, v} ∈ A$ : comme $C$ couvre cette arête, on a $u ∈ C$ ou $v ∈ C$, donc $u$ est dominé par $C$. Ainsi $C$ est un ensemble dominant de $G'$ de taille au plus $k$.
       ][
-        Soit $D$ un ensemble dominant de $G'$ de taille au plus $k$. Si $D$ contient un sommet auxiliaire $w_e$ (pour $e = {u, v}$), on remplace $w_e$ par $u$ : le voisinage fermé de $w_e$ vaut ${u, v, w_e}$ qui est inclus dans le voisinage fermé de $u$ (puisque $u$ est voisin de $v$ et de $w_e$). En répétant cette opération pour chaque $w_e ∈ D$, on obtient un ensemble dominant $D' ⊆ S_0$ de taille $|D'| ≤ |D| ≤ k$. Pour toute arête $e = {u, v} ∈ A$, le sommet $w_e ∉ D'$ doit posséder un voisin dans $D'$, donc $u ∈ D'$ ou $v ∈ D'$. Ainsi $D'$ est une couverture par sommets de $G_0$ (et de $G$) de taille au plus $k$.
+        Soit $D$ un ensemble dominant de $G'$ de taille au plus $k$. Si $D$ contient un sommet auxiliaire $w_e$ (pour $e = {u, v}$), on remplace $w_e$ par $u$ : le voisinage fermé de $w_e$ vaut ${u, v, w_e}$ qui est inclus dans le voisinage fermé de $u$ (puisque $u$ est voisin de $v$ et de $w_e$). En répétant cette opération pour chaque $w_e ∈ D$, on obtient un ensemble dominant $D' ⊂ S_0$ de taille $|D'| ≤ |D| ≤ k$. Pour toute arête $e = {u, v} ∈ A$, le sommet $w_e ∉ D'$ doit posséder un voisin dans $D'$, donc $u ∈ D'$ ou $v ∈ D'$. Ainsi $D'$ est une couverture par sommets de $G_0$ (et de $G$) de taille au plus $k$.
       ]
       Le graphe $G'$ a $n_0 + |A| ≤ n + n(n - 1) / 2$ sommets et se construit en temps $cal(O)(|S'|^2) = cal(O)(n^4)$, polynomial en $|G|$. Comme @pb-vc est NP-complet et @pb-dom $∈$ NP (@q-verif-graphes), @pb-dom est NP-complet.
     + Si $k < 0$, on renvoie une instance négative fixe ($1$ sommet, $k' = 0$). Si $A = ∅$ et $k ≥ 0$, la couverture vide convient et on renvoie une instance positive fixe ($1$ sommet, $k' = 1$). Sinon, on numérote les sommets de $S_0$ de $0$ à $n_0 - 1$ puis les sommets $w_e$ à partir de $n_0$, et l'on ajoute chaque triangle ${u, v, w_e}$.

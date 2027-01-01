@@ -105,7 +105,7 @@
 
 #let couverture(..options) = probleme(..options)[COUVERTURE][
   - Instance : graphe non orienté $G = (S, A)$, $k ∈ NN$.
-  - Question : $G$ a-t-il une couverture par sommets de taille au plus $k$ ?
+  - Question : $G$ a-t-il une couverture de taille au plus $k$ ?
 ]
 
 #let dominant(..options) = probleme(..options)[DOMINANT][
@@ -118,7 +118,7 @@
   if fixe { [#k-COLOR(k) (#k fixé)] } else { k-COLOR(k) },
 )[
   - Instance : un graphe non orienté $G = (S, A)$.
-  - Question : $G$ est-il #{k}-coloriable ?
+  - Question : $G$ est-il #{ k }-coloriable ?
 ]
 
 #let color3(..options) = k-color(k: 3, ..options)
@@ -130,7 +130,7 @@
 
 #let fvs(..options) = probleme(..options)[FVS (Feedback Vertex Set)][
   - Instance : graphe non orienté $G = (S, A)$, $k ∈ NN$.
-  - Question : existe-t-il $F ⊆ S$ tel que $|F| ≤ k$ et $G ∖ F$ soit acyclique ?
+  - Question : existe-t-il $F ⊂ S$ tel que $|F| ≤ k$ et $G ∖ F$ soit acyclique ?
 ]
 
 #let ce(..options) = probleme(..options)[CE][
@@ -175,12 +175,12 @@
 
 #let subset-sum(..options) = probleme(..options)[SUBSET-SUM][
   - Instance : des entiers $a_0, …, a_(n - 1) ∈ NN$ et $S ∈ NN$.
-  - Question : existe-t-il $I ⊆ ⟦0, n - 1⟧$ tel que $sum_(i ∈ I) a_i = S$ ?
+  - Question : existe-t-il $I ⊂ ⟦0, n - 1⟧$ tel que $sum_(i ∈ I) a_i = S$ ?
 ]
 
 #let partition(..options) = probleme(..options)[PARTITION][
   - Instance : des entiers $a_0, …, a_(n - 1) ∈ NN$.
-  - Question : existe-t-il $I ⊆ ⟦0, n - 1⟧$ tel que $sum_(i ∈ I) a_i = sum_(i ∉ I) a_i$ ?
+  - Question : existe-t-il $I ⊂ ⟦0, n - 1⟧$ tel que $sum_(i ∈ I) a_i = sum_(i ∉ I) a_i$ ?
 ]
 
 #let plne(..options) = probleme(..options)[PLNE][
@@ -190,7 +190,7 @@
 
 #let bin2(..options) = probleme(..options)[2-BIN][
   - Instance : des entiers $a_0, …, a_(n - 1) ∈ NN$ et $C ∈ NN$.
-  - Question : existe-t-il $I ⊆ ⟦0, n - 1⟧$ tel que $sum_(i ∈ I) a_i ≤ C$ et $sum_(i ∉ I) a_i ≤ C$ ?
+  - Question : existe-t-il $I ⊂ ⟦0, n - 1⟧$ tel que $sum_(i ∈ I) a_i ≤ C$ et $sum_(i ∉ I) a_i ≤ C$ ?
 ]
 
 #let pgcd(..options) = probleme(..options)[PGCD][

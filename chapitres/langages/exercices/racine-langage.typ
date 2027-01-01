@@ -13,7 +13,7 @@
 
   #question[Est-il toujours vrai que $L^2=L_2$ ?][
         Non. Pour $L = {a, b}$ sur $Σ = {a, b}$, on a $L^2 = {a a, a b, b a, b b}$, tandis que $L_2 = {a a, b b}$.
-        En général, $L_2 ⊆ L^2$, mais les deux facteurs d'un mot de $L^2$ peuvent être différents.
+        En général, $L_2 ⊂ L^2$, mais les deux facteurs d'un mot de $L^2$ peuvent être différents.
       ]
 
   #question[Montrer que $sqrt(L)$ est régulier.][

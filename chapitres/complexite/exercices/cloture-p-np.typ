@@ -12,7 +12,7 @@
     mots-cles: ("clôture", "P", "NP", "co-NP", "étoile de Kleene"),
   ),
 )[
-  On identifie un langage $Π ⊆ Σ^*$ sur un alphabet fini $Σ$ au problème de décision dont les instances sont les mots $m ∈ Σ^*$ (de taille $|m|$) et la question est « $m ∈ Π$ ? ».
+  On identifie un langage $Π ⊂ Σ^*$ sur un alphabet fini $Σ$ au problème de décision dont les instances sont les mots $m ∈ Σ^*$ (de taille $|m|$) et la question est « $m ∈ Π$ ? ».
   Pour chacune des affirmations ci-dessous, la démontrer, la réfuter ou indiquer qu'il s'agit d'un problème ouvert.
 
   #question(label: <q-cloture-p>)[

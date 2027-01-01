@@ -34,7 +34,7 @@
           La relation $≼$ est réflexive et transitive : pour la transitivité, on compose les fonctions strictement croissantes témoignant de $w ≼ w'$ et $w' ≼ w''$.
           Leur composition témoigne de $w ≼ w''$.
 
-          Par réflexivité, $overline(L) subset.eq overline(overline(L))$.
+          Par réflexivité, $overline(L) ⊂ overline(overline(L))$.
           Réciproquement, si $u'' in overline(overline(L))$, il existe $u' in overline(L)$ tel que $u' ≼ u''$, puis $u in L$ tel que $u ≼ u'$.
           Par transitivité, $u ≼ u''$, donc $u'' in overline(L)$.
         ]
@@ -43,7 +43,7 @@
           Existe-t-il des langages $L'$ pour lesquels il n'existe aucun langage $L$ tel que $overline(L)=L'$ ?
         ][
           Oui : tout langage fini non vide convient.
-          Si $L$ est non vide et $m in L$, alors $m Sigma^* subset.eq overline(L)$, donc $overline(L)$ est infini puisque l'alphabet est non vide.
+          Si $L$ est non vide et $m in L$, alors $m Sigma^* ⊂ overline(L)$, donc $overline(L)$ est infini puisque l'alphabet est non vide.
           Si $L=emptyset$, sa clôture est vide.
 
           On peut aussi prendre $L'=L_0$ : si $overline(L)=L_0$, l'idempotence donnerait $L_0=overline(L_0)$, ce qui est faux d'après la question 1.
@@ -101,7 +101,7 @@
         ]
 
   #question[
-          En déduire que, pour tout langage $L$, non nécessairement régulier, il existe un langage fini $F subset.eq L$ tel que $overline(F)=overline(L)$.
+          En déduire que, pour tout langage $L$, non nécessairement régulier, il existe un langage fini $F ⊂ L$ tel que $overline(F)=overline(L)$.
         ][
           Si $L=emptyset$, prendre $F=emptyset$.
           Sinon, on énumère les mots de $L$ dans une suite infinie $(w_n)$, éventuellement avec des répétitions.
@@ -109,12 +109,12 @@
           On prend $F={w_i | i " est innovante"}$.
 
           Il n'y a qu'un nombre fini de positions innovantes : sinon, la sous-suite des mots situés à ces positions contredirait la question 5.
-          Ainsi $F$ est fini, et $F subset.eq L$ donne $overline(F) subset.eq overline(L)$.
+          Ainsi $F$ est fini, et $F ⊂ L$ donne $overline(F) ⊂ overline(L)$.
 
           Par récurrence sur $i$, on montre que $w_i in overline(F)$.
           Si $i$ est innovante, $w_i in F$.
           Sinon, il existe $j<i$ tel que $w_j ≼ w_i$ ; l'hypothèse de récurrence et la transitivité donnent encore $w_i in overline(F)$.
-          Ainsi $L subset.eq overline(F)$ et, par monotonie et par la question 2, $overline(L) subset.eq overline(overline(F))=overline(F)$.
+          Ainsi $L ⊂ overline(F)$ et, par monotonie et par la question 2, $overline(L) ⊂ overline(overline(F))=overline(F)$.
         ]
 
   #question[
@@ -122,7 +122,7 @@
           Déduire de la question précédente que tout langage clos par sur-mots est régulier.
         ][
           Par définition, $L=overline(L)$.
-          La question 6 fournit un langage fini $F subset.eq L$ tel que $overline(F)=overline(L)=L$.
+          La question 6 fournit un langage fini $F ⊂ L$ tel que $overline(F)=overline(L)=L$.
           Le langage $F$ est régulier car fini ; sa clôture est régulière par la question 4.
         ]
 
@@ -137,7 +137,7 @@
           Son complémentaire $L$ est donc régulier.
         ]
 
-  Une *antichaîne* est un ensemble $A subset.eq Sigma^*$ de mots deux à deux incomparables : si $u, v in A$ et $u ≼ v$, alors $u = v$.
+  Une *antichaîne* est un ensemble $A ⊂ Sigma^*$ de mots deux à deux incomparables : si $u, v in A$ et $u ≼ v$, alors $u = v$.
   Elle est *maximale* si, pour tout $w in Sigma^* without A$, l'ensemble $A union {w}$ n'est pas une antichaîne.
   On note $underline(L)$ le langage des sous-mots de mots de $L$ :
   $ underline(L) = {w in Sigma^* | exists u in L, w ≼ u}. $
@@ -163,10 +163,10 @@
           En déduire que, si $A$ est maximale, $Sigma^* without overline(A)$ est fini.
         ][
           Pour $w in.not A$, l'ensemble $A union {w}$ est une antichaîne si et seulement si $w$ n'est comparable à aucun mot de $A$, c'est-à-dire si $w in.not overline(A) union underline(A)$.
-          Ainsi $A$ est maximale si et seulement si $Sigma^* without A subset.eq overline(A) union underline(A)$.
-          Comme $A subset.eq overline(A)$ par réflexivité, cela équivaut à $Sigma^* = overline(A) union underline(A)$.
+          Ainsi $A$ est maximale si et seulement si $Sigma^* without A ⊂ overline(A) union underline(A)$.
+          Comme $A ⊂ overline(A)$ par réflexivité, cela équivaut à $Sigma^* = overline(A) union underline(A)$.
 
-          Si $A$ est maximale, on obtient $Sigma^* without overline(A) subset.eq underline(A)$.
+          Si $A$ est maximale, on obtient $Sigma^* without overline(A) ⊂ underline(A)$.
           Or $A$ est finie par la question précédente et un mot de taille $n$ possède au plus $2^n$ sous-mots.
           Donc $underline(A)$ est fini, de cardinal au plus $sum_(u in A) 2^abs(u)$, et $Sigma^* without overline(A)$ aussi.
         ]
@@ -226,7 +226,7 @@
           Or $(p-1)^2 = p^2 - 2p + 1 < p^2 - t < p^2$, donc $p^2 - t$ n'est pas un carré : contradiction.
 
           _Autre preuve._
-          Pour $P subset.eq NN$, le langage $L_P = Sigma^* {a b^n a | n in P} Sigma^*$ est clos par sur-facteurs et vérifie $L_P ∩ cal(L)(a b^* a) = {a b^n a | n in P}$ par le même argument.
+          Pour $P ⊂ NN$, le langage $L_P = Sigma^* {a b^n a | n in P} Sigma^*$ est clos par sur-facteurs et vérifie $L_P ∩ cal(L)(a b^* a) = {a b^n a | n in P}$ par le même argument.
           L'application $P |-> L_P$ est donc injective.
           Comme l'ensemble des parties de $NN$ n'est pas dénombrable, alors que les expressions régulières le sont, l'un des $L_P$ n'est pas régulier.
 

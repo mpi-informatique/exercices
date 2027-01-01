@@ -52,7 +52,7 @@
   )[
     Donner un certificat pour ce problème.
   ][
-    Un certificat pour une instance positive est un sous-ensemble $c ⊆ ⟦1, n⟧$ d'indices de processus à activer simultanément (par exemple représenté par un tableau ou une liste d'entiers de taille au plus $n$).
+    Un certificat pour une instance positive est un sous-ensemble $c ⊂ ⟦1, n⟧$ d'indices de processus à activer simultanément (par exemple représenté par un tableau ou une liste d'entiers de taille au plus $n$).
     Sa taille est polynomiale en la taille de l'entrée ($cal(O)(n log n)$ bits).
   ]
 
@@ -87,7 +87,7 @@
   ]
 
   En théorie des graphes, le problème `STABLE` pose la question de l'existence, dans un graphe non orienté $G = (S, A)$, d'un ensemble d'au moins $k$ sommets ne contenant aucune paire de sommets voisins.
-  En d'autres termes, existe-t-il $S' ⊆ S$ tel que $|S'| ≥ k$ et $∀ s, p ∈ S', #sep {s, p} ∉ A$ ?
+  En d'autres termes, existe-t-il $S' ⊂ S$ tel que $|S'| ≥ k$ et $∀ s, p ∈ S', #sep {s, p} ∉ A$ ?
 
   #question(
     jury: [Le jury est attentif au fait que tous les arguments soient bien présents : description de la réduction, preuve que c'en est une et justification de son caractère polynomial pour le caractère NP-difficile, puis caractère NP pour pouvoir conclure quant à la NP-complétude.],
@@ -107,7 +107,7 @@
 
     *Correction de la réduction.*
     Pour tous indices distincts $i, l ∈ ⟦1, n⟧$, les ensembles $P_i$ et $P_l$ ont une ressource commune $r_j$ si et seulement si l'arête $a_j$ relie $s_i$ et $s_l$, c'est-à-dire si et seulement si ${s_i, s_l} ∈ A$.
-    Par conséquent, un sous-ensemble $S' = {s_i mid(|) i ∈ I} ⊆ S$ de cardinal au moins $k$ est un stable de $G$ si et seulement si les ensembles $(P_i)_(i ∈ I)$ sont deux à deux disjoints et $|I| ≥ k$, c'est-à-dire si et seulement si les processus d'indices dans $I$ peuvent être activés simultanément.
+    Par conséquent, un sous-ensemble $S' = {s_i mid(|) i ∈ I} ⊂ S$ de cardinal au moins $k$ est un stable de $G$ si et seulement si les ensembles $(P_i)_(i ∈ I)$ sont deux à deux disjoints et $|I| ≥ k$, c'est-à-dire si et seulement si les processus d'indices dans $I$ peuvent être activés simultanément.
     Ainsi $(G, k)$ est une instance positive de `STABLE` si et seulement si l'instance construite est positive pour `ACTIVATION`.
 
     *Complexité de la réduction.*

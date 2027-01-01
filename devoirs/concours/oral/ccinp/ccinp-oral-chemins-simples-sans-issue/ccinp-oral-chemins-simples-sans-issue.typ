@@ -23,7 +23,7 @@
   L'objectif de cet exercice est de programmer une fonction générant la liste des chemins simples sans issue d'un graphe.
   On rappelle les définitions d'un graphe, d'un chemin, et on donne leur représentation en OCaml.
 
-  Un _graphe orienté_ est un couple $(S, A)$ où $S$ est un ensemble fini (ensemble des sommets) et $A ⊆ S × S$ est un ensemble d'arcs tel que tout élément $(v_1, v_2) ∈ A$ vérifie $v_1 ≠ v_2$.
+  Un _graphe orienté_ est un couple $(S, A)$ où $S$ est un ensemble fini (ensemble des sommets) et $A ⊂ S × S$ est un ensemble d'arcs tel que tout élément $(v_1, v_2) ∈ A$ vérifie $v_1 ≠ v_2$.
 
   Étant donné un graphe $G = (S, A)$, un _chemin non vide_ de $G$ est une suite finie $s_0, …, s_n$ de sommets de $S$ avec $n ≥ 0$ telle que $∀ i ∈ {0, …, n - 1}, #sep (s_i, s_(i + 1)) ∈ A$.
   On dit que ce chemin est _simple_ si $s_0, …, s_n$ sont deux à deux distincts.

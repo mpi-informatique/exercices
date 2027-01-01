@@ -98,10 +98,10 @@
 
   Pour $s ∈ S$, on note $A(s)$ l'ensemble des sommets accessibles depuis $s$ (en comptant $s$ lui-même), $d^+(s)$ le degré sortant de $s$ et $d^*(s) = max {d^+(s') mid(|) s' ∈ A(s)}$ le maximum des degrés sortants des sommets accessibles depuis $s$. Par exemple, pour le graphe ci-dessus, $A(2) = {2, 4, 6, 7, 8}$ et $d^*(2) = 2$ car $d^+(4) = 2$. On cherche à calculer $d^*(s)$ pour chaque sommet $s ∈ S$.
 
-  On représente une partie $S' ⊆ S$ par un tableau de booléens de taille $n$ contenant ```c true``` à l'indice $s'$ si $s' ∈ S'$ et ```c false``` sinon.
+  On représente une partie $S' ⊂ S$ par un tableau de booléens de taille $n$ contenant ```c true``` à l'indice $s'$ si $s' ∈ S'$ et ```c false``` sinon.
 
   #question(label: <q-ccinp-dmax>)[
-    Écrire une fonction ```c int degre_max(graphe *g, bool *partie)``` qui calcule $max {d^+(s') mid(|) s' ∈ S'}$ pour la partie $S' ⊆ S$ représentée par `partie`.
+    Écrire une fonction ```c int degre_max(graphe *g, bool *partie)``` qui calcule $max {d^+(s') mid(|) s' ∈ S'}$ pour la partie $S' ⊂ S$ représentée par `partie`.
   ][
     On renvoie $0$ par convention si la partie est vide :
     #code-extrait(c-src, "degre_max", language: "c")

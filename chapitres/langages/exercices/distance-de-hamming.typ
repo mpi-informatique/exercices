@@ -20,7 +20,7 @@
           Pour l'inégalité triangulaire, soient $u,v,w in Sigma^n$.
           Si $u_i != w_i$, alors $u_i != v_i$ ou $v_i != w_i$.
           Ainsi,
-          $ {i | u_i != w_i} subset.eq {i | u_i != v_i} union {i | v_i != w_i}. $
+          $ {i | u_i != w_i} ⊂ {i | u_i != v_i} union {i | v_i != w_i}. $
           En prenant les cardinaux, on obtient $d(u,w)<=d(u,v)+d(v,w)$.
         ]
 

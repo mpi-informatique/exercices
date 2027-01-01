@@ -24,7 +24,7 @@
       - Suppression des $X → ε$ pour $X ≠ S$ :
         - Calculer l'ensemble $E = {X ∈ V | X ⇒^* ε}$ des variables engendrant $ε$ :#v(-0.5em)
           #algorithme[
-            - $E$ ← ∅ #commentaire[Invariant : $E ⊆ {X ∈ V | X ⇒^* ε}$]
+            - $E$ ← ∅ #commentaire[Invariant : $E ⊂ {X ∈ V | X ⇒^* ε}$]
             - *Tant que* $E$ croît : #commentaire[$|E|$ est un variant strictement croissant, majoré par $|V|$]
               - Pour chaque règle $X → α$ :
                 - *Si* $α ∈ E^*$ : ajouter $X$ à $E$.

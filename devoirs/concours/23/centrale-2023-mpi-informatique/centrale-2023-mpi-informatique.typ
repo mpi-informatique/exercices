@@ -79,7 +79,7 @@
       #question(bareme: 1.5, label: <q-held-karp>)[
         Une recherche exhaustive sur tous les circuits hamiltoniens a un coût en $Θ(n!)$. Proposer une approche par programmation dynamique permettant de calculer le poids minimal d'un circuit hamiltonien en temps $cal(O)(n^2 2^n)$ et espace $cal(O)(n 2^n)$.
       ][
-        On fixe le sommet de départ $0$. Pour toute partie non vide $S ⊆ ⟦1, n - 1⟧$ et tout sommet $v ∈ S$, on note $D(S, v)$ le poids minimal d'un chemin élémentaire partant de $0$, visitant exactement les sommets de ${0} ∪ S$ et se terminant en $v$.
+        On fixe le sommet de départ $0$. Pour toute partie non vide $S ⊂ ⟦1, n - 1⟧$ et tout sommet $v ∈ S$, on note $D(S, v)$ le poids minimal d'un chemin élémentaire partant de $0$, visitant exactement les sommets de ${0} ∪ S$ et se terminant en $v$.
         - _Cas de base ($|S| = 1$)_ : pour tout $v ∈ ⟦1, n - 1⟧$, $D({v}, v) = w(0, v)$.
         - _Relation de récurrence ($|S| ≥ 2$)_ : le prédécesseur $u$ de $v$ sur un tel chemin appartient à $S ∖ {v}$, et le sous-chemin jusqu'à $u$ doit être de poids minimal sur $S ∖ {v}$ :
           $ D(S, v) = min_(u ∈ S ∖ {v}) lr((D(S ∖ {v}, u) + w(u, v))). $
@@ -232,7 +232,7 @@
         #question(bareme: 1.5, label: <q-gadget-a-retour>)[
           On suppose que l'ensemble des sommets de $A$ est partitionné en un ou plusieurs chemins orientés élémentaires disjoints, chacun débutant dans $E = {e_1, e_2, e_3}$ et finissant dans $S = {s_1, s_2, s_3}$. Montrer que tout chemin qui entre dans $A$ par $e_p$ ressort nécessairement par $s_p$ (pour tout $p ∈ {1, 2, 3}$).
         ][
-          Aucun arc de $A$ ne va de $S$ vers $E$. Chaque chemin parcourt donc d'abord des sommets du cycle interne $e_1 ⟶ e_2 ⟶ e_3 ⟶ e_1$, bascule une unique fois par un arc $e_q ⟶ s_q$, puis parcourt le cycle externe en sens inverse $s_1 ⟶ s_3 ⟶ s_2 ⟶ s_1$. Notons $I ⊆ {1, 2, 3}$ l'ensemble non vide des indices d'entrée. Par symétrie de rotation de $A$, trois cas se présentent :
+          Aucun arc de $A$ ne va de $S$ vers $E$. Chaque chemin parcourt donc d'abord des sommets du cycle interne $e_1 ⟶ e_2 ⟶ e_3 ⟶ e_1$, bascule une unique fois par un arc $e_q ⟶ s_q$, puis parcourt le cycle externe en sens inverse $s_1 ⟶ s_3 ⟶ s_2 ⟶ s_1$. Notons $I ⊂ {1, 2, 3}$ l'ensemble non vide des indices d'entrée. Par symétrie de rotation de $A$, trois cas se présentent :
           - Si $|I| = 1$, par exemple $I = {1}$ : l'unique chemin part de $e_1$, doit visiter $e_2$ puis $e_3$ avant de quitter $E$ (sinon un sommet de $E$ ne sera jamais visité), bascule par $e_3 ⟶ s_3$, puis parcourt obligatoirement $s_3 ⟶ s_2 ⟶ s_1$ pour visiter tout $S$. Il ressort donc en $s_1$.
           - Si $|I| = 2$, par exemple $I = {1, 2}$ : le sommet $e_3$ n'est pas une entrée et son seul prédécesseur est $e_2$, donc le chemin partant de $e_2$ emprunte $e_2 ⟶ e_3$, puis obligatoirement $e_3 ⟶ s_3$ (car $e_1$ est déjà visité). Le chemin partant de $e_1$ ne pouvant aller vers $e_2$, il emprunte $e_1 ⟶ s_1$ et ne peut poursuivre vers $s_3$ (déjà visité) : il ressort en $s_1$. Le sommet $s_2$ n'a plus pour seul prédécesseur libre que $s_3$, donc le second chemin suit $e_2 ⟶ e_3 ⟶ s_3 ⟶ s_2$ et ressort en $s_2$.
           - Si $|I| = 3$ : tous les sommets de $E$ sont des débuts de chemins, donc aucun arc de $E$ vers $E$ ne peut être utilisé. Les trois chemins commencent par $e_1 ⟶ s_1$, $e_2 ⟶ s_2$ et $e_3 ⟶ s_3$, ce qui couvre déjà tous les sommets de $S$ : ils ressortent respectivement en $s_1$, $s_2$ et $s_3$.
@@ -258,7 +258,7 @@
         ][
           Soit $ν$ une valuation satisfaisant $φ$. On sélectionne, pour chaque variable $x_k$ ($1 ≤ k ≤ n$), tous les arcs externes de $G_k^+$ si $ν(x_k) = ⊤$, et tous ceux de $G_k^-$ si $ν(x_k) = ⊥$.
 
-          Considérons une clause quelconque $C_i$. Comme $ν$ satisfait $φ$, au moins un littéral $ℓ_(i, p)$ de $C_i$ vaut $⊤$ sous $ν$ : l'ensemble $I_i ⊆ {1, 2, 3}$ des positions des littéraux vrais de $C_i$ est donc non vide, et les arcs externes sélectionnés arrivent dans $A_i$ exactement sur ${e_p mid(|) p ∈ I_i}$ et en repartent depuis ${s_p mid(|) p ∈ I_i}$. D'après la @q-gadget-a-aller (et par symétrie de rotation de $A$), on peut choisir dans $A_i$ un ensemble de $|I_i|$ chemins orientés élémentaires disjoints reliant chaque $e_p$ à $s_p$ ($p ∈ I_i$) et couvrant exactement tous les sommets de $A_i$.
+          Considérons une clause quelconque $C_i$. Comme $ν$ satisfait $φ$, au moins un littéral $ℓ_(i, p)$ de $C_i$ vaut $⊤$ sous $ν$ : l'ensemble $I_i ⊂ {1, 2, 3}$ des positions des littéraux vrais de $C_i$ est donc non vide, et les arcs externes sélectionnés arrivent dans $A_i$ exactement sur ${e_p mid(|) p ∈ I_i}$ et en repartent depuis ${s_p mid(|) p ∈ I_i}$. D'après la @q-gadget-a-aller (et par symétrie de rotation de $A$), on peut choisir dans $A_i$ un ensemble de $|I_i|$ chemins orientés élémentaires disjoints reliant chaque $e_p$ à $s_p$ ($p ∈ I_i$) et couvrant exactement tous les sommets de $A_i$.
 
           En raccordant, de $v_1$ à $v_(n + 1)$, les arcs externes choisis avec ces traversées internes de chaque $A_i$, on suit successivement la voie choisie entre $v_k$ et $v_(k + 1)$ pour $k = 1, …, n$ : chaque sommet $v_k$ est visité une fois dans l'ordre $v_1, …, v_(n + 1)$, et chaque sommet de chaque $A_i$ est visité exactement une fois. On obtient ainsi un chemin hamiltonien orienté de $v_1$ à $v_(n + 1)$ dans $G$.
 
@@ -373,9 +373,9 @@
           Notons $e_1, …, e_m$ les arêtes de $G$ triées par poids croissant et $F_k$ l'ensemble des arêtes sélectionnées après examen des $k$ premières arêtes.
 
           - _Arbre couvrant_ : par construction, $F_k$ est acyclique à chaque étape. Si $F_m$ n'était pas connexe, comme $G$ est complet (donc connexe), il existerait une arête $e_j$ reliant deux composantes connexes distinctes de $F_m$. Lors de son examen, $e_j$ reliait deux composantes distinctes de $F_(j - 1)$ et aurait donc été ajoutée, contradiction. Ainsi $F_m$ est connexe et acyclique : c'est un arbre couvrant.
-          - _Optimalité_ : montrons par récurrence sur $k ∈ ⟦0, m⟧$ l'invariant « il existe un arbre couvrant de poids minimal $T_k$ de $G$ tel que $F_k ⊆ T_k$ ».
+          - _Optimalité_ : montrons par récurrence sur $k ∈ ⟦0, m⟧$ l'invariant « il existe un arbre couvrant de poids minimal $T_k$ de $G$ tel que $F_k ⊂ T_k$ ».
             - Pour $k = 0$, $F_0 = ∅$ est inclus dans n'importe quel arbre couvrant minimal $T_0$.
-            - Supposons $F_(k - 1) ⊆ T_(k - 1)$ pour un arbre couvrant minimal $T_(k - 1)$. Si $e_k$ n'est pas ajoutée, $F_k = F_(k - 1) ⊆ T_(k - 1)$. Si $e_k$ est ajoutée et $e_k ∈ T_(k - 1)$, on pose $T_k = T_(k - 1)$. Sinon, $T_(k - 1) ∪ {e_k}$ contient un unique cycle passant par $e_k$. Notons $C$ la composante connexe dans $F_(k - 1)$ d'une extrémité de $e_k$ (l'autre extrémité appartient à $V ∖ C$, puisque $e_k$ est ajoutée). Comme le cycle traverse la coupe $(C, V ∖ C)$ par $e_k$, il doit la retraverser par une autre arête $e' ∈ T_(k - 1) ∖ {e_k}$. Cette arête $e'$ relie deux composantes connexes distinctes de $F_(k - 1)$ : elle n'appartient donc pas à $F_(k - 1)$ et ne formait de cycle avec aucun $F_(j - 1)$ ($j < k$). Elle n'a donc pas pu être rejetée avant l'étape $k$ : elle apparaît après $e_k$ dans le tri, d'où $w(e_k) ≤ w(e')$. L'arbre couvrant $T_k = (T_(k - 1) ∖ {e'}) ∪ {e_k}$ vérifie alors $w(T_k) ≤ w(T_(k - 1))$, donc est encore minimal, et contient $F_k$.
+            - Supposons $F_(k - 1) ⊂ T_(k - 1)$ pour un arbre couvrant minimal $T_(k - 1)$. Si $e_k$ n'est pas ajoutée, $F_k = F_(k - 1) ⊂ T_(k - 1)$. Si $e_k$ est ajoutée et $e_k ∈ T_(k - 1)$, on pose $T_k = T_(k - 1)$. Sinon, $T_(k - 1) ∪ {e_k}$ contient un unique cycle passant par $e_k$. Notons $C$ la composante connexe dans $F_(k - 1)$ d'une extrémité de $e_k$ (l'autre extrémité appartient à $V ∖ C$, puisque $e_k$ est ajoutée). Comme le cycle traverse la coupe $(C, V ∖ C)$ par $e_k$, il doit la retraverser par une autre arête $e' ∈ T_(k - 1) ∖ {e_k}$. Cette arête $e'$ relie deux composantes connexes distinctes de $F_(k - 1)$ : elle n'appartient donc pas à $F_(k - 1)$ et ne formait de cycle avec aucun $F_(j - 1)$ ($j < k$). Elle n'a donc pas pu être rejetée avant l'étape $k$ : elle apparaît après $e_k$ dans le tri, d'où $w(e_k) ≤ w(e')$. L'arbre couvrant $T_k = (T_(k - 1) ∖ {e'}) ∪ {e_k}$ vérifie alors $w(T_k) ≤ w(T_(k - 1))$, donc est encore minimal, et contient $F_k$.
 
           En fin d'algorithme, l'arbre couvrant $F_m$ est inclus dans un arbre couvrant minimal $T_m$ ayant le même nombre d'arêtes $n - 1$, d'où $F_m = T_m$.
         ]
@@ -792,7 +792,7 @@
     ]
 
     #partie("Caractère hamiltonien du graphe SPR")[
-      Pour un arbre $t_i ∈ B(n)$ ($n ≥ 4$), on note $S_i ⊆ B(n + 1)$ l'ensemble des arbres obtenus à partir de $t_i$ en ajoutant une feuille d'étiquette $n + 1$ sur l'une de ses branches (en subdivisant cette branche par un nouveau nœud relié à la feuille $n + 1$).
+      Pour un arbre $t_i ∈ B(n)$ ($n ≥ 4$), on note $S_i ⊂ B(n + 1)$ l'ensemble des arbres obtenus à partir de $t_i$ en ajoutant une feuille d'étiquette $n + 1$ sur l'une de ses branches (en subdivisant cette branche par un nouveau nœud relié à la feuille $n + 1$).
 
       #question(bareme: 1, label: <q-si-complet>)[
         Montrer que le sous-graphe induit $G_"SPR" (n + 1)_(|S_i)$ est complet.

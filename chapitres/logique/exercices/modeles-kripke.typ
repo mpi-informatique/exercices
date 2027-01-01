@@ -15,7 +15,7 @@
   Soit $V$ un ensemble fini de variables propositionnelles contenant deux variables distinctes $x$ et $y$. Les formules sont construites avec les constantes $⊥$, $⊤$ et les connecteurs $∧$, $∨$, $→$. On note $¬ A$ la formule $A → ⊥$.
 
   Un _modèle de Kripke_ est un triplet $cal(K) = (S, E, ℓ)$, où $(S, E)$ est un graphe orienté fini non vide sans cycle et $ℓ : S → cal(P)(V)$. On note $a ≤ b$ lorsqu'il existe un chemin de $a$ à $b$, éventuellement de longueur nulle. L'étiquetage $ℓ$ doit vérifier :
-  $ ∀ a, b ∈ S, quad a ≤ b ==> ℓ(a) ⊆ ℓ(b). $
+  $ ∀ a, b ∈ S, quad a ≤ b ==> ℓ(a) ⊂ ℓ(b). $
   Intuitivement, les sommets représentent des _états de connaissance_ successifs : $ℓ(a)$ est l'ensemble des variables déjà établies en $a$, qui restent acquises dans tout état futur $b ≥ a$.
 
   On définit par induction la relation « $a$ _réalise_ $A$ », notée $a ⊩ A$ (et $a ⊮ A$ sa négation) :
@@ -68,7 +68,7 @@
   ][
     On démontre par induction sur $A$ la propriété énoncée, simultanément pour tous les modèles et tous les couples $a ≤ b$.
 
-    - *Variable $x$* : c'est la condition de croissance $ℓ(a) ⊆ ℓ(b)$.
+    - *Variable $x$* : c'est la condition de croissance $ℓ(a) ⊂ ℓ(b)$.
     - *Constantes* : le cas $⊤$ est immédiat, et l'hypothèse $a ⊩ ⊥$ est impossible.
     - *Conjonction et disjonction* : supposons la propriété établie pour $B$ et $C$. Si $a ⊩ B ∧ C$, alors $a$ réalise $B$ et $C$, donc $b$ aussi par hypothèse d'induction. Si $a ⊩ B ∨ C$, alors $a$ réalise l'une des deux sous-formules, que $b$ réalise aussi par hypothèse d'induction.
     - *Implication* : si $a ⊩ B → C$, considérons un sommet $c ≥ b$ tel que $c ⊩ B$. Par transitivité de $≤$, on a $a ≤ c$, donc la définition de $a ⊩ B → C$ donne $c ⊩ C$. Ainsi $b ⊩ B → C$.

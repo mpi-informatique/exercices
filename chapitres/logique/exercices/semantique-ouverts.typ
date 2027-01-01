@@ -36,8 +36,8 @@
   #question[
     Le séquent #sequent(([], $((A ∨ B) ∧ ¬ A) → B$)) est-il valide pour cette sémantique ? Justifier.
   ][
-    Pour toute valuation $v$, on a $v(¬ A) = upright("Int")(v(A)^c) ⊆ v(A)^c$. Donc :
-    $ v((A ∨ B) ∧ ¬ A) = (v(A) ∪ v(B)) ∩ upright("Int")(v(A)^c) = v(B) ∩ upright("Int")(v(A)^c) ⊆ v(B). $
+    Pour toute valuation $v$, on a $v(¬ A) = upright("Int")(v(A)^c) ⊂ v(A)^c$. Donc :
+    $ v((A ∨ B) ∧ ¬ A) = (v(A) ∪ v(B)) ∩ upright("Int")(v(A)^c) = v(B) ∩ upright("Int")(v(A)^c) ⊂ v(B). $
     Le complémentaire de cet ensemble, réuni à $v(B)$, est donc $ℝ$. Ainsi $v(((A ∨ B) ∧ ¬ A) → B) = upright("Int")(ℝ) = ℝ$ et le séquent est valide.
   ]
 
@@ -81,11 +81,11 @@
   #question[
     Montrer que les règles $scripts(→)_i$ et $scripts(→)_e$ sont valides.
   ][
-    Pour $scripts(→)_i$, supposons $Γ, A ⊢ B$ valide. Pour toute valuation $v$, on a $v(Γ) ∩ v(A) ⊆ v(B)$, donc $v(Γ) ⊆ v(A)^c ∪ v(B)$.
-    Comme $v(Γ)$ est ouvert, on obtient $v(Γ) ⊆ upright("Int")(v(A)^c ∪ v(B)) = v(A → B)$. La conclusion est valide.
+    Pour $scripts(→)_i$, supposons $Γ, A ⊢ B$ valide. Pour toute valuation $v$, on a $v(Γ) ∩ v(A) ⊂ v(B)$, donc $v(Γ) ⊂ v(A)^c ∪ v(B)$.
+    Comme $v(Γ)$ est ouvert, on obtient $v(Γ) ⊂ upright("Int")(v(A)^c ∪ v(B)) = v(A → B)$. La conclusion est valide.
 
     Pour $scripts(→)_e$, supposons $Γ ⊢ A → B$ et $Γ ⊢ A$ valides. Pour toute valuation $v$ :
-    $ v(Γ) ⊆ v(A) ∩ upright("Int")(v(A)^c ∪ v(B)) ⊆ v(A) ∩ (v(A)^c ∪ v(B)) = v(A) ∩ v(B) ⊆ v(B). $
+    $ v(Γ) ⊂ v(A) ∩ upright("Int")(v(A)^c ∪ v(B)) ⊂ v(A) ∩ (v(A)^c ∪ v(B)) = v(A) ∩ v(B) ⊂ v(B). $
     La conclusion $Γ ⊢ B$ est donc valide.
   ]
 
@@ -96,7 +96,7 @@
 
     Une feuille est une application d'une règle sans prémisse, qui est valide par hypothèse. Supposons la propriété vraie pour les sous-arbres immédiats d'un arbre. Les prémisses de sa dernière règle sont donc valides. Comme cette règle est valide, sa conclusion l'est aussi.
 
-    On conclut par induction : si $Γ scripts(⊢)_i A$ alors, pour toute valuation $v$, $v(Γ) ⊆ v(A)$.
+    On conclut par induction : si $Γ scripts(⊢)_i A$ alors, pour toute valuation $v$, $v(Γ) ⊂ v(A)$.
   ]
 
   #question[

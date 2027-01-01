@@ -23,7 +23,7 @@
   En particulier, $epsilon$ et $w$ sont des facteurs de $w$.
 
   Un mot $w$ *évite* un mot $s$ si $s$ n'est pas un facteur de $w$.
-  Il évite un ensemble $S subset.eq Sigma^*$ s'il évite chacun de ses éléments.
+  Il évite un ensemble $S ⊂ Sigma^*$ s'il évite chacun de ses éléments.
 
   #question[
           Donner un mot de taille au moins $12$ qui évite
@@ -194,7 +194,7 @@
         ]
 
   #question[
-          Montrer que tout ensemble inévitable $S subset.eq Sigma^*$, même infini, contient un sous-ensemble fini inévitable.
+          Montrer que tout ensemble inévitable $S ⊂ Sigma^*$, même infini, contient un sous-ensemble fini inévitable.
         ][
           Si $epsilon in S$, on prend $S' = {epsilon}$.
           Sinon, $epsilon$ évite $S$ ; l'ensemble fini $"Av"(S)$ est donc non vide.

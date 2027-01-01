@@ -53,7 +53,7 @@
 
     On définit par récurrence une suite $(S_n)_(n ∈ NN)$ de parties de $V$ par :
     $
-      S_0 = {y ∈ V mid(|) y ∈ Γ}, quad S_(n + 1) = S_n ∪ {y ∈ V mid(|) ∃ ((x_1 ∧ … ∧ x_k) → y) ∈ Γ, thick {x_1, …, x_k} ⊆ S_n}.
+      S_0 = {y ∈ V mid(|) y ∈ Γ}, quad S_(n + 1) = S_n ∪ {y ∈ V mid(|) ∃ ((x_1 ∧ … ∧ x_k) → y) ∈ Γ, thick {x_1, …, x_k} ⊂ S_n}.
     $
 
     #question(label: <q-horn-point-fixe>)[
@@ -67,11 +67,11 @@
           [(iv) $x ∈ S^*$],
         )
     ][
-      + Par définition, $S_n ⊆ S_(n + 1) ⊆ V$ pour tout $n ∈ NN$. Si $S_(n + 1) = S_n$ alors $S_(n + 2) = S_(n + 1)$ et la suite est stationnaire à partir du rang $n$. Tant que la suite croît strictement, $|S_n|$ augmente d'au moins $1$ à chaque étape tout en restant borné par $|V|$, donc il existe un rang $N ≤ |V|$ tel que $S_(N + 1) = S_N = S^*$.
+      + Par définition, $S_n ⊂ S_(n + 1) ⊂ V$ pour tout $n ∈ NN$. Si $S_(n + 1) = S_n$ alors $S_(n + 2) = S_(n + 1)$ et la suite est stationnaire à partir du rang $n$. Tant que la suite croît strictement, $|S_n|$ augmente d'au moins $1$ à chaque étape tout en restant borné par $|V|$, donc il existe un rang $N ≤ |V|$ tel que $S_(N + 1) = S_N = S^*$.
 
         Notons $v^*$ la valuation indicatrice de $S^*$ ($v^*(x) = 1 <==> x ∈ S^*$).
-        - Montrons par récurrence sur $n ∈ NN$ que, pour tout modèle $w ⊨ Γ$, on a $x ∈ S_n ==> w(x) = 1$. Pour $n = 0$, $x ∈ Γ$ entraîne $w(x) = 1$. Si la propriété vaut au rang $n$ et si $y ∈ S_(n + 1) ∖ S_n$, il existe $((x_1 ∧ … ∧ x_k) → y) ∈ Γ$ avec ${x_1, …, x_k} ⊆ S_n$, donc $w(x_j) = 1$ pour tout $j ∈ ⟦1, k⟧$, d'où $w(y) = 1$ car $w ⊨ Γ$. En particulier, pour $w = v_min$, on obtient $v^* ≤ v_min$.
-        - Réciproquement, montrons $v^* ⊨ Γ$. Si $y ∈ Γ$ alors $y ∈ S_0 ⊆ S^*$, donc $v^*(y) = 1$. Si $((x_1 ∧ … ∧ x_k) → y) ∈ Γ$ et $v^*(x_j) = 1$ pour tout $j$, alors ${x_1, …, x_k} ⊆ S^* = S_N$, donc $y ∈ S_(N + 1) = S^*$, d'où $v^*(y) = 1$. Ainsi $v^* ⊨ Γ$, ce qui implique $v_min ≤ v^*$ par minimalité de $v_min$.
+        - Montrons par récurrence sur $n ∈ NN$ que, pour tout modèle $w ⊨ Γ$, on a $x ∈ S_n ==> w(x) = 1$. Pour $n = 0$, $x ∈ Γ$ entraîne $w(x) = 1$. Si la propriété vaut au rang $n$ et si $y ∈ S_(n + 1) ∖ S_n$, il existe $((x_1 ∧ … ∧ x_k) → y) ∈ Γ$ avec ${x_1, …, x_k} ⊂ S_n$, donc $w(x_j) = 1$ pour tout $j ∈ ⟦1, k⟧$, d'où $w(y) = 1$ car $w ⊨ Γ$. En particulier, pour $w = v_min$, on obtient $v^* ≤ v_min$.
+        - Réciproquement, montrons $v^* ⊨ Γ$. Si $y ∈ Γ$ alors $y ∈ S_0 ⊂ S^*$, donc $v^*(y) = 1$. Si $((x_1 ∧ … ∧ x_k) → y) ∈ Γ$ et $v^*(x_j) = 1$ pour tout $j$, alors ${x_1, …, x_k} ⊂ S^* = S_N$, donc $y ∈ S_(N + 1) = S^*$, d'où $v^*(y) = 1$. Ainsi $v^* ⊨ Γ$, ce qui implique $v_min ≤ v^*$ par minimalité de $v_min$.
 
         Par antisymétrie, $v^* = v_min$, soit $S^* = {x ∈ V mid(|) v_min (x) = 1}$.
 
@@ -91,7 +91,7 @@
         - *(i) $==>$ (ii)* : c'est le théorème de correction de la déduction naturelle propositionnelle.
         - *(ii) $==>$ (iii)* : comme $v_min ⊨ Γ$, la conséquence $Γ ⊨ x$ donne $v_min (x) = 1$.
         - *(iii) $==>$ (iv)* : établi à la première question.
-        - *(iv) $==>$ (i)* : montrons par récurrence sur $n ∈ NN$ que $y ∈ S_n ==> Γ ⊢ y$ est prouvable. Pour $n = 0$, $y ∈ Γ$ donne $Γ ⊢ y$ par `ax`. Si la propriété vaut au rang $n$ et si $y ∈ S_(n + 1) ∖ S_n$, il existe $((x_1 ∧ … ∧ x_k) → y) ∈ Γ$ avec ${x_1, …, x_k} ⊆ S_n$. Par hypothèse de récurrence, chaque $Γ ⊢ x_j$ est prouvable. Des applications répétées de $∧_i$ prouvent $Γ ⊢ x_1 ∧ … ∧ x_k$, puis $scripts(→)_e$ avec `ax` sur $(x_1 ∧ … ∧ x_k) → y ∈ Γ$ prouve $Γ ⊢ y$.
+        - *(iv) $==>$ (i)* : montrons par récurrence sur $n ∈ NN$ que $y ∈ S_n ==> Γ ⊢ y$ est prouvable. Pour $n = 0$, $y ∈ Γ$ donne $Γ ⊢ y$ par `ax`. Si la propriété vaut au rang $n$ et si $y ∈ S_(n + 1) ∖ S_n$, il existe $((x_1 ∧ … ∧ x_k) → y) ∈ Γ$ avec ${x_1, …, x_k} ⊂ S_n$. Par hypothèse de récurrence, chaque $Γ ⊢ x_j$ est prouvable. Des applications répétées de $∧_i$ prouvent $Γ ⊢ x_1 ∧ … ∧ x_k$, puis $scripts(→)_e$ avec `ax` sur $(x_1 ∧ … ∧ x_k) → y ∈ Γ$ prouve $Γ ⊢ y$.
     ]
 
     #question[
@@ -112,13 +112,13 @@
   #partie("Logique du premier ordre et modèle de Herbrand minimal", numero: "B")[
     Soit $Σ$ une signature du premier ordre possédant au moins une constante. On appelle _formule atomique_ (ou _atome_) une formule de la forme $R(t_1, …, t_r)$ où $R$ est un symbole de relation d'arité $r$ de $Σ$ et $t_1, …, t_r$ sont des termes. On note $H_Σ$ l'ensemble des termes clos sur $Σ$ (_univers de Herbrand_) et $B_Σ$ l'ensemble des atomes clos $R(t_1, …, t_r)$ avec $t_1, …, t_r ∈ H_Σ$ (_base de Herbrand_).
 
-    Une _structure de Herbrand_ $cal(M)$ a pour domaine $H_Σ$ et interprète chaque constante $c$ par $c^cal(M) = c$ et chaque symbole de fonction $f$ d'arité $r > 0$ par $f^cal(M)(t_1, …, t_r) = f(t_1, …, t_r)$ (les constantes et fonctions s'interprètent syntaxiquement par elles-mêmes). Elle est donc entièrement déterminée par l'ensemble $I_cal(M) ⊆ B_Σ$ des atomes clos qu'elle satisfait : $(t_1, …, t_r) ∈ R^cal(M) <==> R(t_1, …, t_r) ∈ I_cal(M)$. Pour toute affectation $ρ : V ⟶ H_Σ$ et toute formule $A$, on note $A[ρ]$ le résultat de la substitution simultanée de chaque variable libre $x$ par le terme clos $ρ(x)$.
+    Une _structure de Herbrand_ $cal(M)$ a pour domaine $H_Σ$ et interprète chaque constante $c$ par $c^cal(M) = c$ et chaque symbole de fonction $f$ d'arité $r > 0$ par $f^cal(M)(t_1, …, t_r) = f(t_1, …, t_r)$ (les constantes et fonctions s'interprètent syntaxiquement par elles-mêmes). Elle est donc entièrement déterminée par l'ensemble $I_cal(M) ⊂ B_Σ$ des atomes clos qu'elle satisfait : $(t_1, …, t_r) ∈ R^cal(M) <==> R(t_1, …, t_r) ∈ I_cal(M)$. Pour toute affectation $ρ : V ⟶ H_Σ$ et toute formule $A$, on note $A[ρ]$ le résultat de la substitution simultanée de chaque variable libre $x$ par le terme clos $ρ(x)$.
 
     On considère un ensemble fini $Δ$ de _clauses de Horn positives du premier ordre_, de la forme $∀ x_1 … ∀ x_p ((A_1 ∧ … ∧ A_k) → B)$ où $k, p ≥ 0$ et $A_1, …, A_k, B$ sont des atomes sur ${x_1, …, x_p}$.
 
     #question(label: <q-herbrand-min>)[
       + Montrer que l'intersection $inter.big_(cal(M) ∈ cal(F)) I_cal(M)$ d'une famille $cal(F)$ de modèles de Herbrand de $Δ$ définit encore un modèle de Herbrand de $Δ$. En déduire que $Δ$ admet un unique _plus petit modèle de Herbrand_ $cal(M)_min$ (au sens de l'inclusion).
-      + Pour $S ⊆ B_Σ$, on note $T_Δ (S)$ l'ensemble des atomes clos $B[ρ]$ tels qu'il existe une clause $∀ x_1 … ∀ x_p ((A_1 ∧ … ∧ A_k) → B) ∈ Δ$ et une affectation $ρ : {x_1, …, x_p} ⟶ H_Σ$ vérifiant ${A_1 [ρ], …, A_k [ρ]} ⊆ S$. On pose $S_0 = ∅$ et $S_(n + 1) = T_Δ (S_n)$ pour tout $n ∈ NN$.
+      + Pour $S ⊂ B_Σ$, on note $T_Δ (S)$ l'ensemble des atomes clos $B[ρ]$ tels qu'il existe une clause $∀ x_1 … ∀ x_p ((A_1 ∧ … ∧ A_k) → B) ∈ Δ$ et une affectation $ρ : {x_1, …, x_p} ⟶ H_Σ$ vérifiant ${A_1 [ρ], …, A_k [ρ]} ⊂ S$. On pose $S_0 = ∅$ et $S_(n + 1) = T_Δ (S_n)$ pour tout $n ∈ NN$.
         Montrer que $(S_n)$ est croissante pour l'inclusion et que $I_(cal(M)_min) = union.big_(n ∈ NN) S_n$.
       + En déduire que, pour tout atome clos $A ∈ B_Σ$, $Δ ⊢ A " est prouvable" <==> Δ ⊨ A <==> cal(M)_min ⊨ A$.
     ][
@@ -128,9 +128,9 @@
 
         En prenant pour $cal(F)$ l'ensemble de tous les modèles de Herbrand de $Δ$, on obtient un modèle de Herbrand $cal(M)_min$ contenu dans tous les autres, unique par antisymétrie de l'inclusion.
 
-      + L'opérateur $T_Δ$ est croissant pour l'inclusion ($S ⊆ S' ==> T_Δ (S) ⊆ T_Δ (S')$). Comme $S_0 = ∅ ⊆ S_1$, une récurrence immédiate donne $S_n ⊆ S_(n + 1)$ pour tout $n ∈ NN$. Posons $S^* = union.big_(n ∈ NN) S_n$ et notons $cal(M)^*$ la structure de Herbrand associée à $S^*$.
-        - *Inclusion $S^* ⊆ I_(cal(M)_min)$.* Montrons par récurrence sur $n ∈ NN$ que $S_n ⊆ I_(cal(M)_min)$. Pour $n = 0$, $∅ ⊆ I_(cal(M)_min)$. Si $S_n ⊆ I_(cal(M)_min)$ et $B[ρ] ∈ S_(n + 1) = T_Δ (S_n)$, il existe une clause de $Δ$ avec $A_j [ρ] ∈ S_n ⊆ I_(cal(M)_min)$ pour tout $j ∈ ⟦1, k⟧$, donc $B[ρ] ∈ I_(cal(M)_min)$ car $cal(M)_min ⊨ Δ$. On en déduit $S^* ⊆ I_(cal(M)_min)$.
-        - *Inclusion $I_(cal(M)_min) ⊆ S^*$.* Vérifions que $cal(M)^* ⊨ Δ$. Soient $∀ x_1 … ∀ x_p ((A_1 ∧ … ∧ A_k) → B) ∈ Δ$ et $ρ : V ⟶ H_Σ$ tels que $A_j [ρ] ∈ S^*$ pour tout $j ∈ ⟦1, k⟧$. Pour chaque $j$, il existe un rang $n_j ∈ NN$ tel que $A_j [ρ] ∈ S_(n_j)$. Comme $k$ est fini et $(S_n)$ est croissante, en posant $M = max({0, n_1, …, n_k})$ on a ${A_1 [ρ], …, A_k [ρ]} ⊆ S_M$, donc $B[ρ] ∈ T_Δ (S_M) = S_(M + 1) ⊆ S^*$. Ainsi $cal(M)^*$ est un modèle de Herbrand de $Δ$, d'où $I_(cal(M)_min) ⊆ S^*$ par minimalité.
+      + L'opérateur $T_Δ$ est croissant pour l'inclusion ($S ⊂ S' ==> T_Δ (S) ⊂ T_Δ (S')$). Comme $S_0 = ∅ ⊂ S_1$, une récurrence immédiate donne $S_n ⊂ S_(n + 1)$ pour tout $n ∈ NN$. Posons $S^* = union.big_(n ∈ NN) S_n$ et notons $cal(M)^*$ la structure de Herbrand associée à $S^*$.
+        - *Inclusion $S^* ⊂ I_(cal(M)_min)$.* Montrons par récurrence sur $n ∈ NN$ que $S_n ⊂ I_(cal(M)_min)$. Pour $n = 0$, $∅ ⊂ I_(cal(M)_min)$. Si $S_n ⊂ I_(cal(M)_min)$ et $B[ρ] ∈ S_(n + 1) = T_Δ (S_n)$, il existe une clause de $Δ$ avec $A_j [ρ] ∈ S_n ⊂ I_(cal(M)_min)$ pour tout $j ∈ ⟦1, k⟧$, donc $B[ρ] ∈ I_(cal(M)_min)$ car $cal(M)_min ⊨ Δ$. On en déduit $S^* ⊂ I_(cal(M)_min)$.
+        - *Inclusion $I_(cal(M)_min) ⊂ S^*$.* Vérifions que $cal(M)^* ⊨ Δ$. Soient $∀ x_1 … ∀ x_p ((A_1 ∧ … ∧ A_k) → B) ∈ Δ$ et $ρ : V ⟶ H_Σ$ tels que $A_j [ρ] ∈ S^*$ pour tout $j ∈ ⟦1, k⟧$. Pour chaque $j$, il existe un rang $n_j ∈ NN$ tel que $A_j [ρ] ∈ S_(n_j)$. Comme $k$ est fini et $(S_n)$ est croissante, en posant $M = max({0, n_1, …, n_k})$ on a ${A_1 [ρ], …, A_k [ρ]} ⊂ S_M$, donc $B[ρ] ∈ T_Δ (S_M) = S_(M + 1) ⊂ S^*$. Ainsi $cal(M)^*$ est un modèle de Herbrand de $Δ$, d'où $I_(cal(M)_min) ⊂ S^*$ par minimalité.
 
         Finalement, $I_(cal(M)_min) = union.big_(n ∈ NN) S_n$.
 

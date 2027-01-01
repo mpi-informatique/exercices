@@ -34,8 +34,8 @@
         Vrai.
         Posons $A=cal(L)(e_1)$ et $B=cal(L)(e_2)$.
         Un mot de $(A^* B^*)^*$ est une concaténation de mots de $A$ et de $B$, donc appartient à $(A union B)^*$.
-        Réciproquement, $A union B subset.eq A^* B^*$ puisque chaque étoile contient $epsilon$.
-        L'étoile conservant l'inclusion, $(A union B)^* subset.eq (A^* B^*)^*$.
+        Réciproquement, $A union B ⊂ A^* B^*$ puisque chaque étoile contient $epsilon$.
+        L'étoile conservant l'inclusion, $(A union B)^* ⊂ (A^* B^*)^*$.
       ]
 ]
 
