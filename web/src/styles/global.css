@@ -176,13 +176,16 @@ button:focus-visible, a:focus-visible, summary:focus-visible, [role="separator"]
 .result.selected::before { content: ''; position: absolute; top: 6px; bottom: 6px; width: 2px; background: var(--accent); left: 0; border-radius: 2px; }
 .result-title { min-width: 0; flex: 1; font-size: 12px; line-height: 1.4; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .selected .result-title { color: var(--accent); font-weight: 550; }
-.resource-type { display: inline-flex; align-items: center; flex-shrink: 0; max-width: 48%; overflow-wrap: anywhere; padding: 2px 4px; border-radius: 3px; font-size: 9px; font-weight: 550; background: var(--hover); color: var(--muted); line-height: 1.2; }
+.result-badges { display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: flex-end; gap: 4px; flex-shrink: 0; max-width: 48%; }
+.resource-type { display: inline-flex; align-items: center; flex-shrink: 0; max-width: 100%; overflow-wrap: anywhere; padding: 2px 4px; border-radius: 3px; font-size: 9px; font-weight: 550; background: var(--hover); color: var(--muted); line-height: 1.2; }
 .type-exercice { background: var(--accent-soft); color: var(--accent); }
 .type-concours { background: #f5edda; color: #93702b; }
 .type-td { background: #e8eef7; color: #516e99; }
+.type-tp { background: #e6f1f5; color: #286982; }
 .type-devoir { background: #f0e8f5; color: #876296; }
 [data-theme="exercices-dark"] .type-concours { background: #3a3220; color: #dab970; }
 [data-theme="exercices-dark"] .type-td { background: #24384a; color: #9ab9dc; }
+[data-theme="exercices-dark"] .type-tp { background: #1f3842; color: #95c6d8; }
 [data-theme="exercices-dark"] .type-devoir { background: #342c40; color: #c0a7cd; }
 .status-dot { width: 6px; height: 6px; flex-shrink: 0; border-radius: 50%; background: var(--accent); display: inline-block; }
 .resize-handle { cursor: col-resize; touch-action: none; position: relative; background: var(--border-color); width: 5px; z-index: 4; }
