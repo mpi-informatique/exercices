@@ -86,7 +86,7 @@
 ]
 
 #let clique(..options) = probleme(..options)[CLIQUE][
-  - Instance : graphe non orienté $G = (S, A)$, $k ∈ NN$.
+  - Instance : graphe non orienté $G$, $k ∈ NN$.
   - Question : $G$ contient-il une clique de taille au moins $k$ ?
 ]
 
@@ -94,22 +94,22 @@
   ..options,
   if fixe { [#k-CLIQUE(k) (#k fixé)] } else { k-CLIQUE(k) },
 )[
-  - Instance : un graphe non orienté $G = (S, A)$.
+  - Instance : un graphe non orienté $G$.
   - Question : $G$ contient-il une clique de taille #k ?
 ]
 
 #let stable(..options) = probleme(..options)[STABLE][
-  - Instance : graphe non orienté $G = (S, A)$, $k ∈ NN$.
+  - Instance : graphe non orienté $G$, $k ∈ NN$.
   - Question : $G$ contient-il un stable de taille au moins $k$ ?
 ]
 
 #let couverture(..options) = probleme(..options)[COUVERTURE][
-  - Instance : graphe non orienté $G = (S, A)$, $k ∈ NN$.
+  - Instance : graphe non orienté $G$ et $k ∈ NN$.
   - Question : $G$ a-t-il une couverture de taille au plus $k$ ?
 ]
 
 #let dominant(..options) = probleme(..options)[DOMINANT][
-  - Instance : graphe non orienté $G = (S, A)$, $k ∈ NN$.
+  - Instance : graphe non orienté $G$, $k ∈ NN$.
   - Question : $G$ a-t-il un ensemble dominant de taille au plus $k$ ?
 ]
 
@@ -117,14 +117,14 @@
   ..options,
   if fixe { [#k-COLOR(k) (#k fixé)] } else { k-COLOR(k) },
 )[
-  - Instance : un graphe non orienté $G = (S, A)$.
+  - Instance : un graphe non orienté $G$.
   - Question : $G$ est-il #{ k }-coloriable ?
 ]
 
 #let color3(..options) = k-color(k: 3, ..options)
 
 #let color(..options) = probleme(..options)[COLOR][
-  - Instance : un graphe non orienté $G = (S, A)$ et un entier $k ∈ NN^*$.
+  - Instance : un graphe non orienté $$ et un entier $k ∈ NN^*$.
   - Question : $G$ est-il $k$-coloriable ?
 ]
 
@@ -134,42 +134,42 @@
 ]
 
 #let ce(..options) = probleme(..options)[CE][
-  - Instance : un graphe non orienté $G = (S, A)$.
+  - Instance : un graphe non orienté $G$.
   - Question : $G$ est-il eulérien ?
 ]
 
 #let ceo(..options) = probleme(..options)[CEO][
-  - Instance : un graphe orienté $G = (S, A)$.
+  - Instance : un graphe orienté $G$.
   - Question : $G$ est-il eulérien ?
 ]
 
 #let ce-ceo(..options) = probleme(..options)[CE / CEO][
-  - Instance : graphe non orienté / orienté $G = (S, A)$.
+  - Instance : graphe non orienté / orienté $G$.
   - Question : $G$ est-il eulérien ?
 ]
 
 #let ch(..options) = probleme(..options)[CH][
-  - Instance : un graphe non orienté $G = (S, A)$.
+  - Instance : un graphe non orienté $G$.
   - Question : $G$ est-il hamiltonien ?
 ]
 
 #let cho(..options) = probleme(..options)[CHO][
-  - Instance : un graphe orienté $G = (S, A)$.
+  - Instance : un graphe orienté $G$.
   - Question : $G$ est-il hamiltonien ?
 ]
 
 #let ch-cho(..options) = probleme(..options)[CH / CHO][
-  - Instance : graphe non orienté / orienté $G = (S, A)$.
+  - Instance : graphe non orienté / orienté $G$.
   - Question : $G$ est-il hamiltonien ?
 ]
 
 #let chh(..options) = probleme(..options)[ChH][
-  - Instance : un graphe non orienté $G = (S, A)$.
+  - Instance : un graphe non orienté $G$.
   - Question : $G$ admet-il un chemin passant une et une seule fois par chaque sommet de $S$ ?
 ]
 
 #let pvc(..options) = probleme(..options)[PVC][
-  - Instance : un graphe complet non orienté $G = (S, A)$ muni de poids $w : A ⟶ NN$, et un seuil $k ∈ NN$.
+  - Instance : un graphe complet non orienté $G$ muni de poids $w : A ⟶ NN$, et un seuil $k ∈ NN$.
   - Question : $G$ admet-il un cycle hamiltonien de poids total au plus $k$ ?
 ]
 

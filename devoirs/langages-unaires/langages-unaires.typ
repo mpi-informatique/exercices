@@ -560,7 +560,7 @@
   type: "devoir",
   titre: sujet.titre,
   niveau: "MPI",
-  duree: (3, 0),
+  duree: (4, 0),
   exercices: sujet.exercices,
   bareme: sujet.bareme,
   corrige: est-corrige(),
