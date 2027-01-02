@@ -30,6 +30,7 @@
 #let COUVERTURE = pb("COUVERTURE")
 #let DOMINANT = pb("DOMINANT")
 #let COLOR = pb("COLOR")
+#let COLOR-OPT = pb("COLOR-OPT")
 #let k-COLOR(k) = pb-k(k, "COLOR")
 #let COLOR1 = k-COLOR(1)
 #let COLOR2 = k-COLOR(2)
@@ -49,6 +50,8 @@
 #let PREMIER = pb("PREMIER")
 #let SANS-CARRE = pb("SANS-CARRE")
 #let SUBSET-SUM = pb("SUBSET-SUM")
+#let SAC = pb("SAC")
+#let SAC-DEC = pb("SAC-DEC")
 #let PARTITION = pb("PARTITION")
 #let PLNE = pb("PLNE")
 #let BIN2 = pb("2-BIN")
@@ -128,6 +131,12 @@
   - Question : $G$ est-il $k$-coloriable ?
 ]
 
+#let color-opt(..options) = probleme(..options)[COLOR-OPT][
+  - Instance : un graphe non orienté $G = (S, A)$.
+  - Solution : une coloration propre de $G$.
+  - Optimisation : minimiser le nombre de couleurs (nombre chromatique $χ(G)$).
+]
+
 #let fvs(..options) = probleme(..options)[FVS (Feedback Vertex Set)][
   - Instance : graphe non orienté $G = (S, A)$, $k ∈ NN$.
   - Question : existe-t-il $F ⊂ S$ tel que $|F| ≤ k$ et $G ∖ F$ soit acyclique ?
@@ -176,6 +185,12 @@
 #let subset-sum(..options) = probleme(..options)[SUBSET-SUM][
   - Instance : des entiers $a_0, …, a_(n - 1) ∈ NN$ et $S ∈ NN$.
   - Question : existe-t-il $I ⊂ ⟦0, n - 1⟧$ tel que $sum_(i ∈ I) a_i = S$ ?
+]
+
+#let sac(..options) = probleme(..options)[SAC][
+  - Instance : capacité $C ∈ NN$, $n$ objets de poids $p_1, …, p_n ∈ ⟦1, C⟧$ et valeurs $v_1, …, v_n ∈ NN$.
+  - Solution : une partie $S' ⊂ ⟦1, n⟧$ telle que $sum_(i ∈ S') p_i ≤ C$.
+  - Optimisation : maximiser $sum_(i ∈ S') v_i$.
 ]
 
 #let partition(..options) = probleme(..options)[PARTITION][
