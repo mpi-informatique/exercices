@@ -5,7 +5,7 @@
 )
 #import "/chapitres/complexite/problemes.typ": (
   CE, CEO, CH, CHO, CLIQUE, FNC-SAT, SAT, SAT1, SAT2, SAT3, STABLE, SUBSET-SUM, TSP, ce-ceo, ch-cho, chh, clique,
-  couverture, dessin-reductions, k-SAT, k-clique, k-sat, pgcd, premier, sans-carre, sat, stable, tsp,
+  cover, dessin-reductions, k-SAT, k-clique, k-sat, pgcd, premier, sans-carre, sat, stable, tsp,
 )
 #import theoremes: algorithme, commentaire, corollaire, definition, exercice, lemme, methode, proposition, theoreme
 
@@ -571,7 +571,7 @@ Une FND est une disjonction de clauses conjonctives, par exemple $(x_1 ∧ ¬ x_
     + En déduire que @pb-vertex-cover est NP-complet.
     + Montrer que, restreint aux arbres, @pb-vertex-cover appartient à P.
     #v(-0.25em)
-    #couverture(pause: false) <pb-vertex-cover>
+    #cover(pause: false) <pb-vertex-cover>
     #v(0.5em)
   ][
     + Pour $X ⊂ S$, une arête échappe à $S ∖ X$ exactement lorsque ses deux extrémités appartiennent à $X$. Ainsi $X$ est stable si et seulement si $S ∖ X$ rencontre chaque arête.

@@ -1,6 +1,6 @@
 #import "/load.typ": cetz, code, double-implication, est-corrige, exercice, feuille, question, telecharger
 #import "/chapitres/complexite/problemes.typ": (
-  CLIQUE, COUVERTURE, DOMINANT, FNC-SAT, SAT3, STABLE, clique, couverture, dominant, fnc-sat, sat3, stable,
+  CLIQUE, COVER, DOMINANT, FNC-SAT, SAT3, STABLE, clique, cover, dominant, fnc-sat, sat3, stable,
 )
 #import code: code-extrait
 
@@ -25,7 +25,7 @@
 
     boite((6.1, 0.5), 2.0, 0.72, STABLE)
     boite((9.4, 1.05), 2.0, 0.72, CLIQUE)
-    boite((9.4, 0.0), 2.9, 0.72, COUVERTURE)
+    boite((9.4, 0.0), 2.9, 0.72, COVER)
     boite((13.4, 0.0), 3.1, 0.72, DOMINANT)
 
     fleche((1.08, 0.5), (2.06, 0.5))
@@ -80,7 +80,7 @@
       "NP-complet",
       "3-SAT",
       "STABLE",
-      "COUVERTURE",
+      "COVER",
       "CLIQUE",
       "DOMINANT",
     ),
@@ -171,7 +171,7 @@
       ],
 
       [#v(0.5em)
-        #couverture() <pb-vc>
+        #cover() <pb-vc>
       ],
       [#v(0.5em)
         #dominant() <pb-dom>
@@ -258,7 +258,7 @@
     #code-extrait(corrige, "resoudre_fnc_par_couverture", language: "c")
   ]
 
-  = Réduction par gadget : COUVERTURE $<=_p$ DOMINANT
+  = Réduction par gadget : COVER $<=_p$ DOMINANT
   Soit $(G = (S, A), k)$ une instance de @pb-vc avec $k ≥ 0$ et $A ≠ ∅$, et $G_0 = (S_0, A)$ le sous-graphe obtenu en retirant les sommets isolés de $G$. On construit $G'$ depuis $G_0$ en ajoutant, pour chaque arête $e = {u, v} ∈ A$, un sommet $w_e$ relié uniquement à $u$ et à $v$.
 
   #dessin-gadget-dom

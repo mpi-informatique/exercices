@@ -1,6 +1,6 @@
 #import "/load.typ": cetz, code, double-implication, exercice, question, sep
 #import code: code-extrait
-#import "/chapitres/complexite/problemes.typ": couverture, dominant
+#import "/chapitres/complexite/problemes.typ": cover, dominant
 
 #let ocaml = read("ensembles-dominants-cor.ml")
 
@@ -69,7 +69,7 @@
       "arbre couvrant",
       "théorème d'Ore",
       "programmation dynamique",
-      "COUVERTURE",
+      "COVER",
       "DOMINANT",
       "NP-complet",
     ),
@@ -87,7 +87,7 @@
       columns: (1fr, 1fr),
       gutter: 1em,
       align: left + top,
-      [#couverture() <pb-couverture>], [#dominant() <pb-dominant>],
+      [#cover() <pb-couverture>], [#dominant() <pb-dominant>],
     ),
   )
 

@@ -27,7 +27,7 @@
 #let CLIQUE = pb("CLIQUE")
 #let k-CLIQUE(k) = pb-k(k, "CLIQUE")
 #let STABLE = pb("STABLE")
-#let COUVERTURE = pb("COUVERTURE")
+#let COVER = pb("COVER")
 #let DOMINANT = pb("DOMINANT")
 #let COLOR = pb("COLOR")
 #let COLOR-OPT = pb("COLOR-OPT")
@@ -106,7 +106,7 @@
   - Question : $G$ contient-il un stable de taille au moins $k$ ?
 ]
 
-#let couverture(..options) = probleme(..options)[COUVERTURE][
+#let cover(..options) = probleme(..options)[COVER][
   - Instance : graphe non orienté $G$ et $k ∈ NN$.
   - Question : $G$ a-t-il une couverture de taille au plus $k$ ?
 ]
@@ -295,7 +295,7 @@
       pos: (11.635, 6.4),
       w: 4.35,
       h: 2.15,
-      titre: [#COUVERTURE],
+      titre: [#COVER],
       question: [$G$ a-t-il une couverture par sommets de taille $k$ ?],
     ),
     ch: (

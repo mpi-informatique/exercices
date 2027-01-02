@@ -71,7 +71,7 @@ bool verif_dominant(instance x, const bool *c) {
 }
 
 /* ========================================================================== */
-/* Partie 2 : Chaîne FNC-SAT <=p 3-SAT <=p STABLE <=p COUVERTURE / CLIQUE     */
+/* Partie 2 : Chaîne FNC-SAT <=p 3-SAT <=p STABLE <=p COVER / CLIQUE          */
 /* ========================================================================== */
 
 instance reduire_stable_a_couverture(instance x) {
@@ -160,7 +160,7 @@ bool resoudre_fnc_par_couverture(const fnc *f) {
 }
 
 /* ========================================================================== */
-/* Partie 3 : Réduction par gadget : COUVERTURE <=p DOMINANT                  */
+/* Partie 3 : Réduction par gadget : COVER <=p DOMINANT                       */
 /* ========================================================================== */
 
 instance reduire_couverture_a_dominant(instance x) {
