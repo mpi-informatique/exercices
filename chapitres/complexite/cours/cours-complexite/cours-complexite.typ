@@ -4,8 +4,8 @@
   saut-page-cours, slide, slides-only, solution, tableau, taille-presentation, theoremes, uncover,
 )
 #import "/chapitres/complexite/problemes.typ": (
-  CE, CEO, CH, CHO, CLIQUE, FNC-SAT, PVC, SAT, SAT1, SAT2, SAT3, STABLE, SUBSET-SUM, ce-ceo, ch-cho, chh, clique,
-  couverture, dessin-reductions, k-SAT, k-clique, k-sat, pgcd, premier, pvc, sans-carre, sat, stable,
+  CE, CEO, CH, CHO, CLIQUE, FNC-SAT, SAT, SAT1, SAT2, SAT3, STABLE, SUBSET-SUM, TSP, ce-ceo, ch-cho, chh, clique,
+  couverture, dessin-reductions, k-SAT, k-clique, k-sat, pgcd, premier, sans-carre, sat, stable, tsp,
 )
 #import theoremes: algorithme, commentaire, corollaire, definition, exercice, lemme, methode, proposition, theoreme
 
@@ -1437,7 +1437,7 @@ La NP-complétude de #CH entraîne celle du _problème du voyageur de commerce_ 
     column-gutter: 1em,
     align: left + top,
     [
-      #pvc(pause: false) <pb-pvc>
+      #tsp(pause: false) <pb-tsp>
     ],
     [
       #chh(pause: false) <pb-chh>
@@ -1447,12 +1447,12 @@ La NP-complétude de #CH entraîne celle du _problème du voyageur de commerce_ 
 
 #pause
 #corollaire[
-  Les problèmes @pb-pvc et @pb-chh sont NP-complets.
+  Les problèmes @pb-tsp et @pb-chh sont NP-complets.
 ]
 #solution(cours: false)[
-  L'appartenance à NP est immédiate pour les deux problèmes : un cycle (resp. un chemin) hamiltonien sert de certificat polynomial, vérifiable en temps polynomial (y compris la somme des poids pour @pb-pvc).
+  L'appartenance à NP est immédiate pour les deux problèmes : un cycle (resp. un chemin) hamiltonien sert de certificat polynomial, vérifiable en temps polynomial (y compris la somme des poids pour @pb-tsp).
 
-  - *Réduction $CH ≤_p #[@pb-pvc]$* : à $G = (S, A)$, on associe le graphe complet $G'$ sur $S$ muni des poids $w(e) = 1$ si $e ∈ A$ et $w(e) = 2$ si $e ∉ A$, avec le seuil $k = |S|$ (construction en $cal(O)(|S|^2)$). Un cycle hamiltonien de $G'$ comporte $|S|$ arêtes de poids au moins $1$ : son poids total vaut au plus $|S|$ si et seulement si toutes ses arêtes sont de poids $1$, donc s'il s'agit d'un cycle hamiltonien de $G$. (Les poids $1$ et $2$ vérifient même l'inégalité triangulaire : @pb-pvc reste NP-complet dans le cas métrique.)
+  - *Réduction $CH ≤_p #[@pb-tsp]$* : à $G = (S, A)$, on associe le graphe complet $G'$ sur $S$ muni des poids $w(e) = 1$ si $e ∈ A$ et $w(e) = 2$ si $e ∉ A$, avec le seuil $k = |S|$ (construction en $cal(O)(|S|^2)$). Un cycle hamiltonien de $G'$ comporte $|S|$ arêtes de poids au moins $1$ : son poids total vaut au plus $|S|$ si et seulement si toutes ses arêtes sont de poids $1$, donc s'il s'agit d'un cycle hamiltonien de $G$. (Les poids $1$ et $2$ vérifient même l'inégalité triangulaire : @pb-tsp reste NP-complet dans le cas métrique.)
   - *Réduction $SAT3 ≤_p #[@pb-chh]$* : on reprend le graphe $G_φ$ de la preuve du @thm-cho en supprimant l'arc de retour $(t_n, s_1)$, puis on applique la transformation vers le cas non orienté (@thm-ch), ce qui revient à retirer l'arête $e = {t_(n, "out"), s_(1, "in")}$ de $G'_φ$. Dans $G'_φ$, les sommets $s_(1, "in")$ et $t_(n, "out")$ sont de degré $2$, donc tout cycle hamiltonien de $G'_φ$ emprunte $e$ et fournit en la retirant un chemin hamiltonien de $G'_φ ∖ {e}$. Réciproquement, dans $G'_φ ∖ {e}$, ces deux sommets sont de degré $1$ : ils sont nécessairement les extrémités de tout chemin hamiltonien, que l'arête $e$ referme en un cycle hamiltonien de $G'_φ$.
 
   #align(center, schema(0.74cm, {
@@ -1495,13 +1495,13 @@ La NP-complétude de #CH entraîne celle du _problème du voyageur de commerce_ 
     content((4.90, 0.58), box(fill: white, inset: 1pt, text(size: 0.70em, fill: c-gris)[$1$]))
     content((5.90, 0.58), box(fill: white, inset: 1pt, text(size: 0.70em, fill: c-rouge)[$2$]))
     for (i, n) in ($a$, $b$, $c$, $d$).enumerate() { sommet(k.at(i), n, r: r, taille: 0.75em) }
-    content((5.4, -1.25), text(size: 0.80em)[$G'$ ($k = 4$, #PVC)])
+    content((5.4, -1.25), text(size: 0.80em)[$G'$ ($k = 4$, #TSP)])
   }))
 ]
 
 #slide()
 #taille-presentation(18pt)[
-  #underline[Remarque] : la partie I du #link("https://www.concours-centrale-supelec.fr/sites/default/files/documents/I012.pdf")[sujet Centrale-Supélec MPI 2023] propose une autre réduction de #SAT3 vers #CH et @pb-pvc.
+  #underline[Remarque] : la partie I du #link("https://www.concours-centrale-supelec.fr/sites/default/files/documents/I012.pdf")[sujet Centrale-Supélec MPI 2023] propose une autre réduction de #SAT3 vers #CH et @pb-tsp.
 ]
 
 = Condition suffisante : théorème de Dirac

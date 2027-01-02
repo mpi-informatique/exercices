@@ -43,7 +43,7 @@
 #let CH = pb("CH")
 #let CHO = pb("CHO")
 #let ChH = pb("ChH")
-#let PVC = pb("PVC")
+#let TSP = pb("TSP")
 
 // Arithmétique, sous-ensembles, programmation linéaire
 #let PGCD = pb("PGCD")
@@ -133,8 +133,8 @@
 
 #let color-opt(..options) = probleme(..options)[COLOR-OPT][
   - Instance : un graphe non orienté $G = (S, A)$.
-  - Solution : une coloration propre de $G$.
-  - Optimisation : minimiser le nombre de couleurs (nombre chromatique $χ(G)$).
+  - Solution : une $k$-coloration $c : S ⟶ ⟦1, k⟧$ telle que $c(u) ≠ c(v)$ pour toute arête ${u, v} ∈ A$.
+  - Optimisation : minimiser $k$ (le _nombre chromatique_ $χ(G)$).
 ]
 
 #let fvs(..options) = probleme(..options)[FVS (Feedback Vertex Set)][
@@ -177,7 +177,7 @@
   - Question : $G$ admet-il un chemin passant une et une seule fois par chaque sommet de $S$ ?
 ]
 
-#let pvc(..options) = probleme(..options)[PVC][
+#let tsp(..options) = probleme(..options)[TSP][
   - Instance : un graphe complet non orienté $G$ muni de poids $w : A ⟶ NN$, et un seuil $k ∈ NN$.
   - Question : $G$ admet-il un cycle hamiltonien de poids total au plus $k$ ?
 ]
@@ -333,11 +333,11 @@
       titre: [#ChH #text(weight: "regular", size: 0.86em)[(chemin hamiltonien)]],
       question: [$G$ a-t-il un chemin hamiltonien ?],
     ),
-    pvc: (
+    tsp: (
       pos: (20.4, 1.6),
       w: 4.5,
       h: 2.25,
-      titre: [#PVC #text(weight: "regular", size: 0.86em)[(voyageur de commerce)]],
+      titre: [#TSP #text(weight: "regular", size: 0.86em)[(voyageur de commerce)]],
       question: [$G$ complet pondéré a-t-il un cycle hamiltonien de poids #box[$≤ k$ ?]],
     ),
     bin: (
@@ -362,7 +362,7 @@
     ("couv", "dom", "bas", "haut", 0, 0, [triangles], 0.50),
     ("cho", "ch", "bas", "haut", 0, 0, [triplets], 0.50),
     ("ch", "chh", "bas", "haut", -0.7, 0, [duplication], 0.50),
-    ("ch", "pvc", "bas", "haut", 0.7, 0, [poids $1$ et $2$], 0.50),
+    ("ch", "tsp", "bas", "haut", 0.7, 0, [poids $1$ et $2$], 0.50),
     ("ss", "sac", "bas", "haut", -0.8, 0, [$p_i = v_i = a_i$], 0.50),
     ("ss", "part", "bas", "haut", 0.8, 0, [ajout $|T - 2 S|$], 0.50),
     ("part", "bin", "bas", "haut", 0, 0, [$k = 2$, $C = T / 2$], 0.50),
